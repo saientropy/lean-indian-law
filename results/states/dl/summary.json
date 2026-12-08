@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "DL",
+  "slug": "delhi",
+  "name": "National Capital Territory of Delhi",
+  "tier": "Union Territory",
+  "area_sq_km": 1483,
+  "high_court": "High Court of Delhi",
+  "enactments": 96,
+  "enactments_in_force": 96,
+  "sections": 2962,
+  "sections_in_force": 2962,
+  "subdivisions": 12091,
+  "refs": 4631,
+  "faults": 396,
+  "proved": 378,
+  "mechanical": 12,
+  "reading": 6,
+  "reference": 335,
+  "numbering": 17,
+  "wording": 38,
+  "logic": 2,
+  "outdated": 4,
+  "lean_module": "States.DL",
+  "by_kind": {
+    "refToInactive": 234,
+    "danglingRef": 101,
+    "punctuation": 38,
+    "duplicateDesignation": 17,
+    "staleName": 4,
+    "circular": 1,
+    "conflictingDefinition": 1
+  },
+  "by_basis": {
+    "proved": 378,
+    "mechanical": 12,
+    "reading": 6
+  },
+  "by_family": {
+    "reference": 335,
+    "numbering": 17,
+    "wording": 38,
+    "logic": 2,
+    "outdated": 4
+  }
+}

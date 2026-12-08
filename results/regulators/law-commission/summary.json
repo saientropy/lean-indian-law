@@ -1,0 +1,46 @@
+{
+  "corpus": "regulator",
+  "code": "LCI",
+  "slug": "law-commission",
+  "name": "Law Commission of India",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 558,
+  "enactments_in_force": 558,
+  "sections": 11603,
+  "sections_in_force": 11603,
+  "subdivisions": 22738,
+  "refs": 15227,
+  "faults": 1439,
+  "proved": 1166,
+  "mechanical": 61,
+  "reading": 212,
+  "reference": 1085,
+  "numbering": 51,
+  "wording": 92,
+  "logic": 0,
+  "outdated": 211,
+  "lean_module": "IndianLaw.Regulators.LawCommission",
+  "official_url": "https://lawcommissionofindia.nic.in/",
+  "by_kind": {
+    "refToInactive": 720,
+    "danglingRef": 365,
+    "staleName": 211,
+    "punctuation": 91,
+    "duplicateDesignation": 51,
+    "figureSlip": 1
+  },
+  "by_basis": {
+    "proved": 1166,
+    "mechanical": 61,
+    "reading": 212
+  },
+  "by_family": {
+    "reference": 1085,
+    "numbering": 51,
+    "wording": 92,
+    "logic": 0,
+    "outdated": 211
+  }
+}

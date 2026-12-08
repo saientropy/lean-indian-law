@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "JH",
+  "slug": "jharkhand",
+  "name": "Jharkhand",
+  "tier": "State",
+  "area_sq_km": 79714,
+  "high_court": "High Court of Jharkhand",
+  "enactments": 137,
+  "enactments_in_force": 137,
+  "sections": 3582,
+  "sections_in_force": 3582,
+  "subdivisions": 18101,
+  "refs": 4288,
+  "faults": 288,
+  "proved": 269,
+  "mechanical": 16,
+  "reading": 3,
+  "reference": 204,
+  "numbering": 16,
+  "wording": 65,
+  "logic": 1,
+  "outdated": 2,
+  "lean_module": "States.JH",
+  "by_kind": {
+    "refToInactive": 160,
+    "punctuation": 65,
+    "danglingRef": 40,
+    "duplicateDesignation": 16,
+    "wrongReference": 4,
+    "staleName": 2,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 269,
+    "mechanical": 16,
+    "reading": 3
+  },
+  "by_family": {
+    "reference": 204,
+    "numbering": 16,
+    "wording": 65,
+    "logic": 1,
+    "outdated": 2
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "corpus": "state",
+  "code": "CH",
+  "slug": "chandigarh",
+  "name": "Chandigarh",
+  "tier": "Union Territory",
+  "area_sq_km": 114,
+  "high_court": "High Court of Punjab and Haryana",
+  "enactments": 256,
+  "enactments_in_force": 256,
+  "sections": 9774,
+  "sections_in_force": 9769,
+  "subdivisions": 34735,
+  "refs": 15155,
+  "faults": 1099,
+  "proved": 1035,
+  "mechanical": 35,
+  "reading": 29,
+  "reference": 981,
+  "numbering": 25,
+  "wording": 64,
+  "logic": 4,
+  "outdated": 25,
+  "lean_module": "States.CH",
+  "by_kind": {
+    "refToInactive": 814,
+    "danglingRef": 166,
+    "punctuation": 64,
+    "staleName": 25,
+    "duplicateDesignation": 24,
+    "circular": 4,
+    "wrongReference": 1,
+    "designationGap": 1
+  },
+  "by_basis": {
+    "proved": 1035,
+    "mechanical": 35,
+    "reading": 29
+  },
+  "by_family": {
+    "reference": 981,
+    "numbering": 25,
+    "wording": 64,
+    "logic": 4,
+    "outdated": 25
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "corpus": "state",
+  "code": "GA",
+  "slug": "goa",
+  "name": "Goa",
+  "tier": "State",
+  "area_sq_km": 3702,
+  "high_court": "High Court of Judicature at Bombay (Goa Bench)",
+  "enactments": 154,
+  "enactments_in_force": 154,
+  "sections": 5562,
+  "sections_in_force": 5561,
+  "subdivisions": 17293,
+  "refs": 4408,
+  "faults": 294,
+  "proved": 256,
+  "mechanical": 38,
+  "reading": 0,
+  "reference": 238,
+  "numbering": 35,
+  "wording": 21,
+  "logic": 0,
+  "outdated": 0,
+  "lean_module": "States.GA",
+  "by_kind": {
+    "refToInactive": 175,
+    "danglingRef": 62,
+    "duplicateDesignation": 33,
+    "punctuation": 21,
+    "designationGap": 2,
+    "wrongReference": 1
+  },
+  "by_basis": {
+    "proved": 256,
+    "mechanical": 38,
+    "reading": 0
+  },
+  "by_family": {
+    "reference": 238,
+    "numbering": 35,
+    "wording": 21,
+    "logic": 0,
+    "outdated": 0
+  }
+}

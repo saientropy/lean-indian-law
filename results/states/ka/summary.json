@@ -1,0 +1,48 @@
+{
+  "corpus": "state",
+  "code": "KA",
+  "slug": "karnataka",
+  "name": "Karnataka",
+  "tier": "State",
+  "area_sq_km": 191791,
+  "high_court": "High Court of Karnataka",
+  "enactments": 279,
+  "enactments_in_force": 279,
+  "sections": 12959,
+  "sections_in_force": 12959,
+  "subdivisions": 49640,
+  "refs": 10674,
+  "faults": 547,
+  "proved": 471,
+  "mechanical": 67,
+  "reading": 9,
+  "reference": 471,
+  "numbering": 30,
+  "wording": 39,
+  "logic": 2,
+  "outdated": 5,
+  "lean_module": "States.KA",
+  "by_kind": {
+    "refToInactive": 342,
+    "danglingRef": 123,
+    "punctuation": 37,
+    "duplicateDesignation": 30,
+    "wrongReference": 6,
+    "staleName": 4,
+    "figureSlip": 2,
+    "circular": 2,
+    "expired": 1
+  },
+  "by_basis": {
+    "proved": 471,
+    "mechanical": 67,
+    "reading": 9
+  },
+  "by_family": {
+    "reference": 471,
+    "numbering": 30,
+    "wording": 39,
+    "logic": 2,
+    "outdated": 5
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "TR",
+  "slug": "tripura",
+  "name": "Tripura",
+  "tier": "State",
+  "area_sq_km": 10486,
+  "high_court": "High Court of Tripura",
+  "enactments": 121,
+  "enactments_in_force": 121,
+  "sections": 2899,
+  "sections_in_force": 2899,
+  "subdivisions": 13110,
+  "refs": 4476,
+  "faults": 306,
+  "proved": 295,
+  "mechanical": 7,
+  "reading": 4,
+  "reference": 223,
+  "numbering": 29,
+  "wording": 50,
+  "logic": 1,
+  "outdated": 3,
+  "lean_module": "States.TR",
+  "by_kind": {
+    "refToInactive": 195,
+    "punctuation": 50,
+    "duplicateDesignation": 29,
+    "danglingRef": 26,
+    "staleName": 3,
+    "wrongReference": 2,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 295,
+    "mechanical": 7,
+    "reading": 4
+  },
+  "by_family": {
+    "reference": 223,
+    "numbering": 29,
+    "wording": 50,
+    "logic": 1,
+    "outdated": 3
+  }
+}

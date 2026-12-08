@@ -1,0 +1,45 @@
+{
+  "corpus": "regulator",
+  "code": "CBIC",
+  "slug": "cbic",
+  "name": "Central Board of Indirect Taxes and Customs",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 169,
+  "enactments_in_force": 169,
+  "sections": 1164,
+  "sections_in_force": 1164,
+  "subdivisions": 4562,
+  "refs": 2371,
+  "faults": 147,
+  "proved": 147,
+  "mechanical": 0,
+  "reading": 0,
+  "reference": 133,
+  "numbering": 4,
+  "wording": 10,
+  "logic": 0,
+  "outdated": 0,
+  "lean_module": "IndianLaw.Regulators.Cbic",
+  "official_url": "https://www.cbic.gov.in/",
+  "by_kind": {
+    "danglingRef": 113,
+    "refToInactive": 19,
+    "punctuation": 10,
+    "duplicateDesignation": 4,
+    "wrongReference": 1
+  },
+  "by_basis": {
+    "proved": 147,
+    "mechanical": 0,
+    "reading": 0
+  },
+  "by_family": {
+    "reference": 133,
+    "numbering": 4,
+    "wording": 10,
+    "logic": 0,
+    "outdated": 0
+  }
+}

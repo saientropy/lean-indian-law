@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "MP",
+  "slug": "madhya-pradesh",
+  "name": "Madhya Pradesh",
+  "tier": "State",
+  "area_sq_km": 308245,
+  "high_court": "High Court of Madhya Pradesh",
+  "enactments": 216,
+  "enactments_in_force": 216,
+  "sections": 5215,
+  "sections_in_force": 5215,
+  "subdivisions": 16326,
+  "refs": 4888,
+  "faults": 367,
+  "proved": 343,
+  "mechanical": 20,
+  "reading": 4,
+  "reference": 256,
+  "numbering": 24,
+  "wording": 83,
+  "logic": 0,
+  "outdated": 4,
+  "lean_module": "States.MP",
+  "by_kind": {
+    "refToInactive": 210,
+    "punctuation": 83,
+    "danglingRef": 43,
+    "duplicateDesignation": 23,
+    "staleName": 4,
+    "wrongReference": 3,
+    "designationGap": 1
+  },
+  "by_basis": {
+    "proved": 343,
+    "mechanical": 20,
+    "reading": 4
+  },
+  "by_family": {
+    "reference": 256,
+    "numbering": 24,
+    "wording": 83,
+    "logic": 0,
+    "outdated": 4
+  }
+}

@@ -1,0 +1,31 @@
+import States.TG.S0
+import States.TG.S1
+import States.TG.S2
+import States.TG.S3
+import States.TG.S4
+import States.TG.S5
+import States.TG.S6
+import States.TG.S7
+import States.TG.S8
+import States.TG.S9
+import States.TG.S10
+import States.TG.S11
+import States.TG.Idx.I0
+import States.TG.Idx.I1
+import States.TG.Idx.I2
+import States.TG.Idx.I3
+import States.TG.Idx.I4
+import States.TG.Idx.I5
+import States.TG.Idx.I6
+import States.TG.Idx.I7
+import States.TG.Idx.I8
+import States.TG.Idx.Join
+import States.TG.R0
+import States.TG.R1
+import States.TG.R2
+import States.TG.R3
+import States.TG.R4
+import States.TG.R5
+import States.TG.R6
+
+/-! Telangana — Complete Lean 4 Statutory Layer (259 enactments, 7736 sections, 25 verified indices, 3873 sound cross-references). -/

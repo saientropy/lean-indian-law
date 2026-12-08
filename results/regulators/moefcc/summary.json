@@ -1,0 +1,46 @@
+{
+  "corpus": "regulator",
+  "code": "MOEFCC",
+  "slug": "moefcc",
+  "name": "Ministry of Environment, Forest and Climate Change",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 1399,
+  "enactments_in_force": 1399,
+  "sections": 13744,
+  "sections_in_force": 13742,
+  "subdivisions": 57785,
+  "refs": 6136,
+  "faults": 125,
+  "proved": 119,
+  "mechanical": 0,
+  "reading": 6,
+  "reference": 10,
+  "numbering": 57,
+  "wording": 52,
+  "logic": 0,
+  "outdated": 6,
+  "lean_module": "IndianLaw.Regulators.Moefcc",
+  "official_url": "https://moef.gov.in/",
+  "by_kind": {
+    "duplicateDesignation": 57,
+    "punctuation": 52,
+    "danglingRef": 6,
+    "staleName": 6,
+    "refToInactive": 3,
+    "wrongReference": 1
+  },
+  "by_basis": {
+    "proved": 119,
+    "mechanical": 0,
+    "reading": 6
+  },
+  "by_family": {
+    "reference": 10,
+    "numbering": 57,
+    "wording": 52,
+    "logic": 0,
+    "outdated": 6
+  }
+}

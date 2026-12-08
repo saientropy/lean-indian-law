@@ -1,0 +1,44 @@
+{
+  "corpus": "state",
+  "code": "LA",
+  "slug": "ladakh",
+  "name": "Ladakh",
+  "tier": "Union Territory",
+  "area_sq_km": 166698,
+  "high_court": "High Court of Jammu & Kashmir and Ladakh",
+  "enactments": 55,
+  "enactments_in_force": 55,
+  "sections": 1733,
+  "sections_in_force": 1733,
+  "subdivisions": 4263,
+  "refs": 1124,
+  "faults": 26,
+  "proved": 26,
+  "mechanical": 0,
+  "reading": 0,
+  "reference": 10,
+  "numbering": 7,
+  "wording": 9,
+  "logic": 0,
+  "outdated": 0,
+  "lean_module": "States.LA",
+  "by_kind": {
+    "punctuation": 9,
+    "duplicateDesignation": 7,
+    "danglingRef": 5,
+    "refToInactive": 4,
+    "wrongReference": 1
+  },
+  "by_basis": {
+    "proved": 26,
+    "mechanical": 0,
+    "reading": 0
+  },
+  "by_family": {
+    "reference": 10,
+    "numbering": 7,
+    "wording": 9,
+    "logic": 0,
+    "outdated": 0
+  }
+}

@@ -1,0 +1,134 @@
+import IndianLaw.Kernel.Basic
+import IndianLaw.Kernel.Index
+
+/-! The Indian Contract Act, 1872 (IND_central_2187) — Verified Index Shard 0 (118 sections). -/
+
+namespace IndianLaw.Central.Idx.Contract1872.S0
+open IndianLaw
+
+noncomputable def pfx : String := "/in/central/IND_central_2187/s"
+
+noncomputable def «s1» : Sec := ⟨pfx ++ "1", .inForce, []⟩
+noncomputable def «s10» : Sec := ⟨pfx ++ "10", .inForce, []⟩
+noncomputable def «s11» : Sec := ⟨pfx ++ "11", .inForce, []⟩
+noncomputable def «s114» : Sec := ⟨pfx ++ "114", .inForce, []⟩
+noncomputable def «s1151» : Sec := ⟨pfx ++ "1151", .inForce, []⟩
+noncomputable def «s1161» : Sec := ⟨pfx ++ "1161", .inForce, []⟩
+noncomputable def «s118» : Sec := ⟨pfx ++ "118", .inForce, []⟩
+noncomputable def «s119» : Sec := ⟨pfx ++ "119", .inForce, []⟩
+noncomputable def «s12» : Sec := ⟨pfx ++ "12", .inForce, [("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s121» : Sec := ⟨pfx ++ "121", .inForce, []⟩
+noncomputable def «s122» : Sec := ⟨pfx ++ "122", .inForce, []⟩
+noncomputable def «s123» : Sec := ⟨pfx ++ "123", .inForce, []⟩
+noncomputable def «s126» : Sec := ⟨pfx ++ "126", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «s127» : Sec := ⟨pfx ++ "127", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce)]⟩
+noncomputable def «s128» : Sec := ⟨pfx ++ "128", .inForce, []⟩
+noncomputable def «s129» : Sec := ⟨pfx ++ "129", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s13» : Sec := ⟨pfx ++ "13", .inForce, []⟩
+noncomputable def «s132» : Sec := ⟨pfx ++ "132", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .inForce), ("a", .inForce), ("b", .inForce), ("c", .inForce)]⟩
+noncomputable def «s135» : Sec := ⟨pfx ++ "135", .inForce, []⟩
+noncomputable def «s136» : Sec := ⟨pfx ++ "136", .inForce, []⟩
+noncomputable def «s137» : Sec := ⟨pfx ++ "137", .inForce, []⟩
+noncomputable def «s139» : Sec := ⟨pfx ++ "139", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce)]⟩
+noncomputable def «s14» : Sec := ⟨pfx ++ "14", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
+noncomputable def «s142» : Sec := ⟨pfx ++ "142", .inForce, []⟩
+noncomputable def «s143» : Sec := ⟨pfx ++ "143", .inForce, []⟩
+noncomputable def «s144» : Sec := ⟨pfx ++ "144", .inForce, []⟩
+noncomputable def «s146» : Sec := ⟨pfx ++ "146", .inForce, []⟩
+noncomputable def «s149» : Sec := ⟨pfx ++ "149", .inForce, []⟩
+noncomputable def «s15» : Sec := ⟨pfx ++ "15", .inForce, []⟩
+noncomputable def «s153» : Sec := ⟨pfx ++ "153", .inForce, []⟩
+noncomputable def «s154» : Sec := ⟨pfx ++ "154", .inForce, []⟩
+noncomputable def «s155» : Sec := ⟨pfx ++ "155", .inForce, []⟩
+noncomputable def «s157» : Sec := ⟨pfx ++ "157", .inForce, []⟩
+noncomputable def «s158» : Sec := ⟨pfx ++ "158", .inForce, []⟩
+noncomputable def «s162» : Sec := ⟨pfx ++ "162", .inForce, []⟩
+noncomputable def «s163» : Sec := ⟨pfx ++ "163", .inForce, []⟩
+noncomputable def «s164» : Sec := ⟨pfx ++ "164", .inForce, [("1", .inForce), ("2", .inForce)]⟩
+noncomputable def «s17» : Sec := ⟨pfx ++ "17", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce), ("5", .inForce)]⟩
+noncomputable def «s170» : Sec := ⟨pfx ++ "170", .inForce, [("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s176» : Sec := ⟨pfx ++ "176", .inForce, []⟩
+noncomputable def «s177» : Sec := ⟨pfx ++ "177", .inForce, []⟩
+noncomputable def «s178A» : Sec := ⟨pfx ++ "178A", .inForce, []⟩
+noncomputable def «s179» : Sec := ⟨pfx ++ "179", .inForce, []⟩
+noncomputable def «s18» : Sec := ⟨pfx ++ "18", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «s181» : Sec := ⟨pfx ++ "181", .inForce, []⟩
+noncomputable def «s183» : Sec := ⟨pfx ++ "183", .inForce, []⟩
+noncomputable def «s184» : Sec := ⟨pfx ++ "184", .inForce, []⟩
+noncomputable def «s185» : Sec := ⟨pfx ++ "185", .inForce, []⟩
+noncomputable def «s186» : Sec := ⟨pfx ++ "186", .inForce, []⟩
+noncomputable def «s187» : Sec := ⟨pfx ++ "187", .inForce, []⟩
+noncomputable def «s188» : Sec := ⟨pfx ++ "188", .inForce, []⟩
+noncomputable def «s19» : Sec := ⟨pfx ++ "19", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .inForce)]⟩
+noncomputable def «s19A» : Sec := ⟨pfx ++ "19A", .inForce, [("a", .inForce), ("b", .inForce), ("a", .inForce), ("b", .inForce), ("c", .inForce)]⟩
+noncomputable def «s190» : Sec := ⟨pfx ++ "190", .inForce, []⟩
+noncomputable def «s191» : Sec := ⟨pfx ++ "191", .inForce, []⟩
+noncomputable def «s192» : Sec := ⟨pfx ++ "192", .inForce, []⟩
+noncomputable def «s193» : Sec := ⟨pfx ++ "193", .inForce, []⟩
+noncomputable def «s195» : Sec := ⟨pfx ++ "195", .inForce, []⟩
+noncomputable def «s196» : Sec := ⟨pfx ++ "196", .inForce, []⟩
+noncomputable def «s2» : Sec := ⟨pfx ++ "2", .inForce, [("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s201» : Sec := ⟨pfx ++ "201", .inForce, [("a", .inForce), ("b", .inForce), ("b", .inForce)]⟩
+noncomputable def «s206» : Sec := ⟨pfx ++ "206", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce)]⟩
+noncomputable def «s21» : Sec := ⟨pfx ++ "21", .inForce, []⟩
+noncomputable def «s210» : Sec := ⟨pfx ++ "210", .inForce, [("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s212» : Sec := ⟨pfx ++ "212", .inForce, []⟩
+noncomputable def «s216» : Sec := ⟨pfx ++ "216", .inForce, []⟩
+noncomputable def «s218» : Sec := ⟨pfx ++ "218", .inForce, [("a", .inForce)]⟩
+noncomputable def «s22» : Sec := ⟨pfx ++ "22", .inForce, []⟩
+noncomputable def «s221» : Sec := ⟨pfx ++ "221", .inForce, [("a", .inForce)]⟩
+noncomputable def «s226» : Sec := ⟨pfx ++ "226", .inForce, []⟩
+noncomputable def «s227» : Sec := ⟨pfx ++ "227", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «s23» : Sec := ⟨pfx ++ "23", .inForce, []⟩
+noncomputable def «s232» : Sec := ⟨pfx ++ "232", .inForce, []⟩
+noncomputable def «s234» : Sec := ⟨pfx ++ "234", .inForce, []⟩
+noncomputable def «s235» : Sec := ⟨pfx ++ "235", .inForce, [("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s238» : Sec := ⟨pfx ++ "238", .inForce, [("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s25» : Sec := ⟨pfx ++ "25", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce), ("3/e", .inForce), ("3/f", .inForce), ("3/g", .inForce)]⟩
+noncomputable def «s26» : Sec := ⟨pfx ++ "26", .inForce, []⟩
+noncomputable def «s27» : Sec := ⟨pfx ++ "27", .inForce, [("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s29» : Sec := ⟨pfx ++ "29", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("f", .inForce)]⟩
+noncomputable def «s3» : Sec := ⟨pfx ++ "3", .inForce, [("2", .inForce), ("2/a", .inForce), ("2/b", .inForce), ("3", .inForce), ("3/a", .inForce), ("3/b", .inForce), ("3/c", .inForce), ("3/d", .inForce)]⟩
+noncomputable def «s30» : Sec := ⟨pfx ++ "30", .inForce, []⟩
+noncomputable def «s31» : Sec := ⟨pfx ++ "31", .inForce, []⟩
+noncomputable def «s32» : Sec := ⟨pfx ++ "32", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce)]⟩
+noncomputable def «s33» : Sec := ⟨pfx ++ "33", .inForce, [("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s36» : Sec := ⟨pfx ++ "36", .inForce, [("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s37» : Sec := ⟨pfx ++ "37", .inForce, [("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s38» : Sec := ⟨pfx ++ "38", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce)]⟩
+noncomputable def «s39» : Sec := ⟨pfx ++ "39", .inForce, [("a", .inForce), ("b", .inForce), ("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s4» : Sec := ⟨pfx ++ "4", .inForce, []⟩
+noncomputable def «s41» : Sec := ⟨pfx ++ "41", .inForce, []⟩
+noncomputable def «s42» : Sec := ⟨pfx ++ "42", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce)]⟩
+noncomputable def «s45» : Sec := ⟨pfx ++ "45", .inForce, []⟩
+noncomputable def «s46» : Sec := ⟨pfx ++ "46", .inForce, []⟩
+noncomputable def «s48» : Sec := ⟨pfx ++ "48", .inForce, []⟩
+noncomputable def «s49» : Sec := ⟨pfx ++ "49", .inForce, []⟩
+noncomputable def «s5» : Sec := ⟨pfx ++ "5", .inForce, []⟩
+noncomputable def «s50» : Sec := ⟨pfx ++ "50", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("a", .inForce), ("b", .inForce), ("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s53» : Sec := ⟨pfx ++ "53", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce)]⟩
+noncomputable def «s55» : Sec := ⟨pfx ++ "55", .inForce, []⟩
+noncomputable def «s56» : Sec := ⟨pfx ++ "56", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .inForce)]⟩
+noncomputable def «s58» : Sec := ⟨pfx ++ "58", .inForce, []⟩
+noncomputable def «s6» : Sec := ⟨pfx ++ "6", .inForce, [("1", .inForce), ("2", .inForce), ("3", .inForce), ("4", .inForce)]⟩
+noncomputable def «s60» : Sec := ⟨pfx ++ "60", .inForce, []⟩
+noncomputable def «s61» : Sec := ⟨pfx ++ "61", .inForce, []⟩
+noncomputable def «s62» : Sec := ⟨pfx ++ "62", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce)]⟩
+noncomputable def «s63» : Sec := ⟨pfx ++ "63", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce), ("e", .inForce)]⟩
+noncomputable def «s64» : Sec := ⟨pfx ++ "64", .inForce, []⟩
+noncomputable def «s65» : Sec := ⟨pfx ++ "65", .inForce, [("a", .inForce), ("b", .inForce), ("c", .inForce), ("d", .inForce)]⟩
+noncomputable def «s66» : Sec := ⟨pfx ++ "66", .inForce, []⟩
+noncomputable def «s67» : Sec := ⟨pfx ++ "67", .inForce, []⟩
+noncomputable def «s68» : Sec := ⟨pfx ++ "68", .inForce, [("a", .inForce), ("b", .inForce)]⟩
+noncomputable def «s7» : Sec := ⟨pfx ++ "7", .inForce, [("1", .inForce), ("2", .inForce)]⟩
+noncomputable def «s72» : Sec := ⟨pfx ++ "72", .inForce, []⟩
+noncomputable def «s74» : Sec := ⟨pfx ++ "74", .inForce, [("e", .inForce), ("f", .inForce), ("g", .inForce)]⟩
+noncomputable def «s8» : Sec := ⟨pfx ++ "8", .inForce, []⟩
+noncomputable def «s9» : Sec := ⟨pfx ++ "9", .inForce, []⟩
+noncomputable def «s90» : Sec := ⟨pfx ++ "90", .inForce, []⟩
+
+noncomputable def secs : List Sec := [«s1», «s10», «s11», «s114», «s1151», «s1161», «s118», «s119», «s12», «s121», «s122», «s123», «s126», «s127», «s128», «s129», «s13», «s132», «s135», «s136», «s137», «s139», «s14», «s142», «s143», «s144», «s146», «s149», «s15», «s153», «s154», «s155», «s157», «s158», «s162», «s163», «s164», «s17», «s170», «s176», «s177», «s178A», «s179», «s18», «s181», «s183», «s184», «s185», «s186», «s187», «s188», «s19», «s19A», «s190», «s191», «s192», «s193», «s195», «s196», «s2», «s201», «s206», «s21», «s210», «s212», «s216», «s218», «s22», «s221», «s226», «s227», «s23», «s232», «s234», «s235», «s238», «s25», «s26», «s27», «s29», «s3», «s30», «s31», «s32», «s33», «s36», «s37», «s38», «s39», «s4», «s41», «s42», «s45», «s46», «s48», «s49», «s5», «s50», «s53», «s55», «s56», «s58», «s6», «s60», «s61», «s62», «s63», «s64», «s65», «s66», «s67», «s68», «s7», «s72», «s74», «s8», «s9», «s90»]
+noncomputable def groups : List Group := [⟨"1", ["1"]⟩, ⟨"10", ["10"]⟩, ⟨"11", ["11"]⟩, ⟨"114", ["114"]⟩, ⟨"1151", ["1151"]⟩, ⟨"1161", ["1161"]⟩, ⟨"118", ["118"]⟩, ⟨"119", ["119"]⟩, ⟨"12", ["12"]⟩, ⟨"121", ["121"]⟩, ⟨"122", ["122"]⟩, ⟨"123", ["123"]⟩, ⟨"126", ["126"]⟩, ⟨"127", ["127"]⟩, ⟨"128", ["128"]⟩, ⟨"129", ["129"]⟩, ⟨"13", ["13"]⟩, ⟨"132", ["132"]⟩, ⟨"135", ["135"]⟩, ⟨"136", ["136"]⟩, ⟨"137", ["137"]⟩, ⟨"139", ["139"]⟩, ⟨"14", ["14"]⟩, ⟨"142", ["142"]⟩, ⟨"143", ["143"]⟩, ⟨"144", ["144"]⟩, ⟨"146", ["146"]⟩, ⟨"149", ["149"]⟩, ⟨"15", ["15"]⟩, ⟨"153", ["153"]⟩, ⟨"154", ["154"]⟩, ⟨"155", ["155"]⟩, ⟨"157", ["157"]⟩, ⟨"158", ["158"]⟩, ⟨"162", ["162"]⟩, ⟨"163", ["163"]⟩, ⟨"164", ["164"]⟩, ⟨"17", ["17"]⟩, ⟨"170", ["170"]⟩, ⟨"176", ["176"]⟩, ⟨"177", ["177"]⟩, ⟨"178", ["178A"]⟩, ⟨"179", ["179"]⟩, ⟨"18", ["18"]⟩, ⟨"181", ["181"]⟩, ⟨"183", ["183"]⟩, ⟨"184", ["184"]⟩, ⟨"185", ["185"]⟩, ⟨"186", ["186"]⟩, ⟨"187", ["187"]⟩, ⟨"188", ["188"]⟩, ⟨"19", ["19", "19A"]⟩, ⟨"190", ["190"]⟩, ⟨"191", ["191"]⟩, ⟨"192", ["192"]⟩, ⟨"193", ["193"]⟩, ⟨"195", ["195"]⟩, ⟨"196", ["196"]⟩, ⟨"2", ["2"]⟩, ⟨"201", ["201"]⟩, ⟨"206", ["206"]⟩, ⟨"21", ["21"]⟩, ⟨"210", ["210"]⟩, ⟨"212", ["212"]⟩, ⟨"216", ["216"]⟩, ⟨"218", ["218"]⟩, ⟨"22", ["22"]⟩, ⟨"221", ["221"]⟩, ⟨"226", ["226"]⟩, ⟨"227", ["227"]⟩, ⟨"23", ["23"]⟩, ⟨"232", ["232"]⟩, ⟨"234", ["234"]⟩, ⟨"235", ["235"]⟩, ⟨"238", ["238"]⟩, ⟨"25", ["25"]⟩, ⟨"26", ["26"]⟩, ⟨"27", ["27"]⟩, ⟨"29", ["29"]⟩, ⟨"3", ["3"]⟩, ⟨"30", ["30"]⟩, ⟨"31", ["31"]⟩, ⟨"32", ["32"]⟩, ⟨"33", ["33"]⟩, ⟨"36", ["36"]⟩, ⟨"37", ["37"]⟩, ⟨"38", ["38"]⟩, ⟨"39", ["39"]⟩, ⟨"4", ["4"]⟩, ⟨"41", ["41"]⟩, ⟨"42", ["42"]⟩, ⟨"45", ["45"]⟩, ⟨"46", ["46"]⟩, ⟨"48", ["48"]⟩, ⟨"49", ["49"]⟩, ⟨"5", ["5"]⟩, ⟨"50", ["50"]⟩, ⟨"53", ["53"]⟩, ⟨"55", ["55"]⟩, ⟨"56", ["56"]⟩, ⟨"58", ["58"]⟩, ⟨"6", ["6"]⟩, ⟨"60", ["60"]⟩, ⟨"61", ["61"]⟩, ⟨"62", ["62"]⟩, ⟨"63", ["63"]⟩, ⟨"64", ["64"]⟩, ⟨"65", ["65"]⟩, ⟨"66", ["66"]⟩, ⟨"67", ["67"]⟩, ⟨"68", ["68"]⟩, ⟨"7", ["7"]⟩, ⟨"72", ["72"]⟩, ⟨"74", ["74"]⟩, ⟨"8", ["8"]⟩, ⟨"9", ["9"]⟩, ⟨"90", ["90"]⟩]
+noncomputable def part : IndexPart := ⟨false, pfx, "", "", secs, groups, by decide +kernel⟩
+
+end IndianLaw.Central.Idx.Contract1872.S0

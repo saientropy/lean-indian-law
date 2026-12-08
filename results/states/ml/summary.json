@@ -1,0 +1,45 @@
+{
+  "corpus": "state",
+  "code": "ML",
+  "slug": "meghalaya",
+  "name": "Meghalaya",
+  "tier": "State",
+  "area_sq_km": 22429,
+  "high_court": "High Court of Meghalaya",
+  "enactments": 105,
+  "enactments_in_force": 105,
+  "sections": 2528,
+  "sections_in_force": 2528,
+  "subdivisions": 9475,
+  "refs": 1895,
+  "faults": 123,
+  "proved": 121,
+  "mechanical": 1,
+  "reading": 1,
+  "reference": 76,
+  "numbering": 12,
+  "wording": 34,
+  "logic": 1,
+  "outdated": 0,
+  "lean_module": "States.ML",
+  "by_kind": {
+    "refToInactive": 61,
+    "punctuation": 34,
+    "danglingRef": 13,
+    "duplicateDesignation": 12,
+    "wrongReference": 2,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 121,
+    "mechanical": 1,
+    "reading": 1
+  },
+  "by_family": {
+    "reference": 76,
+    "numbering": 12,
+    "wording": 34,
+    "logic": 1,
+    "outdated": 0
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "corpus": "state",
+  "code": "LD",
+  "slug": "lakshadweep",
+  "name": "Lakshadweep",
+  "tier": "Union Territory",
+  "area_sq_km": 32,
+  "high_court": "High Court of Kerala",
+  "enactments": 1,
+  "enactments_in_force": 1,
+  "sections": 81,
+  "sections_in_force": 81,
+  "subdivisions": 523,
+  "refs": 191,
+  "faults": 8,
+  "proved": 6,
+  "mechanical": 2,
+  "reading": 0,
+  "reference": 8,
+  "numbering": 0,
+  "wording": 0,
+  "logic": 0,
+  "outdated": 0,
+  "lean_module": "States.LD",
+  "by_kind": {
+    "refToInactive": 6,
+    "danglingRef": 2
+  },
+  "by_basis": {
+    "proved": 6,
+    "mechanical": 2,
+    "reading": 0
+  },
+  "by_family": {
+    "reference": 8,
+    "numbering": 0,
+    "wording": 0,
+    "logic": 0,
+    "outdated": 0
+  }
+}

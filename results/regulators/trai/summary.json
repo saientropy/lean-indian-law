@@ -1,0 +1,48 @@
+{
+  "corpus": "regulator",
+  "code": "TRAI",
+  "slug": "trai",
+  "name": "Telecom Regulatory Authority of India",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 834,
+  "enactments_in_force": 834,
+  "sections": 10172,
+  "sections_in_force": 10172,
+  "subdivisions": 11346,
+  "refs": 2417,
+  "faults": 404,
+  "proved": 373,
+  "mechanical": 18,
+  "reading": 13,
+  "reference": 220,
+  "numbering": 18,
+  "wording": 154,
+  "logic": 11,
+  "outdated": 1,
+  "lean_module": "IndianLaw.Regulators.Trai",
+  "official_url": "https://www.trai.gov.in/",
+  "by_kind": {
+    "punctuation": 153,
+    "danglingRef": 145,
+    "refToInactive": 75,
+    "duplicateDesignation": 18,
+    "circular": 10,
+    "figureSlip": 1,
+    "conflictingDefinition": 1,
+    "staleName": 1
+  },
+  "by_basis": {
+    "proved": 373,
+    "mechanical": 18,
+    "reading": 13
+  },
+  "by_family": {
+    "reference": 220,
+    "numbering": 18,
+    "wording": 154,
+    "logic": 11,
+    "outdated": 1
+  }
+}

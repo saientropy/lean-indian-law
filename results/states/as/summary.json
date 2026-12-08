@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "AS",
+  "slug": "assam",
+  "name": "Assam",
+  "tier": "State",
+  "area_sq_km": 78438,
+  "high_court": "Gauhati High Court",
+  "enactments": 987,
+  "enactments_in_force": 987,
+  "sections": 3886,
+  "sections_in_force": 3886,
+  "subdivisions": 17151,
+  "refs": 5708,
+  "faults": 322,
+  "proved": 300,
+  "mechanical": 12,
+  "reading": 10,
+  "reference": 193,
+  "numbering": 16,
+  "wording": 103,
+  "logic": 3,
+  "outdated": 7,
+  "lean_module": "States.AS",
+  "by_kind": {
+    "refToInactive": 147,
+    "punctuation": 103,
+    "danglingRef": 44,
+    "duplicateDesignation": 16,
+    "staleName": 7,
+    "circular": 3,
+    "wrongReference": 2
+  },
+  "by_basis": {
+    "proved": 300,
+    "mechanical": 12,
+    "reading": 10
+  },
+  "by_family": {
+    "reference": 193,
+    "numbering": 16,
+    "wording": 103,
+    "logic": 3,
+    "outdated": 7
+  }
+}

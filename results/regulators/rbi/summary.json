@@ -1,0 +1,46 @@
+{
+  "corpus": "regulator",
+  "code": "RBI",
+  "slug": "rbi",
+  "name": "Reserve Bank of India",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 2640,
+  "enactments_in_force": 2640,
+  "sections": 30485,
+  "sections_in_force": 30484,
+  "subdivisions": 88087,
+  "refs": 8408,
+  "faults": 1477,
+  "proved": 1433,
+  "mechanical": 29,
+  "reading": 15,
+  "reference": 897,
+  "numbering": 32,
+  "wording": 533,
+  "logic": 0,
+  "outdated": 15,
+  "lean_module": "IndianLaw.Regulators.Rbi",
+  "official_url": "https://www.rbi.org.in/",
+  "by_kind": {
+    "refToInactive": 626,
+    "punctuation": 533,
+    "danglingRef": 221,
+    "wrongReference": 50,
+    "duplicateDesignation": 32,
+    "staleName": 15
+  },
+  "by_basis": {
+    "proved": 1433,
+    "mechanical": 29,
+    "reading": 15
+  },
+  "by_family": {
+    "reference": 897,
+    "numbering": 32,
+    "wording": 533,
+    "logic": 0,
+    "outdated": 15
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "corpus": "state",
+  "code": "WB",
+  "slug": "west-bengal",
+  "name": "West Bengal",
+  "tier": "State",
+  "area_sq_km": 88752,
+  "high_court": "High Court at Calcutta",
+  "enactments": 715,
+  "enactments_in_force": 715,
+  "sections": 10215,
+  "sections_in_force": 10215,
+  "subdivisions": 36822,
+  "refs": 14956,
+  "faults": 827,
+  "proved": 785,
+  "mechanical": 38,
+  "reading": 4,
+  "reference": 453,
+  "numbering": 152,
+  "wording": 217,
+  "logic": 2,
+  "outdated": 3,
+  "lean_module": "States.WB",
+  "by_kind": {
+    "refToInactive": 338,
+    "punctuation": 217,
+    "duplicateDesignation": 152,
+    "danglingRef": 105,
+    "wrongReference": 10,
+    "circular": 2,
+    "staleName": 2,
+    "heldUnconstitutional": 1
+  },
+  "by_basis": {
+    "proved": 785,
+    "mechanical": 38,
+    "reading": 4
+  },
+  "by_family": {
+    "reference": 453,
+    "numbering": 152,
+    "wording": 217,
+    "logic": 2,
+    "outdated": 3
+  }
+}

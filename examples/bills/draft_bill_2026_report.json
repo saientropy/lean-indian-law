@@ -1,0 +1,391 @@
+{
+  "bill_id": "bill_deca_2026_draft",
+  "bill_number": "Bill No. 42 of 2026",
+  "title": "The Digital Evidence and Cyber Adjudication (Amendment) Bill, 2026",
+  "stage": "Draft for Introduction",
+  "corpus": "build/corpus (1568 Central Acts, 40361 sections, 506 Constitution articles)",
+  "clauses_count": 8,
+  "subdivisions_count": 24,
+  "verified_refs_count": 20,
+  "faults_count": 9,
+  "proved_faults_count": 6,
+  "families": {
+    "numbering": 2,
+    "wording": 1,
+    "reference": 3,
+    "outdated": 2,
+    "logic": 1
+  },
+  "lean_module": "/home/antigravity/lean-indian-law/BillLint/DraftBill2026.lean",
+  "lean_verified": true,
+  "faults": [
+    {
+      "id": "e1807b047b35",
+      "kind": "duplicateDesignation",
+      "family": "numbering",
+      "site": {
+        "clause": "4",
+        "path": "2/b",
+        "idx": 3
+      },
+      "words": "(b) the technical guidelines issued by the Indian Computer Emergency Response Team under section 70B of the Information Technology Act, 2000 (21 of 2000); and",
+      "evidence_type": "duplicate",
+      "evidence_data": {
+        "clause": "4",
+        "path": "2/b",
+        "count": 2
+      },
+      "proves": true,
+      "note": "Clause 4 contains 2 subdivisions with identical designation path '2/b' (duplicate '(b)').",
+      "suggestion": "Re-letter/renumber the duplicate subdivision '(b)' in clause 4 sequentially."
+    },
+    {
+      "id": "9bc85d413cc2",
+      "kind": "designationGap",
+      "family": "numbering",
+      "site": {
+        "clause": "4",
+        "path": "2/d",
+        "idx": 5
+      },
+      "words": "(d) such notified forensic standards as the Central Government may specify in the Official Gazette.",
+      "evidence_type": "gap",
+      "evidence_data": {
+        "clause": "4",
+        "before": "2/b",
+        "skipped": "2/c",
+        "after": "2/d"
+      },
+      "proves": true,
+      "note": "Clause 4 skips designation '(c)' (path '2/c') between '(b)' and '(d)' with no omission/repeal marker.",
+      "suggestion": "Restore designation '(c)' in clause 4 so subdivisions run continuously."
+    },
+    {
+      "id": "f713b1892da3",
+      "kind": "punctuation",
+      "family": "wording",
+      "site": {
+        "clause": "6",
+        "path": "3",
+        "idx": 2
+      },
+      "words": "Provided that where a contravention under sub-clause (1) continues after the first adjudication order, the adjudicating officer may impose a continuing penalty of ten thousand rupees for each day during which the contravention continues (subject to a maximum aggregate penalty of five lakh rupees in the case of a micro or small enterprise registered under the Micro, Small and Medium Enterprises Development Act, 2006 (27 of 2006).",
+      "evidence_type": "parens",
+      "evidence_data": {
+        "chars_len": 432
+      },
+      "proves": true,
+      "note": "Unbalanced parentheses in clause 6(3) (verified by kernel parensUnbalanced).",
+      "suggestion": "Balance all opening and closing parentheses in this provision."
+    },
+    {
+      "id": "1bc22d5701a2",
+      "kind": "refToInactive",
+      "family": "reference",
+      "site": {
+        "clause": "3",
+        "path": "1",
+        "idx": 0
+      },
+      "words": "section 65B of the Indian Evidence Act, 1872",
+      "evidence_type": "repealedActRef",
+      "evidence_data": {
+        "act_id": "IND_REP_971_1872",
+        "act_title": "The Indian Evidence Act, 1872",
+        "section": "65B",
+        "repealed_by": "The Bharatiya Sakshya Adhiniyam, 2023 (47 of 2023), s. 170 (w.e.f. 1 July 2024)",
+        "successor_act_id": "IND_central_20063",
+        "successor_title": "The Bharatiya Sakshya Adhiniyam, 2023 (47 of 2023)",
+        "successor_section": "63"
+      },
+      "proves": true,
+      "note": "Cites repealed statute 'The Indian Evidence Act, 1872' (s. 65B), repealed by The Bharatiya Sakshya Adhiniyam, 2023 (47 of 2023), s. 170 (w.e.f. 1 July 2024).",
+      "suggestion": "Replace 'section 65B of the Indian Evidence Act, 1872' with 'section 63 of The Bharatiya Sakshya Adhiniyam, 2023 (47 of 2023)'."
+    },
+    {
+      "id": "19ac5c4fc8d9",
+      "kind": "heldUnconstitutional",
+      "family": "outdated",
+      "site": {
+        "clause": "6",
+        "path": "2",
+        "idx": 1
+      },
+      "words": "section 66A of the Information Technology Act, 2000",
+      "evidence_type": "held",
+      "evidence_data": {
+        "act_id": "IND_central_1999",
+        "section": "66A",
+        "case": "Shreya Singhal v. Union of India, (2015) 5 SCC 1",
+        "holding": "Section 66A of the Information Technology Act, 2000 was struck down in its entirety as violative of Article 19(1)(a) of the Constitution (and subsequently omitted by the Jan Vishwas (Amendment of Provisions) Act, 2023)."
+      },
+      "proves": false,
+      "note": "Cites section 66A of the Information Technology Act, 2000, held unconstitutional in Shreya Singhal v. Union of India, (2015) 5 SCC 1. Section 66A of the Information Technology Act, 2000 was struck down in its entirety as violative of Article 19(1)(a) of the Constitution (and subsequently omitted by the Jan Vishwas (Amendment of Provisions) Act, 2023).",
+      "suggestion": "Replace with a constitutionally valid offence provision such as section 229 of the Bharatiya Nyaya Sanhita, 2023 (45 of 2023) for false evidence."
+    },
+    {
+      "id": "1a4fc5c162bf",
+      "kind": "danglingRef",
+      "family": "reference",
+      "site": {
+        "clause": "5",
+        "path": "1/a",
+        "idx": 1
+      },
+      "words": "sub-section (9) of clause 4",
+      "evidence_type": "missing",
+      "evidence_data": {
+        "clause": "4",
+        "path": "9"
+      },
+      "proves": true,
+      "note": "Dangling cross-reference 'sub-section (9) of clause 4': clause 4 has no subdivision '9' (proved by !Sec.has).",
+      "suggestion": "Correct 'sub-section (9) of clause 4' to an existing subdivision of clause 4."
+    },
+    {
+      "id": "3a32128673af",
+      "kind": "wrongReference",
+      "family": "reference",
+      "site": {
+        "clause": "5",
+        "path": "1/b",
+        "idx": 2
+      },
+      "words": "clause (2) of this clause",
+      "evidence_type": "levelSlip",
+      "evidence_data": {
+        "clause": "5",
+        "said": "1/2",
+        "fits": "2",
+        "said_word": "clause",
+        "fits_word": "sub-clause"
+      },
+      "proves": true,
+      "note": "Level-word slip in 'clause (2) of this clause': uses 'clause (2)' (path '1/2' does not exist in clause 5), whereas '(2)' is a sub-clause (path '2').",
+      "suggestion": "Replace 'clause (2)' with 'sub-clause (2)'."
+    },
+    {
+      "id": "46094d26468a",
+      "kind": "contradiction",
+      "family": "logic",
+      "site": {
+        "clause": "6",
+        "path": "1",
+        "idx": 0
+      },
+      "words": "not exceeding Rs. 10,00,000 (ten lakh rupees), and any claim not less than Rs. 10,00,000 (ten lakh rupees) shall lie exclusively before the Appellate Tribunal",
+      "evidence_type": "reading",
+      "evidence_data": {
+        "threshold": 1000000,
+        "upper_phrase": "not exceeding Rs. 10,00,000",
+        "lower_phrase": "not less than Rs. 10,00,000"
+      },
+      "proves": false,
+      "note": "Numeric boundary contradiction at Rs. 1,000,000: 'not exceeding Rs. 10,00,000' (<= 1,000,000) and 'not less than Rs. 10,00,000' (>= 1,000,000) both include the exact boundary value Rs. 1,000,000, assigning incompatible/exclusive rules simultaneously.",
+      "suggestion": "Change 'not less than Rs. 10,00,000' to 'exceeding Rs. 10,00,000' (> 1,000,000) so the partition at Rs. 1,000,000 is disjoint."
+    },
+    {
+      "id": "ab39111ce11e",
+      "kind": "heldUnconstitutional",
+      "family": "outdated",
+      "site": {
+        "clause": "7",
+        "path": "1",
+        "idx": 0
+      },
+      "words": "no court, including any High Court exercising jurisdiction under article 226 of the Constitution, shall have jurisdiction to entertain any writ petition,",
+      "evidence_type": "held",
+      "evidence_data": {
+        "act_id": "IND_CONST",
+        "section": "226",
+        "case": "L. Chandra Kumar v. Union of India, (1997) 3 SCC 261",
+        "holding": "Judicial review by the High Courts under Articles 226/227 and the Supreme Court under Article 32 is an inviolable part of the Basic Structure of the Constitution; statutory ouster clauses excluding writ jurisdiction are unconstitutional."
+      },
+      "proves": false,
+      "note": "Constitutional Basic Structure violation (Article 226 / L. Chandra Kumar): ouster clause purports to bar High Court/Supreme Court writ jurisdiction.",
+      "suggestion": "Restrict the bar strictly to 'civil courts' and expressly preserve writ jurisdiction of the Supreme Court under Article 32 and High Courts under Articles 226 and 227."
+    }
+  ],
+  "verified_refs": [
+    {
+      "src": "c2/a",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "46",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 46",
+      "matched_text": "section 46 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c2/b",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "48",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 48",
+      "matched_text": "section 48 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c3/2",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "79A",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 79A",
+      "matched_text": "section 79A of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c4/2/b",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "87",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 87",
+      "matched_text": "section 87 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c4/2/b",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "70B",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 70B",
+      "matched_text": "section 70B of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c5/2",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "79",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 79",
+      "matched_text": "section 79 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c6/1",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "48",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 48",
+      "matched_text": "section 48 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c7/1",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "48",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 48",
+      "matched_text": "section 48 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c7/1",
+      "dst_kind": "constitution",
+      "dst_act_id": "IND_CONST",
+      "dst_sec": "226",
+      "dst_path": "",
+      "dst_label": "Constitution of India, Article 226",
+      "matched_text": "article 226"
+    },
+    {
+      "src": "c2/c",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "3",
+      "dst_path": "",
+      "dst_label": "Clause 3",
+      "matched_text": "clause 3"
+    },
+    {
+      "src": "c2/d",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "4",
+      "dst_path": "1",
+      "dst_label": "Clause 4(1)",
+      "matched_text": "sub-clause (1) of clause 4"
+    },
+    {
+      "src": "c3/2",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "3",
+      "dst_path": "1",
+      "dst_label": "Clause 3(1)",
+      "matched_text": "sub-clause (1)"
+    },
+    {
+      "src": "c4/1",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "3",
+      "dst_path": "",
+      "dst_label": "Clause 3",
+      "matched_text": "clause 3"
+    },
+    {
+      "src": "c4/2/a",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "4",
+      "dst_path": "1",
+      "dst_label": "Clause 4(1)",
+      "matched_text": "sub-clause (1) of this clause"
+    },
+    {
+      "src": "c5/2",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "5",
+      "dst_path": "1",
+      "dst_label": "Clause 5(1)",
+      "matched_text": "sub-clause (1)"
+    },
+    {
+      "src": "c6/3",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "6",
+      "dst_path": "1",
+      "dst_label": "Clause 6(1)",
+      "matched_text": "sub-clause (1)"
+    },
+    {
+      "src": "c8/1",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "3",
+      "dst_path": "",
+      "dst_label": "Clause 3",
+      "matched_text": "clause 3"
+    },
+    {
+      "src": "c8/1",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "4",
+      "dst_path": "",
+      "dst_label": "Clause 4",
+      "matched_text": "clause 4"
+    },
+    {
+      "src": "c8/1",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "5",
+      "dst_path": "",
+      "dst_label": "Clause 5",
+      "matched_text": "clause 5"
+    },
+    {
+      "src": "c8/2",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "8",
+      "dst_path": "1",
+      "dst_label": "Clause 8(1)",
+      "matched_text": "sub-clause (1)"
+    }
+  ]
+}

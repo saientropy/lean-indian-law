@@ -1,0 +1,30 @@
+import IndianLaw.Regulators.Moefcc.S0
+import IndianLaw.Regulators.Moefcc.S1
+import IndianLaw.Regulators.Moefcc.S2
+import IndianLaw.Regulators.Moefcc.S3
+import IndianLaw.Regulators.Moefcc.S4
+import IndianLaw.Regulators.Moefcc.S5
+import IndianLaw.Regulators.Moefcc.S6
+import IndianLaw.Regulators.Moefcc.S7
+import IndianLaw.Regulators.Moefcc.S8
+import IndianLaw.Regulators.Moefcc.S9
+import IndianLaw.Regulators.Moefcc.S10
+import IndianLaw.Regulators.Moefcc.S11
+import IndianLaw.Regulators.Moefcc.S12
+import IndianLaw.Regulators.Moefcc.S13
+import IndianLaw.Regulators.Moefcc.S14
+import IndianLaw.Regulators.Moefcc.S15
+import IndianLaw.Regulators.Moefcc.S16
+import IndianLaw.Regulators.Moefcc.S17
+import IndianLaw.Regulators.Moefcc.S18
+import IndianLaw.Regulators.Moefcc.S19
+import IndianLaw.Regulators.Moefcc.S20
+import IndianLaw.Regulators.Moefcc.S21
+import IndianLaw.Regulators.Moefcc.S22
+import IndianLaw.Regulators.Moefcc.S23
+import IndianLaw.Regulators.Moefcc.S24
+import IndianLaw.Regulators.Moefcc.S25
+import IndianLaw.Regulators.Moefcc.Idx.I0
+import IndianLaw.Regulators.Moefcc.R0
+
+/-! Ministry of Environment, Forest and Climate Change (MoEFCC) — Complete Lean 4 Statutory Layer (1399 enactments, 13744 sections, 4 verified indices, 362 sound cross-references). -/

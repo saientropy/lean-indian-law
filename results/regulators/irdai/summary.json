@@ -1,0 +1,46 @@
+{
+  "corpus": "regulator",
+  "code": "IRDAI",
+  "slug": "irdai",
+  "name": "Insurance Regulatory and Development Authority of India",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 314,
+  "enactments_in_force": 314,
+  "sections": 2952,
+  "sections_in_force": 2951,
+  "subdivisions": 10324,
+  "refs": 2633,
+  "faults": 237,
+  "proved": 233,
+  "mechanical": 3,
+  "reading": 1,
+  "reference": 129,
+  "numbering": 13,
+  "wording": 94,
+  "logic": 1,
+  "outdated": 0,
+  "lean_module": "IndianLaw.Regulators.Irdai",
+  "official_url": "https://irdai.gov.in/",
+  "by_kind": {
+    "punctuation": 94,
+    "refToInactive": 84,
+    "danglingRef": 44,
+    "duplicateDesignation": 13,
+    "wrongReference": 1,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 233,
+    "mechanical": 3,
+    "reading": 1
+  },
+  "by_family": {
+    "reference": 129,
+    "numbering": 13,
+    "wording": 94,
+    "logic": 1,
+    "outdated": 0
+  }
+}

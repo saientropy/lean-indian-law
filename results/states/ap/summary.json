@@ -1,0 +1,44 @@
+{
+  "corpus": "state",
+  "code": "AP",
+  "slug": "andhra-pradesh",
+  "name": "Andhra Pradesh",
+  "tier": "State",
+  "area_sq_km": 162968,
+  "high_court": "High Court of Andhra Pradesh",
+  "enactments": 190,
+  "enactments_in_force": 190,
+  "sections": 4976,
+  "sections_in_force": 4976,
+  "subdivisions": 18227,
+  "refs": 4205,
+  "faults": 262,
+  "proved": 230,
+  "mechanical": 32,
+  "reading": 0,
+  "reference": 231,
+  "numbering": 16,
+  "wording": 15,
+  "logic": 0,
+  "outdated": 0,
+  "lean_module": "States.AP",
+  "by_kind": {
+    "refToInactive": 181,
+    "danglingRef": 48,
+    "duplicateDesignation": 16,
+    "punctuation": 15,
+    "wrongReference": 2
+  },
+  "by_basis": {
+    "proved": 230,
+    "mechanical": 32,
+    "reading": 0
+  },
+  "by_family": {
+    "reference": 231,
+    "numbering": 16,
+    "wording": 15,
+    "logic": 0,
+    "outdated": 0
+  }
+}

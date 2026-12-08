@@ -1,0 +1,45 @@
+{
+  "corpus": "state",
+  "code": "UK",
+  "slug": "uttarakhand",
+  "name": "Uttarakhand",
+  "tier": "State",
+  "area_sq_km": 53483,
+  "high_court": "High Court of Uttarakhand",
+  "enactments": 244,
+  "enactments_in_force": 244,
+  "sections": 1664,
+  "sections_in_force": 1663,
+  "subdivisions": 16877,
+  "refs": 5368,
+  "faults": 279,
+  "proved": 258,
+  "mechanical": 20,
+  "reading": 1,
+  "reference": 201,
+  "numbering": 63,
+  "wording": 14,
+  "logic": 1,
+  "outdated": 0,
+  "lean_module": "States.UK",
+  "by_kind": {
+    "refToInactive": 176,
+    "duplicateDesignation": 63,
+    "danglingRef": 19,
+    "punctuation": 14,
+    "wrongReference": 6,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 258,
+    "mechanical": 20,
+    "reading": 1
+  },
+  "by_family": {
+    "reference": 201,
+    "numbering": 63,
+    "wording": 14,
+    "logic": 1,
+    "outdated": 0
+  }
+}

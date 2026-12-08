@@ -1,0 +1,233 @@
+{
+  "bill_id": "bill_deca_2026_draft",
+  "bill_number": "Bill No. 42 of 2026",
+  "title": "The Digital Evidence and Cyber Adjudication (Amendment) Bill, 2026",
+  "short_title": "Digital Evidence and Cyber Adjudication (Amendment) Bill, 2026",
+  "house": "Lok Sabha",
+  "year": 2026,
+  "stage": "Draft for Introduction",
+  "amends_acts": [
+    {
+      "act_id": "IND_central_1999",
+      "title": "The Information Technology Act, 2000",
+      "year": 2000
+    },
+    {
+      "act_id": "IND_central_20063",
+      "title": "The Bharatiya Sakshya Adhiniyam, 2023",
+      "year": 2023
+    }
+  ],
+  "preamble": "A Bill to establish uniform forensic authentication standards, intermediary record-preservation duties, and cyber adjudication procedures in harmony with the Information Technology Act, 2000 and the Bharatiya Sakshya Adhiniyam, 2023, and for matters connected therewith or incidental thereto.",
+  "clauses": [
+    {
+      "number": "1",
+      "heading": "Short title and commencement",
+      "status": "in_force",
+      "text": "",
+      "subdivisions": [
+        {
+          "path": "1",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "This Act may be called the Digital Evidence and Cyber Adjudication (Amendment) Act, 2026."
+        },
+        {
+          "path": "2",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint."
+        }
+      ]
+    },
+    {
+      "number": "2",
+      "heading": "Definitions",
+      "status": "in_force",
+      "text": "In this Act, unless the context otherwise requires,—",
+      "subdivisions": [
+        {
+          "path": "a",
+          "level": "clause",
+          "status": "in_force",
+          "text": "\"adjudicating officer\" shall have the meaning assigned to it in section 46 of the Information Technology Act, 2000 (21 of 2000);"
+        },
+        {
+          "path": "b",
+          "level": "clause",
+          "status": "in_force",
+          "text": "\"Appellate Tribunal\" shall have the meaning assigned to it in section 48 of the Information Technology Act, 2000 (21 of 2000);"
+        },
+        {
+          "path": "c",
+          "level": "clause",
+          "status": "in_force",
+          "text": "\"certified electronic record\" means an electronic record authenticated in accordance with clause 3;"
+        },
+        {
+          "path": "d",
+          "level": "clause",
+          "status": "in_force",
+          "text": "\"cyber adjudication registry\" means the digital registry established under sub-clause (1) of clause 4."
+        }
+      ]
+    },
+    {
+      "number": "3",
+      "heading": "Admissibility and authentication of electronic records",
+      "status": "in_force",
+      "text": "",
+      "subdivisions": [
+        {
+          "path": "1",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "Notwithstanding anything contained in any other law for the time being in force, every electronic record produced before an adjudicating officer or the Appellate Tribunal shall be accompanied by a hash-verified certificate in the manner specified in section 65B of the Indian Evidence Act, 1872 (1 of 1872)."
+        },
+        {
+          "path": "2",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "Every certificate furnished under sub-clause (1) shall be signed by the person in charge of the computer resource and counter-signed by an Examiner of Electronic Evidence notified under section 79A of the Information Technology Act, 2000 (21 of 2000)."
+        }
+      ]
+    },
+    {
+      "number": "4",
+      "heading": "Cyber adjudication registry and verification standards",
+      "status": "in_force",
+      "text": "",
+      "subdivisions": [
+        {
+          "path": "1",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "The Central Government shall establish a cyber adjudication registry for electronic filing of pleadings, certified electronic records, and forensic hash certificates under clause 3."
+        },
+        {
+          "path": "2",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "Every adjudicating officer shall verify the integrity of a certified electronic record in accordance with the forensic standards specified in—"
+        },
+        {
+          "path": "2/a",
+          "level": "clause",
+          "status": "in_force",
+          "text": "sub-clause (1) of this clause;"
+        },
+        {
+          "path": "2/b",
+          "level": "clause",
+          "status": "in_force",
+          "text": "the rules made by the Central Government under section 87 of the Information Technology Act, 2000 (21 of 2000);"
+        },
+        {
+          "path": "2/b",
+          "level": "clause",
+          "status": "in_force",
+          "text": "the technical guidelines issued by the Indian Computer Emergency Response Team under section 70B of the Information Technology Act, 2000 (21 of 2000); and"
+        },
+        {
+          "path": "2/d",
+          "level": "clause",
+          "status": "in_force",
+          "text": "such notified forensic standards as the Central Government may specify in the Official Gazette."
+        }
+      ]
+    },
+    {
+      "number": "5",
+      "heading": "Intermediary preservation and safe-harbour compliance",
+      "status": "in_force",
+      "text": "",
+      "subdivisions": [
+        {
+          "path": "1",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "In respect of electronic records relevant to pending adjudication proceedings,—"
+        },
+        {
+          "path": "1/a",
+          "level": "clause",
+          "status": "in_force",
+          "text": "every intermediary receiving a preservation requisition from an adjudicating officer shall retain the relevant electronic records for one hundred and eighty days in the manner specified under sub-section (9) of clause 4; and"
+        },
+        {
+          "path": "1/b",
+          "level": "clause",
+          "status": "in_force",
+          "text": "no intermediary shall be subjected to civil penalty for good-faith preservation carried out in compliance with clause (2) of this clause."
+        },
+        {
+          "path": "2",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "An intermediary complying in good faith with a preservation requisition under sub-clause (1) shall continue to enjoy the exemption from liability under section 79 of the Information Technology Act, 2000 (21 of 2000)."
+        }
+      ]
+    },
+    {
+      "number": "6",
+      "heading": "Pecuniary jurisdiction, offences and continuing penalty",
+      "status": "in_force",
+      "text": "",
+      "subdivisions": [
+        {
+          "path": "1",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "Where any person contravenes a preservation or disclosure order under this Act, an adjudicating officer shall have jurisdiction to adjudicate claims and impose compensation not exceeding Rs. 10,00,000 (ten lakh rupees), and any claim not less than Rs. 10,00,000 (ten lakh rupees) shall lie exclusively before the Appellate Tribunal referred to in section 48 of the Information Technology Act, 2000 (21 of 2000)."
+        },
+        {
+          "path": "2",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "Whoever knowingly transmits false or offensive digital evidence in adjudication proceedings shall be liable to prosecution under section 66A of the Information Technology Act, 2000 (21 of 2000) in addition to any civil penalty under this Act."
+        },
+        {
+          "path": "3",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "Provided that where a contravention under sub-clause (1) continues after the first adjudication order, the adjudicating officer may impose a continuing penalty of ten thousand rupees for each day during which the contravention continues (subject to a maximum aggregate penalty of five lakh rupees in the case of a micro or small enterprise registered under the Micro, Small and Medium Enterprises Development Act, 2006 (27 of 2006)."
+        }
+      ]
+    },
+    {
+      "number": "7",
+      "heading": "Finality of orders and bar of jurisdiction",
+      "status": "in_force",
+      "text": "",
+      "subdivisions": [
+        {
+          "path": "1",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "Save as otherwise provided in section 48 of the Information Technology Act, 2000 (21 of 2000), every order of an adjudicating officer or the Appellate Tribunal under this Act shall be final and conclusive, and no court, including any High Court exercising jurisdiction under article 226 of the Constitution, shall have jurisdiction to entertain any writ petition, suit, or proceeding calling in question any order or action taken under this Act."
+        }
+      ]
+    },
+    {
+      "number": "8",
+      "heading": "Power to make rules and laying before Parliament",
+      "status": "in_force",
+      "text": "",
+      "subdivisions": [
+        {
+          "path": "1",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "The Central Government may, by notification in the Official Gazette, make rules for carrying out the purposes of clause 3, clause 4, and clause 5."
+        },
+        {
+          "path": "2",
+          "level": "sub-clause",
+          "status": "in_force",
+          "text": "Every rule made under sub-clause (1) shall be laid, as soon as may be after it is made, before each House of Parliament, while it is in session, for a total period of thirty days."
+        }
+      ]
+    }
+  ],
+  "schedules": []
+}

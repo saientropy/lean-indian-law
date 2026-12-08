@@ -1,0 +1,47 @@
+{
+  "corpus": "state",
+  "code": "MZ",
+  "slug": "mizoram",
+  "name": "Mizoram",
+  "tier": "State",
+  "area_sq_km": 21081,
+  "high_court": "Gauhati High Court (Aizawl Bench)",
+  "enactments": 83,
+  "enactments_in_force": 83,
+  "sections": 936,
+  "sections_in_force": 936,
+  "subdivisions": 3432,
+  "refs": 1288,
+  "faults": 108,
+  "proved": 101,
+  "mechanical": 4,
+  "reading": 3,
+  "reference": 65,
+  "numbering": 12,
+  "wording": 30,
+  "logic": 1,
+  "outdated": 0,
+  "lean_module": "States.MZ",
+  "by_kind": {
+    "refToInactive": 41,
+    "punctuation": 28,
+    "danglingRef": 20,
+    "duplicateDesignation": 11,
+    "wrongReference": 4,
+    "figureSlip": 2,
+    "designationGap": 1,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 101,
+    "mechanical": 4,
+    "reading": 3
+  },
+  "by_family": {
+    "reference": 65,
+    "numbering": 12,
+    "wording": 30,
+    "logic": 1,
+    "outdated": 0
+  }
+}

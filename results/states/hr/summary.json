@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "HR",
+  "slug": "haryana",
+  "name": "Haryana",
+  "tier": "State",
+  "area_sq_km": 44212,
+  "high_court": "High Court of Punjab and Haryana",
+  "enactments": 211,
+  "enactments_in_force": 211,
+  "sections": 3239,
+  "sections_in_force": 3239,
+  "subdivisions": 16802,
+  "refs": 4320,
+  "faults": 300,
+  "proved": 279,
+  "mechanical": 19,
+  "reading": 2,
+  "reference": 195,
+  "numbering": 26,
+  "wording": 77,
+  "logic": 1,
+  "outdated": 1,
+  "lean_module": "States.HR",
+  "by_kind": {
+    "refToInactive": 177,
+    "punctuation": 77,
+    "duplicateDesignation": 26,
+    "danglingRef": 17,
+    "wrongReference": 1,
+    "circular": 1,
+    "staleName": 1
+  },
+  "by_basis": {
+    "proved": 279,
+    "mechanical": 19,
+    "reading": 2
+  },
+  "by_family": {
+    "reference": 195,
+    "numbering": 26,
+    "wording": 77,
+    "logic": 1,
+    "outdated": 1
+  }
+}

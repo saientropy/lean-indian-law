@@ -1,0 +1,59 @@
+Bill No. 42-A of 2026
+
+THE DIGITAL EVIDENCE AND CYBER ADJUDICATION (AMENDMENT) BILL, 2026
+
+A BILL
+
+to establish uniform forensic authentication standards, intermediary record-preservation duties, and cyber adjudication procedures in harmony with the Information Technology Act, 2000 and the Bharatiya Sakshya Adhiniyam, 2023, and for matters connected therewith or incidental thereto.
+
+BE it enacted by Parliament in the Seventy-seventh Year of the Republic of India as follows:—
+
+1. Short title and commencement.—(1) This Act may be called the Digital Evidence and Cyber Adjudication (Amendment) Act, 2026.
+
+(2) It shall come into force on such date as the Central Government may, by notification in the Official Gazette, appoint.
+
+2. Definitions.—In this Act, unless the context otherwise requires,—
+
+(a) "adjudicating officer" shall have the meaning assigned to it in section 46 of the Information Technology Act, 2000 (21 of 2000);
+
+(b) "Appellate Tribunal" shall have the meaning assigned to it in section 48 of the Information Technology Act, 2000 (21 of 2000);
+
+(c) "certified electronic record" means an electronic record authenticated in accordance with clause 3;
+
+(d) "cyber adjudication registry" means the digital registry established under sub-clause (1) of clause 4.
+
+3. Admissibility and authentication of electronic records.—(1) Notwithstanding anything contained in any other law for the time being in force, every electronic record produced before an adjudicating officer or the Appellate Tribunal shall be accompanied by a hash-verified certificate in the manner specified in section 63 of the Bharatiya Sakshya Adhiniyam, 2023 (47 of 2023).
+
+(2) Every certificate furnished under sub-clause (1) shall be signed by the person in charge of the computer resource and counter-signed by an Examiner of Electronic Evidence notified under section 79A of the Information Technology Act, 2000 (21 of 2000).
+
+4. Cyber adjudication registry and verification standards.—(1) The Central Government shall establish a cyber adjudication registry for electronic filing of pleadings, certified electronic records, and forensic hash certificates under clause 3.
+
+(2) Every adjudicating officer shall verify the integrity of a certified electronic record in accordance with the forensic standards specified in—
+
+(a) sub-clause (1) of this clause;
+
+(b) the rules made by the Central Government under section 87 of the Information Technology Act, 2000 (21 of 2000);
+
+(c) the technical guidelines issued by the Indian Computer Emergency Response Team under section 70B of the Information Technology Act, 2000 (21 of 2000); and
+
+(d) such notified forensic standards as the Central Government may specify in the Official Gazette.
+
+5. Intermediary preservation and safe-harbour compliance.—(1) In respect of electronic records relevant to pending adjudication proceedings,—
+
+(a) every intermediary receiving a preservation requisition from an adjudicating officer shall retain the relevant electronic records for one hundred and eighty days in the manner specified under sub-clause (2) of clause 4; and
+
+(b) no intermediary shall be subjected to civil penalty for good-faith preservation carried out in compliance with sub-clause (2) of this clause.
+
+(2) An intermediary complying in good faith with a preservation requisition under sub-clause (1) shall continue to enjoy the exemption from liability under section 79 of the Information Technology Act, 2000 (21 of 2000).
+
+6. Pecuniary jurisdiction, offences and continuing penalty.—(1) Where any person contravenes a preservation or disclosure order under this Act, an adjudicating officer shall have jurisdiction to adjudicate claims and impose compensation not exceeding Rs. 10,00,000 (ten lakh rupees), and any claim exceeding Rs. 10,00,000 (ten lakh rupees) shall lie exclusively before the Appellate Tribunal referred to in section 48 of the Information Technology Act, 2000 (21 of 2000).
+
+(2) Whoever knowingly furnishes false electronic evidence in adjudication proceedings shall be liable to prosecution under section 229 of the Bharatiya Nyaya Sanhita, 2023 (45 of 2023) in addition to any civil penalty under this Act.
+
+(3) Provided that where a contravention under sub-clause (1) continues after the first adjudication order, the adjudicating officer may impose a continuing penalty of ten thousand rupees for each day during which the contravention continues (subject to a maximum aggregate penalty of five lakh rupees in the case of a micro or small enterprise registered under the Micro, Small and Medium Enterprises Development Act, 2006 (27 of 2006)).
+
+7. Finality of orders and bar of civil court jurisdiction.—(1) Save as otherwise provided in section 48 of the Information Technology Act, 2000 (21 of 2000), no civil court shall have jurisdiction to entertain any suit or proceeding in respect of any matter which an adjudicating officer or the Appellate Tribunal is empowered by or under this Act to determine, without prejudice to the writ jurisdiction of the Supreme Court under article 32 and of the High Courts under articles 226 and 227 of the Constitution.
+
+8. Power to make rules and laying before Parliament.—(1) The Central Government may, by notification in the Official Gazette, make rules for carrying out the purposes of clause 3, clause 4, and clause 5.
+
+(2) Every rule made under sub-clause (1) shall be laid, as soon as may be after it is made, before each House of Parliament, while it is in session, for a total period of thirty days.

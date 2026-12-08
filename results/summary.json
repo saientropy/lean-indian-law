@@ -1,0 +1,420 @@
+{
+  "source_mode": "data/faults.jsonl",
+  "faults": 21766,
+  "by_basis": {
+    "proved": 19951,
+    "mechanical": 1172,
+    "reading": 643
+  },
+  "by_family": {
+    "reference": 15939,
+    "numbering": 1685,
+    "wording": 3466,
+    "logic": 182,
+    "outdated": 494
+  },
+  "by_kind": {
+    "refToInactive": 11684,
+    "danglingRef": 4033,
+    "punctuation": 3454,
+    "duplicateDesignation": 1671,
+    "staleName": 450,
+    "wrongReference": 222,
+    "circular": 88,
+    "contradiction": 80,
+    "heldUnconstitutional": 43,
+    "designationGap": 14,
+    "conflictingDefinition": 13,
+    "figureSlip": 10,
+    "wrongWord": 2,
+    "gap": 1,
+    "expired": 1
+  },
+  "by_corpus": {
+    "state": 13478,
+    "regulator": 5934,
+    "central": 2308,
+    "constitution": 21,
+    "instrument": 15,
+    "tribunal": 10
+  },
+  "by_evidence_kind": {
+    "repealedActRef": 10557,
+    "parens": 3453,
+    "notAmong": 3199,
+    "reading": 1757,
+    "duplicate": 1671,
+    "missingWords": 812,
+    "levelSlip": 186,
+    "held": 43,
+    "inactive": 37,
+    "missing": 22,
+    "gapWords": 13,
+    "overlap": 13,
+    "compilerNote": 2,
+    "gap": 1
+  },
+  "in_force": 21766,
+  "featured_count": 18,
+  "with_lean_decl": 21766,
+  "corpus_totals": {
+    "enactments": 22264,
+    "enactments_in_force": 21166,
+    "enactments_inactive": 1098,
+    "sections": 323166,
+    "sections_in_force": 306716,
+    "constitution_articles": 506,
+    "constitution_schedules": 12,
+    "sections_and_articles": 323672,
+    "subdivisions": 1193013,
+    "cross_references": 321847,
+    "central_norms": 137517,
+    "central_sections_with_norms": 31825,
+    "states_count": 28,
+    "uts_count": 8,
+    "regulators_count": 12,
+    "tribunals_count": 15,
+    "tribunal_matters": 813168,
+    "tribunal_judgments": 557216,
+    "sc_holdings_total": 57,
+    "sc_holdings_unamended": 34,
+    "land_sq_km": 3287263,
+    "eez_sq_km": 2305143,
+    "total_territory_sq_km": 5592406
+  },
+  "top_repealed_acts": [
+    {
+      "act": "The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)",
+      "total": 5067,
+      "central": 485,
+      "state": 4073,
+      "regulator": 509,
+      "other": 0
+    },
+    {
+      "act": "The Companies Act 1956, 1 of 1956, (Rep., Act 18 of 2013)",
+      "total": 1784,
+      "central": 293,
+      "state": 656,
+      "regulator": 835,
+      "other": 0
+    },
+    {
+      "act": "The Indian Evidence Act, 1872, 1 of 1872 (Rep., Act 47 of 2023)",
+      "total": 782,
+      "central": 119,
+      "state": 523,
+      "regulator": 140,
+      "other": 0
+    },
+    {
+      "act": "The Land Acquisition Act, 1894",
+      "total": 694,
+      "central": 43,
+      "state": 635,
+      "regulator": 16,
+      "other": 0
+    },
+    {
+      "act": "The Factories Act, 1948, 63 of 1948 (Rep., Act 37 of 2020)",
+      "total": 340,
+      "central": 24,
+      "state": 306,
+      "regulator": 10,
+      "other": 0
+    },
+    {
+      "act": "The Motor Vehicles Act, 1939, 4 of 1939 (Rep., Act 59 of 1988)",
+      "total": 266,
+      "central": 13,
+      "state": 241,
+      "regulator": 12,
+      "other": 0
+    },
+    {
+      "act": "The Payment of Wages Act, 1936, 4 of 1936 (Rep., Act 29 of 2019)",
+      "total": 232,
+      "central": 5,
+      "state": 227,
+      "regulator": 0,
+      "other": 0
+    },
+    {
+      "act": "The Indian Limitation Act 1908, 9 of 1908 (Rep., Act 36 of 1963)",
+      "total": 138,
+      "central": 12,
+      "state": 117,
+      "regulator": 9,
+      "other": 0
+    },
+    {
+      "act": "The Indian Electricity Act, 1910, 9 of 1910 (Rep., Act 36 of 2003)",
+      "total": 127,
+      "central": 4,
+      "state": 120,
+      "regulator": 3,
+      "other": 0
+    },
+    {
+      "act": "The Mines Act, 1952, 35 of 1952 (Rep., Act 37 of 2020)",
+      "total": 122,
+      "central": 11,
+      "state": 105,
+      "regulator": 6,
+      "other": 0
+    },
+    {
+      "act": "The Indian Telegraph Act, 1885, 13 of 1885, (Rep., Act 44 of 2023)",
+      "total": 117,
+      "central": 15,
+      "state": 43,
+      "regulator": 59,
+      "other": 0
+    },
+    {
+      "act": "The Arbitration Act 1940, 10 of 1940, (Rep., Act 26 of 1996)",
+      "total": 114,
+      "central": 27,
+      "state": 67,
+      "regulator": 20,
+      "other": 0
+    },
+    {
+      "act": "The Minimum Wages Act, 1948, 11 of 1948 (Rep., Act 29 of 2019)",
+      "total": 108,
+      "central": 7,
+      "state": 97,
+      "regulator": 4,
+      "other": 0
+    },
+    {
+      "act": "The Indian Companies Act 1913, 7 of 1913, (Rep., Act 1 of 1956)",
+      "total": 99,
+      "central": 15,
+      "state": 29,
+      "regulator": 55,
+      "other": 0
+    },
+    {
+      "act": "The Electricity (Supply) Act, 1948",
+      "total": 93,
+      "central": 13,
+      "state": 65,
+      "regulator": 15,
+      "other": 0
+    },
+    {
+      "act": "Securities and Exchange Board of India (Intermediaries) Regulations, 2008",
+      "total": 89,
+      "central": 0,
+      "state": 0,
+      "regulator": 89,
+      "other": 0
+    },
+    {
+      "act": "The Mental Act, 1987, 14 of 1987 (Rep., Act 10 of 2017)",
+      "total": 77,
+      "central": 9,
+      "state": 45,
+      "regulator": 23,
+      "other": 0
+    },
+    {
+      "act": "The Foreign Exchange Regulation Act, 1973",
+      "total": 73,
+      "central": 17,
+      "state": 26,
+      "regulator": 30,
+      "other": 0
+    },
+    {
+      "act": "The Consumer Protection Act, 1986",
+      "total": 70,
+      "central": 7,
+      "state": 20,
+      "regulator": 43,
+      "other": 0
+    },
+    {
+      "act": "The Indian Lunacy Act 1912, 4 of 1912, (Rep., Act 14 of 1987)",
+      "total": 69,
+      "central": 1,
+      "state": 65,
+      "regulator": 3,
+      "other": 0
+    },
+    {
+      "act": "The Indian Railways Act, 1890, 9 of 1890 (Rep., Act 24 of 1989)",
+      "total": 57,
+      "central": 16,
+      "state": 33,
+      "regulator": 8,
+      "other": 0
+    },
+    {
+      "act": "The Maternity Benefit Act, 1961, 53 of 1961 (Rep., Act 36 of 2020)",
+      "total": 49,
+      "central": 1,
+      "state": 42,
+      "regulator": 6,
+      "other": 0
+    },
+    {
+      "act": "The Children Act, 1960, 60 of 1960, (Rep., Act 53 of 1986)",
+      "total": 47,
+      "central": 0,
+      "state": 44,
+      "regulator": 3,
+      "other": 0
+    },
+    {
+      "act": "The Foreigners Act, 1946, 31 of 1946 (Rep., Act 13 of 2025)",
+      "total": 45,
+      "central": 17,
+      "state": 23,
+      "regulator": 5,
+      "other": 0
+    },
+    {
+      "act": "The Sick Industrial Companies (Special Provisions) Act, 1985",
+      "total": 45,
+      "central": 13,
+      "state": 11,
+      "regulator": 21,
+      "other": 0
+    }
+  ],
+  "rows": [
+    {
+      "family": "reference",
+      "kind": "danglingRef",
+      "basis": "proved",
+      "faults": 4033
+    },
+    {
+      "family": "reference",
+      "kind": "refToInactive",
+      "basis": "proved",
+      "faults": 10593
+    },
+    {
+      "family": "reference",
+      "kind": "refToInactive",
+      "basis": "mechanical",
+      "faults": 1091
+    },
+    {
+      "family": "reference",
+      "kind": "wrongReference",
+      "basis": "proved",
+      "faults": 186
+    },
+    {
+      "family": "reference",
+      "kind": "wrongReference",
+      "basis": "mechanical",
+      "faults": 36
+    },
+    {
+      "family": "numbering",
+      "kind": "designationGap",
+      "basis": "proved",
+      "faults": 14
+    },
+    {
+      "family": "numbering",
+      "kind": "duplicateDesignation",
+      "basis": "proved",
+      "faults": 1671
+    },
+    {
+      "family": "wording",
+      "kind": "figureSlip",
+      "basis": "mechanical",
+      "faults": 1
+    },
+    {
+      "family": "wording",
+      "kind": "figureSlip",
+      "basis": "reading",
+      "faults": 9
+    },
+    {
+      "family": "wording",
+      "kind": "punctuation",
+      "basis": "proved",
+      "faults": 3453
+    },
+    {
+      "family": "wording",
+      "kind": "punctuation",
+      "basis": "reading",
+      "faults": 1
+    },
+    {
+      "family": "wording",
+      "kind": "wrongWord",
+      "basis": "reading",
+      "faults": 2
+    },
+    {
+      "family": "logic",
+      "kind": "circular",
+      "basis": "reading",
+      "faults": 88
+    },
+    {
+      "family": "logic",
+      "kind": "conflictingDefinition",
+      "basis": "reading",
+      "faults": 13
+    },
+    {
+      "family": "logic",
+      "kind": "contradiction",
+      "basis": "reading",
+      "faults": 80
+    },
+    {
+      "family": "logic",
+      "kind": "gap",
+      "basis": "mechanical",
+      "faults": 1
+    },
+    {
+      "family": "outdated",
+      "kind": "expired",
+      "basis": "reading",
+      "faults": 1
+    },
+    {
+      "family": "outdated",
+      "kind": "heldUnconstitutional",
+      "basis": "mechanical",
+      "faults": 43
+    },
+    {
+      "family": "outdated",
+      "kind": "staleName",
+      "basis": "proved",
+      "faults": 1
+    },
+    {
+      "family": "outdated",
+      "kind": "staleName",
+      "basis": "reading",
+      "faults": 449
+    }
+  ],
+  "files": {
+    "faults": 21766,
+    "by-family/reference": 15939,
+    "by-family/numbering": 1685,
+    "by-family/wording": 3466,
+    "by-family/logic": 182,
+    "by-family/outdated": 494,
+    "proved": 19951,
+    "mechanical": 21123,
+    "logical": 182
+  }
+}

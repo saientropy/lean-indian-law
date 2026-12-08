@@ -1,0 +1,45 @@
+{
+  "corpus": "state",
+  "code": "UP",
+  "slug": "uttar-pradesh",
+  "name": "Uttar Pradesh",
+  "tier": "State",
+  "area_sq_km": 240928,
+  "high_court": "High Court of Judicature at Allahabad",
+  "enactments": 338,
+  "enactments_in_force": 338,
+  "sections": 4101,
+  "sections_in_force": 4098,
+  "subdivisions": 19482,
+  "refs": 6004,
+  "faults": 406,
+  "proved": 369,
+  "mechanical": 32,
+  "reading": 5,
+  "reference": 348,
+  "numbering": 22,
+  "wording": 31,
+  "logic": 0,
+  "outdated": 5,
+  "lean_module": "States.UP",
+  "by_kind": {
+    "refToInactive": 299,
+    "danglingRef": 47,
+    "punctuation": 31,
+    "duplicateDesignation": 22,
+    "staleName": 5,
+    "wrongReference": 2
+  },
+  "by_basis": {
+    "proved": 369,
+    "mechanical": 32,
+    "reading": 5
+  },
+  "by_family": {
+    "reference": 348,
+    "numbering": 22,
+    "wording": 31,
+    "logic": 0,
+    "outdated": 5
+  }
+}

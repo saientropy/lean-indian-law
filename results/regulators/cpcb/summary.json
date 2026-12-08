@@ -1,0 +1,46 @@
+{
+  "corpus": "regulator",
+  "code": "CPCB",
+  "slug": "cpcb",
+  "name": "Central Pollution Control Board",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 558,
+  "enactments_in_force": 558,
+  "sections": 2966,
+  "sections_in_force": 2966,
+  "subdivisions": 3959,
+  "refs": 1002,
+  "faults": 90,
+  "proved": 88,
+  "mechanical": 1,
+  "reading": 1,
+  "reference": 71,
+  "numbering": 5,
+  "wording": 13,
+  "logic": 1,
+  "outdated": 0,
+  "lean_module": "IndianLaw.Regulators.Cpcb",
+  "official_url": "https://cpcb.nic.in/",
+  "by_kind": {
+    "danglingRef": 57,
+    "refToInactive": 13,
+    "punctuation": 13,
+    "duplicateDesignation": 5,
+    "wrongReference": 1,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 88,
+    "mechanical": 1,
+    "reading": 1
+  },
+  "by_family": {
+    "reference": 71,
+    "numbering": 5,
+    "wording": 13,
+    "logic": 1,
+    "outdated": 0
+  }
+}

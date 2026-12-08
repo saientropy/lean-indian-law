@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "TG",
+  "slug": "telangana",
+  "name": "Telangana",
+  "tier": "State",
+  "area_sq_km": 112077,
+  "high_court": "High Court for the State of Telangana",
+  "enactments": 259,
+  "enactments_in_force": 259,
+  "sections": 7736,
+  "sections_in_force": 7716,
+  "subdivisions": 22773,
+  "refs": 7253,
+  "faults": 401,
+  "proved": 357,
+  "mechanical": 41,
+  "reading": 3,
+  "reference": 349,
+  "numbering": 38,
+  "wording": 11,
+  "logic": 1,
+  "outdated": 2,
+  "lean_module": "States.TG",
+  "by_kind": {
+    "refToInactive": 276,
+    "danglingRef": 69,
+    "duplicateDesignation": 38,
+    "punctuation": 11,
+    "wrongReference": 4,
+    "staleName": 2,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 357,
+    "mechanical": 41,
+    "reading": 3
+  },
+  "by_family": {
+    "reference": 349,
+    "numbering": 38,
+    "wording": 11,
+    "logic": 1,
+    "outdated": 2
+  }
+}

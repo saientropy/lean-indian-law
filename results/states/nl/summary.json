@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "NL",
+  "slug": "nagaland",
+  "name": "Nagaland",
+  "tier": "State",
+  "area_sq_km": 16579,
+  "high_court": "Gauhati High Court (Kohima Bench)",
+  "enactments": 202,
+  "enactments_in_force": 202,
+  "sections": 1434,
+  "sections_in_force": 1434,
+  "subdivisions": 7547,
+  "refs": 2388,
+  "faults": 264,
+  "proved": 260,
+  "mechanical": 3,
+  "reading": 1,
+  "reference": 94,
+  "numbering": 86,
+  "wording": 83,
+  "logic": 0,
+  "outdated": 1,
+  "lean_module": "States.NL",
+  "by_kind": {
+    "duplicateDesignation": 85,
+    "punctuation": 83,
+    "refToInactive": 82,
+    "danglingRef": 9,
+    "wrongReference": 3,
+    "designationGap": 1,
+    "staleName": 1
+  },
+  "by_basis": {
+    "proved": 260,
+    "mechanical": 3,
+    "reading": 1
+  },
+  "by_family": {
+    "reference": 94,
+    "numbering": 86,
+    "wording": 83,
+    "logic": 0,
+    "outdated": 1
+  }
+}

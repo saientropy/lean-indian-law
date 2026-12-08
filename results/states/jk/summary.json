@@ -1,0 +1,44 @@
+{
+  "corpus": "state",
+  "code": "JK",
+  "slug": "jammu-kashmir",
+  "name": "Jammu and Kashmir",
+  "tier": "Union Territory",
+  "area_sq_km": 55538,
+  "high_court": "High Court of Jammu & Kashmir and Ladakh",
+  "enactments": 137,
+  "enactments_in_force": 137,
+  "sections": 4548,
+  "sections_in_force": 4538,
+  "subdivisions": 13164,
+  "refs": 3266,
+  "faults": 86,
+  "proved": 85,
+  "mechanical": 0,
+  "reading": 1,
+  "reference": 60,
+  "numbering": 11,
+  "wording": 14,
+  "logic": 1,
+  "outdated": 0,
+  "lean_module": "States.JK",
+  "by_kind": {
+    "danglingRef": 31,
+    "refToInactive": 29,
+    "punctuation": 14,
+    "duplicateDesignation": 11,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 85,
+    "mechanical": 0,
+    "reading": 1
+  },
+  "by_family": {
+    "reference": 60,
+    "numbering": 11,
+    "wording": 14,
+    "logic": 1,
+    "outdated": 0
+  }
+}

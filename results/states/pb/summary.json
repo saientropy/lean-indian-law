@@ -1,0 +1,47 @@
+{
+  "corpus": "state",
+  "code": "PB",
+  "slug": "punjab",
+  "name": "Punjab",
+  "tier": "State",
+  "area_sq_km": 50362,
+  "high_court": "High Court of Punjab and Haryana",
+  "enactments": 303,
+  "enactments_in_force": 303,
+  "sections": 6181,
+  "sections_in_force": 6171,
+  "subdivisions": 23753,
+  "refs": 7471,
+  "faults": 639,
+  "proved": 602,
+  "mechanical": 31,
+  "reading": 6,
+  "reference": 420,
+  "numbering": 77,
+  "wording": 135,
+  "logic": 1,
+  "outdated": 6,
+  "lean_module": "States.PB",
+  "by_kind": {
+    "refToInactive": 345,
+    "punctuation": 135,
+    "duplicateDesignation": 77,
+    "danglingRef": 73,
+    "staleName": 5,
+    "wrongReference": 2,
+    "circular": 1,
+    "heldUnconstitutional": 1
+  },
+  "by_basis": {
+    "proved": 602,
+    "mechanical": 31,
+    "reading": 6
+  },
+  "by_family": {
+    "reference": 420,
+    "numbering": 77,
+    "wording": 135,
+    "logic": 1,
+    "outdated": 6
+  }
+}

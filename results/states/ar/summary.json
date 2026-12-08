@@ -1,0 +1,45 @@
+{
+  "corpus": "state",
+  "code": "AR",
+  "slug": "arunachal-pradesh",
+  "name": "Arunachal Pradesh",
+  "tier": "State",
+  "area_sq_km": 83743,
+  "high_court": "Gauhati High Court (Itanagar Bench)",
+  "enactments": 115,
+  "enactments_in_force": 115,
+  "sections": 3087,
+  "sections_in_force": 3086,
+  "subdivisions": 12603,
+  "refs": 3334,
+  "faults": 261,
+  "proved": 251,
+  "mechanical": 9,
+  "reading": 1,
+  "reference": 115,
+  "numbering": 28,
+  "wording": 118,
+  "logic": 0,
+  "outdated": 0,
+  "lean_module": "States.AR",
+  "by_kind": {
+    "punctuation": 117,
+    "refToInactive": 76,
+    "danglingRef": 35,
+    "duplicateDesignation": 28,
+    "wrongReference": 4,
+    "figureSlip": 1
+  },
+  "by_basis": {
+    "proved": 251,
+    "mechanical": 9,
+    "reading": 1
+  },
+  "by_family": {
+    "reference": 115,
+    "numbering": 28,
+    "wording": 118,
+    "logic": 0,
+    "outdated": 0
+  }
+}

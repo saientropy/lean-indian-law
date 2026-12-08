@@ -1,0 +1,46 @@
+{
+  "corpus": "regulator",
+  "code": "SEBI",
+  "slug": "sebi",
+  "name": "Securities and Exchange Board of India",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 1144,
+  "enactments_in_force": 766,
+  "sections": 13657,
+  "sections_in_force": 5705,
+  "subdivisions": 78809,
+  "refs": 4211,
+  "faults": 542,
+  "proved": 521,
+  "mechanical": 16,
+  "reading": 5,
+  "reference": 379,
+  "numbering": 42,
+  "wording": 117,
+  "logic": 0,
+  "outdated": 4,
+  "lean_module": "IndianLaw.Regulators.Sebi",
+  "official_url": "https://www.sebi.gov.in/",
+  "by_kind": {
+    "refToInactive": 367,
+    "punctuation": 116,
+    "duplicateDesignation": 42,
+    "danglingRef": 12,
+    "staleName": 4,
+    "figureSlip": 1
+  },
+  "by_basis": {
+    "proved": 521,
+    "mechanical": 16,
+    "reading": 5
+  },
+  "by_family": {
+    "reference": 379,
+    "numbering": 42,
+    "wording": 117,
+    "logic": 0,
+    "outdated": 4
+  }
+}

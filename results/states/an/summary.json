@@ -1,0 +1,44 @@
+{
+  "corpus": "state",
+  "code": "AN",
+  "slug": "andaman-nicobar",
+  "name": "Andaman and Nicobar Islands",
+  "tier": "Union Territory",
+  "area_sq_km": 8249,
+  "high_court": "High Court at Calcutta (Port Blair Bench)",
+  "enactments": 45,
+  "enactments_in_force": 45,
+  "sections": 1891,
+  "sections_in_force": 1891,
+  "subdivisions": 7649,
+  "refs": 3347,
+  "faults": 295,
+  "proved": 281,
+  "mechanical": 13,
+  "reading": 1,
+  "reference": 262,
+  "numbering": 4,
+  "wording": 28,
+  "logic": 1,
+  "outdated": 0,
+  "lean_module": "States.AN",
+  "by_kind": {
+    "refToInactive": 226,
+    "danglingRef": 36,
+    "punctuation": 28,
+    "duplicateDesignation": 4,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 281,
+    "mechanical": 13,
+    "reading": 1
+  },
+  "by_family": {
+    "reference": 262,
+    "numbering": 4,
+    "wording": 28,
+    "logic": 1,
+    "outdated": 0
+  }
+}

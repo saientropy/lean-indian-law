@@ -1,0 +1,15 @@
+name = "lean-indian-law"
+version = "0.1.0"
+defaultTargets = ["IndianLaw", "BasicStructure"]
+
+[[lean_lib]]
+name = "IndianLaw"
+
+[[lean_lib]]
+name = "States"
+
+[[lean_lib]]
+name = "BasicStructure"
+
+[[lean_lib]]
+name = "BillLint"

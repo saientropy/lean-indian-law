@@ -1,0 +1,252 @@
+{
+  "bill_id": "bill_deca_2026_revised",
+  "bill_number": "Bill No. 42-A of 2026",
+  "title": "The Digital Evidence and Cyber Adjudication (Amendment) Bill, 2026 (Revised)",
+  "stage": "Revised After Lean 4 Formal Lint",
+  "corpus": "build/corpus (1568 Central Acts, 40361 sections, 506 Constitution articles)",
+  "clauses_count": 8,
+  "subdivisions_count": 24,
+  "verified_refs_count": 26,
+  "faults_count": 0,
+  "proved_faults_count": 0,
+  "families": {},
+  "lean_module": "/home/antigravity/lean-indian-law/BillLint/RevisedBill2026.lean",
+  "lean_verified": true,
+  "faults": [],
+  "verified_refs": [
+    {
+      "src": "c2/a",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "46",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 46",
+      "matched_text": "section 46 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c2/b",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "48",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 48",
+      "matched_text": "section 48 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c3/1",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_20063",
+      "dst_sec": "63",
+      "dst_path": "",
+      "dst_label": "The Bharatiya Sakshya Adhiniyam, 2023 s. 63",
+      "matched_text": "section 63 of the Bharatiya Sakshya Adhiniyam, 2023"
+    },
+    {
+      "src": "c3/2",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "79A",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 79A",
+      "matched_text": "section 79A of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c4/2/b",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "87",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 87",
+      "matched_text": "section 87 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c4/2/c",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "70B",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 70B",
+      "matched_text": "section 70B of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c5/2",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "79",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 79",
+      "matched_text": "section 79 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c6/1",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "48",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 48",
+      "matched_text": "section 48 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c6/2",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_20062",
+      "dst_sec": "229",
+      "dst_path": "",
+      "dst_label": "The Bharatiya Nyaya Sanhita, 2023 s. 229",
+      "matched_text": "section 229 of the Bharatiya Nyaya Sanhita, 2023"
+    },
+    {
+      "src": "c7/1",
+      "dst_kind": "central",
+      "dst_act_id": "IND_central_1999",
+      "dst_sec": "48",
+      "dst_path": "",
+      "dst_label": "The Information Technology Act, 2000 s. 48",
+      "matched_text": "section 48 of the Information Technology Act, 2000"
+    },
+    {
+      "src": "c7/1",
+      "dst_kind": "constitution",
+      "dst_act_id": "IND_CONST",
+      "dst_sec": "32",
+      "dst_path": "",
+      "dst_label": "Constitution of India, Article 32",
+      "matched_text": "article 32"
+    },
+    {
+      "src": "c7/1",
+      "dst_kind": "constitution",
+      "dst_act_id": "IND_CONST",
+      "dst_sec": "226",
+      "dst_path": "",
+      "dst_label": "Constitution of India, Article 226",
+      "matched_text": "articles 226 and 227"
+    },
+    {
+      "src": "c7/1",
+      "dst_kind": "constitution",
+      "dst_act_id": "IND_CONST",
+      "dst_sec": "227",
+      "dst_path": "",
+      "dst_label": "Constitution of India, Article 227",
+      "matched_text": "articles 226 and 227"
+    },
+    {
+      "src": "c2/c",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "3",
+      "dst_path": "",
+      "dst_label": "Clause 3",
+      "matched_text": "clause 3"
+    },
+    {
+      "src": "c2/d",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "4",
+      "dst_path": "1",
+      "dst_label": "Clause 4(1)",
+      "matched_text": "sub-clause (1) of clause 4"
+    },
+    {
+      "src": "c3/2",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "3",
+      "dst_path": "1",
+      "dst_label": "Clause 3(1)",
+      "matched_text": "sub-clause (1)"
+    },
+    {
+      "src": "c4/1",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "3",
+      "dst_path": "",
+      "dst_label": "Clause 3",
+      "matched_text": "clause 3"
+    },
+    {
+      "src": "c4/2/a",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "4",
+      "dst_path": "1",
+      "dst_label": "Clause 4(1)",
+      "matched_text": "sub-clause (1) of this clause"
+    },
+    {
+      "src": "c5/1/a",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "4",
+      "dst_path": "2",
+      "dst_label": "Clause 4(2)",
+      "matched_text": "sub-clause (2) of clause 4"
+    },
+    {
+      "src": "c5/1/b",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "5",
+      "dst_path": "2",
+      "dst_label": "Clause 5(2)",
+      "matched_text": "sub-clause (2) of this clause"
+    },
+    {
+      "src": "c5/2",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "5",
+      "dst_path": "1",
+      "dst_label": "Clause 5(1)",
+      "matched_text": "sub-clause (1)"
+    },
+    {
+      "src": "c6/3",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "6",
+      "dst_path": "1",
+      "dst_label": "Clause 6(1)",
+      "matched_text": "sub-clause (1)"
+    },
+    {
+      "src": "c8/1",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "3",
+      "dst_path": "",
+      "dst_label": "Clause 3",
+      "matched_text": "clause 3"
+    },
+    {
+      "src": "c8/1",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "4",
+      "dst_path": "",
+      "dst_label": "Clause 4",
+      "matched_text": "clause 4"
+    },
+    {
+      "src": "c8/1",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "5",
+      "dst_path": "",
+      "dst_label": "Clause 5",
+      "matched_text": "clause 5"
+    },
+    {
+      "src": "c8/2",
+      "dst_kind": "internal",
+      "dst_act_id": "",
+      "dst_sec": "8",
+      "dst_path": "1",
+      "dst_label": "Clause 8(1)",
+      "matched_text": "sub-clause (1)"
+    }
+  ]
+}

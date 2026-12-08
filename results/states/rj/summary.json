@@ -1,0 +1,47 @@
+{
+  "corpus": "state",
+  "code": "RJ",
+  "slug": "rajasthan",
+  "name": "Rajasthan",
+  "tier": "State",
+  "area_sq_km": 342239,
+  "high_court": "High Court of Rajasthan",
+  "enactments": 383,
+  "enactments_in_force": 383,
+  "sections": 11283,
+  "sections_in_force": 11282,
+  "subdivisions": 47159,
+  "refs": 10951,
+  "faults": 872,
+  "proved": 823,
+  "mechanical": 37,
+  "reading": 12,
+  "reference": 730,
+  "numbering": 52,
+  "wording": 78,
+  "logic": 6,
+  "outdated": 6,
+  "lean_module": "States.RJ",
+  "by_kind": {
+    "refToInactive": 482,
+    "danglingRef": 242,
+    "punctuation": 78,
+    "duplicateDesignation": 52,
+    "wrongReference": 6,
+    "staleName": 6,
+    "circular": 5,
+    "conflictingDefinition": 1
+  },
+  "by_basis": {
+    "proved": 823,
+    "mechanical": 37,
+    "reading": 12
+  },
+  "by_family": {
+    "reference": 730,
+    "numbering": 52,
+    "wording": 78,
+    "logic": 6,
+    "outdated": 6
+  }
+}

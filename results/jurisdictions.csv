@@ -1,0 +1,53 @@
+corpus,code,slug,name,tier,area_sq_km,high_court,enactments,enactments_in_force,sections,sections_in_force,subdivisions,refs,faults,proved,mechanical,reading,reference,numbering,wording,logic,outdated
+constitution,IN-CONST,constitution,Constitution of India (106th Amendment),Constitution,3287263,Supreme Court of India,1,1,519,486,0,965,21,10,11,0,10,0,0,0,11
+central,IN-CENTRAL,central,Central Acts of Parliament,Union,3287263,Supreme Court & 25 High Courts,1568,848,40361,32001,132997,42560,2308,1987,143,178,1831,155,127,95,100
+state,AP,andhra-pradesh,Andhra Pradesh,State,162968,High Court of Andhra Pradesh,190,190,4976,4976,18227,4205,262,230,32,0,231,16,15,0,0
+state,AR,arunachal-pradesh,Arunachal Pradesh,State,83743,Gauhati High Court (Itanagar Bench),115,115,3087,3086,12603,3334,261,251,9,1,115,28,118,0,0
+state,AS,assam,Assam,State,78438,Gauhati High Court,987,987,3886,3886,17151,5708,322,300,12,10,193,16,103,3,7
+state,BR,bihar,Bihar,State,94163,High Court of Judicature at Patna,297,297,4116,4112,16164,5250,398,368,25,5,336,22,35,1,4
+state,CG,chhattisgarh,Chhattisgarh,State,135191,High Court of Chhattisgarh,359,359,6612,6611,26121,10162,698,655,38,5,606,29,58,1,4
+state,GA,goa,Goa,State,3702,High Court of Judicature at Bombay (Goa Bench),154,154,5562,5561,17293,4408,294,256,38,0,238,35,21,0,0
+state,GJ,gujarat,Gujarat,State,196024,High Court of Gujarat,226,226,3131,3126,15857,5612,320,294,26,0,251,30,39,0,0
+state,HR,haryana,Haryana,State,44212,High Court of Punjab and Haryana,211,211,3239,3239,16802,4320,300,279,19,2,195,26,77,1,1
+state,HP,himachal-pradesh,Himachal Pradesh,State,55673,High Court of Himachal Pradesh,194,194,5420,5410,18987,4558,262,225,32,5,223,15,19,3,2
+state,JH,jharkhand,Jharkhand,State,79714,High Court of Jharkhand,137,137,3582,3582,18101,4288,288,269,16,3,204,16,65,1,2
+state,KA,karnataka,Karnataka,State,191791,High Court of Karnataka,279,279,12959,12959,49640,10674,547,471,67,9,471,30,39,2,5
+state,KL,kerala,Kerala,State,38863,High Court of Kerala,322,322,6959,6959,26533,7110,508,486,13,9,276,75,147,7,3
+state,MP,madhya-pradesh,Madhya Pradesh,State,308245,High Court of Madhya Pradesh,216,216,5215,5215,16326,4888,367,343,20,4,256,24,83,0,4
+state,MH,maharashtra,Maharashtra,State,307713,High Court of Judicature at Bombay,379,379,12868,12825,52194,17340,856,739,92,25,757,43,30,14,12
+state,MN,manipur,Manipur,State,22327,High Court of Manipur,187,187,1495,1495,6570,1907,115,105,10,0,48,10,57,0,0
+state,ML,meghalaya,Meghalaya,State,22429,High Court of Meghalaya,105,105,2528,2528,9475,1895,123,121,1,1,76,12,34,1,0
+state,MZ,mizoram,Mizoram,State,21081,Gauhati High Court (Aizawl Bench),83,83,936,936,3432,1288,108,101,4,3,65,12,30,1,0
+state,NL,nagaland,Nagaland,State,16579,Gauhati High Court (Kohima Bench),202,202,1434,1434,7547,2388,264,260,3,1,94,86,83,0,1
+state,OR,odisha,Odisha,State,155707,High Court of Orissa,282,282,3885,3883,16533,4674,280,253,20,7,201,34,38,4,3
+state,PB,punjab,Punjab,State,50362,High Court of Punjab and Haryana,303,303,6181,6171,23753,7471,639,602,31,6,420,77,135,1,6
+state,RJ,rajasthan,Rajasthan,State,342239,High Court of Rajasthan,383,383,11283,11282,47159,10951,872,823,37,12,730,52,78,6,6
+state,SK,sikkim,Sikkim,State,7096,High Court of Sikkim,111,111,1162,1162,7745,2327,139,132,6,1,40,21,77,1,0
+state,TN,tamil-nadu,Tamil Nadu,State,130058,High Court of Judicature at Madras,308,308,5002,4993,21670,6441,332,302,26,4,258,35,34,1,4
+state,TG,telangana,Telangana,State,112077,High Court for the State of Telangana,259,259,7736,7716,22773,7253,401,357,41,3,349,38,11,1,2
+state,TR,tripura,Tripura,State,10486,High Court of Tripura,121,121,2899,2899,13110,4476,306,295,7,4,223,29,50,1,3
+state,UP,uttar-pradesh,Uttar Pradesh,State,240928,High Court of Judicature at Allahabad,338,338,4101,4098,19482,6004,406,369,32,5,348,22,31,0,5
+state,UK,uttarakhand,Uttarakhand,State,53483,High Court of Uttarakhand,244,244,1664,1663,16877,5368,279,258,20,1,201,63,14,1,0
+state,WB,west-bengal,West Bengal,State,88752,High Court at Calcutta,715,715,10215,10215,36822,14956,827,785,38,4,453,152,217,2,3
+state,AN,andaman-nicobar,Andaman and Nicobar Islands,Union Territory,8249,High Court at Calcutta (Port Blair Bench),45,45,1891,1891,7649,3347,295,281,13,1,262,4,28,1,0
+state,CH,chandigarh,Chandigarh,Union Territory,114,High Court of Punjab and Haryana,256,256,9774,9769,34735,15155,1099,1035,35,29,981,25,64,4,25
+state,DN,dadra-nagar-haveli,Dadra and Nagar Haveli and Daman and Diu,Union Territory,603,High Court of Judicature at Bombay,169,169,5434,5434,20891,7805,600,552,39,9,477,47,67,4,5
+state,JK,jammu-kashmir,Jammu and Kashmir,Union Territory,55538,High Court of Jammu & Kashmir and Ladakh,137,137,4548,4538,13164,3266,86,85,0,1,60,11,14,1,0
+state,LA,ladakh,Ladakh,Union Territory,166698,High Court of Jammu & Kashmir and Ladakh,55,55,1733,1733,4263,1124,26,26,0,0,10,7,9,0,0
+state,LD,lakshadweep,Lakshadweep,Union Territory,32,High Court of Kerala,1,1,81,81,523,191,8,6,2,0,8,0,0,0,0
+state,DL,delhi,National Capital Territory of Delhi,Union Territory,1483,High Court of Delhi,96,96,2962,2962,12091,4631,396,378,12,6,335,17,38,2,4
+state,PY,puducherry,Puducherry,Union Territory,479,High Court of Judicature at Madras,78,78,2639,2639,11551,4160,194,166,26,2,175,15,2,2,0
+regulator,RBI,rbi,Reserve Bank of India,Central Regulator,3287263,All-India Regulatory Jurisdiction,2640,2640,30485,30484,88087,8408,1477,1433,29,15,897,32,533,0,15
+regulator,MOEFCC,moefcc,"Ministry of Environment, Forest and Climate Change",Central Regulator,3287263,All-India Regulatory Jurisdiction,1399,1399,13744,13742,57785,6136,125,119,0,6,10,57,52,0,6
+regulator,SEBI,sebi,Securities and Exchange Board of India,Central Regulator,3287263,All-India Regulatory Jurisdiction,1144,766,13657,5705,78809,4211,542,521,16,5,379,42,117,0,4
+regulator,LCI,law-commission,Law Commission of India,Central Regulator,3287263,All-India Regulatory Jurisdiction,558,558,11603,11603,22738,15227,1439,1166,61,212,1085,51,92,0,211
+regulator,TRAI,trai,Telecom Regulatory Authority of India,Central Regulator,3287263,All-India Regulatory Jurisdiction,834,834,10172,10172,11346,2417,404,373,18,13,220,18,154,11,1
+regulator,MCA,mca,Ministry of Corporate Affairs,Central Regulator,3287263,All-India Regulatory Jurisdiction,2666,2666,10028,10023,34800,6586,423,407,3,13,292,47,71,4,9
+regulator,SGST,state-gst,State GST Authorities & Notifications,Central Regulator,3287263,All-India Regulatory Jurisdiction,354,354,8590,8589,48103,16213,667,624,29,14,556,59,38,1,13
+regulator,DFS,dfs,Department of Financial Services,Central Regulator,3287263,All-India Regulatory Jurisdiction,283,283,4031,4030,18089,3535,332,325,4,3,153,25,151,1,2
+regulator,CPCB,cpcb,Central Pollution Control Board,Central Regulator,3287263,All-India Regulatory Jurisdiction,558,558,2966,2966,3959,1002,90,88,1,1,71,5,13,1,0
+regulator,IRDAI,irdai,Insurance Regulatory and Development Authority of India,Central Regulator,3287263,All-India Regulatory Jurisdiction,314,314,2952,2951,10324,2633,237,233,3,1,129,13,94,1,0
+regulator,DGFT,dgft,Directorate General of Foreign Trade,Central Regulator,3287263,All-India Regulatory Jurisdiction,1233,1233,2218,2217,1600,648,51,51,0,0,1,1,49,0,0
+regulator,CBIC,cbic,Central Board of Indirect Taxes and Customs,Central Regulator,3287263,All-India Regulatory Jurisdiction,169,169,1164,1164,4562,2371,147,147,0,0,133,4,10,0,0
+tribunal,IN-TRIB,tribunals,"All 15 National Statutory Tribunals (813,168 matters)",Tribunals,3287263,Art. 226/227 High Courts & Supreme Court,15,15,273,273,813168,0,10,4,6,0,2,1,1,0,6
+instrument,IN-INST,instruments,"Constitutional Orders, Parliament Rules, UT Regulations & Special Regimes",Constitutional & Special Instruments,5592406,All-India + EEZ + Extraterritorial (Art. 245(2)),57,43,57,57,0,0,15,5,6,4,4,1,4,1,5

@@ -1,0 +1,47 @@
+{
+  "corpus": "regulator",
+  "code": "SGST",
+  "slug": "state-gst",
+  "name": "State GST Authorities & Notifications",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 354,
+  "enactments_in_force": 354,
+  "sections": 8590,
+  "sections_in_force": 8589,
+  "subdivisions": 48103,
+  "refs": 16213,
+  "faults": 667,
+  "proved": 624,
+  "mechanical": 29,
+  "reading": 14,
+  "reference": 556,
+  "numbering": 59,
+  "wording": 38,
+  "logic": 1,
+  "outdated": 13,
+  "lean_module": "IndianLaw.Regulators.StateGst",
+  "official_url": "https://gstcouncil.gov.in/",
+  "by_kind": {
+    "danglingRef": 355,
+    "refToInactive": 195,
+    "duplicateDesignation": 59,
+    "punctuation": 38,
+    "staleName": 13,
+    "wrongReference": 6,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 624,
+    "mechanical": 29,
+    "reading": 14
+  },
+  "by_family": {
+    "reference": 556,
+    "numbering": 59,
+    "wording": 38,
+    "logic": 1,
+    "outdated": 13
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "corpus": "state",
+  "code": "MN",
+  "slug": "manipur",
+  "name": "Manipur",
+  "tier": "State",
+  "area_sq_km": 22327,
+  "high_court": "High Court of Manipur",
+  "enactments": 187,
+  "enactments_in_force": 187,
+  "sections": 1495,
+  "sections_in_force": 1495,
+  "subdivisions": 6570,
+  "refs": 1907,
+  "faults": 115,
+  "proved": 105,
+  "mechanical": 10,
+  "reading": 0,
+  "reference": 48,
+  "numbering": 10,
+  "wording": 57,
+  "logic": 0,
+  "outdated": 0,
+  "lean_module": "States.MN",
+  "by_kind": {
+    "punctuation": 57,
+    "refToInactive": 42,
+    "duplicateDesignation": 10,
+    "danglingRef": 5,
+    "wrongReference": 1
+  },
+  "by_basis": {
+    "proved": 105,
+    "mechanical": 10,
+    "reading": 0
+  },
+  "by_family": {
+    "reference": 48,
+    "numbering": 10,
+    "wording": 57,
+    "logic": 0,
+    "outdated": 0
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "corpus": "state",
+  "code": "KL",
+  "slug": "kerala",
+  "name": "Kerala",
+  "tier": "State",
+  "area_sq_km": 38863,
+  "high_court": "High Court of Kerala",
+  "enactments": 322,
+  "enactments_in_force": 322,
+  "sections": 6959,
+  "sections_in_force": 6959,
+  "subdivisions": 26533,
+  "refs": 7110,
+  "faults": 508,
+  "proved": 486,
+  "mechanical": 13,
+  "reading": 9,
+  "reference": 276,
+  "numbering": 75,
+  "wording": 147,
+  "logic": 7,
+  "outdated": 3,
+  "lean_module": "States.KL",
+  "by_kind": {
+    "refToInactive": 215,
+    "punctuation": 147,
+    "duplicateDesignation": 75,
+    "danglingRef": 60,
+    "circular": 7,
+    "staleName": 2,
+    "wrongReference": 1,
+    "heldUnconstitutional": 1
+  },
+  "by_basis": {
+    "proved": 486,
+    "mechanical": 13,
+    "reading": 9
+  },
+  "by_family": {
+    "reference": 276,
+    "numbering": 75,
+    "wording": 147,
+    "logic": 7,
+    "outdated": 3
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "OR",
+  "slug": "odisha",
+  "name": "Odisha",
+  "tier": "State",
+  "area_sq_km": 155707,
+  "high_court": "High Court of Orissa",
+  "enactments": 282,
+  "enactments_in_force": 282,
+  "sections": 3885,
+  "sections_in_force": 3883,
+  "subdivisions": 16533,
+  "refs": 4674,
+  "faults": 280,
+  "proved": 253,
+  "mechanical": 20,
+  "reading": 7,
+  "reference": 201,
+  "numbering": 34,
+  "wording": 38,
+  "logic": 4,
+  "outdated": 3,
+  "lean_module": "States.OR",
+  "by_kind": {
+    "refToInactive": 166,
+    "punctuation": 38,
+    "duplicateDesignation": 34,
+    "danglingRef": 32,
+    "circular": 4,
+    "wrongReference": 3,
+    "staleName": 3
+  },
+  "by_basis": {
+    "proved": 253,
+    "mechanical": 20,
+    "reading": 7
+  },
+  "by_family": {
+    "reference": 201,
+    "numbering": 34,
+    "wording": 38,
+    "logic": 4,
+    "outdated": 3
+  }
+}

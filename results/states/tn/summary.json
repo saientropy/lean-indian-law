@@ -1,0 +1,48 @@
+{
+  "corpus": "state",
+  "code": "TN",
+  "slug": "tamil-nadu",
+  "name": "Tamil Nadu",
+  "tier": "State",
+  "area_sq_km": 130058,
+  "high_court": "High Court of Judicature at Madras",
+  "enactments": 308,
+  "enactments_in_force": 308,
+  "sections": 5002,
+  "sections_in_force": 4993,
+  "subdivisions": 21670,
+  "refs": 6441,
+  "faults": 332,
+  "proved": 302,
+  "mechanical": 26,
+  "reading": 4,
+  "reference": 258,
+  "numbering": 35,
+  "wording": 34,
+  "logic": 1,
+  "outdated": 4,
+  "lean_module": "States.TN",
+  "by_kind": {
+    "refToInactive": 209,
+    "danglingRef": 45,
+    "punctuation": 34,
+    "duplicateDesignation": 28,
+    "designationGap": 7,
+    "wrongReference": 4,
+    "staleName": 3,
+    "circular": 1,
+    "heldUnconstitutional": 1
+  },
+  "by_basis": {
+    "proved": 302,
+    "mechanical": 26,
+    "reading": 4
+  },
+  "by_family": {
+    "reference": 258,
+    "numbering": 35,
+    "wording": 34,
+    "logic": 1,
+    "outdated": 4
+  }
+}

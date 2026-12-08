@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "HP",
+  "slug": "himachal-pradesh",
+  "name": "Himachal Pradesh",
+  "tier": "State",
+  "area_sq_km": 55673,
+  "high_court": "High Court of Himachal Pradesh",
+  "enactments": 194,
+  "enactments_in_force": 194,
+  "sections": 5420,
+  "sections_in_force": 5410,
+  "subdivisions": 18987,
+  "refs": 4558,
+  "faults": 262,
+  "proved": 225,
+  "mechanical": 32,
+  "reading": 5,
+  "reference": 223,
+  "numbering": 15,
+  "wording": 19,
+  "logic": 3,
+  "outdated": 2,
+  "lean_module": "States.HP",
+  "by_kind": {
+    "refToInactive": 173,
+    "danglingRef": 48,
+    "punctuation": 19,
+    "duplicateDesignation": 15,
+    "circular": 3,
+    "wrongReference": 2,
+    "staleName": 2
+  },
+  "by_basis": {
+    "proved": 225,
+    "mechanical": 32,
+    "reading": 5
+  },
+  "by_family": {
+    "reference": 223,
+    "numbering": 15,
+    "wording": 19,
+    "logic": 3,
+    "outdated": 2
+  }
+}

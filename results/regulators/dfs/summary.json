@@ -1,0 +1,47 @@
+{
+  "corpus": "regulator",
+  "code": "DFS",
+  "slug": "dfs",
+  "name": "Department of Financial Services",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 283,
+  "enactments_in_force": 283,
+  "sections": 4031,
+  "sections_in_force": 4030,
+  "subdivisions": 18089,
+  "refs": 3535,
+  "faults": 332,
+  "proved": 325,
+  "mechanical": 4,
+  "reading": 3,
+  "reference": 153,
+  "numbering": 25,
+  "wording": 151,
+  "logic": 1,
+  "outdated": 2,
+  "lean_module": "IndianLaw.Regulators.Dfs",
+  "official_url": "https://financialservices.gov.in/",
+  "by_kind": {
+    "punctuation": 151,
+    "refToInactive": 111,
+    "danglingRef": 39,
+    "duplicateDesignation": 25,
+    "wrongReference": 3,
+    "staleName": 2,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 325,
+    "mechanical": 4,
+    "reading": 3
+  },
+  "by_family": {
+    "reference": 153,
+    "numbering": 25,
+    "wording": 151,
+    "logic": 1,
+    "outdated": 2
+  }
+}

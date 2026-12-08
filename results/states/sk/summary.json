@@ -1,0 +1,43 @@
+{
+  "corpus": "state",
+  "code": "SK",
+  "slug": "sikkim",
+  "name": "Sikkim",
+  "tier": "State",
+  "area_sq_km": 7096,
+  "high_court": "High Court of Sikkim",
+  "enactments": 111,
+  "enactments_in_force": 111,
+  "sections": 1162,
+  "sections_in_force": 1162,
+  "subdivisions": 7745,
+  "refs": 2327,
+  "faults": 139,
+  "proved": 132,
+  "mechanical": 6,
+  "reading": 1,
+  "reference": 40,
+  "numbering": 21,
+  "wording": 77,
+  "logic": 1,
+  "outdated": 0,
+  "lean_module": "States.SK",
+  "by_kind": {
+    "punctuation": 77,
+    "refToInactive": 40,
+    "duplicateDesignation": 21,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 132,
+    "mechanical": 6,
+    "reading": 1
+  },
+  "by_family": {
+    "reference": 40,
+    "numbering": 21,
+    "wording": 77,
+    "logic": 1,
+    "outdated": 0
+  }
+}

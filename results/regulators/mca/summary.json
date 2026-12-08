@@ -1,0 +1,48 @@
+{
+  "corpus": "regulator",
+  "code": "MCA",
+  "slug": "mca",
+  "name": "Ministry of Corporate Affairs",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 2666,
+  "enactments_in_force": 2666,
+  "sections": 10028,
+  "sections_in_force": 10023,
+  "subdivisions": 34800,
+  "refs": 6586,
+  "faults": 423,
+  "proved": 407,
+  "mechanical": 3,
+  "reading": 13,
+  "reference": 292,
+  "numbering": 47,
+  "wording": 71,
+  "logic": 4,
+  "outdated": 9,
+  "lean_module": "IndianLaw.Regulators.Mca",
+  "official_url": "https://www.mca.gov.in/",
+  "by_kind": {
+    "danglingRef": 175,
+    "refToInactive": 107,
+    "punctuation": 71,
+    "duplicateDesignation": 47,
+    "wrongReference": 10,
+    "staleName": 9,
+    "circular": 3,
+    "conflictingDefinition": 1
+  },
+  "by_basis": {
+    "proved": 407,
+    "mechanical": 3,
+    "reading": 13
+  },
+  "by_family": {
+    "reference": 292,
+    "numbering": 47,
+    "wording": 71,
+    "logic": 4,
+    "outdated": 9
+  }
+}

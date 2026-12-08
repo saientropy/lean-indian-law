@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "CG",
+  "slug": "chhattisgarh",
+  "name": "Chhattisgarh",
+  "tier": "State",
+  "area_sq_km": 135191,
+  "high_court": "High Court of Chhattisgarh",
+  "enactments": 359,
+  "enactments_in_force": 359,
+  "sections": 6612,
+  "sections_in_force": 6611,
+  "subdivisions": 26121,
+  "refs": 10162,
+  "faults": 698,
+  "proved": 655,
+  "mechanical": 38,
+  "reading": 5,
+  "reference": 606,
+  "numbering": 29,
+  "wording": 58,
+  "logic": 1,
+  "outdated": 4,
+  "lean_module": "States.CG",
+  "by_kind": {
+    "refToInactive": 565,
+    "punctuation": 58,
+    "danglingRef": 38,
+    "duplicateDesignation": 29,
+    "staleName": 4,
+    "wrongReference": 3,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 655,
+    "mechanical": 38,
+    "reading": 5
+  },
+  "by_family": {
+    "reference": 606,
+    "numbering": 29,
+    "wording": 58,
+    "logic": 1,
+    "outdated": 4
+  }
+}

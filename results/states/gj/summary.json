@@ -1,0 +1,44 @@
+{
+  "corpus": "state",
+  "code": "GJ",
+  "slug": "gujarat",
+  "name": "Gujarat",
+  "tier": "State",
+  "area_sq_km": 196024,
+  "high_court": "High Court of Gujarat",
+  "enactments": 226,
+  "enactments_in_force": 226,
+  "sections": 3131,
+  "sections_in_force": 3126,
+  "subdivisions": 15857,
+  "refs": 5612,
+  "faults": 320,
+  "proved": 294,
+  "mechanical": 26,
+  "reading": 0,
+  "reference": 251,
+  "numbering": 30,
+  "wording": 39,
+  "logic": 0,
+  "outdated": 0,
+  "lean_module": "States.GJ",
+  "by_kind": {
+    "refToInactive": 201,
+    "danglingRef": 45,
+    "punctuation": 39,
+    "duplicateDesignation": 30,
+    "wrongReference": 5
+  },
+  "by_basis": {
+    "proved": 294,
+    "mechanical": 26,
+    "reading": 0
+  },
+  "by_family": {
+    "reference": 251,
+    "numbering": 30,
+    "wording": 39,
+    "logic": 0,
+    "outdated": 0
+  }
+}

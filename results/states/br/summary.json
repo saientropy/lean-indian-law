@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "BR",
+  "slug": "bihar",
+  "name": "Bihar",
+  "tier": "State",
+  "area_sq_km": 94163,
+  "high_court": "High Court of Judicature at Patna",
+  "enactments": 297,
+  "enactments_in_force": 297,
+  "sections": 4116,
+  "sections_in_force": 4112,
+  "subdivisions": 16164,
+  "refs": 5250,
+  "faults": 398,
+  "proved": 368,
+  "mechanical": 25,
+  "reading": 5,
+  "reference": 336,
+  "numbering": 22,
+  "wording": 35,
+  "logic": 1,
+  "outdated": 4,
+  "lean_module": "States.BR",
+  "by_kind": {
+    "refToInactive": 204,
+    "danglingRef": 124,
+    "punctuation": 35,
+    "duplicateDesignation": 22,
+    "wrongReference": 8,
+    "staleName": 4,
+    "circular": 1
+  },
+  "by_basis": {
+    "proved": 368,
+    "mechanical": 25,
+    "reading": 5
+  },
+  "by_family": {
+    "reference": 336,
+    "numbering": 22,
+    "wording": 35,
+    "logic": 1,
+    "outdated": 4
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "corpus": "state",
+  "code": "PY",
+  "slug": "puducherry",
+  "name": "Puducherry",
+  "tier": "Union Territory",
+  "area_sq_km": 479,
+  "high_court": "High Court of Judicature at Madras",
+  "enactments": 78,
+  "enactments_in_force": 78,
+  "sections": 2639,
+  "sections_in_force": 2639,
+  "subdivisions": 11551,
+  "refs": 4160,
+  "faults": 194,
+  "proved": 166,
+  "mechanical": 26,
+  "reading": 2,
+  "reference": 175,
+  "numbering": 15,
+  "wording": 2,
+  "logic": 2,
+  "outdated": 0,
+  "lean_module": "States.PY",
+  "by_kind": {
+    "refToInactive": 126,
+    "danglingRef": 44,
+    "duplicateDesignation": 15,
+    "wrongReference": 5,
+    "punctuation": 2,
+    "circular": 1,
+    "conflictingDefinition": 1
+  },
+  "by_basis": {
+    "proved": 166,
+    "mechanical": 26,
+    "reading": 2
+  },
+  "by_family": {
+    "reference": 175,
+    "numbering": 15,
+    "wording": 2,
+    "logic": 2,
+    "outdated": 0
+  }
+}

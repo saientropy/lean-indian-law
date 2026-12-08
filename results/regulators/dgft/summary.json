@@ -1,0 +1,43 @@
+{
+  "corpus": "regulator",
+  "code": "DGFT",
+  "slug": "dgft",
+  "name": "Directorate General of Foreign Trade",
+  "tier": "Central Regulator",
+  "area_sq_km": 3287263,
+  "high_court": "All-India Regulatory Jurisdiction",
+  "enactments": 1233,
+  "enactments_in_force": 1233,
+  "sections": 2218,
+  "sections_in_force": 2217,
+  "subdivisions": 1600,
+  "refs": 648,
+  "faults": 51,
+  "proved": 51,
+  "mechanical": 0,
+  "reading": 0,
+  "reference": 1,
+  "numbering": 1,
+  "wording": 49,
+  "logic": 0,
+  "outdated": 0,
+  "lean_module": "IndianLaw.Regulators.Dgft",
+  "official_url": "https://www.dgft.gov.in/",
+  "by_kind": {
+    "punctuation": 49,
+    "danglingRef": 1,
+    "duplicateDesignation": 1
+  },
+  "by_basis": {
+    "proved": 51,
+    "mechanical": 0,
+    "reading": 0
+  },
+  "by_family": {
+    "reference": 1,
+    "numbering": 1,
+    "wording": 49,
+    "logic": 0,
+    "outdated": 0
+  }
+}

@@ -1,0 +1,109 @@
+import IndianLaw.Kernel.Fault
+import IndianLaw.Central.Idx.Act15256.Index
+import IndianLaw.Central.Idx.Act15256.S0
+import IndianLaw.Central.Idx.Act1526.Index
+import IndianLaw.Central.Idx.Act1526.S0
+import IndianLaw.Central.Idx.Act1534.Index
+import IndianLaw.Central.Idx.Act1534.S0
+import IndianLaw.Central.Idx.Act1552.Index
+import IndianLaw.Central.Idx.Act1552.S0
+import IndianLaw.Central.Idx.Act1555.Index
+import IndianLaw.Central.Idx.Act1555.S0
+import IndianLaw.Central.Idx.Act1558.Index
+import IndianLaw.Central.Idx.Act1558.S0
+import IndianLaw.Central.Idx.Act15621.Index
+import IndianLaw.Central.Idx.Act15621.S0
+import IndianLaw.Central.Idx.Act1568.Index
+import IndianLaw.Central.Idx.Act1568.S0
+import IndianLaw.Central.Idx.Act1575.Index
+import IndianLaw.Central.Idx.Act1575.S0
+import IndianLaw.Central.Idx.Act1579.Index
+import IndianLaw.Central.Idx.Act1579.S0
+import IndianLaw.Central.Idx.Act15793.Index
+import IndianLaw.Central.Idx.Act15793.S0
+import IndianLaw.Central.Idx.Act1607.Index
+import IndianLaw.Central.Idx.Act1607.S0
+
+/-! Fault proof shard `IndianLaw.Faults.Central.DanglingRef.F19` (34 `danglingRef` fault(s)). -/
+
+namespace IndianLaw.Faults.Central.DanglingRef.F19
+open IndianLaw
+
+/-- /in/central/IND_central_15256/s38: Intra-Act citation "section 195" points to non-existent s.195 (complete Act with 105 sections, max 107). -/
+noncomputable def f_c8ecbde4da28 : Fault := { id := "c8ecbde4da28", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act15256.S0.«s38», "", none⟩, words := "section 195", evidence := .notAmong "195" "IND_central_15256 (IND_central_15256)" IndianLaw.Central.Idx.Act15256.index 0 1, note := "Intra-Act citation \"section 195\" points to non-existent s.195 (complete Act with 105 sections, max 107)." }
+/-- /in/central/IND_central_1526/s1: Intra-Act citation "section 5" points to non-existent s.5 (complete Act with 8 sections, max 9). -/
+noncomputable def f_a0f3ce6fe694 : Fault := { id := "a0f3ce6fe694", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1526.S0.«s1», "", none⟩, words := "section 5", evidence := .notAmong "5" "IND_central_1526 (IND_central_1526)" IndianLaw.Central.Idx.Act1526.index 0 1, note := "Intra-Act citation \"section 5\" points to non-existent s.5 (complete Act with 8 sections, max 9)." }
+/-- /in/central/IND_central_1534/s58: Intra-Act citation "section 25F" points to non-existent s.25F (complete Act with 100 sections, max 88). -/
+noncomputable def f_f72f29f592ff : Fault := { id := "f72f29f592ff", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1534.S0.«s58», "", none⟩, words := "section 25F", evidence := .notAmong "25F" "IND_central_1534 (IND_central_1534)" IndianLaw.Central.Idx.Act1534.index 0 1, note := "Intra-Act citation \"section 25F\" points to non-existent s.25F (complete Act with 100 sections, max 88)." }
+/-- /in/central/IND_central_1552/s30: Intra-Act citation "section 19" points to non-existent s.19 (complete Act with 53 sections, max 32). -/
+noncomputable def f_356158d18068 : Fault := { id := "356158d18068", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1552.S0.«s30», "", none⟩, words := "section 19", evidence := .notAmong "19" "IND_central_1552 (IND_central_1552)" IndianLaw.Central.Idx.Act1552.index 0 1, note := "Intra-Act citation \"section 19\" points to non-existent s.19 (complete Act with 53 sections, max 32)." }
+/-- /in/central/IND_central_1552/s5: Intra-Act citation "section 19" points to non-existent s.19 (complete Act with 53 sections, max 32). -/
+noncomputable def f_0248a37b1fb7 : Fault := { id := "0248a37b1fb7", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1552.S0.«s5», "", none⟩, words := "section 19", evidence := .notAmong "19" "IND_central_1552 (IND_central_1552)" IndianLaw.Central.Idx.Act1552.index 0 1, note := "Intra-Act citation \"section 19\" points to non-existent s.19 (complete Act with 53 sections, max 32)." }
+/-- /in/central/IND_central_1552/s30: Intra-Act citation "section 20A" points to non-existent s.20A (complete Act with 53 sections, max 32). -/
+noncomputable def f_0471bcda59e6 : Fault := { id := "0471bcda59e6", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1552.S0.«s30», "", none⟩, words := "section 20A", evidence := .notAmong "20A" "IND_central_1552 (IND_central_1552)" IndianLaw.Central.Idx.Act1552.index 0 1, note := "Intra-Act citation \"section 20A\" points to non-existent s.20A (complete Act with 53 sections, max 32)." }
+/-- /in/central/IND_central_1552/s30: Intra-Act citation "section 20B" points to non-existent s.20B (complete Act with 53 sections, max 32). -/
+noncomputable def f_1812b363abed : Fault := { id := "1812b363abed", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1552.S0.«s30», "", none⟩, words := "section 20B", evidence := .notAmong "20B" "IND_central_1552 (IND_central_1552)" IndianLaw.Central.Idx.Act1552.index 0 1, note := "Intra-Act citation \"section 20B\" points to non-existent s.20B (complete Act with 53 sections, max 32)." }
+/-- /in/central/IND_central_1552/s5: Intra-Act citation "section 20B" points to non-existent s.20B (complete Act with 53 sections, max 32). -/
+noncomputable def f_ccb024d03073 : Fault := { id := "ccb024d03073", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1552.S0.«s5», "", none⟩, words := "section 20B", evidence := .notAmong "20B" "IND_central_1552 (IND_central_1552)" IndianLaw.Central.Idx.Act1552.index 0 1, note := "Intra-Act citation \"section 20B\" points to non-existent s.20B (complete Act with 53 sections, max 32)." }
+/-- /in/central/IND_central_1555/s620C: Intra-Act citation "Section 20" points to non-existent s.20 (complete Act with 8 sections, max 6). -/
+noncomputable def f_f6458f7fe01e : Fault := { id := "f6458f7fe01e", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1555.S0.«s620C», "", none⟩, words := "Section 20", evidence := .notAmong "20" "IND_central_1555 (IND_central_1555)" IndianLaw.Central.Idx.Act1555.index 0 1, note := "Intra-Act citation \"Section 20\" points to non-existent s.20 (complete Act with 8 sections, max 6)." }
+/-- /in/central/IND_central_1555/s6: Intra-Act citation "Section 28" points to non-existent s.28 (complete Act with 8 sections, max 6). -/
+noncomputable def f_2bf2ff058d4a : Fault := { id := "2bf2ff058d4a", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1555.S0.«s6», "", none⟩, words := "Section 28", evidence := .notAmong "28" "IND_central_1555 (IND_central_1555)" IndianLaw.Central.Idx.Act1555.index 0 1, note := "Intra-Act citation \"Section 28\" points to non-existent s.28 (complete Act with 8 sections, max 6)." }
+/-- /in/central/IND_central_1555/s6: Intra-Act citation "Section 29" points to non-existent s.29 (complete Act with 8 sections, max 6). -/
+noncomputable def f_c478a518d733 : Fault := { id := "c478a518d733", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1555.S0.«s6», "", none⟩, words := "Section 29", evidence := .notAmong "29" "IND_central_1555 (IND_central_1555)" IndianLaw.Central.Idx.Act1555.index 0 1, note := "Intra-Act citation \"Section 29\" points to non-existent s.29 (complete Act with 8 sections, max 6)." }
+/-- /in/central/IND_central_1555/s6: Intra-Act citation "Section 38" points to non-existent s.38 (complete Act with 8 sections, max 6). -/
+noncomputable def f_9813163e2af4 : Fault := { id := "9813163e2af4", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1555.S0.«s6», "", none⟩, words := "Section 38", evidence := .notAmong "38" "IND_central_1555 (IND_central_1555)" IndianLaw.Central.Idx.Act1555.index 0 1, note := "Intra-Act citation \"Section 38\" points to non-existent s.38 (complete Act with 8 sections, max 6)." }
+/-- /in/central/IND_central_1555/s6: Intra-Act citation "Section 42" points to non-existent s.42 (complete Act with 8 sections, max 6). -/
+noncomputable def f_025bbbe847ca : Fault := { id := "025bbbe847ca", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1555.S0.«s6», "", none⟩, words := "Section 42", evidence := .notAmong "42" "IND_central_1555 (IND_central_1555)" IndianLaw.Central.Idx.Act1555.index 0 1, note := "Intra-Act citation \"Section 42\" points to non-existent s.42 (complete Act with 8 sections, max 6)." }
+/-- /in/central/IND_central_1555/s620C: Intra-Act citation "Section 56" points to non-existent s.56 (complete Act with 8 sections, max 6). -/
+noncomputable def f_0dad3bb73076 : Fault := { id := "0dad3bb73076", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1555.S0.«s620C», "", none⟩, words := "Section 56", evidence := .notAmong "56" "IND_central_1555 (IND_central_1555)" IndianLaw.Central.Idx.Act1555.index 0 1, note := "Intra-Act citation \"Section 56\" points to non-existent s.56 (complete Act with 8 sections, max 6)." }
+/-- /in/central/IND_central_1555/s6: Intra-Act citation "section 620B" points to non-existent s.620B (complete Act with 8 sections, max 6). -/
+noncomputable def f_29d5117884a0 : Fault := { id := "29d5117884a0", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1555.S0.«s6», "", none⟩, words := "section 620B", evidence := .notAmong "620B" "IND_central_1555 (IND_central_1555)" IndianLaw.Central.Idx.Act1555.index 0 1, note := "Intra-Act citation \"section 620B\" points to non-existent s.620B (complete Act with 8 sections, max 6)." }
+/-- /in/central/IND_central_1555/s6: Intra-Act citation "Section 63" points to non-existent s.63 (complete Act with 8 sections, max 6). -/
+noncomputable def f_a0a620cbdf7d : Fault := { id := "a0a620cbdf7d", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1555.S0.«s6», "", none⟩, words := "Section 63", evidence := .notAmong "63" "IND_central_1555 (IND_central_1555)" IndianLaw.Central.Idx.Act1555.index 1 0, note := "Intra-Act citation \"Section 63\" points to non-existent s.63 (complete Act with 8 sections, max 6)." }
+/-- /in/central/IND_central_1555/s6: Intra-Act citation "Section 9" points to non-existent s.9 (complete Act with 8 sections, max 6). -/
+noncomputable def f_df6349c20d0c : Fault := { id := "df6349c20d0c", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1555.S0.«s6», "", none⟩, words := "Section 9", evidence := .notAmong "9" "IND_central_1555 (IND_central_1555)" IndianLaw.Central.Idx.Act1555.index 1 0, note := "Intra-Act citation \"Section 9\" points to non-existent s.9 (complete Act with 8 sections, max 6)." }
+/-- /in/central/IND_central_1555/s6: Intra-Act citation "Section 96" points to non-existent s.96 (complete Act with 8 sections, max 6). -/
+noncomputable def f_58c809afe85b : Fault := { id := "58c809afe85b", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1555.S0.«s6», "", none⟩, words := "Section 96", evidence := .notAmong "96" "IND_central_1555 (IND_central_1555)" IndianLaw.Central.Idx.Act1555.index 1 0, note := "Intra-Act citation \"Section 96\" points to non-existent s.96 (complete Act with 8 sections, max 6)." }
+/-- /in/central/IND_central_1558/s22: Intra-Act citation "sub-section (2) of section 309" points to non-existent s.309 (complete Act with 35 sections, max 30). -/
+noncomputable def f_4e9f63a25c49 : Fault := { id := "4e9f63a25c49", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1558.S0.«s22», "", none⟩, words := "sub-section (2) of section 309", evidence := .notAmong "309" "IND_central_1558 (IND_central_1558)" IndianLaw.Central.Idx.Act1558.index 0 1, note := "Intra-Act citation \"sub-section (2) of section 309\" points to non-existent s.309 (complete Act with 35 sections, max 30)." }
+/-- /in/central/IND_central_1558/s22: Intra-Act citation "sub-section (2) of section 317" points to non-existent s.317 (complete Act with 35 sections, max 30). -/
+noncomputable def f_4b4c097f7d60 : Fault := { id := "4b4c097f7d60", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1558.S0.«s22», "", none⟩, words := "sub-section (2) of section 317", evidence := .notAmong "317" "IND_central_1558 (IND_central_1558)" IndianLaw.Central.Idx.Act1558.index 0 1, note := "Intra-Act citation \"sub-section (2) of section 317\" points to non-existent s.317 (complete Act with 35 sections, max 30)." }
+/-- /in/central/IND_central_1558/s22: Intra-Act citation "section 397" points to non-existent s.397 (complete Act with 35 sections, max 30). -/
+noncomputable def f_6e299b7b6c64 : Fault := { id := "6e299b7b6c64", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1558.S0.«s22», "", none⟩, words := "section 397", evidence := .notAmong "397" "IND_central_1558 (IND_central_1558)" IndianLaw.Central.Idx.Act1558.index 0 1, note := "Intra-Act citation \"section 397\" points to non-existent s.397 (complete Act with 35 sections, max 30)." }
+/-- /in/central/IND_central_15621/s1: Intra-Act citation "section 20" points to non-existent s.20 (complete Act with 57 sections, max 59). -/
+noncomputable def f_765c61754b5f : Fault := { id := "765c61754b5f", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act15621.S0.«s1», "", none⟩, words := "section 20", evidence := .notAmong "20" "IND_central_15621 (IND_central_15621)" IndianLaw.Central.Idx.Act15621.index 0 1, note := "Intra-Act citation \"section 20\" points to non-existent s.20 (complete Act with 57 sections, max 59)." }
+/-- /in/central/IND_central_15621/s5: Intra-Act citation "section 20" points to non-existent s.20 (complete Act with 57 sections, max 59). -/
+noncomputable def f_2398bfadc60b : Fault := { id := "2398bfadc60b", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act15621.S0.«s5», "", none⟩, words := "section 20", evidence := .notAmong "20" "IND_central_15621 (IND_central_15621)" IndianLaw.Central.Idx.Act15621.index 0 1, note := "Intra-Act citation \"section 20\" points to non-existent s.20 (complete Act with 57 sections, max 59)." }
+/-- /in/central/IND_central_15621/s2: Intra-Act citation "section 33" points to non-existent s.33 (complete Act with 57 sections, max 59). -/
+noncomputable def f_78c6d43dfdd6 : Fault := { id := "78c6d43dfdd6", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act15621.S0.«s2», "", none⟩, words := "section 33", evidence := .notAmong "33" "IND_central_15621 (IND_central_15621)" IndianLaw.Central.Idx.Act15621.index 0 1, note := "Intra-Act citation \"section 33\" points to non-existent s.33 (complete Act with 57 sections, max 59)." }
+/-- /in/central/IND_central_15621/s55: Intra-Act citation "section 33" points to non-existent s.33 (complete Act with 57 sections, max 59). -/
+noncomputable def f_fbdc8e2dc3ca : Fault := { id := "fbdc8e2dc3ca", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act15621.S0.«s55», "", none⟩, words := "section 33", evidence := .notAmong "33" "IND_central_15621 (IND_central_15621)" IndianLaw.Central.Idx.Act15621.index 0 1, note := "Intra-Act citation \"section 33\" points to non-existent s.33 (complete Act with 57 sections, max 59)." }
+/-- /in/central/IND_central_1568/s27: Intra-Act citation "sub-section (3) of section 6" points to non-existent s.6 (complete Act with 28 sections, max 28). -/
+noncomputable def f_432a7a120930 : Fault := { id := "432a7a120930", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1568.S0.«s27», "", none⟩, words := "sub-section (3) of section 6", evidence := .notAmong "6" "IND_central_1568 (IND_central_1568)" IndianLaw.Central.Idx.Act1568.index 0 1, note := "Intra-Act citation \"sub-section (3) of section 6\" points to non-existent s.6 (complete Act with 28 sections, max 28)." }
+/-- /in/central/IND_central_1568/s27: Intra-Act citation "sub-section (1) of section 6" points to non-existent s.6 (complete Act with 28 sections, max 28). -/
+noncomputable def f_bc08e68ec169 : Fault := { id := "bc08e68ec169", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1568.S0.«s27», "", none⟩, words := "sub-section (1) of section 6", evidence := .notAmong "6" "IND_central_1568 (IND_central_1568)" IndianLaw.Central.Idx.Act1568.index 0 1, note := "Intra-Act citation \"sub-section (1) of section 6\" points to non-existent s.6 (complete Act with 28 sections, max 28)." }
+/-- /in/central/IND_central_1568/s7: Intra-Act citation "sub-section (2) of section 6" points to non-existent s.6 (complete Act with 28 sections, max 28). -/
+noncomputable def f_13dc3d8f3736 : Fault := { id := "13dc3d8f3736", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1568.S0.«s7», "", none⟩, words := "sub-section (2) of section 6", evidence := .notAmong "6" "IND_central_1568 (IND_central_1568)" IndianLaw.Central.Idx.Act1568.index 0 1, note := "Intra-Act citation \"sub-section (2) of section 6\" points to non-existent s.6 (complete Act with 28 sections, max 28)." }
+/-- /in/central/IND_central_1568/s9: Intra-Act citation "sub-section (3) of section 6" points to non-existent s.6 (complete Act with 28 sections, max 28). -/
+noncomputable def f_3261f37a742d : Fault := { id := "3261f37a742d", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1568.S0.«s9», "", none⟩, words := "sub-section (3) of section 6", evidence := .notAmong "6" "IND_central_1568 (IND_central_1568)" IndianLaw.Central.Idx.Act1568.index 0 1, note := "Intra-Act citation \"sub-section (3) of section 6\" points to non-existent s.6 (complete Act with 28 sections, max 28)." }
+/-- /in/central/IND_central_1575/s7: Intra-Act citation "section 8" points to non-existent s.8 (complete Act with 7 sections, max 7). -/
+noncomputable def f_833c175ad637 : Fault := { id := "833c175ad637", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1575.S0.«s7», "", none⟩, words := "section 8", evidence := .notAmong "8" "IND_central_1575 (IND_central_1575)" IndianLaw.Central.Idx.Act1575.index 1 0, note := "Intra-Act citation \"section 8\" points to non-existent s.8 (complete Act with 7 sections, max 7)." }
+/-- /in/central/IND_central_1579/s11: Intra-Act citation "section 12AA" points to non-existent s.12AA (complete Act with 19 sections, max 16). -/
+noncomputable def f_aabe1cc79033 : Fault := { id := "aabe1cc79033", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1579.S0.«s11», "", none⟩, words := "section 12AA", evidence := .notAmong "12AA" "IND_central_1579 (IND_central_1579)" IndianLaw.Central.Idx.Act1579.index 0 1, note := "Intra-Act citation \"section 12AA\" points to non-existent s.12AA (complete Act with 19 sections, max 16)." }
+/-- /in/central/IND_central_1579/s5: Intra-Act citation "section 452" points to non-existent s.452 (complete Act with 19 sections, max 16). -/
+noncomputable def f_79a8f4a7c519 : Fault := { id := "79a8f4a7c519", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1579.S0.«s5», "", none⟩, words := "section 452", evidence := .notAmong "452" "IND_central_1579 (IND_central_1579)" IndianLaw.Central.Idx.Act1579.index 0 1, note := "Intra-Act citation \"section 452\" points to non-existent s.452 (complete Act with 19 sections, max 16)." }
+/-- /in/central/IND_central_15793/s45: Intra-Act citation "section 195" points to non-existent s.195 (complete Act with 67 sections, max 69). -/
+noncomputable def f_1312be96ec67 : Fault := { id := "1312be96ec67", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act15793.S0.«s45», "", none⟩, words := "section 195", evidence := .notAmong "195" "IND_central_15793 (IND_central_15793)" IndianLaw.Central.Idx.Act15793.index 0 1, note := "Intra-Act citation \"section 195\" points to non-existent s.195 (complete Act with 67 sections, max 69)." }
+/-- /in/central/IND_central_1607/s23: Intra-Act citation "section 195" points to non-existent s.195 (complete Act with 40 sections, max 40). -/
+noncomputable def f_924ef293768d : Fault := { id := "924ef293768d", kind := .danglingRef, site := ⟨IndianLaw.Central.Idx.Act1607.S0.«s23», "", none⟩, words := "section 195", evidence := .notAmong "195" "IND_central_1607 (IND_central_1607)" IndianLaw.Central.Idx.Act1607.index 0 1, note := "Intra-Act citation \"section 195\" points to non-existent s.195 (complete Act with 40 sections, max 40)." }
+
+theorem ok0 : [f_c8ecbde4da28, f_a0f3ce6fe694, f_f72f29f592ff, f_356158d18068, f_0248a37b1fb7, f_0471bcda59e6, f_1812b363abed, f_ccb024d03073, f_f6458f7fe01e, f_2bf2ff058d4a].all Fault.ok = true := by decide +kernel
+theorem ok1 : [f_c478a518d733, f_9813163e2af4, f_025bbbe847ca, f_0dad3bb73076, f_29d5117884a0, f_a0a620cbdf7d, f_df6349c20d0c, f_58c809afe85b, f_4e9f63a25c49, f_4b4c097f7d60].all Fault.ok = true := by decide +kernel
+theorem ok2 : [f_6e299b7b6c64, f_765c61754b5f, f_2398bfadc60b, f_78c6d43dfdd6, f_fbdc8e2dc3ca, f_432a7a120930, f_bc08e68ec169, f_13dc3d8f3736, f_3261f37a742d, f_833c175ad637].all Fault.ok = true := by decide +kernel
+theorem ok3 : [f_aabe1cc79033, f_79a8f4a7c519, f_1312be96ec67, f_924ef293768d].all Fault.ok = true := by decide +kernel
+noncomputable def all : List Fault := [f_c8ecbde4da28, f_a0f3ce6fe694, f_f72f29f592ff, f_356158d18068, f_0248a37b1fb7, f_0471bcda59e6, f_1812b363abed, f_ccb024d03073, f_f6458f7fe01e, f_2bf2ff058d4a, f_c478a518d733, f_9813163e2af4, f_025bbbe847ca, f_0dad3bb73076, f_29d5117884a0, f_a0a620cbdf7d, f_df6349c20d0c, f_58c809afe85b, f_4e9f63a25c49, f_4b4c097f7d60, f_6e299b7b6c64, f_765c61754b5f, f_2398bfadc60b, f_78c6d43dfdd6, f_fbdc8e2dc3ca, f_432a7a120930, f_bc08e68ec169, f_13dc3d8f3736, f_3261f37a742d, f_833c175ad637, f_aabe1cc79033, f_79a8f4a7c519, f_1312be96ec67, f_924ef293768d]
+theorem current : all.all (fun f => f.kind.current) = true := by decide +kernel
+theorem proved : [f_c8ecbde4da28, f_a0f3ce6fe694, f_f72f29f592ff, f_356158d18068, f_0248a37b1fb7, f_0471bcda59e6, f_1812b363abed, f_ccb024d03073, f_f6458f7fe01e, f_2bf2ff058d4a, f_c478a518d733, f_9813163e2af4, f_025bbbe847ca, f_0dad3bb73076, f_29d5117884a0, f_a0a620cbdf7d, f_df6349c20d0c, f_58c809afe85b, f_4e9f63a25c49, f_4b4c097f7d60, f_6e299b7b6c64, f_765c61754b5f, f_2398bfadc60b, f_78c6d43dfdd6, f_fbdc8e2dc3ca, f_432a7a120930, f_bc08e68ec169, f_13dc3d8f3736, f_3261f37a742d, f_833c175ad637, f_aabe1cc79033, f_79a8f4a7c519, f_1312be96ec67, f_924ef293768d].all (fun f => f.evidence.proves) = true := by decide +kernel
+
+end IndianLaw.Faults.Central.DanglingRef.F19

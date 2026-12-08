@@ -1,0 +1,48 @@
+{
+  "corpus": "state",
+  "code": "MH",
+  "slug": "maharashtra",
+  "name": "Maharashtra",
+  "tier": "State",
+  "area_sq_km": 307713,
+  "high_court": "High Court of Judicature at Bombay",
+  "enactments": 379,
+  "enactments_in_force": 379,
+  "sections": 12868,
+  "sections_in_force": 12825,
+  "subdivisions": 52194,
+  "refs": 17340,
+  "faults": 856,
+  "proved": 739,
+  "mechanical": 92,
+  "reading": 25,
+  "reference": 757,
+  "numbering": 43,
+  "wording": 30,
+  "logic": 14,
+  "outdated": 12,
+  "lean_module": "States.MH",
+  "by_kind": {
+    "refToInactive": 614,
+    "danglingRef": 133,
+    "duplicateDesignation": 43,
+    "punctuation": 30,
+    "circular": 11,
+    "staleName": 11,
+    "wrongReference": 10,
+    "conflictingDefinition": 3,
+    "heldUnconstitutional": 1
+  },
+  "by_basis": {
+    "proved": 739,
+    "mechanical": 92,
+    "reading": 25
+  },
+  "by_family": {
+    "reference": 757,
+    "numbering": 43,
+    "wording": 30,
+    "logic": 14,
+    "outdated": 12
+  }
+}
