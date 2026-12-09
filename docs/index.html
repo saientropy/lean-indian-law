@@ -1144,19 +1144,19 @@
     </p>
     <nav class="mode-tabs" role="tablist">
       <button class="mode-tab active" id="tab-checker" onclick="switchMode('checker')" role="tab">
-        1. Authority Legality Check <span class="tab-count" id="cnt-rules">58</span>
-      </button>
-      <button class="mode-tab" id="tab-rti" onclick="switchMode('rti')" role="tab">
-        2. Automated RTI Generator <span class="tab-count">RTI 2005</span>
-      </button>
-      <button class="mode-tab" id="tab-corruption" onclick="switchMode('corruption')" role="tab">
-        3. Corruption &amp; Bribe Shield <span class="tab-count">PC Act s.8</span>
-      </button>
-      <button class="mode-tab" id="tab-repealed" onclick="switchMode('repealed')" role="tab">
-        4. Fake / Repealed Law Check <span class="tab-count" id="cnt-rep">45</span>
+        1. Street Playbooks <span class="tab-count" id="cnt-rules">58</span>
       </button>
       <button class="mode-tab" id="tab-million" onclick="switchMode('million')" role="tab">
-        5. All 1.16M+ Law Checks <span class="tab-count" id="cnt-million">1.16M</span>
+        2. All 1.16M+ Law Checks <span class="tab-count" id="cnt-million">1,162,516</span>
+      </button>
+      <button class="mode-tab" id="tab-rti" onclick="switchMode('rti')" role="tab">
+        3. Automated RTI <span class="tab-count">RTI 2005</span>
+      </button>
+      <button class="mode-tab" id="tab-corruption" onclick="switchMode('corruption')" role="tab">
+        4. Corruption &amp; Bribe Shield <span class="tab-count">PC Act s.8</span>
+      </button>
+      <button class="mode-tab" id="tab-repealed" onclick="switchMode('repealed')" role="tab">
+        5. Fake / Repealed Laws <span class="tab-count" id="cnt-rep">45</span>
       </button>
     </nav>
   </div>
@@ -1166,6 +1166,13 @@
 
   <!-- PANEL 1: AUTHORITY LEGALITY CHECKER -->
   <section id="panel-checker" class="panel active">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#eef5ff;border:1px solid #bfd7ff;border-radius:10px;padding:12px 16px;margin-bottom:16px;">
+      <div style="font-size:0.9rem;color:#0f294a;">
+        <strong>1,162,516 binding Lean-verified checks</strong> across all 50 Indian jurisdictions (Constitution, Central, 28 States, 8 UTs, 11 Regulators) are live in Tab 2 — below are <strong>58 curated street-level playbooks</strong> with instant verbal scripts.
+      </div>
+      <button class="btn-primary" style="white-space:nowrap;padding:8px 14px;font-size:0.86rem;" onclick="jumpToMillionFromChecker()">Browse All 1,162,516+ Checks &rarr;</button>
+    </div>
+
     <div class="search-box-wrap">
       <div class="search-row">
         <input id="search-input" class="search-input" type="search"
@@ -1191,8 +1198,8 @@
     <div class="dept-bar" id="dept-bar"></div>
 
     <div class="results-meta">
-      <div id="results-count">Showing 58 verified rules</div>
-      <div>Click any rule to see exact legal script, officer penalty, Lean 4 proof &amp; 1-click RTI</div>
+      <div id="results-count">Showing 58 of 58 curated street playbooks</div>
+      <div><a href="#million" onclick="jumpToMillionFromChecker();return false;" style="color:var(--accent);font-weight:600;text-decoration:none;">Need another statute? Search all 1,162,516+ Lean-verified checks &rarr;</a></div>
     </div>
 
     <div class="cards-grid" id="rules-list"></div>
@@ -1824,14 +1831,17 @@ function renderRules(autoExpandFirst = false) {
   }
 
   document.getElementById("results-count").textContent =
-    `Showing ${filtered.length} of ${RULES.length} Lean-verified authority checks`;
+    `Showing ${filtered.length} of ${RULES.length} curated street playbooks (+ 1,162,516+ statutory checks in Tab 2)`;
 
   const list = document.getElementById("rules-list");
   if (!filtered.length) {
     list.innerHTML = `<div class="check-card" style="text-align:center;padding:32px;">
-      <p style="margin:0 0 12px;font-weight:600;">No exact rule matched "${esc(q)}".</p>
-      <p style="margin:0 0 16px;color:var(--ink-muted);font-size:0.9rem;">You can still draft a custom RTI Section 6(1) application asking the department for the legal rule behind their demand, or check if they cited a repealed law.</p>
-      <button class="btn-primary" onclick="switchMode('rti')">Draft Custom RTI Application</button>
+      <p style="margin:0 0 12px;font-weight:600;">No street playbook matched "${esc(q)}".</p>
+      <p style="margin:0 0 16px;color:var(--ink-muted);font-size:0.9rem;">Search across all <strong>1,162,516+ Lean-verified Indian statutory checks</strong> (Central, Constitution, 28 States, 8 UTs &amp; 11 Regulators), or draft a custom RTI Section 6(1) application.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="jumpToMillionFromChecker()">Search 1,162,516+ Checks for "${esc(q)}" &rarr;</button>
+        <button class="btn-secondary" onclick="switchMode('rti')">Draft Custom RTI Application</button>
+      </div>
     </div>`;
     return;
   }
@@ -2409,6 +2419,18 @@ function resetMilFilters() {
   applyMillionFilters();
 }
 
+function jumpToMillionFromChecker() {
+  const q = (document.getElementById("search-input")?.value || "").trim();
+  const milSearch = document.getElementById("mil-search");
+  if (milSearch && q) milSearch.value = q;
+  if (q && activeMilSlug === "constitution") {
+    activeMilSlug = "central";
+    const sel = document.getElementById("mil-shard");
+    if (sel) sel.value = "central";
+  }
+  switchMode("million");
+}
+
 async function loadShard(slug) {
   const meta = getShardMeta(slug);
   const statusEl = document.getElementById("mil-shard-status");
@@ -2425,19 +2447,6 @@ async function loadShard(slug) {
     return;
   }
 
-  if (typeof window !== "undefined" && window.location && window.location.protocol === "file:") {
-    if (statusEl) statusEl.textContent = "HTTP server required";
-    document.getElementById("mil-pager-top").style.display = "none";
-    document.getElementById("mil-pager-bot").style.display = "none";
-    resultsEl.innerHTML = `<div class="mil-error-box">
-      <strong>Local <code>file://</code> mode detected:</strong> Browsers block <code>fetch()</code> of gzipped shard files when opened directly from disk.<br><br>
-      To explore all 1,162,516+ checks locally, run:<br>
-      <code>python3 -m http.server -d docs 8080</code> and open <code>http://localhost:8080/</code> — or use the live site at
-      <a href="https://saientropy.github.io/lean-indian-law/" target="_blank" rel="noopener">saientropy.github.io/lean-indian-law</a>.
-    </div>`;
-    return;
-  }
-
   const token = ++milLoadToken;
   milLoadingSlug = slug;
   const kb = meta ? Math.max(1, Math.round((meta.bytes_gz || 0) / 1024)) : 0;
@@ -2450,9 +2459,17 @@ async function loadShard(slug) {
   </div>`;
 
   try {
-    const url = meta && meta.file ? meta.file : `data/shards/${slug}.json.gz`;
-    const resp = await fetch(url);
-    if (!resp.ok) throw new Error(`HTTP ${resp.status} while fetching ${url}`);
+    const relPath = meta && meta.file ? meta.file : `data/shards/${slug}.json.gz`;
+    const remoteUrl = `https://saientropy.github.io/lean-indian-law/${relPath}`;
+    const isHttp = typeof window !== "undefined" && window.location && /^https?:$/i.test(window.location.protocol);
+    let resp;
+    if (isHttp) {
+      resp = await fetch(relPath);
+      if (!resp.ok) resp = await fetch(remoteUrl);
+    } else {
+      resp = await fetch(remoteUrl);
+    }
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} while fetching ${relPath}`);
 
     const buf = await resp.arrayBuffer();
     const bytes = new Uint8Array(buf);

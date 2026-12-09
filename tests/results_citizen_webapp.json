@@ -1061,11 +1061,11 @@
   "audit_5_live_deployment": {
     "url": "https://saientropy.github.io/lean-indian-law/",
     "http_status": 200,
-    "local_sha256": "54887a6531866fb523c1f7d0e82c001dac427a87a9959cfe6f349f524bedd697",
-    "live_sha256": "1110e2d31c18665e86caef523fec3b3c520978d61c1265a61a77d7f192f3b29f",
+    "local_sha256": "31576fbd25c47e928abc55d6df605c95c3a4cbf5a8d5c509070b1dbf3ae2fcb5",
+    "live_sha256": "54887a6531866fb523c1f7d0e82c001dac427a87a9959cfe6f349f524bedd697",
     "byte_for_byte_match": false,
-    "local_bytes": 311486,
-    "live_bytes": 270334
+    "local_bytes": 312527,
+    "live_bytes": 311486
   },
   "audit_6_portal_urls": {
     "total_jurisdictions": 37,
