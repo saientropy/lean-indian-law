@@ -15,5 +15,6 @@ import IndianLaw.Tribunals
 import IndianLaw.Instruments
 import IndianLaw.Faults
 import IndianLaw.Rules
+import IndianLaw.CitizenRights
 
-/-! Root library module for `lean-indian-law`: Kernel, Constitution of India, Supreme Court Holdings, Central Acts (1,568), Central Regulators (12), Tribunals (15), Constitutional Instruments & Territorial Partition, Kernel-Proved Faults, and Hohfeldian Normative Rules. -/
+/-! Root library module for `lean-indian-law`: Kernel, Constitution of India, Supreme Court Holdings, Central Acts (1,568), Central Regulators (12), Tribunals (15), Constitutional Instruments & Territorial Partition, Kernel-Proved Faults, Hohfeldian Normative Rules, and Kernel-Verified Citizen Rights & Authority Checks. -/
