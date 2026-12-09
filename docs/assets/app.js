@@ -3,23 +3,35 @@
  * (docs/assets/app.js)
  *
  * Zero-dependency, strictly escaped, event-delegated controller powering:
- *   01. Common Traps (58 Lean-verified checks with 100%-recall synonym search)
- *   02. Every Law in India (1,162,516+ binding + 28,857 advisory via Web Worker)
- *   03. Write an RTI (Non-rejectable RTI Act 2005 s. 6(1) & s. 19(1) builder)
- *   04. Bribe Shield (Timezone-safe 7-day PC Act s. 8(1) calculator & complaint)
- *   05. Fake / Old Laws (45 repealed & Supreme Court struck-down provisions)
+ *   - Dual-view Anduril Router (landing <-> workspace + deep-link hashes)
+ *   - Hero Command Search + 6 Top Rights + Mobile '+' Fullscreen Drawer
+ *   - Panel 1: Common Traps (Lean-verified checks, 100%-recall synonym search)
+ *   - Panel 2: Every Law in India (1,162,516+ binding + 28,857 advisory via Worker)
+ *   - Panel 3: File RTI (s. 6(1) & s. 19(1) + 1-Click UPI Payment & QR Engine)
+ *   - Panel 4: Bribe Shield (Timezone-safe 7-day PC Act s. 8(1) & 7 forums)
+ *   - Panel 5: Old & Struck-Down Laws (45 repealed provisions, mobile stacked)
  * ============================================================================ */
 
 (function () {
   "use strict";
 
   const REMOTE_BASE_URL = "https://saientropy.github.io/lean-indian-law/";
-  const WORKER_SCRIPT = "assets/search-worker.js?v=918877a6";
+  const WORKER_SCRIPT = "assets/search-worker.js?v=52871566";
   const LEAN_RULES_PROOF_URL = "https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/CitizenRights/Rules.lean";
   const LEAN_MILLION_PROOF_URL = "https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/Rules/MillionChecks.lean";
 
   const MIL_PAGE_SIZE = 40;
   const PANELS = ["checker", "million", "rti", "corruption", "repealed"];
+  const TOOL_TITLES = {
+    checker: "Common Traps",
+    million: "Every Law in India",
+    rti: "File a ₹10 RTI",
+    corruption: "Bribe Shield",
+    repealed: "Old & Struck-Down Laws"
+  };
+
+  const IN_PAGE_ANCHORS = new Set(["main-content", "rti-doc-col", "rti-form-col"]);
+
   const RTI_DRAFT_KEY = "lil_rti_draft_v2";
   const COR_DRAFT_KEY = "lil_cor_draft_v2";
 
@@ -67,7 +79,7 @@
     other: "Other Legal Rules"
   };
 
-  // Exact 100%-recall stopwords & synonym dictionary for the 58 Common Traps
+  // Exact 100%-recall stopwords & synonym dictionary for Common Traps
   const SEARCH_STOPWORDS = new Set([
     "a", "an", "the", "is", "are", "am", "was", "were", "be", "been",
     "not", "no", "dont", "don't", "won't", "wont", "my", "me", "i",
@@ -175,12 +187,14 @@
   const STATE = {
     booted: false,
     dataLoaded: false,
+    view: "landing",
+    activeMode: "checker",
+    drawerOpen: false,
     rules: [],
     rulesById: new Map(),
     repealed: [],
     jurisdictions: [],
     manifest: null,
-    activeMode: "checker",
     activeDept: "all",
     openCards: new Set(),
     activeMilSlug: "constitution",
@@ -194,6 +208,9 @@
     milDebounceTimer: null,
     pendingMilRow: null,
     rtiDocMode: "s6",
+    currentUpiUri: "",
+    lastFeeInfo: null,
+    lastPortalSanitized: null,
     customCorCitation: "",
     worker: null,
     workerFailed: false,
@@ -207,10 +224,38 @@
   };
 
   // ==========================================================================
-  // PURE UTILITIES & SECURITY HELPERS
+  // PURE UTILITIES, UPI MODULE BRIDGE & SECURITY HELPERS
   // ==========================================================================
   function $(id) {
     return typeof document !== "undefined" ? document.getElementById(id) : null;
+  }
+
+  function getUpiApi() {
+    if (typeof window !== "undefined" && window.IndianRtiUpi) {
+      return window.IndianRtiUpi;
+    }
+    if (typeof globalThis !== "undefined" && globalThis.IndianRtiUpi) {
+      return globalThis.IndianRtiUpi;
+    }
+    if (typeof require === "function") {
+      try {
+        return require("./upi-rti.js");
+      } catch (_) {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  function getScrollBehavior() {
+    if (typeof window !== "undefined" && typeof window.matchMedia === "function") {
+      try {
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          return "auto";
+        }
+      } catch (_) {}
+    }
+    return "smooth";
   }
 
   function esc(s) {
@@ -231,6 +276,14 @@
     return "https://pgportal.gov.in/";
   }
 
+  function safeUpiHref(uri) {
+    const upi = getUpiApi();
+    if (upi && typeof upi.safeUpiHref === "function") {
+      return upi.safeUpiHref(uri);
+    }
+    return "";
+  }
+
   function svgIcon(id, cls) {
     const safeId = String(id || "").replace(/[^a-z0-9\-]/gi, "");
     const safeCls = String(cls || "icon-svg-sm").replace(/[^a-z0-9\-\s]/gi, "");
@@ -246,7 +299,7 @@
   }
 
   function computeManifestVersion(manifest) {
-    if (!manifest) return "v2";
+    if (!manifest) return "v3";
     if (manifest.version) return String(manifest.version);
     const shards = manifest.shards || [];
     let hash = 2166136261;
@@ -258,7 +311,7 @@
       hash ^= sig.charCodeAt(i);
       hash = Math.imul(hash, 16777619) >>> 0;
     }
-    return "v2-" + hash.toString(16).padStart(8, "0");
+    return "v3-" + hash.toString(16).padStart(8, "0");
   }
 
   function nextReqId() {
@@ -280,29 +333,39 @@
 
   function verdictInfo(v) {
     if (v === "illegal") {
-      return { badge: "ILLEGAL DEMAND / ACTION", vClass: "verdict-ban" };
+      return { badge: "ILLEGAL", vClass: "verdict-ban" };
     }
     if (v === "citizen_right") {
-      return { badge: "YOUR STATUTORY RIGHT", vClass: "verdict-right" };
+      return { badge: "YOUR RIGHT", vClass: "verdict-right" };
     }
-    return { badge: "CONDITIONAL — STRICT LIMITS", vClass: "verdict-cond" };
+    return { badge: "CONDITIONAL", vClass: "verdict-cond" };
   }
 
-  function renderSkeletonCards(count) {
-    const n = count || 3;
-    const out = [];
-    for (let i = 0; i < n; i++) {
-      const lineCls = i % 2 === 0 ? "skeleton-line-md" : "skeleton-line-sm";
-      out.push(
-        `<div class="skeleton-card" aria-hidden="true">` +
-        `<div class="skeleton-row">` +
-        `<div class="skeleton-pill"></div>` +
-        `<div class="skeleton-line-lg"></div>` +
-        `<div class="${lineCls}"></div>` +
-        `</div></div>`
-      );
+  function normalizeMilVerdict(card, slug) {
+    const isAdvisory = card.isBinding === false || slug === "reg-law-commission";
+    if (isAdvisory) {
+      return { badge: "ADVISORY", vClass: "verdict-cond" };
     }
-    return out.join("");
+    const kind = String(card.kind || "").toLowerCase();
+    const rawBadge = String(card.verdictBadge || "").toUpperCase();
+    const rawCls = String(card.verdictClass || "");
+
+    if (kind === "prohibition" || kind === "penalty" || rawCls === "verdict-ban" || rawBadge === "NOT ALLOWED" || rawBadge === "FINE OR JAIL") {
+      return { badge: "ILLEGAL", vClass: "verdict-ban" };
+    }
+    if (kind === "right" || kind === "exemption" || rawCls === "verdict-right" || rawBadge === "YOUR LEGAL RIGHT" || rawBadge === "LEGAL EXCEPTION") {
+      return { badge: "YOUR RIGHT", vClass: "verdict-right" };
+    }
+    if (kind === "duty" || kind === "permission" || rawCls === "verdict-duty" || rawBadge === "MANDATORY DUTY" || rawBadge === "ALLOWED BY LAW") {
+      return { badge: "MANDATORY", vClass: "verdict-duty" };
+    }
+    if (kind === "power" || kind === "procedure" || kind === "appropriation" || rawCls === "verdict-cond") {
+      return { badge: "CONDITIONAL", vClass: "verdict-cond" };
+    }
+    if (rawBadge === "SUGGESTION ONLY" || rawBadge === "ADVISORY") {
+      return { badge: "ADVISORY", vClass: "verdict-cond" };
+    }
+    return { badge: "STATUTE", vClass: "verdict-neutral" };
   }
 
   function showToast(msg) {
@@ -313,7 +376,7 @@
     clearTimeout(STATE.toastTimer);
     STATE.toastTimer = setTimeout(function () {
       t.classList.remove("show");
-    }, 2600);
+    }, 2800);
   }
 
   function copyRaw(txt, msg) {
@@ -378,9 +441,7 @@
     try {
       if (typeof localStorage === "undefined") return;
       localStorage.setItem(key, JSON.stringify(obj));
-    } catch (_) {
-      // Ignore storage quota / private-mode restrictions
-    }
+    } catch (_) {}
   }
 
   function removeStorage(key) {
@@ -391,80 +452,90 @@
   }
 
   // ==========================================================================
-  // UNIFIED DE-NESTED ARCHITECTURAL LEDGER CARD (PANELS 1 & 2)
+  // DE-BOXED ANDURIL HAIRLINE RULE ROWS (PANELS 1 & 2)
+  // Zero boxed cards, zero pill walls, strict Lean verification honesty
   // ==========================================================================
-  function renderLedgerCard(spec) {
+  function renderRuleRow(spec) {
     const isOpen = Boolean(spec.isOpen);
-    const isBinding = spec.isBinding !== false;
+    const isVerifiedBinding = spec.isBinding === true && spec.slug !== "reg-law-commission";
 
-    const proofBadgeHtml = isBinding
-      ? `<span class="lean-proof-seal"><span>Verified by</span><img src="assets/lean-logo.svg" alt="Lean" class="lean-logo-sm" width="51" height="19"></span>`
-      : `<span class="proof-status">${svgIcon("ic-alert")}Advisory Recommendation (Not Binding Law)</span>`;
+    const proofStripHtml = isVerifiedBinding
+      ? `<div class="proof-strip">` +
+          `<span class="lean-mark on-light sm"><span>Verified by</span><img src="assets/lean-logo.svg" alt="Lean" class="lean-logo-img" width="48" height="18" decoding="async"></span>` +
+          (spec.proofCode ? `<code class="mono-code proof-strip__decl">${esc(spec.proofCode)}</code>` : "") +
+          `<a class="link-underline" href="${safeHref(spec.proofUrl)}" target="_blank" rel="noopener">Inspect Proof${svgIcon("ic-ext", "arrow-diag")}</a>` +
+        `</div>`
+      : `<div class="proof-strip proof-strip--advisory" role="note">` +
+          `<span>Advisory only — Law Commission recommendation (not active binding law; excluded from Lean verification)</span>` +
+        `</div>`;
 
-    const proofCodeHtml = spec.proofCode
-      ? `<code class="proof-code">${esc(spec.proofCode)}</code>`
+    const redditSources = Array.isArray(spec.redditSources)
+      ? spec.redditSources.filter(function (u) { return typeof u === "string" && /^https?:\/\//i.test(u); }).slice(0, 4)
+      : [];
+    const communityHtml = redditSources.length
+      ? `<div class="editorial-links"><span>Community reports</span>` +
+          redditSources.map(function (url, idx) {
+            const m = url.match(/\/(r\/[A-Za-z0-9_]+)\//i);
+            const label = m ? `${m[1]} (${idx + 1})` : `Report ${idx + 1}`;
+            return `<a href="${safeHref(url)}" target="_blank" rel="noopener">${esc(label)}${svgIcon("ic-ext", "arrow-diag")}</a>`;
+          }).join("") +
+        `</div>`
       : "";
 
     const extraNotesHtml = spec.leftDetailSub
-      ? `<p class="mono-sub">${esc(spec.leftDetailSub)}</p>`
+      ? `<span class="mono-sub">${esc(spec.leftDetailSub)}</span>`
       : "";
 
     return (
-      `<article class="ledger-card${isOpen ? " open" : ""}" id="${esc(spec.domId)}" ${spec.dataAttrs}>` +
-        `<button type="button" class="card-head" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="${esc(spec.bodyId)}" data-action="toggle-card">` +
-          `<div class="card-head-main">` +
-            `<div class="card-meta-row">` +
-              `<span class="verdict-tag ${esc(spec.verdictClass)}">${esc(spec.verdictBadge)}</span>` +
-              `<span class="meta-tag">${esc(spec.placeTag)}</span>` +
-              (spec.alertTagsHtml || "") +
-            `</div>` +
-            `<h3 class="card-title">${esc(spec.title)}</h3>` +
-            `<p class="card-citation"><strong>Governing Law:</strong> ${esc(spec.citation)}</p>` +
+      `<article class="rule-row${isOpen ? " open" : ""}" id="${esc(spec.domId)}" ${spec.dataAttrs}>` +
+        `<button type="button" class="row-head" aria-expanded="${isOpen ? "true" : "false"}" aria-controls="${esc(spec.bodyId)}" data-action="toggle-card">` +
+          `<div>` +
+            `<span class="verdict-mark ${esc(spec.verdictClass)}">${esc(spec.verdictBadge)}</span>` +
+            `<p class="row-place">${esc(spec.placeTag)}</p>` +
+            (spec.alertFlagsHtml || "") +
           `</div>` +
-          `<span class="card-toggle">` +
-            `<span class="card-toggle-label">${isOpen ? "Hide" : "Details"}</span>` +
-            `${svgIcon("ic-chev-d", "icon-svg-sm card-chevron")}` +
-          `</span>` +
+          `<div>` +
+            `<h3 class="row-title">${esc(spec.title)}</h3>` +
+            `<p class="row-citation">${esc(spec.citation)}</p>` +
+          `</div>` +
+          `<span class="row-plus" aria-hidden="true">${isOpen ? "\u2212" : "+"}</span>` +
         `</button>` +
-        `<div class="card-body" id="${esc(spec.bodyId)}">` +
-          `<div class="detail-split">` +
-            `<div class="detail-col">` +
+        `<div class="row-body" id="${esc(spec.bodyId)}"${isOpen ? "" : " hidden"}>` +
+          `<div class="detail-2col">` +
+            `<div>` +
               `<div class="section-kicker">${esc(spec.leftDetailLabel)}</div>` +
               `<p>${esc(spec.leftDetailBody)}</p>` +
               extraNotesHtml +
             `</div>` +
-            `<div class="detail-col">` +
+            `<div>` +
               `<div class="section-kicker">${esc(spec.rightDetailLabel)}</div>` +
               `<p>${esc(spec.rightDetailBody)}</p>` +
             `</div>` +
           `</div>` +
-          `<div class="script-quote-block">` +
-            `<div class="script-quote-head">` +
+          `<div class="script-band">` +
+            `<div>` +
               `<div class="section-kicker">What to Say on the Spot</div>` +
-              `<button type="button" class="btn-secondary" data-action="copy-script">${svgIcon("ic-copy")}Copy Script</button>` +
+              `<p class="script-quote">&ldquo;${esc(spec.whatToSay)}&rdquo;</p>` +
             `</div>` +
-            `<p class="script-quote-text">&ldquo;${esc(spec.whatToSay)}&rdquo;</p>` +
+            `<button type="button" class="btn-secondary" data-action="copy-script">${svgIcon("ic-copy", "icon-svg-sm")}Copy Script</button>` +
           `</div>` +
-          `<div class="guidance-split">` +
-            `<div class="guidance-col">` +
-              `<div class="section-kicker guidance-label-warn">Do NOT Do This</div>` +
+          `<div class="detail-2col">` +
+            `<div>` +
+              `<div class="section-kicker guidance-warn">Do NOT Do This</div>` +
               `<p>${esc(spec.doNot)}</p>` +
             `</div>` +
-            `<div class="guidance-col">` +
-              `<div class="section-kicker guidance-label-ok">${esc(spec.rightGuidanceLabel)}</div>` +
+            `<div>` +
+              `<div class="section-kicker guidance-ok">${esc(spec.rightGuidanceLabel)}</div>` +
               `<p>${esc(spec.rightGuidanceBody)}</p>` +
             `</div>` +
           `</div>` +
-          `<div class="proof-bar">` +
-            proofBadgeHtml +
-            proofCodeHtml +
-            `<a class="proof-link" href="${safeHref(spec.proofUrl)}" target="_blank" rel="noopener">Inspect Proof ${svgIcon("ic-ext")}</a>` +
-          `</div>` +
-          `<div class="action-bar">` +
+          communityHtml +
+          proofStripHtml +
+          `<div class="row-actions">` +
             `<button type="button" class="btn-primary" data-action="launch-rti">Draft ₹10 RTI</button>` +
-            `<button type="button" class="btn-danger" data-action="launch-corruption">Bribe / Escalation Complaint</button>` +
-            `<a class="btn-secondary" href="${safeHref(spec.portalUrl)}" target="_blank" rel="noopener" title="${esc(spec.portalName)}" aria-label="Official Portal: ${esc(spec.portalName)}">Official Portal${svgIcon("ic-ext")}</a>` +
-            `<button type="button" class="btn-ghost" data-action="copy-link">${svgIcon("ic-link")}Copy Link</button>` +
+            `<button type="button" class="btn-danger" data-action="launch-corruption">Bribe Complaint</button>` +
+            `<a class="btn-secondary" href="${safeHref(spec.portalUrl)}" target="_blank" rel="noopener" title="${esc(spec.portalName)}" aria-label="Official Portal: ${esc(spec.portalName)}">Official Portal${svgIcon("ic-ext", "arrow-diag")}</a>` +
+            `<button type="button" class="btn-ghost" data-action="copy-link">${svgIcon("ic-link", "icon-svg-sm")}Copy Link</button>` +
           `</div>` +
         `</div>` +
       `</article>`
@@ -473,23 +544,24 @@
 
   function renderRuleCardHtml(r, isOpen) {
     const vi = verdictInfo(r.verdict);
-    let alertTags = "";
+    let alertFlags = "";
     if (r.bribe_relevant) {
-      alertTags += `<span class="meta-tag-alert">Anti-Corruption / Bribe Trap</span>`;
+      alertFlags += `<span class="row-flag">Bribe Trap</span>`;
     }
     if (r.rti_life_liberty) {
-      alertTags += `<span class="meta-tag-alert">48-Hr Life &amp; Liberty RTI</span>`;
+      alertFlags += `<span class="row-flag">48h Urgent RTI</span>`;
     }
-    return renderLedgerCard({
+    return renderRuleRow({
       domId: "card-" + r.id,
       bodyId: "card-body-" + r.id,
       dataAttrs: `data-rule-id="${esc(r.id)}"`,
+      slug: "citizen-rights",
       isOpen: isOpen,
       isBinding: true,
       verdictClass: vi.vClass,
       verdictBadge: vi.badge,
       placeTag: r.dept_label || r.dept || "",
-      alertTagsHtml: alertTags,
+      alertFlagsHtml: alertFlags,
       title: r.claim || "",
       citation: r.law_citation || "",
       leftDetailLabel: "What the Law Actually Says",
@@ -501,6 +573,7 @@
       doNot: r.do_not || "",
       rightGuidanceLabel: "Legal Penalty on the Official",
       rightGuidanceBody: r.officer_penalty || "",
+      redditSources: r.reddit_sources || [],
       proofCode: r.lean_decl || "",
       proofUrl: LEAN_RULES_PROOF_URL,
       portalName: r.escalation_portal_name || "Official Grievance Portal",
@@ -509,26 +582,29 @@
   }
 
   function renderMilCardHtml(c, slug, isOpen) {
-    let alertTags = "";
-    if (!c.isBinding) {
-      alertTags += `<span class="meta-tag-advisory">Advisory Only</span>`;
+    const isBinding = c.isBinding !== false && slug !== "reg-law-commission";
+    const norm = normalizeMilVerdict(c, slug);
+    let alertFlags = "";
+    if (!isBinding) {
+      alertFlags += `<span class="row-flag">Not Binding Law</span>`;
     }
     if (c.hasProviso) {
-      alertTags += `<span class="meta-tag-alert">Has an Exception</span>`;
+      alertFlags += `<span class="row-flag">Has Exception</span>`;
     }
     if (c.hasNonObstante) {
-      alertTags += `<span class="meta-tag-alert">Overrides Other Laws</span>`;
+      alertFlags += `<span class="row-flag">Overrides Other Laws</span>`;
     }
-    return renderLedgerCard({
+    return renderRuleRow({
       domId: "mil-card-" + c.rowIdx,
       bodyId: "mil-card-body-" + c.rowIdx,
       dataAttrs: `data-row-idx="${esc(c.rowIdx)}" data-slug="${esc(slug)}"`,
+      slug: slug,
       isOpen: isOpen,
-      isBinding: c.isBinding,
-      verdictClass: c.verdictClass || "verdict-neutral",
-      verdictBadge: c.verdictBadge || "LEGAL RULE",
+      isBinding: isBinding,
+      verdictClass: norm.vClass,
+      verdictBadge: norm.badge,
       placeTag: c.placeTag || slug,
-      alertTagsHtml: alertTags,
+      alertFlagsHtml: alertFlags,
       title: c.headline || "",
       citation: c.citation || "",
       leftDetailLabel: "In Simple English",
@@ -540,7 +616,7 @@
       doNot: c.doNot || "",
       rightGuidanceLabel: "Legal Penalty / What You Can Do",
       rightGuidanceBody: c.whatToDo || "",
-      proofCode: c.leanDecl || "",
+      proofCode: isBinding ? (c.leanDecl || "") : "",
       proofUrl: LEAN_MILLION_PROOF_URL,
       portalName: c.portalName || "Official Portal",
       portalUrl: c.portalUrl || "https://rtionline.gov.in/"
@@ -548,7 +624,7 @@
   }
 
   // ==========================================================================
-  // PANEL 1: 58 COMMON TRAPS — 100%-RECALL SYNONYM SEARCH
+  // PANEL 1: COMMON TRAPS — 100%-RECALL SYNONYM SEARCH
   // ==========================================================================
   function stemToken(t) {
     if (t.length >= 6 && t.endsWith("ing")) return t.slice(0, -3);
@@ -575,7 +651,8 @@
     for (let i = 0; i < pool.length; i++) {
       const r = pool[i];
       const claim = (r.claim || "").toLowerCase();
-      const kws = (r.keywords || []).join(" ").toLowerCase();
+      const kwArr = (r.keywords || []).concat(r.search_tags || []);
+      const kws = kwArr.join(" ").toLowerCase();
       const deptLbl = (r.dept_label || "").toLowerCase();
       const cite = (r.law_citation || "").toLowerCase();
       const body = ((r.statutory_rule || "") + " " + (r.sc_or_regulator_mandate || "")).toLowerCase();
@@ -645,7 +722,7 @@
       const label = entry[1];
       const n = key === "all" ? STATE.rules.length : (counts[key] || 0);
       const isActive = key === STATE.activeDept;
-      return `<button type="button" class="dept-btn${isActive ? " active" : ""}" data-dept="${esc(key)}" aria-pressed="${isActive ? "true" : "false"}">${esc(label)} (${n})</button>`;
+      return `<button type="button" class="rail-tab${isActive ? " active" : ""}" data-dept="${esc(key)}" aria-pressed="${isActive ? "true" : "false"}">${esc(label)} <span class="tnum">${n}</span></button>`;
     }).join("");
   }
 
@@ -668,22 +745,9 @@
     if (!opts || !opts.skipHash) syncUrlHash();
   }
 
-  function updateQuickTrapButtons(qLower) {
-    const qtraps = $("quick-traps");
-    if (!qtraps) return;
-    const btns = qtraps.querySelectorAll("[data-quick-query]");
-    for (let i = 0; i < btns.length; i++) {
-      const qVal = (btns[i].getAttribute("data-quick-query") || "").toLowerCase();
-      const isActive = Boolean(qLower) && qLower === qVal && STATE.activeDept === "all";
-      btns[i].classList.toggle("active", isActive);
-      btns[i].setAttribute("aria-pressed", isActive ? "true" : "false");
-    }
-  }
-
   function renderRules(autoExpandFirst) {
     const searchEl = $("search-input");
     const qRaw = searchEl ? searchEl.value.trim() : "";
-    updateQuickTrapButtons(qRaw.toLowerCase());
     const filtered = searchRulesList(qRaw, STATE.activeDept, STATE.rules);
 
     if (autoExpandFirst && filtered.length > 0) {
@@ -693,7 +757,7 @@
     const totalBinding = (STATE.manifest && STATE.manifest.total_binding) || 1162516;
     const countEl = $("results-count");
     if (countEl) {
-      countEl.textContent = `Showing ${filtered.length} of ${STATE.rules.length} common trap guides (+ ${totalBinding.toLocaleString()} active rules in Tab 02)`;
+      countEl.textContent = `${filtered.length} of ${STATE.rules.length} checks · ${totalBinding.toLocaleString()} total laws`;
     }
 
     const list = $("rules-list");
@@ -703,9 +767,9 @@
       list.innerHTML =
         `<div class="empty-state">` +
           `<h3>No common trap guide matched &ldquo;${esc(qRaw)}&rdquo;.</h3>` +
-          `<p>Search across all <strong>${totalBinding.toLocaleString()} active Indian laws</strong> in simple English (Central, Constitution, all 28 States, 8 UTs &amp; Regulators), or draft a custom ₹10 RTI.</p>` +
-          `<div class="action-bar">` +
-            `<button type="button" class="btn-primary" data-action="jump-million">Search All ${totalBinding.toLocaleString()} Laws${svgIcon("ic-arrow-r")}</button>` +
+          `<p>Search across all <strong>${totalBinding.toLocaleString()} active Indian laws</strong> (Central, Constitution, 36 States &amp; UTs, and Regulators), or draft a custom ₹10 RTI.</p>` +
+          `<div class="row-actions">` +
+            `<button type="button" class="btn-primary" data-action="jump-million">Search All ${totalBinding.toLocaleString()} Laws${svgIcon("ic-arrow-r", "arrow-right")}</button>` +
             `<button type="button" class="btn-secondary" data-action="switch-rti">Write a Custom ₹10 RTI</button>` +
           `</div>` +
         `</div>`;
@@ -725,11 +789,29 @@
     const cardEl = $("card-" + ruleId);
     if (cardEl) {
       cardEl.classList.toggle("open", isNowOpen);
-      const headBtn = cardEl.querySelector(".card-head");
+      const headBtn = cardEl.querySelector(".row-head");
       if (headBtn) headBtn.setAttribute("aria-expanded", isNowOpen ? "true" : "false");
-      const lbl = cardEl.querySelector(".card-toggle-label");
-      if (lbl) lbl.textContent = isNowOpen ? "Hide" : "Details";
+      const plusEl = cardEl.querySelector(".row-plus");
+      if (plusEl) plusEl.textContent = isNowOpen ? "\u2212" : "+";
+      const bodyEl = $("card-body-" + ruleId);
+      if (bodyEl) bodyEl.hidden = !isNowOpen;
     }
+  }
+
+  function openRuleById(ruleId) {
+    if (!ruleId) return;
+    if ($("search-input")) $("search-input").value = "";
+    STATE.activeDept = "all";
+    updateDeptButtons();
+    STATE.openCards.add(ruleId);
+    if (STATE.dataLoaded) renderRules(false);
+    switchMode("checker", { skipScroll: true, skipHash: true });
+    if (typeof window !== "undefined" && window.history && typeof window.history.replaceState === "function") {
+      try {
+        window.history.replaceState(null, "", "#" + buildHashString({ view: "checker", id: ruleId }));
+      } catch (_) {}
+    }
+    scrollToElementId("card-" + ruleId);
   }
 
   function jumpToMillionFromChecker() {
@@ -753,21 +835,30 @@
   // ==========================================================================
   // PANEL 2: EVERY LAW IN INDIA (1,162,516+ VIA WEB WORKER)
   // ==========================================================================
+  function updateMilAdvisoryVisibility(slug, meta) {
+    const isAdvisory = slug === "reg-law-commission" || Boolean(meta && meta.binding === false);
+    const advBanner = $("mil-advisory-banner");
+    if (advBanner) advBanner.hidden = !isAdvisory;
+    const proofMark = $("mil-proof-mark");
+    if (proofMark) proofMark.hidden = isAdvisory;
+  }
+
   function initMillionControls() {
     if (!STATE.manifest) return;
     const shards = STATE.manifest.shards || [];
     const totalSections = shards.reduce(function (acc, s) {
       return acc + (s.sections || 0);
     }, 0);
+    const totalBinding = STATE.manifest.total_binding || 1162516;
 
     const elBinding = $("mil-stat-binding");
     const elJuris = $("mil-stat-juris");
     const elSections = $("mil-stat-sections");
-    const elCnt = $("cnt-million");
-    if (elBinding) elBinding.textContent = (STATE.manifest.total_binding || 0).toLocaleString();
+    const elHeroCount = $("hero-rule-count");
+    if (elBinding) elBinding.textContent = totalBinding.toLocaleString();
     if (elJuris) elJuris.textContent = String(STATE.manifest.total_jurisdictions || shards.length);
     if (elSections) elSections.textContent = totalSections.toLocaleString();
-    if (elCnt) elCnt.textContent = (STATE.manifest.total_binding || 1162516).toLocaleString();
+    if (elHeroCount) elHeroCount.textContent = totalBinding.toLocaleString();
 
     const sel = $("mil-shard");
     if (sel) {
@@ -803,7 +894,7 @@
       kindSel.innerHTML = "";
       const allOpt = document.createElement("option");
       allOpt.value = "all";
-      allOpt.textContent = "All Rule Types";
+      allOpt.textContent = "All Types";
       kindSel.appendChild(allOpt);
 
       const manifestKinds = STATE.manifest.kinds || MIL_KIND_ORDER;
@@ -819,16 +910,18 @@
     }
 
     updateMilQuickButtons();
+    updateMilAdvisoryVisibility(STATE.activeMilSlug, getShardMeta(STATE.activeMilSlug));
   }
 
   function updateMilQuickButtons() {
     const qbar = $("mil-quick-bar");
     if (!qbar) return;
-    const btns = qbar.querySelectorAll("[data-shard]");
-    for (let i = 0; i < btns.length; i++) {
-      const isActive = btns[i].getAttribute("data-shard") === STATE.activeMilSlug;
-      btns[i].classList.toggle("active", isActive);
-      btns[i].setAttribute("aria-pressed", isActive ? "true" : "false");
+    const links = qbar.querySelectorAll("[data-shard]");
+    for (let i = 0; i < links.length; i++) {
+      const isActive = links[i].getAttribute("data-shard") === STATE.activeMilSlug;
+      links[i].classList.toggle("active", isActive);
+      if (isActive) links[i].setAttribute("aria-current", "true");
+      else links[i].removeAttribute("aria-current");
     }
   }
 
@@ -848,7 +941,7 @@
       const opt = opts[i];
       const val = opt.value;
       if (val === "all") {
-        opt.textContent = `All Rule Types (${(kindCounts.all || 0).toLocaleString()})`;
+        opt.textContent = `All Types (${(kindCounts.all || 0).toLocaleString()})`;
       } else {
         const base = MIL_KIND_LABELS[val] || val;
         const cnt = kindCounts[val] || 0;
@@ -865,14 +958,14 @@
       bar.hidden = true;
       return;
     }
-    const btns = crossMatches.map(function (m) {
+    const itemsHtml = crossMatches.map(function (m) {
       return (
-        `<button type="button" class="cross-hit-btn" data-cross-shard="${esc(m.slug)}">` +
-        `${esc(m.label)} <span class="cross-hit-count">${(m.count || 0).toLocaleString()}</span>` +
+        `<button type="button" class="editorial-link-btn" data-cross-shard="${esc(m.slug)}">` +
+        `${esc(m.label)} <span class="tnum">${(m.count || 0).toLocaleString()}</span>` +
         `</button>`
       );
     }).join("");
-    bar.innerHTML = `<span class="cross-hits-label">Also matched in</span>${btns}`;
+    bar.innerHTML = `<span>Also matched in</span>${itemsHtml}`;
     bar.hidden = false;
   }
 
@@ -894,8 +987,8 @@
         if (resultsEl && STATE.activeMode === "million") {
           resultsEl.innerHTML =
             `<div class="error-strip">` +
-              `${svgIcon("ic-alert", "icon-svg")}` +
-              `<div><strong>Background search worker could not start:</strong> ${esc((err && err.message) || "Please reload the page over HTTPS.")}</div>` +
+              `${svgIcon("ic-alert", "icon-svg")} ` +
+              `<strong>Background search worker could not start:</strong> ${esc((err && err.message) || "Please reload the page over HTTPS.")}` +
             `</div>`;
         }
       };
@@ -921,8 +1014,7 @@
   function dispatchMilQuery() {
     const slug = STATE.activeMilSlug;
     const meta = getShardMeta(slug);
-    const advBanner = $("mil-advisory-banner");
-    if (advBanner) advBanner.hidden = !(meta && meta.binding === false);
+    updateMilAdvisoryVisibility(slug, meta);
 
     if (!STATE.worker) {
       initSearchWorker();
@@ -934,8 +1026,8 @@
       if (resultsEl) {
         resultsEl.innerHTML =
           `<div class="error-strip">` +
-            `${svgIcon("ic-alert", "icon-svg")}` +
-            `<div><strong>Offline search engine requires HTTPS or localhost.</strong> Open this site on GitHub Pages or via a local web server to search all 1,162,516+ rules.</div>` +
+            `${svgIcon("ic-alert", "icon-svg")} ` +
+            `<strong>Offline search engine requires HTTPS or localhost.</strong> Open this site on GitHub Pages or via a local web server to search all 1,162,516+ rules.` +
           `</div>`;
       }
       return;
@@ -951,7 +1043,7 @@
 
     setMilStatus("Searching…", "is-loading");
     if (resultsEl && !STATE.milCurrentItems.size) {
-      resultsEl.innerHTML = renderSkeletonCards(3);
+      resultsEl.innerHTML = `<p class="loading-line">Searching rules…</p>`;
     }
 
     STATE.worker.postMessage({
@@ -990,11 +1082,10 @@
     }
 
     if (msg.type === "global-index-ready") {
-      // If user already searched before global index finished loading, backfill cross-hits!
       const milSearch = $("mil-search");
       const crossEl = $("mil-cross-hits");
       const q = milSearch ? milSearch.value.trim() : "";
-      if (STATE.activeMode === "million" && q.length >= 2 && crossEl && crossEl.hidden && STATE.worker) {
+      if (STATE.view === "workspace" && STATE.activeMode === "million" && q.length >= 2 && crossEl && crossEl.hidden && STATE.worker) {
         const reqId = nextReqId();
         STATE.latestCrossReqId = reqId;
         STATE.worker.postMessage({
@@ -1025,7 +1116,7 @@
         setMilStatus("Checking cache…", "is-loading");
       } else if (msg.stage === "downloading") {
         setMilStatus("Downloading rules…", "is-loading");
-        if (resultsEl) resultsEl.innerHTML = renderSkeletonCards(4);
+        if (resultsEl) resultsEl.innerHTML = `<p class="loading-line">Downloading statutory shard…</p>`;
       } else if (msg.stage === "indexing") {
         setMilStatus("Indexing rules…", "is-loading");
       }
@@ -1064,11 +1155,8 @@
         const meta = getShardMeta(msg.slug || STATE.activeMilSlug);
         resultsEl.innerHTML =
           `<div class="error-strip">` +
-            `${svgIcon("ic-alert", "icon-svg")}` +
-            `<div>` +
-              `<strong>Could not load rules for &ldquo;${esc(meta ? meta.label : STATE.activeMilSlug)}&rdquo;:</strong> ${esc(msg.message || "Network or decompression error.")}` +
-              `<div class="action-bar"><button type="button" class="btn-secondary" data-action="retry-mil">Retry</button></div>` +
-            `</div>` +
+            `<p>${svgIcon("ic-alert", "icon-svg")} <strong>Could not load rules for &ldquo;${esc(meta ? meta.label : STATE.activeMilSlug)}&rdquo;:</strong> ${esc(msg.message || "Network or decompression error.")}</p>` +
+            `<div class="row-actions"><button type="button" class="btn-secondary" data-action="retry-mil">Retry</button></div>` +
           `</div>`;
       }
     }
@@ -1092,9 +1180,7 @@
     setMilStatus(`${(msg.totalShard || 0).toLocaleString()} rules ready`, "is-ready");
     updateKindFacetCounts(msg.kindCounts);
     renderCrossHits(msg.crossMatches || []);
-
-    const advBanner = $("mil-advisory-banner");
-    if (advBanner) advBanner.hidden = !(meta && meta.binding === false);
+    updateMilAdvisoryVisibility(slug, meta);
 
     const startIdx = (STATE.milPage - 1) * (msg.pageSize || MIL_PAGE_SIZE);
     const endIdx = Math.min(STATE.milTotal, startIdx + items.length);
@@ -1128,7 +1214,6 @@
     if (pagerTop) pagerTop.hidden = false;
     if (pagerBot) pagerBot.hidden = STATE.milTotal === 0;
 
-    // Handle deep-linked row (#row=...)
     let scrollToRowIdx = null;
     if (STATE.pendingMilRow !== null) {
       const targetRow = STATE.pendingMilRow;
@@ -1171,9 +1256,9 @@
         `<div class="empty-state">` +
           `<h3>No rules matched ${q ? "&ldquo;" + esc(q) + "&rdquo;" : "these filters"} in ${esc(placeName)}.</h3>` +
           `<p>Try switching to <strong>Central Laws (All India)</strong>, <strong>RBI (Banks)</strong>, or another jurisdiction above — or reset filters.</p>` +
-          `<div class="action-bar">` +
+          `<div class="row-actions">` +
             (slug !== "central"
-              ? `<button type="button" class="btn-primary" data-action="jump-central">Search Central Laws (137,517 rules)</button>`
+              ? `<button type="button" class="btn-primary" data-action="jump-central">Search Central Laws</button>`
               : "") +
             `<button type="button" class="btn-secondary" data-action="reset-mil">Reset Filters</button>` +
           `</div>` +
@@ -1200,6 +1285,7 @@
     const sel = $("mil-shard");
     if (sel) sel.value = slug;
     updateMilQuickButtons();
+    updateMilAdvisoryVisibility(slug, valid);
     if (!opts || !opts.skipHash) syncUrlHash();
     dispatchMilQuery();
   }
@@ -1228,7 +1314,7 @@
     dispatchMilQuery();
     const panel = $("panel-million");
     if (panel && typeof panel.scrollIntoView === "function") {
-      panel.scrollIntoView({ behavior: "smooth", block: "start" });
+      panel.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
     }
   }
 
@@ -1241,10 +1327,12 @@
     const cardEl = $("mil-card-" + rowIdx);
     if (cardEl) {
       cardEl.classList.toggle("open", isNowOpen);
-      const headBtn = cardEl.querySelector(".card-head");
+      const headBtn = cardEl.querySelector(".row-head");
       if (headBtn) headBtn.setAttribute("aria-expanded", isNowOpen ? "true" : "false");
-      const lbl = cardEl.querySelector(".card-toggle-label");
-      if (lbl) lbl.textContent = isNowOpen ? "Hide" : "Details";
+      const plusEl = cardEl.querySelector(".row-plus");
+      if (plusEl) plusEl.textContent = isNowOpen ? "\u2212" : "+";
+      const bodyEl = $("mil-card-body-" + rowIdx);
+      if (bodyEl) bodyEl.hidden = !isNowOpen;
     }
   }
 
@@ -1263,21 +1351,53 @@
   }
 
   function scrollToElementId(id) {
+    const doScroll = function () {
+      const el = $(id);
+      if (el && typeof el.scrollIntoView === "function") {
+        el.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+      }
+    };
     if (typeof requestAnimationFrame === "function") {
-      requestAnimationFrame(function () {
-        const el = $(id);
-        if (el && typeof el.scrollIntoView === "function") {
-          el.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-      });
+      requestAnimationFrame(doScroll);
+    } else {
+      doScroll();
     }
   }
 
   // ==========================================================================
-  // PANEL 3: RTI ACT 2005 SECTION 6(1) & SECTION 19(1) BUILDER
+  // PANEL 3: RTI ACT 2005 BUILDER + 1-CLICK UPI PAYMENT & QR ENGINE
   // ==========================================================================
+  function getRtiFeeInfoSafe(jCode, bpl, docMode, tier) {
+    const upi = getUpiApi();
+    if (upi && typeof upi.getFeeInfo === "function") {
+      return upi.getFeeInfo(jCode, { bpl: Boolean(bpl), docMode: docMode === "s19" ? "s19" : "s6", tier: tier });
+    }
+    const isExempt = Boolean(bpl) || docMode === "s19";
+    const amount = isExempt ? 0 : 10;
+    return {
+      code: jCode || "CENTRAL",
+      name: "Central Government",
+      docMode: docMode === "s19" ? "s19" : "s6",
+      amount: amount,
+      displayAmount: "\u20B9" + amount,
+      exempt: isExempt,
+      exemptReason: bpl
+        ? "Exempt under Section 7(5) proviso (Below Poverty Line card holder)."
+        : (docMode === "s19" ? "No statutory fee for Section 19(1) First Appeal." : ""),
+      feeRuleNote: "RTI Rules, 2012 — Rs. 10 via rtionline.gov.in (SBI ePay UPI) or India Post e-IPO.",
+      portalUrl: docMode === "s19" ? "https://rtionline.gov.in/appeal/appeal.php" : "https://rtionline.gov.in/request/request.php",
+      portalHomeUrl: "https://rtionline.gov.in/",
+      portalSupportsUpi: true,
+      hasSlabs: false,
+      ipoCaveat: false,
+      eipoUrl: "https://www.epostoffice.gov.in/",
+      eipoNote: "Buy India Post e-IPO payable to the Accounts Officer."
+    };
+  }
+
   function buildRtiLetterText(params) {
-    const j = params.jurisdiction || { name: "Central Government" };
+    const j = params.jurisdiction || { code: "CENTRAL", name: "Central Government" };
+    const jCode = params.jurisCode || j.code || "CENTRAL";
     const auth = params.authority || "[Name of Public Authority]";
     const name = params.name || "[YOUR FULL NAME]";
     const phone = params.phone || "[PHONE / EMAIL]";
@@ -1291,15 +1411,25 @@
     const selRule = params.selectedRule || null;
     const docMode = params.docMode === "s19" ? "s19" : "s6";
     const todayStr = params.todayStr || getTodayLocalISO();
+    const tier = params.tier !== undefined ? params.tier : 10;
+    const feeInfo = params.feeInfo || getRtiFeeInfoSafe(jCode, bpl, docMode, tier);
 
     const qBlock = rawQs.map(function (q, i) {
       return `  ${i + 1}. ${q}`;
     }).join("\n");
 
+    const feeSentenceS6 = feeInfo.exempt
+      ? `Rs. 0/- (${feeInfo.exemptReason})`
+      : `Rs. ${feeInfo.amount}/- (${feeInfo.displayAmount}) statutory application fee (${feeInfo.name}) paid via Official Online RTI Portal UPI / Indian Postal Order (IPO) / Treasury Challan / Demand Draft.`;
+
+    const feeSentenceS19 = feeInfo.exempt
+      ? `Rs. 0/- (${feeInfo.exemptReason})`
+      : `Rs. ${feeInfo.amount}/- (${feeInfo.displayAmount}) statutory First Appeal fee (${feeInfo.name}).`;
+
     if (docMode === "s6") {
       return (
 `APPLICATION FOR INFORMATION UNDER SECTION 6(1) OF THE RIGHT TO INFORMATION ACT, 2005
-${urgent ? "*** URGENT: CONCERNING LIFE OR LIBERTY — 48-HOUR MANDATORY REPLY UNDER SECTION 7(1) PROVISO ***" : ""}
+${urgent ? "URGENT: CONCERNING LIFE OR LIBERTY — 48-HOUR MANDATORY REPLY UNDER SECTION 7(1) PROVISO" : ""}
 Date: ${todayStr}
 
 To,
@@ -1325,7 +1455,7 @@ I, ${name}, am a citizen of India and hereby seek the following information/reco
 ${qBlock}
 
 4. STATUTORY TIMELINE & FEE:
-   - Fee: ${bpl ? "Exempted under Section 7(5) proviso (Below Poverty Line card holder; copy attached)." : "Rs. 10/- statutory application fee paid via Online RTI Portal / Indian Postal Order (IPO) / Demand Draft."}
+   - Fee: ${feeSentenceS6}
    - Under Section 6(2) of the RTI Act, 2005, an applicant is not required to give any reason for requesting the information.
    - If any part of this application pertains to another Public Authority, kindly transfer it under Section 6(3) within 5 days under intimation to me.
    - Kindly furnish the certified information within ${urgent ? "48 HOURS (Section 7(1) proviso — concerns life or liberty)" : "30 DAYS (Section 7(1))"} failing which Section 7(6) (information free of charge) and Section 20(1) penalty (Rs. 250/day up to Rs. 25,000) shall be attracted.
@@ -1367,6 +1497,7 @@ Sir / Madam,
    (a) More than ${urgent ? "48 hours (Section 7(1) proviso)" : "30 days (Section 7(1))"} have elapsed since submission of the RTI application, and no complete point-wise certified information has been furnished — amounting to deemed refusal under Section 7(2).
    (b) The information sought consists strictly of existing official records, circulars, file notings, and action-taken reports under Section 2(f) & 2(j), none of which falls under Section 8(1) exemptions.
    (c) Under Section 7(6), where a Public Authority fails to comply with the time limit, the information must now be provided FREE OF CHARGE.
+   (d) Statutory Appeal Fee: ${feeSentenceS19}
 
 4. PRAYER / RELIEF SOUGHT:
    (i) Direct the CPIO/SPIO to provide complete, point-wise certified copies of all records requested in the original RTI application free of cost under Section 7(6) within 7 days.
@@ -1392,6 +1523,344 @@ ${phone}`
       acb: "CBI Anti-Corruption / CVC",
       rtps: "CPGRAMS (pgportal.gov.in)"
     };
+  }
+
+  function getRtiFormContext() {
+    const jCode = $("rti-jurisdiction") ? $("rti-jurisdiction").value : "CENTRAL";
+    const j = findJurisdiction(jCode);
+    const tierEl = $("rti-aptg-tier");
+    const tier = tierEl && tierEl.value !== "" ? Number(tierEl.value) : 10;
+    const auth = ($("rti-authority") ? $("rti-authority").value.trim() : "") || "[Name of Public Authority]";
+    const name = ($("rti-name") ? $("rti-name").value.trim() : "") || "[YOUR FULL NAME]";
+    const phone = ($("rti-phone") ? $("rti-phone").value.trim() : "") || "[PHONE / EMAIL]";
+    const addr = ($("rti-address") ? $("rti-address").value.trim() : "") || "[YOUR POSTAL ADDRESS WITH PIN]";
+    const dt = ($("rti-date") && $("rti-date").value) || getTodayLocalISO();
+    const ref = $("rti-ref") ? $("rti-ref").value.trim() : "";
+    const officer = $("rti-officer") ? $("rti-officer").value.trim() : "";
+    const urgent = Boolean($("rti-urgent") && $("rti-urgent").checked);
+    const bpl = Boolean($("rti-bpl") && $("rti-bpl").checked);
+    const rawQs = ($("rti-questions") ? $("rti-questions").value : "")
+      .split("\n")
+      .map(function (s) { return s.trim(); })
+      .filter(Boolean);
+    const selRule = STATE.rulesById.get($("rti-template") ? $("rti-template").value : "") || null;
+    const feeInfo = getRtiFeeInfoSafe(jCode, bpl, STATE.rtiDocMode, tier);
+    return {
+      jCode: jCode,
+      jurisdiction: j,
+      tier: tier,
+      auth: auth,
+      name: name,
+      phone: phone,
+      addr: addr,
+      dt: dt,
+      ref: ref,
+      officer: officer,
+      urgent: urgent,
+      bpl: bpl,
+      rawQs: rawQs,
+      selRule: selRule,
+      feeInfo: feeInfo
+    };
+  }
+
+  function updateDirectUpiSection(feeInfo, ctx) {
+    const upi = getUpiApi();
+    const details = $("rti-upi-details");
+    const vpaInput = $("rti-vpa-input");
+    const pnInput = $("rti-upi-pn");
+    const vpaError = $("rti-vpa-error");
+    const output = $("rti-upi-output");
+    const qrSlot = $("rti-qr-slot");
+
+    if (feeInfo.exempt || feeInfo.amount <= 0) {
+      STATE.currentUpiUri = "";
+      if (details) {
+        details.open = false;
+        details.hidden = true;
+      }
+      if (vpaInput) {
+        vpaInput.disabled = true;
+        vpaInput.removeAttribute("aria-invalid");
+      }
+      if (pnInput) pnInput.disabled = true;
+      if (output) output.hidden = true;
+      if (qrSlot) qrSlot.innerHTML = "";
+      if (vpaError) {
+        vpaError.classList.remove("is-error", "is-valid");
+        vpaError.textContent = "No payment required (₹0) — Exempt under RTI Act. Do not pay any fee.";
+      }
+      return;
+    }
+
+    if (details) details.hidden = false;
+    if (vpaInput) vpaInput.disabled = false;
+    if (pnInput) pnInput.disabled = false;
+
+    const rawVpa = vpaInput ? vpaInput.value.trim() : "";
+    if (!rawVpa) {
+      STATE.currentUpiUri = "";
+      if (vpaInput) vpaInput.removeAttribute("aria-invalid");
+      if (vpaError) {
+        vpaError.classList.remove("is-error", "is-valid");
+        vpaError.textContent = "Enter a valid official UPI ID for app links and QR.";
+      }
+      if (output) output.hidden = true;
+      if (qrSlot) qrSlot.innerHTML = "";
+      return;
+    }
+
+    if (!upi || typeof upi.validateVpaDetailed !== "function") {
+      return;
+    }
+
+    const check = upi.validateVpaDetailed(rawVpa);
+    if (!check.valid) {
+      STATE.currentUpiUri = "";
+      if (vpaInput) vpaInput.setAttribute("aria-invalid", "true");
+      if (vpaError) {
+        vpaError.classList.remove("is-valid");
+        vpaError.classList.add("is-error");
+        vpaError.textContent = check.error;
+      }
+      if (output) output.hidden = true;
+      if (qrSlot) qrSlot.innerHTML = "";
+      return;
+    }
+
+    const customPn = pnInput ? pnInput.value.trim() : "";
+    const payeeName = customPn || ("Accounts Officer " + (ctx.auth || "")).slice(0, 40);
+    const note = ("RTI " + STATE.rtiDocMode + " " + feeInfo.code + (ctx.ref ? " " + ctx.ref : "")).slice(0, 50);
+
+    const res = upi.buildUpiLinks({
+      vpa: check.vpa,
+      payeeName: payeeName,
+      amount: feeInfo.amount,
+      note: note
+    });
+
+    if (!res || !res.valid) {
+      STATE.currentUpiUri = "";
+      if (vpaInput) vpaInput.setAttribute("aria-invalid", "true");
+      if (vpaError) {
+        vpaError.classList.remove("is-valid");
+        vpaError.classList.add("is-error");
+        vpaError.textContent = (res && res.error) || "Could not construct safe UPI link.";
+      }
+      if (output) output.hidden = true;
+      if (qrSlot) qrSlot.innerHTML = "";
+      return;
+    }
+
+    const anyHref = upi.safeUpiHref(res.apps.generic);
+    const gpayHref = upi.safeUpiHref(res.apps.gpay);
+    const phonepeHref = upi.safeUpiHref(res.apps.phonepe);
+    const paytmHref = upi.safeUpiHref(res.apps.paytm);
+    const bhimHref = upi.safeUpiHref(res.apps.bhim);
+
+    if (!anyHref) {
+      STATE.currentUpiUri = "";
+      if (output) output.hidden = true;
+      if (qrSlot) qrSlot.innerHTML = "";
+      return;
+    }
+
+    STATE.currentUpiUri = anyHref;
+
+    const linkAny = $("upi-link-any");
+    const linkGpay = $("upi-link-gpay");
+    const linkPhonepe = $("upi-link-phonepe");
+    const linkPaytm = $("upi-link-paytm");
+    const linkBhim = $("upi-link-bhim");
+
+    if (linkAny) {
+      linkAny.setAttribute("href", anyHref);
+      linkAny.textContent = `Open UPI App (${feeInfo.displayAmount})`;
+    }
+    if (linkGpay) linkGpay.setAttribute("href", gpayHref || anyHref);
+    if (linkPhonepe) linkPhonepe.setAttribute("href", phonepeHref || anyHref);
+    if (linkPaytm) linkPaytm.setAttribute("href", paytmHref || anyHref);
+    if (linkBhim) linkBhim.setAttribute("href", bhimHref || anyHref);
+
+    if (qrSlot && typeof upi.generateQrSvg === "function") {
+      try {
+        qrSlot.innerHTML = upi.generateQrSvg(anyHref, {
+          size: 176,
+          ariaLabel: `UPI QR code for ${feeInfo.displayAmount} to ${res.vpa}`
+        });
+      } catch (_) {
+        qrSlot.textContent = "QR unavailable for this URI length.";
+      }
+    }
+
+    if (vpaInput) vpaInput.setAttribute("aria-invalid", "false");
+    if (vpaError) {
+      vpaError.classList.remove("is-error");
+      vpaError.classList.add("is-valid");
+      vpaError.textContent = `Ready: ${feeInfo.displayAmount} to ${res.vpa} (official VPA format verified).`;
+    }
+    if (output) output.hidden = false;
+  }
+
+  function updateRtiPaymentRail(ctx) {
+    const upi = getUpiApi();
+    const feeInfo = ctx.feeInfo;
+    STATE.lastFeeInfo = feeInfo;
+
+    const jurLabel = $("rti-jur-label");
+    const feeReadout = $("rti-fee-readout");
+    const feeNote = $("rti-fee-note");
+    const aptgWrap = $("rti-aptg-wrap");
+    const charMeter = $("rti-char-meter");
+    const stripNote = $("rti-strip-note");
+    const portalBtn = $("rti-upi-portal-btn");
+    const mobilePayBtn = $("rti-mobile-pay-btn");
+    const eipoLink = $("rti-eipo-link");
+    const eipoCaveat = $("rti-eipo-caveat");
+    const stepPay = $("rti-step-pay");
+
+    if (jurLabel) {
+      jurLabel.textContent = feeInfo.code === "CENTRAL" ? "CENTRAL" : `${feeInfo.code} · ${feeInfo.name}`;
+    }
+    if (feeReadout) {
+      feeReadout.textContent = feeInfo.exempt ? "₹0 — Exempt under RTI Act" : feeInfo.displayAmount;
+    }
+    if (feeNote) {
+      feeNote.textContent = feeInfo.exempt ? feeInfo.exemptReason : feeInfo.feeRuleNote;
+    }
+    if (aptgWrap) {
+      aptgWrap.hidden = !feeInfo.hasSlabs;
+    }
+
+    const portalRes = upi && typeof upi.buildPortalText === "function"
+      ? upi.buildPortalText({
+          jurisCode: ctx.jCode,
+          docMode: STATE.rtiDocMode,
+          bpl: ctx.bpl,
+          urgent: ctx.urgent,
+          tier: ctx.tier,
+          authority: ctx.auth,
+          date: ctx.dt,
+          ref: ctx.ref,
+          officer: ctx.officer,
+          questions: ctx.rawQs,
+          selectedRule: ctx.selRule
+        })
+      : { text: "", charCount: 0, maxChars: 3000, withinLimit: true, overBy: 0, removedCount: 0 };
+
+    STATE.lastPortalSanitized = portalRes;
+
+    if (charMeter) {
+      const charBar = charMeter.parentElement;
+      if (portalRes.withinLimit) {
+        charMeter.textContent = `${portalRes.charCount.toLocaleString()} / 3,000 CHARS · PORTAL-SAFE`;
+        if (charBar) charBar.classList.remove("is-over");
+      } else {
+        charMeter.textContent = `${portalRes.charCount.toLocaleString()} / 3,000 (+${portalRes.overBy.toLocaleString()} OVER) — AUTO-TRIMMED ON COPY`;
+        if (charBar) charBar.classList.add("is-over");
+      }
+    }
+
+    if (stripNote) {
+      if (portalRes.removedCount > 0) {
+        stripNote.hidden = false;
+        stripNote.textContent = `· ${portalRes.removedCount} disallowed char${portalRes.removedCount === 1 ? "" : "s"} cleaned`;
+      } else {
+        stripNote.hidden = true;
+        stripNote.textContent = "";
+      }
+    }
+
+    if (portalBtn) {
+      if (feeInfo.exempt) {
+        portalBtn.innerHTML = `Copy RTI &amp; Open Official Portal (₹0)${svgIcon("ic-ext", "arrow-diag")}`;
+      } else if (feeInfo.portalSupportsUpi) {
+        portalBtn.innerHTML = `Copy RTI &amp; Pay ${esc(feeInfo.displayAmount)} via Portal UPI${svgIcon("ic-ext", "arrow-diag")}`;
+      } else {
+        portalBtn.innerHTML = `Copy RTI &amp; Open Official Portal (${esc(feeInfo.displayAmount)})${svgIcon("ic-ext", "arrow-diag")}`;
+      }
+    }
+
+    if (mobilePayBtn) {
+      if (feeInfo.exempt) {
+        mobilePayBtn.textContent = "Copy RTI & Open Portal (₹0)";
+      } else if (feeInfo.portalSupportsUpi) {
+        mobilePayBtn.textContent = `Copy RTI & Pay ${feeInfo.displayAmount} UPI`;
+      } else {
+        mobilePayBtn.textContent = `Copy RTI & Open Portal (${feeInfo.displayAmount})`;
+      }
+    }
+
+    if (eipoLink) {
+      eipoLink.hidden = Boolean(feeInfo.exempt);
+      if (!feeInfo.exempt && feeInfo.eipoUrl) {
+        eipoLink.setAttribute("href", safeHref(feeInfo.eipoUrl));
+      }
+    }
+
+    if (eipoCaveat) {
+      if (!feeInfo.exempt && feeInfo.ipoCaveat) {
+        eipoCaveat.hidden = false;
+        eipoCaveat.textContent = feeInfo.eipoNote;
+      } else if (!feeInfo.exempt && !feeInfo.portalSupportsUpi) {
+        eipoCaveat.hidden = false;
+        eipoCaveat.textContent = feeInfo.feeRuleNote;
+      } else {
+        eipoCaveat.hidden = true;
+        eipoCaveat.textContent = "";
+      }
+    }
+
+    if (stepPay) {
+      if (feeInfo.exempt) {
+        stepPay.innerHTML = `<strong>No Payment Required (₹0)</strong> — Exempt under RTI Act; submit directly.`;
+      } else if (feeInfo.portalSupportsUpi) {
+        stepPay.innerHTML = `<strong>Pay ${esc(feeInfo.displayAmount)} via UPI</strong> — SBI ePay / UPI QR on portal.`;
+      } else {
+        stepPay.innerHTML = `<strong>Pay ${esc(feeInfo.displayAmount)} via e-IPO / Challan</strong> — Or use official Direct Authority UPI below.`;
+      }
+    }
+
+    updateDirectUpiSection(feeInfo, ctx);
+  }
+
+  function handlePortalPayAction() {
+    const ctx = getRtiFormContext();
+    const upi = getUpiApi();
+    const feeInfo = ctx.feeInfo;
+    const portalRes = upi && typeof upi.buildPortalText === "function"
+      ? upi.buildPortalText({
+          jurisCode: ctx.jCode,
+          docMode: STATE.rtiDocMode,
+          bpl: ctx.bpl,
+          urgent: ctx.urgent,
+          tier: ctx.tier,
+          authority: ctx.auth,
+          date: ctx.dt,
+          ref: ctx.ref,
+          officer: ctx.officer,
+          questions: ctx.rawQs,
+          selectedRule: ctx.selRule
+        })
+      : { text: ($("rti-preview") ? $("rti-preview").textContent : "").slice(0, 3000) };
+
+    const targetUrl = feeInfo.portalUrl || (ctx.jurisdiction && ctx.jurisdiction.rti_portal) || "https://rtionline.gov.in/";
+
+    // Open official portal synchronously inside click event to prevent mobile popup blocking
+    if (typeof window !== "undefined" && typeof window.open === "function" && /^https?:\/\//i.test(targetUrl)) {
+      window.open(targetUrl, "_blank", "noopener,noreferrer");
+    }
+
+    const stepsEl = $("rti-upi-steps");
+    if (stepsEl) stepsEl.hidden = false;
+
+    const toastMsg = feeInfo.exempt
+      ? `Portal-safe RTI copied (${portalRes.text.length} chars) — submit free (₹0) on official portal`
+      : feeInfo.portalSupportsUpi
+        ? `Portal-safe RTI copied — paste & pay ${feeInfo.displayAmount} via UPI`
+        : `Portal-safe RTI copied — follow ${feeInfo.name} portal / e-IPO steps (${feeInfo.displayAmount})`;
+
+    copyRaw(portalRes.text, toastMsg);
   }
 
   function setRtiDocMode(mode) {
@@ -1482,55 +1951,49 @@ ${phone}`
   }
 
   function updateRtiLetter() {
-    const jCode = $("rti-jurisdiction") ? $("rti-jurisdiction").value : "CENTRAL";
-    const j = findJurisdiction(jCode);
-    const auth = ($("rti-authority") ? $("rti-authority").value.trim() : "") || "[Name of Public Authority]";
-    const name = ($("rti-name") ? $("rti-name").value.trim() : "") || "[YOUR FULL NAME]";
-    const phone = ($("rti-phone") ? $("rti-phone").value.trim() : "") || "[PHONE / EMAIL]";
-    const addr = ($("rti-address") ? $("rti-address").value.trim() : "") || "[YOUR POSTAL ADDRESS WITH PIN]";
-    const dt = ($("rti-date") && $("rti-date").value) || getTodayLocalISO();
-    const ref = $("rti-ref") ? $("rti-ref").value.trim() : "";
-    const officer = $("rti-officer") ? $("rti-officer").value.trim() : "";
-    const urgent = Boolean($("rti-urgent") && $("rti-urgent").checked);
-    const bpl = Boolean($("rti-bpl") && $("rti-bpl").checked);
-    const rawQs = ($("rti-questions") ? $("rti-questions").value : "")
-      .split("\n")
-      .map(function (s) { return s.trim(); })
-      .filter(Boolean);
-    const selRule = STATE.rulesById.get($("rti-template") ? $("rti-template").value : "") || null;
+    const ctx = getRtiFormContext();
+    const j = ctx.jurisdiction;
+    const feeInfo = ctx.feeInfo;
 
     const banner = $("rti-portal-banner");
     if (banner) {
+      const portalLink = feeInfo.portalUrl || j.rti_portal;
       banner.innerHTML =
-        `<strong>Where to File (${esc(j.name)}):</strong> ` +
-        `<a href="${safeHref(j.rti_portal)}" target="_blank" rel="noopener">${esc(j.rti_portal)} ${svgIcon("ic-ext")}</a><br>` +
-        `<span>Citizen Service Law: ${esc(j.rtps)} &middot; Anti-Corruption: ${esc(j.acb)}</span>`;
+        `<span><strong>Official Portal (${esc(j.name)}):</strong> ` +
+        `<a class="link-underline" href="${safeHref(portalLink)}" target="_blank" rel="noopener">${esc(portalLink)}${svgIcon("ic-ext", "arrow-diag")}</a></span>` +
+        `<span class="t-meta">Service Law: ${esc(j.rtps)}</span>`;
     }
 
     const preview = $("rti-preview");
     if (preview) {
       preview.textContent = buildRtiLetterText({
+        jurisCode: ctx.jCode,
         jurisdiction: j,
-        authority: auth,
-        name: name,
-        phone: phone,
-        address: addr,
-        date: dt,
-        ref: ref,
-        officer: officer,
-        urgent: urgent,
-        bpl: bpl,
-        questions: rawQs,
-        selectedRule: selRule,
+        authority: ctx.auth,
+        name: ctx.name,
+        phone: ctx.phone,
+        address: ctx.addr,
+        date: ctx.dt,
+        ref: ctx.ref,
+        officer: ctx.officer,
+        urgent: ctx.urgent,
+        bpl: ctx.bpl,
+        tier: ctx.tier,
+        feeInfo: feeInfo,
+        questions: ctx.rawQs,
+        selectedRule: ctx.selRule,
         docMode: STATE.rtiDocMode
       });
     }
+
+    updateRtiPaymentRail(ctx);
   }
 
   function saveRtiDraft() {
     writeStorage(RTI_DRAFT_KEY, {
       template: $("rti-template") ? $("rti-template").value : "",
       jurisdiction: $("rti-jurisdiction") ? $("rti-jurisdiction").value : "CENTRAL",
+      tier: $("rti-aptg-tier") ? $("rti-aptg-tier").value : "10",
       authority: $("rti-authority") ? $("rti-authority").value : "",
       name: $("rti-name") ? $("rti-name").value : "",
       phone: $("rti-phone") ? $("rti-phone").value : "",
@@ -1550,6 +2013,7 @@ ${phone}`
     if (!saved || typeof saved !== "object") return;
     if (saved.template !== undefined && $("rti-template")) $("rti-template").value = saved.template;
     if (saved.jurisdiction && $("rti-jurisdiction")) $("rti-jurisdiction").value = saved.jurisdiction;
+    if (saved.tier !== undefined && $("rti-aptg-tier")) $("rti-aptg-tier").value = String(saved.tier);
     if (saved.authority !== undefined && $("rti-authority")) $("rti-authority").value = saved.authority;
     if (saved.name !== undefined && $("rti-name")) $("rti-name").value = saved.name;
     if (saved.phone !== undefined && $("rti-phone")) $("rti-phone").value = saved.phone;
@@ -1580,6 +2044,7 @@ ${phone}`
     const today = getTodayLocalISO();
     if ($("rti-template")) $("rti-template").value = "";
     if ($("rti-jurisdiction")) $("rti-jurisdiction").value = "CENTRAL";
+    if ($("rti-aptg-tier")) $("rti-aptg-tier").value = "10";
     if ($("rti-authority")) $("rti-authority").value = DEFAULT_RTI_AUTHORITY;
     if ($("rti-name")) $("rti-name").value = "";
     if ($("rti-phone")) $("rti-phone").value = "";
@@ -1590,6 +2055,9 @@ ${phone}`
     if ($("rti-questions")) $("rti-questions").value = DEFAULT_RTI_QUESTIONS.join("\n");
     if ($("rti-urgent")) $("rti-urgent").checked = false;
     if ($("rti-bpl")) $("rti-bpl").checked = false;
+    if ($("rti-vpa-input")) $("rti-vpa-input").value = "";
+    if ($("rti-upi-pn")) $("rti-upi-pn").value = "";
+    STATE.currentUpiUri = "";
     STATE.rtiDocMode = "s6";
     const s6Btn = $("rtidoc-s6");
     const s19Btn = $("rtidoc-s19");
@@ -1609,7 +2077,7 @@ ${phone}`
         deadlineStr: "",
         daysLeft: null,
         state: "idle",
-        text: "Select a date to calculate your 7-day reporting deadline"
+        text: "Select date to compute 7-day window"
       };
     }
     const parts = bDate.split("-").map(Number);
@@ -1623,7 +2091,7 @@ ${phone}`
         deadlineStr: "",
         daysLeft: null,
         state: "idle",
-        text: "Select a valid calendar date to calculate your 7-day deadline"
+        text: "Select a valid calendar date"
       };
     }
 
@@ -1639,7 +2107,7 @@ ${phone}`
         deadlineStr: deadlineStr,
         daysLeft: daysLeft,
         state: daysLeft <= 2 ? "urgent" : "safe",
-        text: `7-Day Statutory Immunity Deadline: ${deadlineStr} (${daysLeft} day${daysLeft === 1 ? "" : "s"} remaining under PC Act s. 8(1) proviso)`
+        text: `Deadline ${deadlineStr} · ${daysLeft} day${daysLeft === 1 ? "" : "s"} left (PC Act s. 8(1))`
       };
     }
     return {
@@ -1647,7 +2115,7 @@ ${phone}`
       deadlineStr: deadlineStr,
       daysLeft: daysLeft,
       state: "expired",
-      text: `7-Day s. 8(1) window ended on ${deadlineStr} — still report to ACB/Vigilance & consult an Advocate`
+      text: `7-day window ended ${deadlineStr} — still report & consult Advocate`
     };
   }
 
@@ -1822,20 +2290,27 @@ ${contact}`
     const pill = $("bribe-deadline-pill");
     if (pill) {
       pill.textContent = dl.text;
-      pill.classList.remove("is-safe", "is-urgent", "is-expired");
-      if (dl.state === "safe") pill.classList.add("is-safe");
-      else if (dl.state === "urgent") pill.classList.add("is-urgent");
-      else if (dl.state === "expired") pill.classList.add("is-expired");
+      pill.classList.remove("is-safe", "is-urgent", "is-expired", "verdict-right", "verdict-cond", "verdict-ban");
+      if (dl.state === "safe") {
+        pill.classList.add("is-safe", "verdict-right");
+      } else if (dl.state === "urgent") {
+        pill.classList.add("is-urgent", "verdict-cond");
+      } else if (dl.state === "expired") {
+        pill.classList.add("is-expired", "verdict-ban");
+      } else {
+        pill.classList.add("verdict-cond");
+      }
     }
 
     const fm = getForumInfo(forum, j);
     const banner = $("cor-portal-banner");
     if (banner) {
       const portalHtml = /^https?:\/\//i.test(fm.portal)
-        ? `<a href="${safeHref(fm.portal)}" target="_blank" rel="noopener">${esc(fm.portal)} ${svgIcon("ic-ext")}</a>`
+        ? `<a class="link-underline" href="${safeHref(fm.portal)}" target="_blank" rel="noopener">${esc(fm.portal)}${svgIcon("ic-ext", "arrow-diag")}</a>`
         : esc(fm.portal);
       banner.innerHTML =
-        `<strong>Escalation Channel (${esc(j.name)}):</strong> ${portalHtml} &middot; State Helpline: ${esc(j.acb)}`;
+        `<span><strong>Escalation Channel (${esc(j.name)}):</strong> ${portalHtml}</span>` +
+        `<span class="t-meta">Helpline: ${esc(j.acb)}</span>`;
     }
 
     const preview = $("cor-preview");
@@ -1911,7 +2386,7 @@ ${contact}`
   }
 
   // ==========================================================================
-  // PANEL 5: REPEALED & STRUCK-DOWN LAW CHECKER
+  // PANEL 5: REPEALED & STRUCK-DOWN LAW CHECKER (ZERO-SCROLL MOBILE STACK)
   // ==========================================================================
   function renderRepealed() {
     const searchEl = $("rep-search");
@@ -1925,7 +2400,7 @@ ${contact}`
 
     const countEl = $("rep-count");
     if (countEl) {
-      countEl.textContent = `Showing ${rows.length} of ${STATE.repealed.length} repealed & Supreme Court struck-down provisions`;
+      countEl.textContent = `${rows.length} of ${STATE.repealed.length} repealed & struck-down provisions`;
     }
 
     const tbody = $("rep-tbody");
@@ -1933,7 +2408,7 @@ ${contact}`
 
     if (!rows.length) {
       tbody.innerHTML =
-        `<tr><td colspan="4">No repealed or struck-down provision matched &ldquo;${esc(q)}&rdquo;. Try searching e.g. <code>IPC 420</code>, <code>66A</code>, <code>CrPC 144</code>, or <code>Aadhaar 57</code>.</td></tr>`;
+        `<tr><td colspan="4" data-label="Result">No repealed or struck-down provision matched &ldquo;${esc(q)}&rdquo;. Try searching <code>IPC 420</code>, <code>66A</code>, <code>CrPC 144</code>, or <code>Aadhaar 57</code>.</td></tr>`;
       return;
     }
 
@@ -1948,22 +2423,26 @@ ${contact}`
         : "";
       return (
         `<tr>` +
-          `<td><strong>${esc(e.old_law)}</strong><span class="mono-sub">${esc(e.topic)}</span></td>` +
-          `<td><span class="status-dead">${esc(statusText)}</span><span class="mono-sub">Since ${esc(e.effective_date)}</span></td>` +
-          `<td><strong>${esc(e.successor)}</strong>${newDeclHtml}</td>` +
-          `<td>${esc(e.note)}${oldDeclHtml}</td>` +
+          `<td data-label="Cited Old Law"><strong>${esc(e.old_law)}</strong><span class="mono-sub">${esc(e.topic)}</span></td>` +
+          `<td data-label="Status"><span class="verdict-mark verdict-ban">${esc(statusText)}</span><span class="mono-sub">Since ${esc(e.effective_date)}</span></td>` +
+          `<td data-label="Current Live Law"><strong>${esc(e.successor)}</strong>${newDeclHtml}</td>` +
+          `<td data-label="Legal Reality">${esc(e.note)}${oldDeclHtml}</td>` +
         `</tr>`
       );
     }).join("");
   }
 
   // ==========================================================================
-  // URL HASH DEEP-LINKING & NAVIGATION
+  // DUAL-VIEW ROUTER (LANDING <-> WORKSPACE) & MOBILE DRAWER
   // ==========================================================================
   function parseHashState(hashStr) {
     const raw = String(hashStr || "").replace(/^#/, "").trim();
-    if (!raw) return { view: "checker" };
-
+    if (!raw || raw === "home" || raw === "landing") {
+      return { view: "landing" };
+    }
+    if (IN_PAGE_ANCHORS.has(raw)) {
+      return { ignore: true };
+    }
     if (PANELS.indexOf(raw) !== -1) {
       return { view: raw };
     }
@@ -1972,9 +2451,21 @@ ${contact}`
     }
 
     const params = new URLSearchParams(raw);
-    let view = params.get("view") || "checker";
+    let view = params.get("view") || "";
+    if (view === "landing" || view === "home") {
+      return { view: "landing" };
+    }
     if (view === "laws") view = "million";
-    if (PANELS.indexOf(view) === -1) view = "checker";
+
+    if (PANELS.indexOf(view) === -1) {
+      if (params.get("place") || params.get("shard")) {
+        view = "million";
+      } else if (params.get("id") || params.get("q") || params.get("dept")) {
+        view = "checker";
+      } else {
+        return { view: "landing" };
+      }
+    }
 
     const pageVal = parseInt(params.get("page") || "", 10);
     const rowRaw = params.get("row");
@@ -1996,6 +2487,9 @@ ${contact}`
 
   function buildHashString(stateObj) {
     const s = stateObj || {};
+    if (s.view === "landing" || s.view === "home") {
+      return "home";
+    }
     const view = PANELS.indexOf(s.view) !== -1 ? s.view : "checker";
     const p = new URLSearchParams();
     p.set("view", view);
@@ -2027,9 +2521,71 @@ ${contact}`
     return REMOTE_BASE_URL + hash;
   }
 
+  function syncNavIndicators(activeTool) {
+    if (typeof document === "undefined") return;
+    const links = document.querySelectorAll(".nav-link[data-view], .ws-switcher a[data-view]");
+    for (let i = 0; i < links.length; i++) {
+      const isActive = Boolean(activeTool) && links[i].getAttribute("data-view") === activeTool;
+      links[i].classList.toggle("active", isActive);
+      if (isActive) links[i].setAttribute("aria-current", "page");
+      else links[i].removeAttribute("aria-current");
+    }
+  }
+
+  function openMobileDrawer() {
+    const drawer = $("mobile-drawer");
+    const btn = $("nav-menu-btn");
+    if (!drawer || !btn) return;
+    STATE.drawerOpen = true;
+    drawer.hidden = false;
+    drawer.classList.add("is-open");
+    if (typeof document !== "undefined" && document.body) {
+      document.body.classList.add("drawer-open");
+    }
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-label", "Close menu");
+    const firstLink = drawer.querySelector("a");
+    if (firstLink && typeof firstLink.focus === "function") {
+      firstLink.focus();
+    }
+  }
+
+  function closeMobileDrawer(restoreFocus) {
+    const drawer = $("mobile-drawer");
+    const btn = $("nav-menu-btn");
+    if (!drawer) return;
+    const wasOpen = STATE.drawerOpen || !drawer.hidden;
+    STATE.drawerOpen = false;
+    drawer.hidden = true;
+    drawer.classList.remove("is-open");
+    if (typeof document !== "undefined" && document.body) {
+      document.body.classList.remove("drawer-open");
+    }
+    if (btn) {
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-label", "Menu");
+      if (restoreFocus && wasOpen && typeof btn.focus === "function") {
+        btn.focus();
+      }
+    }
+  }
+
+  function toggleMobileDrawer() {
+    if (STATE.drawerOpen) closeMobileDrawer(true);
+    else openMobileDrawer();
+  }
+
   function syncUrlHash() {
     if (STATE.suppressHashSync) return;
     if (typeof window === "undefined" || !window.history || typeof window.history.replaceState !== "function") return;
+    if (STATE.view === "landing") {
+      if (window.location && window.location.hash && window.location.hash !== "#home") {
+        try {
+          window.history.replaceState(null, "", "#home");
+        } catch (_) {}
+      }
+      return;
+    }
     const obj = { view: STATE.activeMode };
     if (STATE.activeMode === "checker") {
       obj.q = $("search-input") ? $("search-input").value.trim() : "";
@@ -2051,12 +2607,105 @@ ${contact}`
     } catch (_) {}
   }
 
-  function applyHashFromLocation() {
+  function showLanding(opts) {
+    const options = opts || {};
+    STATE.view = "landing";
+    closeMobileDrawer(false);
+
+    if (typeof document !== "undefined" && document.body) {
+      document.body.dataset.view = "landing";
+      document.body.dataset.tool = "";
+    }
+
+    const landingEl = $("view-landing");
+    const wsEl = $("view-workspace");
+    if (landingEl) landingEl.hidden = false;
+    if (wsEl) wsEl.hidden = true;
+
+    syncNavIndicators("");
+
+    if (!options.skipHash && typeof window !== "undefined" && window.history && typeof window.history.replaceState === "function") {
+      try {
+        if (window.location && window.location.hash && window.location.hash !== "#home") {
+          window.history.replaceState(null, "", "#home");
+        }
+      } catch (_) {}
+    }
+
+    if (!options.skipScroll && typeof window !== "undefined" && typeof window.scrollTo === "function") {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function switchMode(mode, opts) {
+    if (mode === "landing" || mode === "home") {
+      showLanding(opts);
+      return;
+    }
+    const target = PANELS.indexOf(mode) !== -1 ? mode : "checker";
+    const options = opts || {};
+    STATE.view = "workspace";
+    STATE.activeMode = target;
+    closeMobileDrawer(false);
+
+    if (typeof document !== "undefined" && document.body) {
+      document.body.dataset.view = "workspace";
+      document.body.dataset.tool = target;
+    }
+
+    const landingEl = $("view-landing");
+    const wsEl = $("view-workspace");
+    if (landingEl) landingEl.hidden = true;
+    if (wsEl) wsEl.hidden = false;
+
+    const wsTitle = $("ws-title");
+    if (wsTitle) wsTitle.textContent = TOOL_TITLES[target] || "Common Traps";
+
+    for (let i = 0; i < PANELS.length; i++) {
+      const m = PANELS[i];
+      const isActive = m === target;
+      const panelEl = $("panel-" + m);
+      if (panelEl) {
+        panelEl.classList.toggle("active", isActive);
+        panelEl.hidden = !isActive;
+      }
+    }
+
+    syncNavIndicators(target);
+
+    if (target === "million" && !options.skipQuery && !STATE.milInitialized) {
+      STATE.milInitialized = true;
+      dispatchMilQuery();
+    }
+
+    if (target === "rti" && STATE.dataLoaded) {
+      updateRtiPaymentRail(getRtiFormContext());
+    }
+
+    if (!options.skipHash) {
+      syncUrlHash();
+    }
+
+    if (!options.skipScroll && typeof window !== "undefined" && typeof window.scrollTo === "function") {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function applyHashFromLocation(opts) {
     if (typeof window === "undefined" || !window.location) return;
+    const options = opts || {};
     const parsed = parseHashState(window.location.hash);
+    if (parsed.ignore) return;
+
+    const hasDeepRule = parsed.view === "checker" && Boolean(parsed.id) && (!STATE.dataLoaded || STATE.rulesById.has(parsed.id));
+    const hasDeepRow = parsed.view === "million" && parsed.row !== null && parsed.row !== undefined;
+    const skipRouteScroll = Boolean(options.skipScroll || hasDeepRule || hasDeepRow);
+
     STATE.suppressHashSync = true;
     try {
-      if (parsed.view === "checker") {
+      if (parsed.view === "landing") {
+        showLanding({ skipScroll: skipRouteScroll, skipHash: true });
+      } else if (parsed.view === "checker") {
         if ($("search-input")) $("search-input").value = parsed.q || "";
         const validDept = DEPT_ORDER.some(function (e) { return e[0] === parsed.dept; });
         STATE.activeDept = validDept ? parsed.dept : "all";
@@ -2064,13 +2713,15 @@ ${contact}`
         if (parsed.id && STATE.rulesById.has(parsed.id)) {
           STATE.openCards.add(parsed.id);
         }
-        renderRules(false);
-        switchMode("checker", { skipScroll: true, skipHash: true });
+        if (STATE.dataLoaded) {
+          renderRules(Boolean(parsed.q && !parsed.id));
+        }
+        switchMode("checker", { skipScroll: skipRouteScroll, skipHash: true });
         if (parsed.id && STATE.rulesById.has(parsed.id)) {
           scrollToElementId("card-" + parsed.id);
         }
       } else if (parsed.view === "million") {
-        if (parsed.place && getShardMeta(parsed.place)) {
+        if (parsed.place && (!STATE.dataLoaded || getShardMeta(parsed.place))) {
           STATE.activeMilSlug = parsed.place;
           if ($("mil-shard")) $("mil-shard").value = parsed.place;
           updateMilQuickButtons();
@@ -2082,53 +2733,90 @@ ${contact}`
         STATE.milPage = parsed.page || 1;
         STATE.pendingMilRow = parsed.row !== null && parsed.row !== undefined ? parsed.row : null;
         STATE.milPinnedCard = null;
-        STATE.milInitialized = true;
-        switchMode("million", { skipScroll: true, skipHash: true, skipQuery: true });
-        dispatchMilQuery();
+        if (STATE.dataLoaded) {
+          STATE.milInitialized = true;
+          switchMode("million", { skipScroll: skipRouteScroll, skipHash: true, skipQuery: true });
+          dispatchMilQuery();
+        } else {
+          switchMode("million", { skipScroll: skipRouteScroll, skipHash: true, skipQuery: true });
+        }
       } else if (parsed.view === "repealed") {
         if ($("rep-search")) $("rep-search").value = parsed.q || "";
-        renderRepealed();
-        switchMode("repealed", { skipScroll: true, skipHash: true });
+        if (STATE.dataLoaded) renderRepealed();
+        switchMode("repealed", { skipScroll: skipRouteScroll, skipHash: true });
       } else {
-        switchMode(parsed.view, { skipScroll: true, skipHash: true });
+        switchMode(parsed.view, { skipScroll: skipRouteScroll, skipHash: true });
       }
     } finally {
       STATE.suppressHashSync = false;
     }
   }
 
-  function switchMode(mode, opts) {
-    const target = PANELS.indexOf(mode) !== -1 ? mode : "checker";
-    const options = opts || {};
-    STATE.activeMode = target;
+  function handleHeroSearchSubmit(e) {
+    if (e && typeof e.preventDefault === "function") e.preventDefault();
+    const heroInput = $("hero-search-input");
+    const q = heroInput ? heroInput.value.trim() : "";
 
-    for (let i = 0; i < PANELS.length; i++) {
-      const m = PANELS[i];
-      const isActive = m === target;
-      const panelEl = $("panel-" + m);
-      const tabEl = $("tab-" + m);
-      if (panelEl) {
-        panelEl.classList.toggle("active", isActive);
-        panelEl.hidden = !isActive;
+    if (!q) {
+      switchMode("checker");
+      const searchEl = $("search-input");
+      if (searchEl && typeof searchEl.focus === "function") searchEl.focus();
+      return;
+    }
+
+    const hits = searchRulesList(q, "all", STATE.rules);
+    if (hits.length > 0) {
+      STATE.activeDept = "all";
+      updateDeptButtons();
+      if ($("search-input")) $("search-input").value = q;
+      STATE.openCards.add(hits[0].id);
+      renderRules(false);
+      switchMode("checker", { skipScroll: true });
+      scrollToElementId("card-" + hits[0].id);
+      return;
+    }
+
+    // Zero common-trap matches -> route straight to All-India Central Laws search
+    STATE.activeMilSlug = "central";
+    if ($("mil-shard")) $("mil-shard").value = "central";
+    if ($("mil-search")) $("mil-search").value = q;
+    if ($("mil-kind")) $("mil-kind").value = "all";
+    if ($("mil-proviso")) $("mil-proviso").checked = false;
+    if ($("mil-nonobstante")) $("mil-nonobstante").checked = false;
+    STATE.milPage = 1;
+    STATE.milPinnedCard = null;
+    STATE.milInitialized = true;
+    updateMilQuickButtons();
+    switchMode("million", { skipQuery: true });
+    dispatchMilQuery();
+  }
+
+  function focusActiveSearch() {
+    closeMobileDrawer(false);
+    if (STATE.view === "landing") {
+      const heroIn = $("hero-search-input");
+      if (heroIn) {
+        if (typeof window !== "undefined" && typeof window.scrollTo === "function") {
+          window.scrollTo({ top: 0, behavior: getScrollBehavior() });
+        }
+        heroIn.focus();
+        if (typeof heroIn.select === "function") heroIn.select();
       }
-      if (tabEl) {
-        tabEl.classList.toggle("active", isActive);
-        tabEl.setAttribute("aria-selected", isActive ? "true" : "false");
-        tabEl.tabIndex = isActive ? 0 : -1;
-      }
+      return;
     }
 
-    if (target === "million" && !options.skipQuery && !STATE.milInitialized) {
-      STATE.milInitialized = true;
-      dispatchMilQuery();
-    }
+    let targetInput = null;
+    if (STATE.activeMode === "checker") targetInput = $("search-input");
+    else if (STATE.activeMode === "million") targetInput = $("mil-search");
+    else if (STATE.activeMode === "repealed") targetInput = $("rep-search");
 
-    if (!options.skipHash) {
-      syncUrlHash();
+    if (!targetInput) {
+      switchMode("checker");
+      targetInput = $("search-input");
     }
-
-    if (!options.skipScroll && typeof window !== "undefined" && typeof window.scrollTo === "function") {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    if (targetInput && typeof targetInput.focus === "function") {
+      targetInput.focus();
+      if (typeof targetInput.select === "function") targetInput.select();
     }
   }
 
@@ -2142,24 +2830,24 @@ ${contact}`
 
     if (customState === "error") {
       el.classList.add("is-error");
-      el.innerHTML = `${svgIcon("ic-alert")}Offline unavailable`;
+      el.textContent = "Offline unavailable";
       return;
     }
 
     const online = typeof navigator === "undefined" || navigator.onLine !== false;
     if (!online) {
       el.classList.add("is-offline");
-      el.innerHTML = `${svgIcon("ic-shield")}Offline mode &middot; Cached laws`;
+      el.textContent = "Offline mode · Cached laws";
       return;
     }
 
     if (STATE.swReady) {
       el.classList.add("is-ready");
-      el.innerHTML = `${svgIcon("ic-shield")}Offline ready`;
+      el.textContent = "Offline ready";
       return;
     }
 
-    el.innerHTML = `${svgIcon("ic-shield")}Online`;
+    el.textContent = "Online";
   }
 
   function registerServiceWorker() {
@@ -2204,39 +2892,88 @@ ${contact}`
   function bindEvents() {
     if (typeof document === "undefined") return;
 
-    // Brand home link
-    const brandHome = $("brand-home");
-    if (brandHome) {
-      brandHome.addEventListener("click", function (e) {
-        e.preventDefault();
-        switchMode("checker");
+    // Header scroll state (.is-scrolled)
+    if (typeof window !== "undefined") {
+      const syncHeaderScroll = function () {
+        const hdr = $("site-header");
+        if (hdr) hdr.classList.toggle("is-scrolled", window.scrollY > 16);
+      };
+      window.addEventListener("scroll", syncHeaderScroll, { passive: true });
+      syncHeaderScroll();
+    }
+
+    // Home links (#brand-home and #ws-back-home)
+    ["brand-home", "ws-back-home"].forEach(function (id) {
+      const el = $(id);
+      if (el) {
+        el.addEventListener("click", function (e) {
+          e.preventDefault();
+          showLanding();
+        });
+      }
+    });
+
+    // Navbar Search & Mobile '+' Drawer
+    const navSearchBtn = $("nav-search-btn");
+    if (navSearchBtn) {
+      navSearchBtn.addEventListener("click", focusActiveSearch);
+    }
+
+    const navMenuBtn = $("nav-menu-btn");
+    if (navMenuBtn) {
+      navMenuBtn.addEventListener("click", toggleMobileDrawer);
+    }
+
+    const mobileDrawer = $("mobile-drawer");
+    if (mobileDrawer) {
+      mobileDrawer.addEventListener("click", function (e) {
+        const link = e.target && e.target.closest ? e.target.closest("a") : null;
+        if (!link) return;
+        closeMobileDrawer(false);
+        const href = link.getAttribute("href") || "";
+        if (href === "#home") {
+          e.preventDefault();
+          showLanding();
+        }
       });
     }
 
-    // Mode tabs (click + WAI-ARIA Left/Right/Home/End keyboard navigation)
-    const modeTabs = document.querySelector(".mode-tabs");
-    if (modeTabs) {
-      modeTabs.addEventListener("click", function (e) {
-        const tab = e.target && e.target.closest ? e.target.closest("[data-panel]") : null;
-        if (!tab) return;
-        switchMode(tab.getAttribute("data-panel"));
-      });
-      modeTabs.addEventListener("keydown", function (e) {
-        const key = e.key;
-        if (key !== "ArrowRight" && key !== "ArrowLeft" && key !== "Home" && key !== "End") return;
-        const idx = PANELS.indexOf(STATE.activeMode);
-        let nextIdx = idx;
-        if (key === "ArrowRight") nextIdx = (idx + 1) % PANELS.length;
-        else if (key === "ArrowLeft") nextIdx = (idx - 1 + PANELS.length) % PANELS.length;
-        else if (key === "Home") nextIdx = 0;
-        else if (key === "End") nextIdx = PANELS.length - 1;
+    // Hero Command Search Form
+    const heroForm = $("hero-search-form");
+    if (heroForm) {
+      heroForm.addEventListener("submit", handleHeroSearchSubmit);
+    }
+
+    // Band 3 Editorial Top 6 Rules (data-open-rule)
+    const bandEditorial = $("band-editorial");
+    if (bandEditorial) {
+      bandEditorial.addEventListener("click", function (e) {
+        const link = e.target && e.target.closest ? e.target.closest("[data-open-rule]") : null;
+        if (!link) return;
         e.preventDefault();
-        const nextMode = PANELS[nextIdx];
-        switchMode(nextMode);
-        const nextTab = $("tab-" + nextMode);
-        if (nextTab && typeof nextTab.focus === "function") nextTab.focus();
+        openRuleById(link.getAttribute("data-open-rule"));
       });
     }
+
+    // Re-trigger same-hash internal route clicks cleanly (nav, switcher, arsenal, footer)
+    document.addEventListener("click", function (e) {
+      const link = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!link) return;
+      if (link.hasAttribute("data-open-rule") || link.hasAttribute("data-shard") || link.hasAttribute("data-topic-shard")) {
+        return;
+      }
+      const href = link.getAttribute("href") || "";
+      if (href === "#home") {
+        e.preventDefault();
+        showLanding();
+        return;
+      }
+      if (IN_PAGE_ANCHORS.has(href.slice(1))) return;
+      if (typeof window !== "undefined" && window.location && window.location.hash === href) {
+        e.preventDefault();
+        applyHashFromLocation();
+      }
+    });
 
     // Global keyboard shortcuts: /, 1-5, Esc
     document.addEventListener("keydown", function (e) {
@@ -2244,6 +2981,16 @@ ${contact}`
       const target = e.target;
 
       if (e.key === "Escape") {
+        if (STATE.drawerOpen) {
+          e.preventDefault();
+          closeMobileDrawer(true);
+          return;
+        }
+        if (target === $("hero-search-input")) {
+          if (target.value) target.value = "";
+          else target.blur();
+          return;
+        }
         if (target === $("search-input")) {
           if (target.value) {
             target.value = "";
@@ -2284,15 +3031,8 @@ ${contact}`
       if (isEditableTarget(target)) return;
 
       if (e.key === "/") {
-        let searchEl = null;
-        if (STATE.activeMode === "checker") searchEl = $("search-input");
-        else if (STATE.activeMode === "million") searchEl = $("mil-search");
-        else if (STATE.activeMode === "repealed") searchEl = $("rep-search");
-        if (searchEl) {
-          e.preventDefault();
-          searchEl.focus();
-          if (typeof searchEl.select === "function") searchEl.select();
-        }
+        e.preventDefault();
+        focusActiveSearch();
         return;
       }
 
@@ -2312,6 +3052,12 @@ ${contact}`
         renderRules(false);
         syncUrlHash();
       });
+      searchInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          renderRules(true);
+        }
+      });
     }
 
     const clearSearchBtn = $("clear-search-btn");
@@ -2319,20 +3065,6 @@ ${contact}`
       clearSearchBtn.addEventListener("click", function () {
         if (searchInput) searchInput.value = "";
         setDept("all");
-      });
-    }
-
-    const quickTraps = $("quick-traps");
-    if (quickTraps) {
-      quickTraps.addEventListener("click", function (e) {
-        const btn = e.target && e.target.closest ? e.target.closest("[data-quick-query]") : null;
-        if (!btn) return;
-        const q = btn.getAttribute("data-quick-query") || "";
-        STATE.activeDept = "all";
-        updateDeptButtons();
-        if (searchInput) searchInput.value = q;
-        renderRules(true);
-        syncUrlHash();
       });
     }
 
@@ -2410,7 +3142,17 @@ ${contact}`
           STATE.milPinnedCard = null;
           syncUrlHash();
           dispatchMilQuery();
-        }, 120);
+        }, 140);
+      });
+      milSearch.addEventListener("keydown", function (e) {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          clearTimeout(STATE.milDebounceTimer);
+          STATE.milPage = 1;
+          STATE.milPinnedCard = null;
+          syncUrlHash();
+          dispatchMilQuery();
+        }
       });
     }
 
@@ -2437,6 +3179,7 @@ ${contact}`
       milQuickBar.addEventListener("click", function (e) {
         const btn = e.target && e.target.closest ? e.target.closest("[data-shard]") : null;
         if (!btn) return;
+        e.preventDefault();
         selectMilShard(btn.getAttribute("data-shard"));
       });
     }
@@ -2446,6 +3189,7 @@ ${contact}`
       milTopicsBar.addEventListener("click", function (e) {
         const btn = e.target && e.target.closest ? e.target.closest("[data-topic-shard]") : null;
         if (!btn) return;
+        e.preventDefault();
         const q = btn.getAttribute("data-topic-query") || "";
         const shard = btn.getAttribute("data-topic-shard") || "central";
         if (milSearch) milSearch.value = q;
@@ -2468,6 +3212,7 @@ ${contact}`
       milCrossHits.addEventListener("click", function (e) {
         const btn = e.target && e.target.closest ? e.target.closest("[data-cross-shard]") : null;
         if (!btn) return;
+        e.preventDefault();
         selectMilShard(btn.getAttribute("data-cross-shard"));
       });
     }
@@ -2529,12 +3274,12 @@ ${contact}`
       });
     }
 
-    // Panel 3: RTI Builder
+    // Panel 3: RTI Builder + 1-Click UPI Payment Rail
     const rtiTemplate = $("rti-template");
     if (rtiTemplate) rtiTemplate.addEventListener("change", applyRtiTemplate);
 
     [
-      "rti-jurisdiction", "rti-authority", "rti-name", "rti-phone",
+      "rti-jurisdiction", "rti-aptg-tier", "rti-authority", "rti-name", "rti-phone",
       "rti-address", "rti-date", "rti-ref", "rti-officer", "rti-questions"
     ].forEach(function (id) {
       const el = $(id);
@@ -2563,6 +3308,57 @@ ${contact}`
         });
       }
     });
+
+    ["rti-vpa-input", "rti-upi-pn"].forEach(function (id) {
+      const el = $(id);
+      if (el) {
+        el.addEventListener("input", function () {
+          const ctx = getRtiFormContext();
+          updateDirectUpiSection(ctx.feeInfo, ctx);
+        });
+      }
+    });
+
+    const portalPayBtn = $("rti-upi-portal-btn");
+    if (portalPayBtn) portalPayBtn.addEventListener("click", handlePortalPayAction);
+
+    const mobilePayBtn = $("rti-mobile-pay-btn");
+    if (mobilePayBtn) mobilePayBtn.addEventListener("click", handlePortalPayAction);
+
+    const mobilePreviewBtn = $("rti-mobile-preview-btn");
+    if (mobilePreviewBtn) {
+      mobilePreviewBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        const docCol = $("rti-doc-col");
+        const formCol = $("rti-form-col");
+        if (!docCol || !formCol) return;
+        const showingDoc = mobilePreviewBtn.getAttribute("data-showing") === "doc";
+        const target = showingDoc ? formCol : docCol;
+        mobilePreviewBtn.setAttribute("data-showing", showingDoc ? "form" : "doc");
+        mobilePreviewBtn.textContent = showingDoc ? "Preview" : "Edit";
+        if (typeof target.scrollIntoView === "function") {
+          target.scrollIntoView({ behavior: getScrollBehavior(), block: "start" });
+        }
+      });
+    }
+
+    const eipoLink = $("rti-eipo-link");
+    if (eipoLink) {
+      eipoLink.addEventListener("click", function () {
+        const ctx = getRtiFormContext();
+        const payee = `Accounts Officer, ${ctx.auth}`;
+        copyRaw(payee, `Payee copied — buy ${ctx.feeInfo.displayAmount} India Post e-IPO & attach receipt`);
+      });
+    }
+
+    const copyUpiBtn = $("upi-copy-uri-btn");
+    if (copyUpiBtn) {
+      copyUpiBtn.addEventListener("click", function () {
+        if (STATE.currentUpiUri) {
+          copyRaw(STATE.currentUpiUri, "UPI payment URI copied");
+        }
+      });
+    }
 
     const s6Btn = $("rtidoc-s6");
     if (s6Btn) s6Btn.addEventListener("click", function () { setRtiDocMode("s6"); });
@@ -2671,7 +3467,7 @@ ${contact}`
       window.addEventListener("online", function () { updateOfflineStatus(); });
       window.addEventListener("offline", function () { updateOfflineStatus(); });
       window.addEventListener("hashchange", function () {
-        if (STATE.dataLoaded) applyHashFromLocation();
+        applyHashFromLocation();
       });
     }
   }
@@ -2752,10 +3548,13 @@ ${contact}`
     STATE.manifest = manifestData || { total_binding: 1162516, total_jurisdictions: 50, shards: [] };
     STATE.dataLoaded = true;
 
-    const cntRules = $("cnt-rules");
-    const cntRep = $("cnt-rep");
-    if (cntRules) cntRules.textContent = String(STATE.rules.length);
-    if (cntRep) cntRep.textContent = String(STATE.repealed.length);
+    if (typeof document !== "undefined" && STATE.rules.length > 0) {
+      const ruleCnt = STATE.rules.length;
+      const arsenalSmall = document.querySelector("#band-arsenal .arsenal-row:first-child small");
+      if (arsenalSmall) arsenalSmall.textContent = `${ruleCnt} CHECKS`;
+      const editorialAll = document.querySelector("#band-editorial .editorial-head a");
+      if (editorialAll) editorialAll.innerHTML = `All ${ruleCnt} guides${svgIcon("ic-ext", "arrow-diag")}`;
+    }
 
     buildDeptBar();
     initMillionControls();
@@ -2776,7 +3575,7 @@ ${contact}`
 
   async function bootData() {
     const list = $("rules-list");
-    if (list) list.innerHTML = renderSkeletonCards(3);
+    if (list) list.innerHTML = `<p class="loading-line">Loading verified checks…</p>`;
 
     try {
       const results = await Promise.all([
@@ -2794,11 +3593,8 @@ ${contact}`
       if (list) {
         list.innerHTML =
           `<div class="error-strip">` +
-            `${svgIcon("ic-alert", "icon-svg")}` +
-            `<div>` +
-              `<strong>Could not load legal database:</strong> ${esc((err && err.message) || "Check your connection and retry.")}` +
-              `<div class="action-bar"><button type="button" class="btn-primary" data-action="retry-boot">Retry Loading</button></div>` +
-            `</div>` +
+            `<p>${svgIcon("ic-alert", "icon-svg")} <strong>Could not load legal database:</strong> ${esc((err && err.message) || "Check your connection and retry.")}</p>` +
+            `<div class="row-actions"><button type="button" class="btn-primary" data-action="retry-boot">Retry Loading</button></div>` +
           `</div>`;
       }
     }
@@ -2808,6 +3604,11 @@ ${contact}`
     if (STATE.booted) return;
     STATE.booted = true;
     bindEvents();
+    if (typeof window !== "undefined" && window.location && window.location.hash) {
+      applyHashFromLocation();
+    } else {
+      showLanding({ skipScroll: true, skipHash: true });
+    }
     updateOfflineStatus();
     registerServiceWorker();
     bootData();
@@ -2816,16 +3617,18 @@ ${contact}`
   if (typeof document !== "undefined" && document.getElementById) {
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", boot);
-    } else if (document.getElementById("rules-list")) {
+    } else if (document.getElementById("view-landing") || document.getElementById("rules-list")) {
       boot();
     }
   }
 
   if (typeof module !== "undefined" && module.exports) {
+    const upiExport = getUpiApi() || {};
     module.exports = {
       WORKER_SCRIPT: WORKER_SCRIPT,
       MIL_PAGE_SIZE: MIL_PAGE_SIZE,
       PANELS: PANELS,
+      TOOL_TITLES: TOOL_TITLES,
       DEPT_ORDER: DEPT_ORDER,
       MIL_KIND_ORDER: MIL_KIND_ORDER,
       MIL_KIND_LABELS: MIL_KIND_LABELS,
@@ -2834,11 +3637,14 @@ ${contact}`
       STATE: STATE,
       esc: esc,
       safeHref: safeHref,
+      safeUpiHref: safeUpiHref,
       svgIcon: svgIcon,
+      getScrollBehavior: getScrollBehavior,
       getTodayLocalISO: getTodayLocalISO,
       computeManifestVersion: computeManifestVersion,
       formatRepealedStatus: formatRepealedStatus,
       verdictInfo: verdictInfo,
+      normalizeMilVerdict: normalizeMilVerdict,
       stemToken: stemToken,
       searchRulesList: searchRulesList,
       calcPcActDeadline: calcPcActDeadline,
@@ -2846,14 +3652,32 @@ ${contact}`
       buildCorruptionLetterText: buildCorruptionLetterText,
       parseHashState: parseHashState,
       buildHashString: buildHashString,
-      renderLedgerCard: renderLedgerCard,
+      renderRuleRow: renderRuleRow,
+      renderLedgerCard: renderRuleRow,
       renderRuleCardHtml: renderRuleCardHtml,
       renderMilCardHtml: renderMilCardHtml,
       hydrateData: hydrateData,
       onWorkerMessage: onWorkerMessage,
+      showLanding: showLanding,
       switchMode: switchMode,
+      openMobileDrawer: openMobileDrawer,
+      closeMobileDrawer: closeMobileDrawer,
       bindEvents: bindEvents,
-      boot: boot
+      boot: boot,
+      // Re-exported 1-Click UPI RTI engine helpers (Spec 07)
+      STATE_RTI_FEES: upiExport.STATE_RTI_FEES,
+      RTI_FEE_TABLE: upiExport.RTI_FEE_TABLE,
+      getFeeInfo: upiExport.getFeeInfo,
+      computeEffectiveRtiFee: upiExport.computeEffectiveRtiFee,
+      sanitizeForRtiPortal: upiExport.sanitizeForRtiPortal,
+      buildPortalText: upiExport.buildPortalText,
+      validateVpa: upiExport.validateVpa,
+      validateUpiVpa: upiExport.validateUpiVpa,
+      validateVpaDetailed: upiExport.validateVpaDetailed,
+      buildUpiUri: upiExport.buildUpiUri,
+      buildUpiLinks: upiExport.buildUpiLinks,
+      generateQrSvg: upiExport.generateQrSvg,
+      encodeQrSvg: upiExport.encodeQrSvg
     };
   }
 })();

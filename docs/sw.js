@@ -1,7 +1,7 @@
 /* ============================================================================
  * Is It Legal? India — Offline-First PWA Service Worker (docs/sw.js)
  *
- * Pre-caches the entire app shell, 58 curated citizen traps, 45 repealed laws,
+ * Pre-caches the entire app shell, 100 curated citizen traps, 45 repealed laws,
  * 37 jurisdictions, global cross-India index, and the Constitution of India
  * (129 KB) on first visit. Permanently caches every visited State, Central,
  * and Regulator shard for offline street-level access.
@@ -9,15 +9,16 @@
 
 "use strict";
 
-const CACHE_SHELL = "lil-shell-v2";
-const CACHE_SHARDS = "lil-shards-v2";
-const CACHE_FONTS = "lil-fonts-v2";
+const CACHE_SHELL = "lil-shell-v3";
+const CACHE_SHARDS = "lil-shards-v3";
+const CACHE_FONTS = "lil-fonts-v3";
 const ACTIVE_CACHES = new Set([CACHE_SHELL, CACHE_SHARDS, CACHE_FONTS]);
 
 const SHELL_ASSETS = [
   "./",
   "./index.html",
   "./assets/styles.css",
+  "./assets/upi-rti.js",
   "./assets/app.js",
   "./assets/search-worker.js",
   "./assets/favicon.svg",
