@@ -1,0 +1,21 @@
+{
+  "name": "Is It Legal? India — Lean 4 Verified Indian Law & RTI Shield",
+  "short_name": "Is It Legal? India",
+  "description": "Verify whether demands by Indian authorities are legal under 1.16M+ Lean 4 kernel-verified legal checks across 50 jurisdictions, check repealed laws, and generate non-rejectable RTI Act 2005 applications.",
+  "start_url": "/lean-indian-law/",
+  "scope": "/lean-indian-law/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F3EF",
+  "theme_color": "#0A0A0A",
+  "lang": "en-IN",
+  "categories": ["government", "reference", "utilities"],
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

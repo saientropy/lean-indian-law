@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://saientropy.github.io/lean-indian-law/sitemap.xml
