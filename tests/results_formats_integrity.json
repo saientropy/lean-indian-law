@@ -1,0 +1,382 @@
+{
+  "timestamp_utc": "2026-12-09T00:15:02Z",
+  "repo_root": "/home/antigravity/lean-indian-law",
+  "expected_total": 21766,
+  "checks": {
+    "1_canonical_parity": {
+      "passed": true,
+      "sources": {
+        "data/faults.jsonl": {
+          "row_count": 21766,
+          "unique_ids": 21766,
+          "duplicate_ids": 0,
+          "missing_vs_canonical": 0,
+          "extra_vs_canonical": 0,
+          "fffd_corruption_hits": 0,
+          "nan_null_drift_hits": 0,
+          "invalid_bool_hits": 0,
+          "total_cell_diffs_vs_canonical": 0,
+          "devanagari_diffs": 0,
+          "passed": true
+        },
+        "results/faults.jsonl": {
+          "row_count": 21766,
+          "unique_ids": 21766,
+          "duplicate_ids": 0,
+          "missing_vs_canonical": 0,
+          "extra_vs_canonical": 0,
+          "fffd_corruption_hits": 0,
+          "nan_null_drift_hits": 0,
+          "invalid_bool_hits": 0,
+          "total_cell_diffs_vs_canonical": 0,
+          "devanagari_diffs": 0,
+          "passed": true
+        },
+        "results/faults.json": {
+          "row_count": 21766,
+          "unique_ids": 21766,
+          "duplicate_ids": 0,
+          "missing_vs_canonical": 0,
+          "extra_vs_canonical": 0,
+          "fffd_corruption_hits": 0,
+          "nan_null_drift_hits": 0,
+          "invalid_bool_hits": 0,
+          "total_cell_diffs_vs_canonical": 0,
+          "devanagari_diffs": 0,
+          "passed": true
+        },
+        "results/faults.csv": {
+          "row_count": 21766,
+          "unique_ids": 21766,
+          "duplicate_ids": 0,
+          "missing_vs_canonical": 0,
+          "extra_vs_canonical": 0,
+          "fffd_corruption_hits": 0,
+          "nan_null_drift_hits": 0,
+          "invalid_bool_hits": 0,
+          "total_cell_diffs_vs_canonical": 0,
+          "devanagari_diffs": 0,
+          "passed": true
+        },
+        "results/faults.parquet": {
+          "row_count": 21766,
+          "unique_ids": 21766,
+          "duplicate_ids": 0,
+          "missing_vs_canonical": 0,
+          "extra_vs_canonical": 0,
+          "fffd_corruption_hits": 0,
+          "nan_null_drift_hits": 0,
+          "invalid_bool_hits": 0,
+          "total_cell_diffs_vs_canonical": 0,
+          "devanagari_diffs": 0,
+          "passed": true
+        },
+        "results/faults.xlsx": {
+          "row_count": 21766,
+          "unique_ids": 21766,
+          "duplicate_ids": 0,
+          "missing_vs_canonical": 0,
+          "extra_vs_canonical": 0,
+          "fffd_corruption_hits": 0,
+          "nan_null_drift_hits": 0,
+          "invalid_bool_hits": 0,
+          "total_cell_diffs_vs_canonical": 0,
+          "devanagari_diffs": 0,
+          "passed": true
+        },
+        "results/faults.sqlite": {
+          "row_count": 21766,
+          "unique_ids": 21766,
+          "duplicate_ids": 0,
+          "missing_vs_canonical": 0,
+          "extra_vs_canonical": 0,
+          "fffd_corruption_hits": 0,
+          "nan_null_drift_hits": 0,
+          "invalid_bool_hits": 0,
+          "total_cell_diffs_vs_canonical": 0,
+          "devanagari_diffs": 0,
+          "passed": true
+        }
+      },
+      "details": {
+        "xlsx_sheets": [
+          "faults",
+          "summary",
+          "jurisdictions"
+        ],
+        "devanagari_row_count": 332,
+        "xlsx_vs_sqlite_summary_match": true,
+        "sqlite_summary_rows": 20,
+        "xlsx_vs_sqlite_jurisdictions_match": true,
+        "sqlite_jurisdictions_rows": 52
+      },
+      "duration_sec": 24.74
+    },
+    "2_partition_conservation": {
+      "passed": true,
+      "details": {
+        "by_family": {
+          "counts": {
+            "reference": 15939,
+            "numbering": 1685,
+            "wording": 3466,
+            "logic": 182,
+            "outdated": 494
+          },
+          "sum": 21766,
+          "overlap": 0,
+          "missing": 0,
+          "extra": 0
+        },
+        "subsets": {
+          "proved_csv_eq_jsonl": true,
+          "proved_eq_expected": true,
+          "proved_plus_mech_plus_reading_eq_total": true,
+          "mechanical_csv_eq_jsonl": true,
+          "mechanical_eq_proved_plus_mechanical": true,
+          "logical_csv_eq_jsonl": true,
+          "logical_eq_by_family_logic": true,
+          "counts": {
+            "proved": 19951,
+            "non_proved_mechanical": 1172,
+            "reading": 643,
+            "mechanical_file": 21123,
+            "logical_file": 182
+          }
+        },
+        "states_dir_count": 36,
+        "regulators_dir_count": 12,
+        "states_reconciliation": {
+          "total_rows_across_36_states": 13478,
+          "unique_ids": 13478,
+          "sqlite_state_total": 13478,
+          "mismatches": []
+        },
+        "regulators_reconciliation": {
+          "total_rows_across_12_regulators": 5934,
+          "unique_ids": 5934,
+          "sqlite_regulator_total": 5934,
+          "mismatches": []
+        },
+        "summary_reconciliation": {
+          "jurisdictions_csv_rows": 52,
+          "jurisdictions_totals": {
+            "faults": 21766,
+            "proved": 19951,
+            "mechanical": 1172,
+            "reading": 643,
+            "reference": 15939,
+            "numbering": 1685,
+            "wording": 3466,
+            "logic": 182,
+            "outdated": 494
+          },
+          "mismatches": []
+        }
+      },
+      "duration_sec": 3.85
+    },
+    "3_lean_decl_links": {
+      "passed": true,
+      "details": {
+        "unique_lean_files_referenced": 501,
+        "checked_pairs": 21766,
+        "individual_def_count": 21741,
+        "list_element_def_count": 25,
+        "empty_links": 0,
+        "duplicate_lean_decls": 0,
+        "missing_files_count": 0,
+        "missing_decls_count": 0,
+        "non_def_decls_count": 0,
+        "sample_missing_decls": [],
+        "sample_non_def_decls": []
+      },
+      "duration_sec": 0.45
+    },
+    "4_offline_explorer": {
+      "passed": true,
+      "details": {
+        "open_script_tags": 2,
+        "close_script_tags": 2,
+        "node_validation": {
+          "scriptCount": 2,
+          "jsonValid": true,
+          "jsSyntaxValid": true,
+          "rowCount": 21766,
+          "uniqueIds": 21766,
+          "oobErrors": 0,
+          "brokenScriptEscapes": 0,
+          "error": null
+        }
+      },
+      "duration_sec": 1.05
+    },
+    "5_visualisations": {
+      "passed": true,
+      "images": {
+        "basic-structure-timeline.png": {
+          "exists": true,
+          "size_bytes": 711507,
+          "valid_png_header": true,
+          "width": 4920,
+          "height": 2520,
+          "mode": "RGBA",
+          "passed": true
+        },
+        "india-coverage-breakdown.png": {
+          "exists": true,
+          "size_bytes": 1046157,
+          "valid_png_header": true,
+          "width": 5160,
+          "height": 3540,
+          "mode": "RGBA",
+          "passed": true
+        },
+        "readme-results.png": {
+          "exists": true,
+          "size_bytes": 510887,
+          "valid_png_header": true,
+          "width": 4740,
+          "height": 1920,
+          "mode": "RGBA",
+          "passed": true
+        },
+        "repealed-code-ripple.png": {
+          "exists": true,
+          "size_bytes": 688959,
+          "valid_png_header": true,
+          "width": 4380,
+          "height": 2340,
+          "mode": "RGBA",
+          "passed": true
+        }
+      },
+      "duration_sec": 1.09
+    },
+    "6_bill_linter": {
+      "passed": false,
+      "cases": {
+        "draft_bill_2026": {
+          "returncode": 0,
+          "faults_caught": 9,
+          "expected": 9,
+          "elapsed_sec": 1.52,
+          "passed": true
+        },
+        "revised_bill_2026": {
+          "returncode": 0,
+          "faults_caught": 0,
+          "expected": 0,
+          "elapsed_sec": 1.5,
+          "passed": true
+        },
+        "fuzz_empty_bill": {
+          "returncode": 0,
+          "has_traceback": false,
+          "faults_caught": 0,
+          "elapsed_sec": 1.46,
+          "passed": true
+        },
+        "fuzz_empty_json_object": {
+          "returncode": 0,
+          "has_traceback": false,
+          "elapsed_sec": 1.47,
+          "passed": true
+        },
+        "fuzz_hindi_unicode": {
+          "returncode": 0,
+          "has_traceback": false,
+          "faults_caught": 1,
+          "elapsed_sec": 1.48,
+          "passed": true
+        },
+        "fuzz_xss_payload": {
+          "returncode": 0,
+          "has_traceback": false,
+          "faults_caught": 1,
+          "elapsed_sec": 1.53,
+          "passed": true
+        },
+        "fuzz_nested_parens": {
+          "returncode": 0,
+          "has_traceback": false,
+          "faults_caught": 1,
+          "elapsed_sec": 1.6,
+          "passed": true
+        },
+        "fuzz_500_clause_stress": {
+          "returncode": 0,
+          "has_traceback": false,
+          "faults_caught": 0,
+          "elapsed_sec": 1.65,
+          "passed": true
+        },
+        "fuzz_malformed_json": {
+          "returncode": 1,
+          "has_traceback": true,
+          "stderr_tail": "          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py\", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 53 (char 52)\n",
+          "elapsed_sec": 1.49,
+          "passed": false
+        }
+      },
+      "duration_sec": 13.73
+    },
+    "7_github_cleanliness": {
+      "passed": true,
+      "details": {
+        "total_tracked_files": 2310,
+        "oversized_gt_50mb": [],
+        "forbidden_olean_build_lake": [],
+        "top_5_largest_tracked": [
+          {
+            "file": "data/faults.jsonl",
+            "size_mb": 24.43
+          },
+          {
+            "file": "results/faults.json",
+            "size_mb": 23.95
+          },
+          {
+            "file": "results/faults.jsonl",
+            "size_mb": 23.93
+          },
+          {
+            "file": "results/mechanical.jsonl",
+            "size_mb": 23.14
+          },
+          {
+            "file": "results/proved.jsonl",
+            "size_mb": 21.81
+          }
+        ]
+      },
+      "duration_sec": 0.07
+    }
+  },
+  "bugs_found": [
+    {
+      "check": "6_bill_linter",
+      "severity": "medium",
+      "message": "Malformed JSON did not fail gracefully (rc=1, has_traceback=True)",
+      "details": "          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/pyenv/versions/3.12.16/lib/python3.12/json/decoder.py\", line 354, in raw_decode\n    obj, end = self.scan_once(s, idx)\n               ^^^^^^^^^^^^^^^^^^^^^^\njson.decoder.JSONDecodeError: Expecting ',' delimiter: line 1 column 53 (char 52)\n"
+    }
+  ],
+  "summary": {
+    "all_passed": false,
+    "passed_count": 6,
+    "failed_count": 1,
+    "passed_checks": [
+      "1_canonical_parity",
+      "2_partition_conservation",
+      "3_lean_decl_links",
+      "4_offline_explorer",
+      "5_visualisations",
+      "7_github_cleanliness"
+    ],
+    "failed_checks": [
+      "6_bill_linter"
+    ],
+    "bugs_count": 1,
+    "total_duration_sec": 44.98
+  }
+}

@@ -1,0 +1,3250 @@
+{
+  "audit_metadata": {
+    "repo": "/home/antigravity/lean-indian-law",
+    "auditor": "pt-powerchain-audit",
+    "total_faults_in_repo": 21766,
+    "proved_in_lean": 19951,
+    "total_acts_in_corpus": 22264
+  },
+  "tier1_constitution": {
+    "edition": "Constitution of India (incorporating up to the 106th Constitutional Amendment Act, 2023)",
+    "preamble_present": true,
+    "preamble_42nd_amendment_verified": true,
+    "preamble_chars": 553,
+    "parts_count": 26,
+    "active_parts_count": 25,
+    "repealed_parts": [
+      "VII"
+    ],
+    "parts": [
+      {
+        "part_number": "I",
+        "part_title": "THE UNION AND ITS TERRITORY",
+        "total": 5,
+        "in_force": 4,
+        "inactive": 1
+      },
+      {
+        "part_number": "II",
+        "part_title": "CITIZENSHIP",
+        "total": 7,
+        "in_force": 7,
+        "inactive": 0
+      },
+      {
+        "part_number": "III",
+        "part_title": "FUNDAMENTAL RIGHTS",
+        "total": 30,
+        "in_force": 27,
+        "inactive": 3
+      },
+      {
+        "part_number": "IV",
+        "part_title": "DIRECTIVE PRINCIPLES OF STATE POLICY",
+        "total": 20,
+        "in_force": 20,
+        "inactive": 0
+      },
+      {
+        "part_number": "IVA",
+        "part_title": "FUNDAMENTAL DUTIES",
+        "total": 1,
+        "in_force": 1,
+        "inactive": 0
+      },
+      {
+        "part_number": "V",
+        "part_title": "THE UNION",
+        "total": 107,
+        "in_force": 105,
+        "inactive": 2
+      },
+      {
+        "part_number": "VI",
+        "part_title": "THE STATES",
+        "total": 90,
+        "in_force": 87,
+        "inactive": 3
+      },
+      {
+        "part_number": "VII",
+        "part_title": "THE STATES IN PART B OF THE FIRST SCHEDULE",
+        "total": 1,
+        "in_force": 0,
+        "inactive": 1
+      },
+      {
+        "part_number": "VIII",
+        "part_title": "THE UNION TERRITORIES",
+        "total": 8,
+        "in_force": 8,
+        "inactive": 0
+      },
+      {
+        "part_number": "IX",
+        "part_title": "THE PANCHAYATS",
+        "total": 16,
+        "in_force": 16,
+        "inactive": 0
+      },
+      {
+        "part_number": "IXA",
+        "part_title": "THE MUNICIPALITIES",
+        "total": 18,
+        "in_force": 18,
+        "inactive": 0
+      },
+      {
+        "part_number": "IXB",
+        "part_title": "THE CO-OPERATIVE SOCIETIES",
+        "total": 13,
+        "in_force": 13,
+        "inactive": 0
+      },
+      {
+        "part_number": "X",
+        "part_title": "THE SCHEDULED AND TRIBAL AREAS",
+        "total": 2,
+        "in_force": 2,
+        "inactive": 0
+      },
+      {
+        "part_number": "XI",
+        "part_title": "RELATIONS BETWEEN THE UNION AND THE STATES",
+        "total": 22,
+        "in_force": 21,
+        "inactive": 1
+      },
+      {
+        "part_number": "XII",
+        "part_title": "FINANCE, PROPERTY, CONTRACTS AND SUITS",
+        "total": 42,
+        "in_force": 38,
+        "inactive": 4
+      },
+      {
+        "part_number": "XIII",
+        "part_title": "TRADE, COMMERCE AND INTERCOURSE WITHIN THE TERRITORY OF INDIA",
+        "total": 7,
+        "in_force": 6,
+        "inactive": 1
+      },
+      {
+        "part_number": "XIV",
+        "part_title": "SERVICES UNDER THE UNION AND THE STATES",
+        "total": 17,
+        "in_force": 16,
+        "inactive": 1
+      },
+      {
+        "part_number": "XIVA",
+        "part_title": "TRIBUNALS",
+        "total": 2,
+        "in_force": 2,
+        "inactive": 0
+      },
+      {
+        "part_number": "XV",
+        "part_title": "ELECTIONS",
+        "total": 7,
+        "in_force": 6,
+        "inactive": 1
+      },
+      {
+        "part_number": "XVI",
+        "part_title": "SPECIAL PROVISIONS RELATING TO CERTAIN CLASSES",
+        "total": 19,
+        "in_force": 19,
+        "inactive": 0
+      },
+      {
+        "part_number": "XVII",
+        "part_title": "OFFICIAL LANGUAGE",
+        "total": 11,
+        "in_force": 11,
+        "inactive": 0
+      },
+      {
+        "part_number": "XVIII",
+        "part_title": "EMERGENCY PROVISIONS",
+        "total": 10,
+        "in_force": 9,
+        "inactive": 1
+      },
+      {
+        "part_number": "XIX",
+        "part_title": "MISCELLANEOUS",
+        "total": 10,
+        "in_force": 9,
+        "inactive": 1
+      },
+      {
+        "part_number": "XX",
+        "part_title": "AMENDMENT OF THE CONSTITUTION",
+        "total": 1,
+        "in_force": 1,
+        "inactive": 0
+      },
+      {
+        "part_number": "XXI",
+        "part_title": "TEMPORARY, TRANSITIONAL AND SPECIAL PROVISIONS",
+        "total": 36,
+        "in_force": 23,
+        "inactive": 13
+      },
+      {
+        "part_number": "XXII",
+        "part_title": "SHORT TITLE, COMMENCEMENT, AUTHORITATIVE TEXT IN HINDI AND REPEALS",
+        "total": 4,
+        "in_force": 4,
+        "inactive": 0
+      }
+    ],
+    "articles_total": 506,
+    "articles_in_force": 473,
+    "articles_inactive": 33,
+    "empty_or_short_in_force_articles": [
+      "242",
+      "259"
+    ],
+    "schedules_count": 12,
+    "schedule_vii": {
+      "list_i_union": {
+        "total_entries_parsed": 98,
+        "omitted_entries_count": 1,
+        "active_entries_estimated": 97,
+        "first_entry": "1",
+        "last_entry": "97",
+        "omitted_sample": [
+          "32"
+        ]
+      },
+      "list_ii_state": {
+        "total_entries_parsed": 59,
+        "omitted_entries_count": 4,
+        "active_entries_estimated": 55,
+        "first_entry": "1",
+        "last_entry": "66",
+        "omitted_sample": [
+          "10",
+          "18",
+          "28",
+          "35"
+        ]
+      },
+      "list_iii_concurrent": {
+        "total_entries_parsed": 52,
+        "omitted_entries_count": 0,
+        "active_entries_estimated": 52,
+        "first_entry": "1",
+        "last_entry": "47",
+        "omitted_sample": []
+      }
+    },
+    "appendices_count": 3,
+    "appendices_char_lengths": [
+      24788,
+      2059,
+      1011
+    ],
+    "amendment_audit_count": 25,
+    "amendment_issues_count": 4,
+    "amendment_issues": [
+      {
+        "amendment": "99th (2014)",
+        "article": "124A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 1213,
+        "issue": "STALE_STATUS_STRUCK_DOWN_BY_SC_2015_STILL_IN_FORCE",
+        "desc": "NJAC (struck down in SC AoR 2015)"
+      },
+      {
+        "amendment": "99th (2014)",
+        "article": "124B",
+        "present": true,
+        "status": "in-force",
+        "text_len": 420,
+        "issue": "STALE_STATUS_STRUCK_DOWN_BY_SC_2015_STILL_IN_FORCE",
+        "desc": "NJAC Functions (struck down in SC AoR 2015)"
+      },
+      {
+        "amendment": "99th (2014)",
+        "article": "124C",
+        "present": true,
+        "status": "in-force",
+        "text_len": 397,
+        "issue": "STALE_STATUS_STRUCK_DOWN_BY_SC_2015_STILL_IN_FORCE",
+        "desc": "NJAC Power of Parliament (struck down in SC AoR 2015)"
+      },
+      {
+        "amendment": "Art 370 (2019/2023)",
+        "article": "370",
+        "present": true,
+        "status": "in-force",
+        "text_len": 2556,
+        "issue": "ART_370_STATUS=in-force_NOTE_CO272_273_AND_IN_RE_ART370_2023",
+        "desc": "J&K temporary provisions"
+      }
+    ],
+    "amendment_audit": [
+      {
+        "amendment": "1st (1951)",
+        "article": "31A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 2946,
+        "issue": null,
+        "desc": "Saving of laws providing for acquisition of estates"
+      },
+      {
+        "amendment": "1st (1951)",
+        "article": "31B",
+        "present": true,
+        "status": "in-force",
+        "text_len": 626,
+        "issue": null,
+        "desc": "Validation of certain Acts and Regulations (9th Sch)"
+      },
+      {
+        "amendment": "7th (1956)",
+        "article": "238",
+        "present": true,
+        "status": "repealed",
+        "text_len": 94,
+        "issue": null,
+        "desc": "Part VII repealed by 7th Amendment"
+      },
+      {
+        "amendment": "7th (1956)",
+        "article": "350A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 381,
+        "issue": null,
+        "desc": "Facilities for instruction in mother-tongue"
+      },
+      {
+        "amendment": "42nd (1976)",
+        "article": "51A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 1316,
+        "issue": null,
+        "desc": "Fundamental Duties (Part IVA)"
+      },
+      {
+        "amendment": "42nd (1976)",
+        "article": "323A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 1979,
+        "issue": null,
+        "desc": "Administrative Tribunals (Part XIVA)"
+      },
+      {
+        "amendment": "44th (1978)",
+        "article": "31",
+        "present": true,
+        "status": "repealed",
+        "text_len": 89,
+        "issue": null,
+        "desc": "Right to Property repealed"
+      },
+      {
+        "amendment": "44th (1978)",
+        "article": "300A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 69,
+        "issue": null,
+        "desc": "Right to Property legal right"
+      },
+      {
+        "amendment": "73rd (1992)",
+        "article": "243G",
+        "present": true,
+        "status": "in-force",
+        "text_len": 678,
+        "issue": null,
+        "desc": "Powers of Panchayats (Part IX)"
+      },
+      {
+        "amendment": "74th (1992)",
+        "article": "243W",
+        "present": true,
+        "status": "in-force",
+        "text_len": 869,
+        "issue": null,
+        "desc": "Powers of Municipalities (Part IXA)"
+      },
+      {
+        "amendment": "86th (2002)",
+        "article": "21A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 157,
+        "issue": null,
+        "desc": "Right to Education"
+      },
+      {
+        "amendment": "97th (2011)",
+        "article": "243ZH",
+        "present": true,
+        "status": "in-force",
+        "text_len": 1512,
+        "issue": null,
+        "desc": "Co-operative Societies (Part IXB)"
+      },
+      {
+        "amendment": "99th (2014)",
+        "article": "124A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 1213,
+        "issue": "STALE_STATUS_STRUCK_DOWN_BY_SC_2015_STILL_IN_FORCE",
+        "desc": "NJAC (struck down in SC AoR 2015)"
+      },
+      {
+        "amendment": "99th (2014)",
+        "article": "124B",
+        "present": true,
+        "status": "in-force",
+        "text_len": 420,
+        "issue": "STALE_STATUS_STRUCK_DOWN_BY_SC_2015_STILL_IN_FORCE",
+        "desc": "NJAC Functions (struck down in SC AoR 2015)"
+      },
+      {
+        "amendment": "99th (2014)",
+        "article": "124C",
+        "present": true,
+        "status": "in-force",
+        "text_len": 397,
+        "issue": "STALE_STATUS_STRUCK_DOWN_BY_SC_2015_STILL_IN_FORCE",
+        "desc": "NJAC Power of Parliament (struck down in SC AoR 2015)"
+      },
+      {
+        "amendment": "101st (2016)",
+        "article": "246A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 644,
+        "issue": null,
+        "desc": "Special provision for GST"
+      },
+      {
+        "amendment": "101st (2016)",
+        "article": "279A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 3874,
+        "issue": null,
+        "desc": "GST Council"
+      },
+      {
+        "amendment": "102nd (2018)",
+        "article": "338B",
+        "present": true,
+        "status": "in-force",
+        "text_len": 3772,
+        "issue": null,
+        "desc": "National Commission for Backward Classes"
+      },
+      {
+        "amendment": "102nd/105th (2018/2021)",
+        "article": "342A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 1216,
+        "issue": null,
+        "desc": "Socially and educationally backward classes"
+      },
+      {
+        "amendment": "103rd (2019)",
+        "article": "15",
+        "present": true,
+        "status": "in-force",
+        "text_len": 2587,
+        "issue": null,
+        "desc": "EWS clause (6) in Art 15"
+      },
+      {
+        "amendment": "104th (2020)",
+        "article": "334",
+        "present": true,
+        "status": "in-force",
+        "text_len": 823,
+        "issue": null,
+        "desc": "SC/ST reservation extension; Anglo-Indian ended"
+      },
+      {
+        "amendment": "106th (2023)",
+        "article": "330A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 519,
+        "issue": null,
+        "desc": "Women's reservation in Lok Sabha"
+      },
+      {
+        "amendment": "106th (2023)",
+        "article": "332A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 551,
+        "issue": null,
+        "desc": "Women's reservation in State Assemblies"
+      },
+      {
+        "amendment": "106th (2023)",
+        "article": "334A",
+        "present": true,
+        "status": "in-force",
+        "text_len": 1587,
+        "issue": null,
+        "desc": "Women's reservation commencement/sunset"
+      },
+      {
+        "amendment": "Art 370 (2019/2023)",
+        "article": "370",
+        "present": true,
+        "status": "in-force",
+        "text_len": 2556,
+        "issue": "ART_370_STATUS=in-force_NOTE_CO272_273_AND_IN_RE_ART370_2023",
+        "desc": "J&K temporary provisions"
+      }
+    ],
+    "const_faults_count": 21,
+    "sc_holdings_formalized_count": 57,
+    "lean_const_files": [
+      "Faults.lean",
+      "Index.lean",
+      "P0.lean",
+      "P1.lean",
+      "P2.lean",
+      "P3.lean",
+      "Refs.lean",
+      "Schedules.lean",
+      "Text.lean"
+    ],
+    "basic_structure_lean_files": [
+      "BasicStructure/Kernel/Meta.lean",
+      "BasicStructure/Kernel/Semantics.lean",
+      "BasicStructure/Kernel/Syntax.lean",
+      "BasicStructure/Loophole.lean",
+      "BasicStructure/Readings/Constitution1950.lean",
+      "BasicStructure/Readings/Constitution1971.lean",
+      "BasicStructure/Readings/Constitution1976.lean",
+      "BasicStructure/Readings/Constitution2026.lean",
+      "BasicStructure/Readings/Holdings.lean",
+      "BasicStructure/Theory.lean"
+    ]
+  },
+  "tier2_central_parliament": {
+    "central_acts_total": 1568,
+    "central_acts_in_force": 848,
+    "central_acts_inactive": 720,
+    "central_sections_total": 40361,
+    "central_sections_in_force": 32001,
+    "central_sections_short_or_empty": 42,
+    "central_sections_table_heavy": 542,
+    "stub_in_force_acts_le_2_secs": 49,
+    "stub_in_force_sample": [
+      {
+        "act_id": "IND_central_13080",
+        "title": "The National Capital Territory of Delhi (Recognition of Property Rights of Residents in Unauthorised Colonies) Act, 2019",
+        "year": 2019,
+        "sec_count": 2
+      },
+      {
+        "act_id": "IND_central_1363",
+        "title": "The All-India Services Act, 1951",
+        "year": 1951,
+        "sec_count": 1
+      },
+      {
+        "act_id": "IND_central_1398",
+        "title": "The Arms Act, 1959",
+        "year": 1959,
+        "sec_count": 1
+      },
+      {
+        "act_id": "IND_central_1424",
+        "title": "The Petroleum and Minerals Pipelines (Acquisition of Right of User in Land) Act, 1962",
+        "year": 1962,
+        "sec_count": 1
+      },
+      {
+        "act_id": "IND_central_1438",
+        "title": "The Salary, Allowances and Pension of Members of Parliament Act, 1954",
+        "year": 1954,
+        "sec_count": 1
+      },
+      {
+        "act_id": "IND_central_1449",
+        "title": "The Supreme Court (Enlargement of Criminal Appellate Jurisdiction) Act, 1970",
+        "year": 1970,
+        "sec_count": 2
+      },
+      {
+        "act_id": "IND_central_1468",
+        "title": "The High Court at Patna (Establishment of a Permanent Bench at Ranchi) Act, 1976",
+        "year": 1976,
+        "sec_count": 2
+      },
+      {
+        "act_id": "IND_central_1478",
+        "title": "The North-Eastern Hill University Act, 1973",
+        "year": 1973,
+        "sec_count": 1
+      },
+      {
+        "act_id": "IND_central_1483",
+        "title": "The Departmentalisation of Union Accounts (Transfer of Personnel) Act, 1976",
+        "year": 1976,
+        "sec_count": 1
+      },
+      {
+        "act_id": "IND_central_1569",
+        "title": "The Comptroller Auditor-General s (Duties, Powers and Conditions of Service) Act, 1971",
+        "year": 1971,
+        "sec_count": 2
+      },
+      {
+        "act_id": "IND_central_15709",
+        "title": "The Protection of Human Rights Act, 1993",
+        "year": 1993,
+        "sec_count": 1
+      },
+      {
+        "act_id": "IND_central_1580",
+        "title": "The North-Eastern Council Act, 1971",
+        "year": 1971,
+        "sec_count": 1
+      },
+      {
+        "act_id": "IND_central_1622",
+        "title": "The Salary and Allowances of Leaders of Opposition in Parliament Act, 1977",
+        "year": 1977,
+        "sec_count": 2
+      },
+      {
+        "act_id": "IND_central_1652",
+        "title": "The Visva-Bharati Act, 1951",
+        "year": 1951,
+        "sec_count": 2
+      },
+      {
+        "act_id": "IND_central_1655",
+        "title": "The Deposit Insurance and Credit Guarantee Corporation Act, 1961",
+        "year": 1961,
+        "sec_count": 1
+      }
+    ],
+    "section_parsing_collapse_in_force_central": [
+      {
+        "act_id": "IND_central_1398",
+        "title": "The Arms Act, 1959",
+        "year": 1959,
+        "sec_count": 1,
+        "total_chars": 73670
+      },
+      {
+        "act_id": "IND_central_15709",
+        "title": "The Protection of Human Rights Act, 1993",
+        "year": 1993,
+        "sec_count": 1,
+        "total_chars": 50349
+      },
+      {
+        "act_id": "IND_central_1920",
+        "title": "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989",
+        "year": 1989,
+        "sec_count": 2,
+        "total_chars": 22289
+      }
+    ],
+    "income_tax_act_2025_status": "METADATA_ONLY_IN_LEAN_REGISTRY_ZERO_SECTIONS_IN_CORPUS",
+    "critical_acts_audited": 36,
+    "critical_acts_present_complete": 31,
+    "critical_acts_missing": 2,
+    "critical_acts_stub_or_incomplete": 3,
+    "critical_acts": [
+      {
+        "name": "Customs Act, 1962",
+        "status": "INCOMPLETE",
+        "act_id": "IND_central_2475",
+        "matched_title": "The Customs Act,1962",
+        "year": 1962,
+        "act_status": "in_force",
+        "sec_count": 3,
+        "in_force_secs": 3,
+        "total_chars": 9973,
+        "other_matches_count": 0,
+        "notes": "Missing section 129 (only 3 secs / 9973 chars present)"
+      },
+      {
+        "name": "Income-tax Act, 2025",
+        "status": "MISSING",
+        "act_id": null,
+        "matched_title": null,
+        "sec_count": 0,
+        "in_force_secs": 0,
+        "notes": "Not found in central corpus (1,568 acts)"
+      },
+      {
+        "name": "Income-tax Act, 1961",
+        "status": "PRESENT",
+        "act_id": "IND_central_2435",
+        "matched_title": "The Income-tax Act, 1961",
+        "year": 1961,
+        "act_status": "in_force",
+        "sec_count": 561,
+        "in_force_secs": 557,
+        "total_chars": 1697529,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Payment of Wages Act, 1936",
+        "status": "PRESENT",
+        "act_id": "IND_REP_2130_1936",
+        "matched_title": "The Payment of Wages Act, 1936, 4 of 1936 (Rep., Act 29 of 2019)",
+        "year": 1936,
+        "act_status": "repealed",
+        "sec_count": 25,
+        "in_force_secs": 0,
+        "total_chars": 24422,
+        "other_matches_count": 0,
+        "notes": "Marked act_status=repealed"
+      },
+      {
+        "name": "Whistle Blowers Protection Act, 2014",
+        "status": "MISSING",
+        "act_id": null,
+        "matched_title": null,
+        "sec_count": 0,
+        "in_force_secs": 0,
+        "notes": "Not found in central corpus (1,568 acts)"
+      },
+      {
+        "name": "Epidemic Diseases Act, 1897",
+        "status": "PRESENT",
+        "act_id": "IND_central_2326",
+        "matched_title": "The Epidemic Diseases Act, 1897",
+        "year": 1897,
+        "act_status": "in_force",
+        "sec_count": 9,
+        "in_force_secs": 9,
+        "total_chars": 9775,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Disaster Management Act, 2005",
+        "status": "PRESENT",
+        "act_id": "IND_central_2045",
+        "matched_title": "The Disaster Management Act, 2005",
+        "year": 2005,
+        "act_status": "in_force",
+        "sec_count": 72,
+        "in_force_secs": 71,
+        "total_chars": 105202,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Essential Commodities Act, 1955",
+        "status": "PRESENT",
+        "act_id": "IND_central_1579",
+        "matched_title": "The Essential Commodities Act, 1955",
+        "year": 1955,
+        "act_status": "in_force",
+        "sec_count": 19,
+        "in_force_secs": 19,
+        "total_chars": 45324,
+        "other_matches_count": 1,
+        "notes": "OK"
+      },
+      {
+        "name": "NDPS Act, 1985",
+        "status": "PRESENT",
+        "act_id": "IND_central_1791",
+        "matched_title": "The Narcotic Drugs and Psychotropic Substances Act, 1985",
+        "year": 1985,
+        "act_status": "in_force",
+        "sec_count": 105,
+        "in_force_secs": 105,
+        "total_chars": 151122,
+        "other_matches_count": 1,
+        "notes": "OK"
+      },
+      {
+        "name": "Arms Act, 1959",
+        "status": "SECTION_PARSING_COLLAPSE",
+        "act_id": "IND_central_1398",
+        "matched_title": "The Arms Act, 1959",
+        "year": 1959,
+        "act_status": "in_force",
+        "sec_count": 1,
+        "in_force_secs": 1,
+        "total_chars": 73670,
+        "other_matches_count": 0,
+        "notes": "Full text collapsed into 1 section chunk(s) (73670 chars)"
+      },
+      {
+        "name": "UAPA, 1967",
+        "status": "PRESENT",
+        "act_id": "IND_central_1470",
+        "matched_title": "The Unlawful Activities (Prevention) Act, 1967",
+        "year": 1967,
+        "act_status": "in_force",
+        "sec_count": 65,
+        "in_force_secs": 65,
+        "total_chars": 78373,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "POCSO Act, 2012",
+        "status": "PRESENT",
+        "act_id": "IND_central_2079",
+        "matched_title": "The Protection of Children from Sexual Offences Act, 2012",
+        "year": 2012,
+        "act_status": "in_force",
+        "sec_count": 41,
+        "in_force_secs": 41,
+        "total_chars": 48294,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "POSH Act, 2013",
+        "status": "PRESENT",
+        "act_id": "IND_central_2104",
+        "matched_title": "The Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
+        "year": 2013,
+        "act_status": "in_force",
+        "sec_count": 29,
+        "in_force_secs": 29,
+        "total_chars": 33605,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "SC/ST (Prevention of Atrocities) Act, 1989",
+        "status": "SECTION_PARSING_COLLAPSE",
+        "act_id": "IND_central_1920",
+        "matched_title": "The Scheduled Castes and the Scheduled Tribes (Prevention of Atrocities) Act, 1989",
+        "year": 1989,
+        "act_status": "in_force",
+        "sec_count": 2,
+        "in_force_secs": 2,
+        "total_chars": 22289,
+        "other_matches_count": 0,
+        "notes": "Full text collapsed into 2 section chunk(s) (22289 chars)"
+      },
+      {
+        "name": "Domestic Violence Act, 2005",
+        "status": "PRESENT",
+        "act_id": "IND_central_2021",
+        "matched_title": "The Protection of Women from Domestic Violence Act, 2005",
+        "year": 2005,
+        "act_status": "in_force",
+        "sec_count": 36,
+        "in_force_secs": 36,
+        "total_chars": 32646,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Forest Rights Act, 2006",
+        "status": "PRESENT",
+        "act_id": "IND_central_2070",
+        "matched_title": "The Scheduled Tribes and Other Traditional Forest Dwellers (Recognition of Forest Rights) Act, 2006",
+        "year": 2006,
+        "act_status": "in_force",
+        "sec_count": 14,
+        "in_force_secs": 14,
+        "total_chars": 19204,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "PESA, 1996",
+        "status": "PRESENT",
+        "act_id": "IND_central_1973",
+        "matched_title": "The Provisions of the Panchayats (Extension to the Scheduled Areas) Act, 1996",
+        "year": 1996,
+        "act_status": "in_force",
+        "sec_count": 4,
+        "in_force_secs": 4,
+        "total_chars": 5215,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Right to Education (RTE) Act, 2009",
+        "status": "PRESENT",
+        "act_id": "IND_central_2086",
+        "matched_title": "The Right of Children to Free and Compulsory Education Act, 2009",
+        "year": 2009,
+        "act_status": "in_force",
+        "sec_count": 31,
+        "in_force_secs": 31,
+        "total_chars": 41341,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "National Food Security Act, 2013",
+        "status": "PRESENT",
+        "act_id": "IND_central_2113",
+        "matched_title": "The National Food Security Act, 2013",
+        "year": 2013,
+        "act_status": "in_force",
+        "sec_count": 41,
+        "in_force_secs": 41,
+        "total_chars": 45240,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "MGNREGA, 2005",
+        "status": "PRESENT",
+        "act_id": "IND_central_2014",
+        "matched_title": "The Mahatma Gandhi National Rural Employment Guarantee Act, 2005",
+        "year": 2005,
+        "act_status": "in_force",
+        "sec_count": 36,
+        "in_force_secs": 36,
+        "total_chars": 44992,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Factories Act, 1948",
+        "status": "PRESENT",
+        "act_id": "IND_REP_2501_1948",
+        "matched_title": "The Factories Act, 1948, 63 of 1948 (Rep., Act 37 of 2020)",
+        "year": 1948,
+        "act_status": "repealed",
+        "sec_count": 21,
+        "in_force_secs": 0,
+        "total_chars": 54655,
+        "other_matches_count": 0,
+        "notes": "Marked act_status=repealed"
+      },
+      {
+        "name": "Code on Wages, 2019",
+        "status": "PRESENT",
+        "act_id": "IND_central_15793",
+        "matched_title": "The Code on Wages, 2019",
+        "year": 2019,
+        "act_status": "in_force",
+        "sec_count": 67,
+        "in_force_secs": 67,
+        "total_chars": 99177,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Industrial Relations Code, 2020",
+        "status": "PRESENT",
+        "act_id": "IND_central_22040",
+        "matched_title": "The Industrial Relations Code, 2020",
+        "year": 2020,
+        "act_status": "in_force",
+        "sec_count": 104,
+        "in_force_secs": 104,
+        "total_chars": 172065,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Code on Social Security, 2020",
+        "status": "PRESENT",
+        "act_id": "IND_central_16823",
+        "matched_title": "The Code on Social Security, 2020",
+        "year": 2020,
+        "act_status": "in_force",
+        "sec_count": 148,
+        "in_force_secs": 148,
+        "total_chars": 310338,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "OSHWC Code, 2020",
+        "status": "PRESENT",
+        "act_id": "IND_central_22041",
+        "matched_title": "The Occupational Safety, Health and Working Conditions Code, 2020",
+        "year": 2020,
+        "act_status": "in_force",
+        "sec_count": 142,
+        "in_force_secs": 142,
+        "total_chars": 217197,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Bharatiya Nyaya Sanhita (BNS), 2023",
+        "status": "PRESENT",
+        "act_id": "IND_central_20062",
+        "matched_title": "The Bharatiya Nyaya Sanhita, 2023",
+        "year": 2023,
+        "act_status": "in_force",
+        "sec_count": 351,
+        "in_force_secs": 351,
+        "total_chars": 365395,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023",
+        "status": "PRESENT",
+        "act_id": "IND_central_20099",
+        "matched_title": "The Bharatiya Nagarik Suraksha Sanhita, 2023",
+        "year": 2023,
+        "act_status": "in_force",
+        "sec_count": 526,
+        "in_force_secs": 526,
+        "total_chars": 770111,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Bharatiya Sakshya Adhiniyam (BSA), 2023",
+        "status": "PRESENT",
+        "act_id": "IND_central_20063",
+        "matched_title": "The Bharatiya Sakshya Adhiniyam, 2023",
+        "year": 2023,
+        "act_status": "in_force",
+        "sec_count": 167,
+        "in_force_secs": 167,
+        "total_chars": 153050,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Digital Personal Data Protection (DPDP) Act, 2023",
+        "status": "PRESENT",
+        "act_id": "IND_central_22037",
+        "matched_title": "The Digital Personal Data Protection Act, 2023.",
+        "year": 2023,
+        "act_status": "in_force",
+        "sec_count": 45,
+        "in_force_secs": 45,
+        "total_chars": 63708,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Right to Information (RTI) Act, 2005",
+        "status": "PRESENT",
+        "act_id": "IND_central_2065",
+        "matched_title": "The Right to Information Act, 2005",
+        "year": 2005,
+        "act_status": "in_force",
+        "sec_count": 30,
+        "in_force_secs": 30,
+        "total_chars": 58073,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Consumer Protection Act, 2019",
+        "status": "PRESENT",
+        "act_id": "IND_central_15256",
+        "matched_title": "The Consumer Protection Act, 2019",
+        "year": 2019,
+        "act_status": "in_force",
+        "sec_count": 105,
+        "in_force_secs": 105,
+        "total_chars": 122545,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Insolvency and Bankruptcy Code (IBC), 2016",
+        "status": "PRESENT",
+        "act_id": "IND_central_2154",
+        "matched_title": "The Insolvency and Bankruptcy Code, 2016.",
+        "year": 2016,
+        "act_status": "in_force",
+        "sec_count": 268,
+        "in_force_secs": 268,
+        "total_chars": 367377,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Companies Act, 2013",
+        "status": "PRESENT",
+        "act_id": "IND_central_2114",
+        "matched_title": "The Companies Act, 2013",
+        "year": 2013,
+        "act_status": "in_force",
+        "sec_count": 453,
+        "in_force_secs": 450,
+        "total_chars": 932995,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "CGST Act, 2017",
+        "status": "PRESENT",
+        "act_id": "IND_central_15689",
+        "matched_title": "The Central Goods and Services Tax Act, 2017",
+        "year": 2017,
+        "act_status": "in_force",
+        "sec_count": 174,
+        "in_force_secs": 174,
+        "total_chars": 375426,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Motor Vehicles Act, 1988",
+        "status": "PRESENT",
+        "act_id": "IND_central_1798",
+        "matched_title": "The Motor Vehicles Act, 1988",
+        "year": 1988,
+        "act_status": "in_force",
+        "sec_count": 217,
+        "in_force_secs": 217,
+        "total_chars": 346406,
+        "other_matches_count": 0,
+        "notes": "OK"
+      },
+      {
+        "name": "Information Technology Act, 2000",
+        "status": "PRESENT",
+        "act_id": "IND_central_1999",
+        "matched_title": "The Information Technology Act, 2000",
+        "year": 2000,
+        "act_status": "in_force",
+        "sec_count": 104,
+        "in_force_secs": 104,
+        "total_chars": 101444,
+        "other_matches_count": 0,
+        "notes": "OK"
+      }
+    ],
+    "instruments_counts": {
+      "constitutional_orders_and_business_rules": 21,
+      "special_state_art371_provisions": 11,
+      "parliamentary_and_judicial_procedural_instruments": 8,
+      "states": 28,
+      "union_territories": 8,
+      "ut_regulations_and_orders": 28,
+      "territorial_zones_total": 43,
+      "special_overlay_regimes": 9,
+      "total_land_sq_km": 3287263,
+      "india_eez_sq_km": 2305143,
+      "total_land_plus_eez_sq_km": 5592406,
+      "fifth_schedule_states": 10,
+      "sixth_schedule_adcs": 10,
+      "personal_law_statutes": 16,
+      "cpc_first_schedule_orders": 51,
+      "cpc_supplementary_orders": 6,
+      "eleventh_schedule_panchayat_subjects": 29,
+      "twelfth_schedule_municipal_subjects": 18,
+      "recent_enactments_2024_2026": 19,
+      "fault_certificates": 15,
+      "norm_coverages": 5,
+      "total_norms": 14
+    },
+    "extracted_normative_rules_summary": {
+      "quotes_verified": 137517,
+      "norms_extracted": 137517,
+      "sections_covered": 31825,
+      "worded_items": 137517,
+      "norms_with_verified_refs": 18889,
+      "norms_with_non_obstante": 2820,
+      "norms_with_proviso": 8358
+    }
+  },
+  "tier3_regulators_and_subordinate_legislation": {
+    "regulator_corpora_count": 12,
+    "actual_statutory_regulators_in_snapshot": 11,
+    "non_regulator_advisory_bodies_misclassified": [
+      "law-commission"
+    ],
+    "total_regulator_documents": 12152,
+    "total_regulator_sections": 111610,
+    "docs_referencing_gsr_total": 630,
+    "docs_referencing_so_total": 1209,
+    "docs_titled_rules_total": 200,
+    "docs_titled_regulations_total": 1922,
+    "gazette_gsr_so_statutory_rules_coverage_note": "Repo has NO dedicated Gazette of India G.S.R./S.O. statutory rules corpus for the 848 in-force Central Acts. build/rules/central_rules.jsonl contains extracted normative propositions from Central Act sections, NOT delegated legislation (G.S.R./S.O. Rules). Only 630 regulator docs mention a G.S.R. citation and 1209 mention an S.O. citation across the 12 regulator snapshots.",
+    "per_regulator": [
+      {
+        "jurisdiction": "cbic",
+        "is_actual_regulator": true,
+        "note": "",
+        "documents": 169,
+        "documents_in_force": 169,
+        "sections": 1164,
+        "sections_in_force": 1164,
+        "docs_referencing_gsr": 5,
+        "docs_referencing_so": 0,
+        "docs_titled_rules": 15,
+        "docs_titled_regulations": 0,
+        "docs_titled_circular_notification": 21,
+        "faults": 147
+      },
+      {
+        "jurisdiction": "cpcb",
+        "is_actual_regulator": true,
+        "note": "",
+        "documents": 558,
+        "documents_in_force": 558,
+        "sections": 2966,
+        "sections_in_force": 2966,
+        "docs_referencing_gsr": 51,
+        "docs_referencing_so": 53,
+        "docs_titled_rules": 55,
+        "docs_titled_regulations": 3,
+        "docs_titled_circular_notification": 12,
+        "faults": 90
+      },
+      {
+        "jurisdiction": "dfs",
+        "is_actual_regulator": true,
+        "note": "",
+        "documents": 283,
+        "documents_in_force": 283,
+        "sections": 4031,
+        "sections_in_force": 4030,
+        "docs_referencing_gsr": 19,
+        "docs_referencing_so": 9,
+        "docs_titled_rules": 27,
+        "docs_titled_regulations": 215,
+        "docs_titled_circular_notification": 4,
+        "faults": 332
+      },
+      {
+        "jurisdiction": "dgft",
+        "is_actual_regulator": true,
+        "note": "",
+        "documents": 1233,
+        "documents_in_force": 1233,
+        "sections": 2218,
+        "sections_in_force": 2217,
+        "docs_referencing_gsr": 2,
+        "docs_referencing_so": 9,
+        "docs_titled_rules": 2,
+        "docs_titled_regulations": 4,
+        "docs_titled_circular_notification": 278,
+        "faults": 51
+      },
+      {
+        "jurisdiction": "irdai",
+        "is_actual_regulator": true,
+        "note": "",
+        "documents": 314,
+        "documents_in_force": 314,
+        "sections": 2952,
+        "sections_in_force": 2951,
+        "docs_referencing_gsr": 4,
+        "docs_referencing_so": 2,
+        "docs_titled_rules": 11,
+        "docs_titled_regulations": 142,
+        "docs_titled_circular_notification": 6,
+        "faults": 237
+      },
+      {
+        "jurisdiction": "law-commission",
+        "is_actual_regulator": false,
+        "note": "Advisory body (non-binding reports), NOT a statutory regulator",
+        "documents": 558,
+        "documents_in_force": 558,
+        "sections": 11603,
+        "sections_in_force": 11603,
+        "docs_referencing_gsr": 4,
+        "docs_referencing_so": 4,
+        "docs_titled_rules": 1,
+        "docs_titled_regulations": 1,
+        "docs_titled_circular_notification": 1,
+        "faults": 1439
+      },
+      {
+        "jurisdiction": "mca",
+        "is_actual_regulator": true,
+        "note": "",
+        "documents": 2666,
+        "documents_in_force": 2666,
+        "sections": 10028,
+        "sections_in_force": 10023,
+        "docs_referencing_gsr": 413,
+        "docs_referencing_so": 149,
+        "docs_titled_rules": 17,
+        "docs_titled_regulations": 13,
+        "docs_titled_circular_notification": 45,
+        "faults": 423
+      },
+      {
+        "jurisdiction": "moefcc",
+        "is_actual_regulator": true,
+        "note": "",
+        "documents": 1399,
+        "documents_in_force": 1399,
+        "sections": 13744,
+        "sections_in_force": 13742,
+        "docs_referencing_gsr": 61,
+        "docs_referencing_so": 809,
+        "docs_titled_rules": 32,
+        "docs_titled_regulations": 3,
+        "docs_titled_circular_notification": 129,
+        "faults": 125
+      },
+      {
+        "jurisdiction": "rbi",
+        "is_actual_regulator": true,
+        "note": "",
+        "documents": 2640,
+        "documents_in_force": 2640,
+        "sections": 30485,
+        "sections_in_force": 30484,
+        "docs_referencing_gsr": 54,
+        "docs_referencing_so": 50,
+        "docs_titled_rules": 11,
+        "docs_titled_regulations": 382,
+        "docs_titled_circular_notification": 1440,
+        "faults": 1477
+      },
+      {
+        "jurisdiction": "sebi",
+        "is_actual_regulator": true,
+        "note": "",
+        "documents": 1144,
+        "documents_in_force": 766,
+        "sections": 13657,
+        "sections_in_force": 5705,
+        "docs_referencing_gsr": 4,
+        "docs_referencing_so": 65,
+        "docs_titled_rules": 5,
+        "docs_titled_regulations": 991,
+        "docs_titled_circular_notification": 171,
+        "faults": 542
+      },
+      {
+        "jurisdiction": "state-gst",
+        "is_actual_regulator": true,
+        "note": "",
+        "documents": 354,
+        "documents_in_force": 354,
+        "sections": 8590,
+        "sections_in_force": 8589,
+        "docs_referencing_gsr": 13,
+        "docs_referencing_so": 21,
+        "docs_titled_rules": 24,
+        "docs_titled_regulations": 3,
+        "docs_titled_circular_notification": 13,
+        "faults": 667
+      },
+      {
+        "jurisdiction": "trai",
+        "is_actual_regulator": true,
+        "note": "",
+        "documents": 834,
+        "documents_in_force": 834,
+        "sections": 10172,
+        "sections_in_force": 10172,
+        "docs_referencing_gsr": 0,
+        "docs_referencing_so": 38,
+        "docs_titled_rules": 0,
+        "docs_titled_regulations": 165,
+        "docs_titled_circular_notification": 31,
+        "faults": 404
+      }
+    ],
+    "omitted_major_regulators_count": 15,
+    "omitted_major_regulators": [
+      {
+        "acronym": "FSSAI",
+        "name": "Food Safety and Standards Authority of India",
+        "parent_act": "Food Safety and Standards Act, 2006",
+        "citizen_impact": "Food safety standards, packaging, adulteration, restaurant/street-food licensing"
+      },
+      {
+        "acronym": "CDSCO",
+        "name": "Central Drugs Standard Control Organization",
+        "parent_act": "Drugs and Cosmetics Act, 1940",
+        "citizen_impact": "Drug approvals, pharmacy rules, medical devices, clinical trials"
+      },
+      {
+        "acronym": "UGC / AICTE / NMC",
+        "name": "University Grants Commission / AICTE / National Medical Commission",
+        "parent_act": "UGC Act 1956 / AICTE Act 1987 / NMC Act 2019",
+        "citizen_impact": "University degrees, college recognition, student fee/anti-ragging/admission rules"
+      },
+      {
+        "acronym": "DGCA",
+        "name": "Directorate General of Civil Aviation",
+        "parent_act": "Bharatiya Vayuyan Adhiniyam, 2024 (Aircraft Act 1934)",
+        "citizen_impact": "Civil Aviation Requirements (CARs), passenger rights, drone rules"
+      },
+      {
+        "acronym": "PNGRB",
+        "name": "Petroleum and Natural Gas Regulatory Board",
+        "parent_act": "PNGRB Act, 2006",
+        "citizen_impact": "City gas distribution, LPG/PNG pipelines, tariff rules"
+      },
+      {
+        "acronym": "CERC",
+        "name": "Central Electricity Regulatory Commission",
+        "parent_act": "Electricity Act, 2003",
+        "citizen_impact": "Inter-state power tariffs, grid code, open access regulations"
+      },
+      {
+        "acronym": "NHAI",
+        "name": "National Highways Authority of India",
+        "parent_act": "NHAI Act, 1988 / National Highways Act, 1956",
+        "citizen_impact": "Highway toll fee rules, FASTag, land acquisition notifications"
+      },
+      {
+        "acronym": "UIDAI",
+        "name": "Unique Identification Authority of India",
+        "parent_act": "Aadhaar Act, 2016",
+        "citizen_impact": "Aadhaar enrolment, authentication, biometric update regulations"
+      },
+      {
+        "acronym": "CERT-In",
+        "name": "Indian Computer Emergency Response Team",
+        "parent_act": "Information Technology Act, 2000 (s. 70B)",
+        "citizen_impact": "6-hour cyber incident reporting, VPN/cloud logging directions"
+      },
+      {
+        "acronym": "ECI",
+        "name": "Election Commission of India",
+        "parent_act": "Art. 324 / Representation of the People Acts 1950 & 1951",
+        "citizen_impact": "Conduct of Elections Rules, Model Code of Conduct, voter rolls"
+      },
+      {
+        "acronym": "PFRDA",
+        "name": "Pension Fund Regulatory and Development Authority",
+        "parent_act": "PFRDA Act, 2013",
+        "citizen_impact": "NPS / Atal Pension Yojana regulations"
+      },
+      {
+        "acronym": "IBBI (Regulations)",
+        "name": "Insolvency and Bankruptcy Board of India (Subordinate Regulations)",
+        "parent_act": "Insolvency and Bankruptcy Code, 2016",
+        "citizen_impact": "CIRP / Liquidation / Personal Guarantor Regulations (orders in Tier 5, regulations absent in Tier 3)"
+      },
+      {
+        "acronym": "CCI (Regulations)",
+        "name": "Competition Commission of India (Subordinate Regulations)",
+        "parent_act": "Competition Act, 2002",
+        "citizen_impact": "Combination / General / Leniency Regulations (orders in Tier 5, regulations absent in Tier 3)"
+      },
+      {
+        "acronym": "BIS / PESO / AERB",
+        "name": "Bureau of Indian Standards / Petroleum & Explosives Safety Org / Atomic Energy Regulatory Board",
+        "parent_act": "BIS Act 2016 / Explosives Act 1884 / Atomic Energy Act 1962",
+        "citizen_impact": "Mandatory ISI/QCO product standards, LPG/explosives safety, radiation safety"
+      },
+      {
+        "acronym": "CBDT (Income-tax Rules)",
+        "name": "Central Board of Direct Taxes",
+        "parent_act": "Income-tax Act, 1961 / 2025",
+        "citizen_impact": "Income-tax Rules, 1962 (G.S.R. rules, TDS forms, circulars) — CBIC indirect tax is present, CBDT direct tax is absent"
+      }
+    ]
+  },
+  "tier4_states_and_uts": {
+    "states_count": 28,
+    "uts_count": 8,
+    "total_jurisdictions_expected": 36,
+    "total_jurisdictions_present": 36,
+    "missing_jurisdictions": [],
+    "extra_jurisdictions": [],
+    "total_state_acts": 8544,
+    "total_state_sections": 171195,
+    "total_state_stub_acts_le_2_secs": 2506,
+    "stale_repealed_central_criminal_codes_in_state_corpora": [
+      {
+        "jurisdiction": "chandigarh",
+        "act_id": "IND_state_11091",
+        "title": "The INDIAN PENAL CODE, 1860"
+      },
+      {
+        "jurisdiction": "chandigarh",
+        "act_id": "IND_state_15269",
+        "title": "The CODE OF CRIMINAL PROCEDURE, 1973"
+      },
+      {
+        "jurisdiction": "chandigarh",
+        "act_id": "IND_state_15272",
+        "title": "The CODE OF CRIMINAL PROCEDURE, 1973"
+      },
+      {
+        "jurisdiction": "chandigarh",
+        "act_id": "IND_state_15273",
+        "title": "The CODE OF CRIMINAL PROCEDURE, 1973"
+      },
+      {
+        "jurisdiction": "chandigarh",
+        "act_id": "IND_state_15289",
+        "title": "The INDIAN PENAL CODE"
+      },
+      {
+        "jurisdiction": "chandigarh",
+        "act_id": "IND_state_15290",
+        "title": "The INDIAN PENAL CODE"
+      },
+      {
+        "jurisdiction": "chandigarh",
+        "act_id": "IND_state_15351",
+        "title": "The INDIAN BARE ACTS Indian Evidence Act, 1872"
+      },
+      {
+        "jurisdiction": "chandigarh",
+        "act_id": "IND_state_15381",
+        "title": "The CODE OF CRIMINAL PROCEDURE, 1973"
+      },
+      {
+        "jurisdiction": "chandigarh",
+        "act_id": "IND_state_15407",
+        "title": "The INDIAN PENAL CODE, 1860"
+      },
+      {
+        "jurisdiction": "chandigarh",
+        "act_id": "IND_state_9180",
+        "title": "The CODE OF CRIMINAL PROCEDURE, 1973"
+      },
+      {
+        "jurisdiction": "chhattisgarh",
+        "act_id": "IND_state_12824",
+        "title": "The CODE OF CRIMINAL PROCEDURE, 1973"
+      },
+      {
+        "jurisdiction": "chhattisgarh",
+        "act_id": "IND_state_12831",
+        "title": "The Code of Criminal Procedure, 1973"
+      },
+      {
+        "jurisdiction": "chhattisgarh",
+        "act_id": "IND_state_12846",
+        "title": "The Indian Evidence Act, 1872"
+      },
+      {
+        "jurisdiction": "chhattisgarh",
+        "act_id": "IND_state_12850",
+        "title": "The Indian Penal Code, 1860"
+      },
+      {
+        "jurisdiction": "chhattisgarh",
+        "act_id": "IND_state_21498",
+        "title": "The Code of Criminal Procedure, 1973"
+      },
+      {
+        "jurisdiction": "dadra-nagar-haveli",
+        "act_id": "IND_state_6796",
+        "title": "The CODE OF CRIMINAL PROCEDURE, 1973"
+      },
+      {
+        "jurisdiction": "dadra-nagar-haveli",
+        "act_id": "IND_state_6819",
+        "title": "The INDIAN EVIDENCE ACT 1872"
+      },
+      {
+        "jurisdiction": "madhya-pradesh",
+        "act_id": "IND_state_4219",
+        "title": "The INDIAN-PENAL-CODE-1860"
+      },
+      {
+        "jurisdiction": "maharashtra",
+        "act_id": "IND_state_17271",
+        "title": "The Code of Criminal Procedure, 1973"
+      },
+      {
+        "jurisdiction": "punjab",
+        "act_id": "IND_state_10833",
+        "title": "The CODE OF CRIMINAL PROCEDURE, 1973"
+      },
+      {
+        "jurisdiction": "rajasthan",
+        "act_id": "IND_state_18547",
+        "title": "The code of criminal procedure, 1973"
+      },
+      {
+        "jurisdiction": "rajasthan",
+        "act_id": "IND_state_18584",
+        "title": "The indian evidence act, 1872"
+      },
+      {
+        "jurisdiction": "rajasthan",
+        "act_id": "IND_state_18587",
+        "title": "The indian penal code, 1860"
+      },
+      {
+        "jurisdiction": "tripura",
+        "act_id": "IND_state_18232",
+        "title": "The Code of Criminal Procedure,1973"
+      },
+      {
+        "jurisdiction": "uttar-pradesh",
+        "act_id": "IND_state_15247",
+        "title": "The Code of Criminal Procedure, 1973"
+      }
+    ],
+    "thinnest_by_acts": [
+      {
+        "slug": "lakshadweep",
+        "acts": 1,
+        "sections": 81,
+        "sections_per_act": 81.0
+      },
+      {
+        "slug": "andaman-nicobar",
+        "acts": 45,
+        "sections": 1891,
+        "sections_per_act": 42.02
+      },
+      {
+        "slug": "ladakh",
+        "acts": 55,
+        "sections": 1733,
+        "sections_per_act": 31.51
+      },
+      {
+        "slug": "puducherry",
+        "acts": 78,
+        "sections": 2639,
+        "sections_per_act": 33.83
+      },
+      {
+        "slug": "mizoram",
+        "acts": 83,
+        "sections": 936,
+        "sections_per_act": 11.28
+      },
+      {
+        "slug": "delhi",
+        "acts": 96,
+        "sections": 2962,
+        "sections_per_act": 30.85
+      },
+      {
+        "slug": "meghalaya",
+        "acts": 105,
+        "sections": 2528,
+        "sections_per_act": 24.08
+      },
+      {
+        "slug": "sikkim",
+        "acts": 111,
+        "sections": 1162,
+        "sections_per_act": 10.47
+      },
+      {
+        "slug": "arunachal-pradesh",
+        "acts": 115,
+        "sections": 3087,
+        "sections_per_act": 26.84
+      },
+      {
+        "slug": "tripura",
+        "acts": 121,
+        "sections": 2899,
+        "sections_per_act": 23.96
+      }
+    ],
+    "thinnest_by_sections": [
+      {
+        "slug": "lakshadweep",
+        "sections": 81,
+        "acts": 1
+      },
+      {
+        "slug": "mizoram",
+        "sections": 936,
+        "acts": 83
+      },
+      {
+        "slug": "sikkim",
+        "sections": 1162,
+        "acts": 111
+      },
+      {
+        "slug": "nagaland",
+        "sections": 1434,
+        "acts": 202
+      },
+      {
+        "slug": "manipur",
+        "sections": 1495,
+        "acts": 187
+      },
+      {
+        "slug": "uttarakhand",
+        "sections": 1664,
+        "acts": 244
+      },
+      {
+        "slug": "ladakh",
+        "sections": 1733,
+        "acts": 55
+      },
+      {
+        "slug": "andaman-nicobar",
+        "sections": 1891,
+        "acts": 45
+      },
+      {
+        "slug": "meghalaya",
+        "sections": 2528,
+        "acts": 105
+      },
+      {
+        "slug": "puducherry",
+        "sections": 2639,
+        "acts": 78
+      }
+    ],
+    "thinnest_by_sections_per_act": [
+      {
+        "slug": "assam",
+        "sections_per_act": 3.94,
+        "acts": 987,
+        "sections": 3886,
+        "stub_pct": 68.0
+      },
+      {
+        "slug": "uttarakhand",
+        "sections_per_act": 6.82,
+        "acts": 244,
+        "sections": 1664,
+        "stub_pct": 52.5
+      },
+      {
+        "slug": "nagaland",
+        "sections_per_act": 7.1,
+        "acts": 202,
+        "sections": 1434,
+        "stub_pct": 51.0
+      },
+      {
+        "slug": "manipur",
+        "sections_per_act": 7.99,
+        "acts": 187,
+        "sections": 1495,
+        "stub_pct": 44.9
+      },
+      {
+        "slug": "sikkim",
+        "sections_per_act": 10.47,
+        "acts": 111,
+        "sections": 1162,
+        "stub_pct": 42.3
+      },
+      {
+        "slug": "mizoram",
+        "sections_per_act": 11.28,
+        "acts": 83,
+        "sections": 936,
+        "stub_pct": 37.3
+      },
+      {
+        "slug": "uttar-pradesh",
+        "sections_per_act": 12.13,
+        "acts": 338,
+        "sections": 4101,
+        "stub_pct": 38.5
+      },
+      {
+        "slug": "odisha",
+        "sections_per_act": 13.78,
+        "acts": 282,
+        "sections": 3885,
+        "stub_pct": 36.9
+      },
+      {
+        "slug": "gujarat",
+        "sections_per_act": 13.85,
+        "acts": 226,
+        "sections": 3131,
+        "stub_pct": 29.6
+      },
+      {
+        "slug": "bihar",
+        "sections_per_act": 13.86,
+        "acts": 297,
+        "sections": 4116,
+        "stub_pct": 35.7
+      }
+    ],
+    "thinnest_by_sections_per_million_pop": [
+      {
+        "slug": "uttar-pradesh",
+        "sections_per_million_pop": 17.23,
+        "pop_millions": 238.0,
+        "sections": 4101,
+        "acts": 338
+      },
+      {
+        "slug": "bihar",
+        "sections_per_million_pop": 32.03,
+        "pop_millions": 128.5,
+        "sections": 4116,
+        "acts": 297
+      },
+      {
+        "slug": "gujarat",
+        "sections_per_million_pop": 43.19,
+        "pop_millions": 72.5,
+        "sections": 3131,
+        "acts": 226
+      },
+      {
+        "slug": "madhya-pradesh",
+        "sections_per_million_pop": 59.46,
+        "pop_millions": 87.7,
+        "sections": 5215,
+        "acts": 216
+      },
+      {
+        "slug": "tamil-nadu",
+        "sections_per_million_pop": 64.79,
+        "pop_millions": 77.2,
+        "sections": 5002,
+        "acts": 308
+      },
+      {
+        "slug": "odisha",
+        "sections_per_million_pop": 83.19,
+        "pop_millions": 46.7,
+        "sections": 3885,
+        "acts": 282
+      },
+      {
+        "slug": "jharkhand",
+        "sections_per_million_pop": 89.33,
+        "pop_millions": 40.1,
+        "sections": 3582,
+        "acts": 137
+      },
+      {
+        "slug": "andhra-pradesh",
+        "sections_per_million_pop": 93.18,
+        "pop_millions": 53.4,
+        "sections": 4976,
+        "acts": 190
+      },
+      {
+        "slug": "maharashtra",
+        "sections_per_million_pop": 100.93,
+        "pop_millions": 127.5,
+        "sections": 12868,
+        "acts": 379
+      },
+      {
+        "slug": "west-bengal",
+        "sections_per_million_pop": 102.46,
+        "pop_millions": 99.7,
+        "sections": 10215,
+        "acts": 715
+      }
+    ],
+    "thinnest_by_acts_per_10k_sq_km": [
+      {
+        "slug": "madhya-pradesh",
+        "acts_per_10k_sq_km": 7.01,
+        "area_sq_km": 308252,
+        "acts": 216
+      },
+      {
+        "slug": "ladakh",
+        "acts_per_10k_sq_km": 9.3,
+        "area_sq_km": 59146,
+        "acts": 55
+      },
+      {
+        "slug": "rajasthan",
+        "acts_per_10k_sq_km": 11.19,
+        "area_sq_km": 342239,
+        "acts": 383
+      },
+      {
+        "slug": "gujarat",
+        "acts_per_10k_sq_km": 11.53,
+        "area_sq_km": 196024,
+        "acts": 226
+      },
+      {
+        "slug": "andhra-pradesh",
+        "acts_per_10k_sq_km": 11.66,
+        "area_sq_km": 162975,
+        "acts": 190
+      },
+      {
+        "slug": "maharashtra",
+        "acts_per_10k_sq_km": 12.32,
+        "area_sq_km": 307713,
+        "acts": 379
+      },
+      {
+        "slug": "arunachal-pradesh",
+        "acts_per_10k_sq_km": 13.73,
+        "area_sq_km": 83743,
+        "acts": 115
+      },
+      {
+        "slug": "uttar-pradesh",
+        "acts_per_10k_sq_km": 14.03,
+        "area_sq_km": 240928,
+        "acts": 338
+      },
+      {
+        "slug": "karnataka",
+        "acts_per_10k_sq_km": 14.55,
+        "area_sq_km": 191791,
+        "acts": 279
+      },
+      {
+        "slug": "jharkhand",
+        "acts_per_10k_sq_km": 17.19,
+        "area_sq_km": 79716,
+        "acts": 137
+      }
+    ],
+    "all_36_jurisdictions": [
+      {
+        "slug": "andaman-nicobar",
+        "name": "Andaman & Nicobar Islands",
+        "type": "UT",
+        "area_sq_km": 8249,
+        "pop_millions": 0.4,
+        "acts": 45,
+        "sections": 1891,
+        "raw_chunks": 4626,
+        "stub_acts_le_2_secs": 12,
+        "stub_pct": 26.7,
+        "sections_per_act": 42.02,
+        "acts_per_10k_sq_km": 54.55,
+        "acts_per_million_pop": 112.5,
+        "sections_per_million_pop": 4727.5,
+        "faults": 295
+      },
+      {
+        "slug": "andhra-pradesh",
+        "name": "Andhra Pradesh",
+        "type": "State",
+        "area_sq_km": 162975,
+        "pop_millions": 53.4,
+        "acts": 190,
+        "sections": 4976,
+        "raw_chunks": 12261,
+        "stub_acts_le_2_secs": 7,
+        "stub_pct": 3.7,
+        "sections_per_act": 26.19,
+        "acts_per_10k_sq_km": 11.66,
+        "acts_per_million_pop": 3.56,
+        "sections_per_million_pop": 93.18,
+        "faults": 262
+      },
+      {
+        "slug": "arunachal-pradesh",
+        "name": "Arunachal Pradesh",
+        "type": "State",
+        "area_sq_km": 83743,
+        "pop_millions": 1.6,
+        "acts": 115,
+        "sections": 3087,
+        "raw_chunks": 6993,
+        "stub_acts_le_2_secs": 25,
+        "stub_pct": 21.7,
+        "sections_per_act": 26.84,
+        "acts_per_10k_sq_km": 13.73,
+        "acts_per_million_pop": 71.88,
+        "sections_per_million_pop": 1929.38,
+        "faults": 261
+      },
+      {
+        "slug": "assam",
+        "name": "Assam",
+        "type": "State",
+        "area_sq_km": 78438,
+        "pop_millions": 36.2,
+        "acts": 987,
+        "sections": 3886,
+        "raw_chunks": 12424,
+        "stub_acts_le_2_secs": 671,
+        "stub_pct": 68.0,
+        "sections_per_act": 3.94,
+        "acts_per_10k_sq_km": 125.83,
+        "acts_per_million_pop": 27.27,
+        "sections_per_million_pop": 107.35,
+        "faults": 322
+      },
+      {
+        "slug": "bihar",
+        "name": "Bihar",
+        "type": "State",
+        "area_sq_km": 94163,
+        "pop_millions": 128.5,
+        "acts": 297,
+        "sections": 4116,
+        "raw_chunks": 10909,
+        "stub_acts_le_2_secs": 106,
+        "stub_pct": 35.7,
+        "sections_per_act": 13.86,
+        "acts_per_10k_sq_km": 31.54,
+        "acts_per_million_pop": 2.31,
+        "sections_per_million_pop": 32.03,
+        "faults": 398
+      },
+      {
+        "slug": "chandigarh",
+        "name": "Chandigarh",
+        "type": "UT",
+        "area_sq_km": 114,
+        "pop_millions": 1.25,
+        "acts": 256,
+        "sections": 9774,
+        "raw_chunks": 21790,
+        "stub_acts_le_2_secs": 53,
+        "stub_pct": 20.7,
+        "sections_per_act": 38.18,
+        "acts_per_10k_sq_km": 22456.14,
+        "acts_per_million_pop": 204.8,
+        "sections_per_million_pop": 7819.2,
+        "faults": 1099
+      },
+      {
+        "slug": "chhattisgarh",
+        "name": "Chhattisgarh",
+        "type": "State",
+        "area_sq_km": 135192,
+        "pop_millions": 30.6,
+        "acts": 359,
+        "sections": 6612,
+        "raw_chunks": 25363,
+        "stub_acts_le_2_secs": 130,
+        "stub_pct": 36.2,
+        "sections_per_act": 18.42,
+        "acts_per_10k_sq_km": 26.55,
+        "acts_per_million_pop": 11.73,
+        "sections_per_million_pop": 216.08,
+        "faults": 698
+      },
+      {
+        "slug": "dadra-nagar-haveli",
+        "name": "Dadra & Nagar Haveli and Daman & Diu",
+        "type": "UT",
+        "area_sq_km": 603,
+        "pop_millions": 0.65,
+        "acts": 169,
+        "sections": 5434,
+        "raw_chunks": 15618,
+        "stub_acts_le_2_secs": 47,
+        "stub_pct": 27.8,
+        "sections_per_act": 32.15,
+        "acts_per_10k_sq_km": 2802.65,
+        "acts_per_million_pop": 260.0,
+        "sections_per_million_pop": 8360.0,
+        "faults": 600
+      },
+      {
+        "slug": "delhi",
+        "name": "NCT of Delhi",
+        "type": "UT",
+        "area_sq_km": 1484,
+        "pop_millions": 21.7,
+        "acts": 96,
+        "sections": 2962,
+        "raw_chunks": 8003,
+        "stub_acts_le_2_secs": 21,
+        "stub_pct": 21.9,
+        "sections_per_act": 30.85,
+        "acts_per_10k_sq_km": 646.9,
+        "acts_per_million_pop": 4.42,
+        "sections_per_million_pop": 136.5,
+        "faults": 396
+      },
+      {
+        "slug": "goa",
+        "name": "Goa",
+        "type": "State",
+        "area_sq_km": 3702,
+        "pop_millions": 1.6,
+        "acts": 154,
+        "sections": 5562,
+        "raw_chunks": 14535,
+        "stub_acts_le_2_secs": 16,
+        "stub_pct": 10.4,
+        "sections_per_act": 36.12,
+        "acts_per_10k_sq_km": 415.99,
+        "acts_per_million_pop": 96.25,
+        "sections_per_million_pop": 3476.25,
+        "faults": 294
+      },
+      {
+        "slug": "gujarat",
+        "name": "Gujarat",
+        "type": "State",
+        "area_sq_km": 196024,
+        "pop_millions": 72.5,
+        "acts": 226,
+        "sections": 3131,
+        "raw_chunks": 12866,
+        "stub_acts_le_2_secs": 67,
+        "stub_pct": 29.6,
+        "sections_per_act": 13.85,
+        "acts_per_10k_sq_km": 11.53,
+        "acts_per_million_pop": 3.12,
+        "sections_per_million_pop": 43.19,
+        "faults": 320
+      },
+      {
+        "slug": "haryana",
+        "name": "Haryana",
+        "type": "State",
+        "area_sq_km": 44212,
+        "pop_millions": 30.6,
+        "acts": 211,
+        "sections": 3239,
+        "raw_chunks": 11784,
+        "stub_acts_le_2_secs": 82,
+        "stub_pct": 38.9,
+        "sections_per_act": 15.35,
+        "acts_per_10k_sq_km": 47.72,
+        "acts_per_million_pop": 6.9,
+        "sections_per_million_pop": 105.85,
+        "faults": 300
+      },
+      {
+        "slug": "himachal-pradesh",
+        "name": "Himachal Pradesh",
+        "type": "State",
+        "area_sq_km": 55673,
+        "pop_millions": 7.5,
+        "acts": 194,
+        "sections": 5420,
+        "raw_chunks": 10762,
+        "stub_acts_le_2_secs": 11,
+        "stub_pct": 5.7,
+        "sections_per_act": 27.94,
+        "acts_per_10k_sq_km": 34.85,
+        "acts_per_million_pop": 25.87,
+        "sections_per_million_pop": 722.67,
+        "faults": 262
+      },
+      {
+        "slug": "jammu-kashmir",
+        "name": "Jammu & Kashmir",
+        "type": "UT",
+        "area_sq_km": 42241,
+        "pop_millions": 13.7,
+        "acts": 137,
+        "sections": 4548,
+        "raw_chunks": 9220,
+        "stub_acts_le_2_secs": 1,
+        "stub_pct": 0.7,
+        "sections_per_act": 33.2,
+        "acts_per_10k_sq_km": 32.43,
+        "acts_per_million_pop": 10.0,
+        "sections_per_million_pop": 331.97,
+        "faults": 86
+      },
+      {
+        "slug": "jharkhand",
+        "name": "Jharkhand",
+        "type": "State",
+        "area_sq_km": 79716,
+        "pop_millions": 40.1,
+        "acts": 137,
+        "sections": 3582,
+        "raw_chunks": 10829,
+        "stub_acts_le_2_secs": 23,
+        "stub_pct": 16.8,
+        "sections_per_act": 26.15,
+        "acts_per_10k_sq_km": 17.19,
+        "acts_per_million_pop": 3.42,
+        "sections_per_million_pop": 89.33,
+        "faults": 288
+      },
+      {
+        "slug": "karnataka",
+        "name": "Karnataka",
+        "type": "State",
+        "area_sq_km": 191791,
+        "pop_millions": 68.1,
+        "acts": 279,
+        "sections": 12959,
+        "raw_chunks": 29479,
+        "stub_acts_le_2_secs": 1,
+        "stub_pct": 0.4,
+        "sections_per_act": 46.45,
+        "acts_per_10k_sq_km": 14.55,
+        "acts_per_million_pop": 4.1,
+        "sections_per_million_pop": 190.29,
+        "faults": 547
+      },
+      {
+        "slug": "kerala",
+        "name": "Kerala",
+        "type": "State",
+        "area_sq_km": 38863,
+        "pop_millions": 35.9,
+        "acts": 322,
+        "sections": 6959,
+        "raw_chunks": 19156,
+        "stub_acts_le_2_secs": 38,
+        "stub_pct": 11.8,
+        "sections_per_act": 21.61,
+        "acts_per_10k_sq_km": 82.86,
+        "acts_per_million_pop": 8.97,
+        "sections_per_million_pop": 193.84,
+        "faults": 508
+      },
+      {
+        "slug": "ladakh",
+        "name": "Ladakh",
+        "type": "UT",
+        "area_sq_km": 59146,
+        "pop_millions": 0.3,
+        "acts": 55,
+        "sections": 1733,
+        "raw_chunks": 3114,
+        "stub_acts_le_2_secs": 0,
+        "stub_pct": 0.0,
+        "sections_per_act": 31.51,
+        "acts_per_10k_sq_km": 9.3,
+        "acts_per_million_pop": 183.33,
+        "sections_per_million_pop": 5776.67,
+        "faults": 26
+      },
+      {
+        "slug": "lakshadweep",
+        "name": "Lakshadweep",
+        "type": "UT",
+        "area_sq_km": 32,
+        "pop_millions": 0.07,
+        "acts": 1,
+        "sections": 81,
+        "raw_chunks": 171,
+        "stub_acts_le_2_secs": 0,
+        "stub_pct": 0.0,
+        "sections_per_act": 81.0,
+        "acts_per_10k_sq_km": 312.5,
+        "acts_per_million_pop": 14.29,
+        "sections_per_million_pop": 1157.14,
+        "faults": 8
+      },
+      {
+        "slug": "madhya-pradesh",
+        "name": "Madhya Pradesh",
+        "type": "State",
+        "area_sq_km": 308252,
+        "pop_millions": 87.7,
+        "acts": 216,
+        "sections": 5215,
+        "raw_chunks": 17465,
+        "stub_acts_le_2_secs": 72,
+        "stub_pct": 33.3,
+        "sections_per_act": 24.14,
+        "acts_per_10k_sq_km": 7.01,
+        "acts_per_million_pop": 2.46,
+        "sections_per_million_pop": 59.46,
+        "faults": 367
+      },
+      {
+        "slug": "maharashtra",
+        "name": "Maharashtra",
+        "type": "State",
+        "area_sq_km": 307713,
+        "pop_millions": 127.5,
+        "acts": 379,
+        "sections": 12868,
+        "raw_chunks": 30264,
+        "stub_acts_le_2_secs": 34,
+        "stub_pct": 9.0,
+        "sections_per_act": 33.95,
+        "acts_per_10k_sq_km": 12.32,
+        "acts_per_million_pop": 2.97,
+        "sections_per_million_pop": 100.93,
+        "faults": 856
+      },
+      {
+        "slug": "manipur",
+        "name": "Manipur",
+        "type": "State",
+        "area_sq_km": 22327,
+        "pop_millions": 3.2,
+        "acts": 187,
+        "sections": 1495,
+        "raw_chunks": 4559,
+        "stub_acts_le_2_secs": 84,
+        "stub_pct": 44.9,
+        "sections_per_act": 7.99,
+        "acts_per_10k_sq_km": 83.76,
+        "acts_per_million_pop": 58.44,
+        "sections_per_million_pop": 467.19,
+        "faults": 115
+      },
+      {
+        "slug": "meghalaya",
+        "name": "Meghalaya",
+        "type": "State",
+        "area_sq_km": 22429,
+        "pop_millions": 3.4,
+        "acts": 105,
+        "sections": 2528,
+        "raw_chunks": 5549,
+        "stub_acts_le_2_secs": 13,
+        "stub_pct": 12.4,
+        "sections_per_act": 24.08,
+        "acts_per_10k_sq_km": 46.81,
+        "acts_per_million_pop": 30.88,
+        "sections_per_million_pop": 743.53,
+        "faults": 123
+      },
+      {
+        "slug": "mizoram",
+        "name": "Mizoram",
+        "type": "State",
+        "area_sq_km": 21081,
+        "pop_millions": 1.25,
+        "acts": 83,
+        "sections": 936,
+        "raw_chunks": 2015,
+        "stub_acts_le_2_secs": 31,
+        "stub_pct": 37.3,
+        "sections_per_act": 11.28,
+        "acts_per_10k_sq_km": 39.37,
+        "acts_per_million_pop": 66.4,
+        "sections_per_million_pop": 748.8,
+        "faults": 108
+      },
+      {
+        "slug": "nagaland",
+        "name": "Nagaland",
+        "type": "State",
+        "area_sq_km": 16579,
+        "pop_millions": 2.25,
+        "acts": 202,
+        "sections": 1434,
+        "raw_chunks": 4861,
+        "stub_acts_le_2_secs": 103,
+        "stub_pct": 51.0,
+        "sections_per_act": 7.1,
+        "acts_per_10k_sq_km": 121.84,
+        "acts_per_million_pop": 89.78,
+        "sections_per_million_pop": 637.33,
+        "faults": 264
+      },
+      {
+        "slug": "odisha",
+        "name": "Odisha",
+        "type": "State",
+        "area_sq_km": 155707,
+        "pop_millions": 46.7,
+        "acts": 282,
+        "sections": 3885,
+        "raw_chunks": 11369,
+        "stub_acts_le_2_secs": 104,
+        "stub_pct": 36.9,
+        "sections_per_act": 13.78,
+        "acts_per_10k_sq_km": 18.11,
+        "acts_per_million_pop": 6.04,
+        "sections_per_million_pop": 83.19,
+        "faults": 280
+      },
+      {
+        "slug": "puducherry",
+        "name": "Puducherry",
+        "type": "UT",
+        "area_sq_km": 490,
+        "pop_millions": 1.65,
+        "acts": 78,
+        "sections": 2639,
+        "raw_chunks": 7117,
+        "stub_acts_le_2_secs": 3,
+        "stub_pct": 3.8,
+        "sections_per_act": 33.83,
+        "acts_per_10k_sq_km": 1591.84,
+        "acts_per_million_pop": 47.27,
+        "sections_per_million_pop": 1599.39,
+        "faults": 194
+      },
+      {
+        "slug": "punjab",
+        "name": "Punjab",
+        "type": "State",
+        "area_sq_km": 50362,
+        "pop_millions": 31.0,
+        "acts": 303,
+        "sections": 6181,
+        "raw_chunks": 18034,
+        "stub_acts_le_2_secs": 62,
+        "stub_pct": 20.5,
+        "sections_per_act": 20.4,
+        "acts_per_10k_sq_km": 60.16,
+        "acts_per_million_pop": 9.77,
+        "sections_per_million_pop": 199.39,
+        "faults": 639
+      },
+      {
+        "slug": "rajasthan",
+        "name": "Rajasthan",
+        "type": "State",
+        "area_sq_km": 342239,
+        "pop_millions": 82.0,
+        "acts": 383,
+        "sections": 11283,
+        "raw_chunks": 26756,
+        "stub_acts_le_2_secs": 42,
+        "stub_pct": 11.0,
+        "sections_per_act": 29.46,
+        "acts_per_10k_sq_km": 11.19,
+        "acts_per_million_pop": 4.67,
+        "sections_per_million_pop": 137.6,
+        "faults": 872
+      },
+      {
+        "slug": "sikkim",
+        "name": "Sikkim",
+        "type": "State",
+        "area_sq_km": 7096,
+        "pop_millions": 0.7,
+        "acts": 111,
+        "sections": 1162,
+        "raw_chunks": 4266,
+        "stub_acts_le_2_secs": 47,
+        "stub_pct": 42.3,
+        "sections_per_act": 10.47,
+        "acts_per_10k_sq_km": 156.43,
+        "acts_per_million_pop": 158.57,
+        "sections_per_million_pop": 1660.0,
+        "faults": 139
+      },
+      {
+        "slug": "tamil-nadu",
+        "name": "Tamil Nadu",
+        "type": "State",
+        "area_sq_km": 130058,
+        "pop_millions": 77.2,
+        "acts": 308,
+        "sections": 5002,
+        "raw_chunks": 15522,
+        "stub_acts_le_2_secs": 79,
+        "stub_pct": 25.6,
+        "sections_per_act": 16.24,
+        "acts_per_10k_sq_km": 23.68,
+        "acts_per_million_pop": 3.99,
+        "sections_per_million_pop": 64.79,
+        "faults": 332
+      },
+      {
+        "slug": "telangana",
+        "name": "Telangana",
+        "type": "State",
+        "area_sq_km": 112077,
+        "pop_millions": 38.3,
+        "acts": 259,
+        "sections": 7736,
+        "raw_chunks": 16783,
+        "stub_acts_le_2_secs": 8,
+        "stub_pct": 3.1,
+        "sections_per_act": 29.87,
+        "acts_per_10k_sq_km": 23.11,
+        "acts_per_million_pop": 6.76,
+        "sections_per_million_pop": 201.98,
+        "faults": 401
+      },
+      {
+        "slug": "tripura",
+        "name": "Tripura",
+        "type": "State",
+        "area_sq_km": 10486,
+        "pop_millions": 4.2,
+        "acts": 121,
+        "sections": 2899,
+        "raw_chunks": 8069,
+        "stub_acts_le_2_secs": 34,
+        "stub_pct": 28.1,
+        "sections_per_act": 23.96,
+        "acts_per_10k_sq_km": 115.39,
+        "acts_per_million_pop": 28.81,
+        "sections_per_million_pop": 690.24,
+        "faults": 306
+      },
+      {
+        "slug": "uttar-pradesh",
+        "name": "Uttar Pradesh",
+        "type": "State",
+        "area_sq_km": 240928,
+        "pop_millions": 238.0,
+        "acts": 338,
+        "sections": 4101,
+        "raw_chunks": 14299,
+        "stub_acts_le_2_secs": 130,
+        "stub_pct": 38.5,
+        "sections_per_act": 12.13,
+        "acts_per_10k_sq_km": 14.03,
+        "acts_per_million_pop": 1.42,
+        "sections_per_million_pop": 17.23,
+        "faults": 406
+      },
+      {
+        "slug": "uttarakhand",
+        "name": "Uttarakhand",
+        "type": "State",
+        "area_sq_km": 53483,
+        "pop_millions": 11.8,
+        "acts": 244,
+        "sections": 1664,
+        "raw_chunks": 10525,
+        "stub_acts_le_2_secs": 128,
+        "stub_pct": 52.5,
+        "sections_per_act": 6.82,
+        "acts_per_10k_sq_km": 45.62,
+        "acts_per_million_pop": 20.68,
+        "sections_per_million_pop": 141.02,
+        "faults": 279
+      },
+      {
+        "slug": "west-bengal",
+        "name": "West Bengal",
+        "type": "State",
+        "area_sq_km": 88752,
+        "pop_millions": 99.7,
+        "acts": 715,
+        "sections": 10215,
+        "raw_chunks": 32238,
+        "stub_acts_le_2_secs": 221,
+        "stub_pct": 30.9,
+        "sections_per_act": 14.29,
+        "acts_per_10k_sq_km": 80.56,
+        "acts_per_million_pop": 7.17,
+        "sections_per_million_pop": 102.46,
+        "faults": 827
+      }
+    ]
+  },
+  "tier5_tribunals_and_courts": {
+    "tribunal_datasets_count": 15,
+    "distinct_adjudicatory_bodies_note": "15 datasets represent 14 distinct bodies because CAT is split into 2 datasets (cat legacy + cat_cis). CCI and IBBI are quasi-judicial regulators.",
+    "total_matters": 813168,
+    "total_judgments": 557216,
+    "total_benches": 273,
+    "total_anomalous_dates": 3687,
+    "provenance_faults_count": 10,
+    "rera_coverage_note": "Real Estate Regulatory Authorities and Real Estate Appellate Tribunals (Punjab REAT, MahaRERA, Delhi REAT)",
+    "drt_coverage_note": "Debts Recovery Tribunals and Debts Recovery Appellate Tribunals",
+    "gst_aar_coverage_note": "Goods and Services Tax Authority for Advance Ruling (22 State/UT Authorities)",
+    "sc_holdings_count": 57,
+    "tribunals": [
+      {
+        "code": "aptel",
+        "acronym": "APTEL",
+        "full_name": "Appellate Tribunal for Electricity",
+        "matters": 2707,
+        "judgments": 2707,
+        "benches": 63,
+        "anomalous_dates": 0,
+        "constitutional_basis": null
+      },
+      {
+        "code": "atfp",
+        "acronym": "ATFP",
+        "full_name": "Appellate Tribunal for Forfeited Property (Unified SAFEMA/PMLA/NDPS/PBPT/FEMA Tribunal)",
+        "matters": 3359,
+        "judgments": 456,
+        "benches": 1,
+        "anomalous_dates": 0,
+        "constitutional_basis": null
+      },
+      {
+        "code": "cat",
+        "acronym": "CAT",
+        "full_name": "Central Administrative Tribunal (Legacy Judgments Portal, 1985-2023)",
+        "matters": 162439,
+        "judgments": 162439,
+        "benches": 41,
+        "anomalous_dates": 11,
+        "constitutional_basis": null
+      },
+      {
+        "code": "cat_cis",
+        "acronym": "CAT-CIS",
+        "full_name": "Central Administrative Tribunal (Case Information System Orders, 2021-2025, 19 Benches incl. Jammu & Srinagar)",
+        "matters": 181429,
+        "judgments": null,
+        "benches": 19,
+        "anomalous_dates": 0,
+        "constitutional_basis": null
+      },
+      {
+        "code": "cci",
+        "acronym": "CCI",
+        "full_name": "Competition Commission of India (Quasi-Judicial Antitrust & Combination Regulator)",
+        "matters": 2944,
+        "judgments": 2944,
+        "benches": 1,
+        "anomalous_dates": 2,
+        "constitutional_basis": null
+      },
+      {
+        "code": "cestat",
+        "acronym": "CESTAT",
+        "full_name": "Customs, Excise and Service Tax Appellate Tribunal",
+        "matters": 122612,
+        "judgments": 122612,
+        "benches": 9,
+        "anomalous_dates": 0,
+        "constitutional_basis": null
+      },
+      {
+        "code": "drt",
+        "acronym": "DRT",
+        "full_name": "Debts Recovery Tribunals and Debts Recovery Appellate Tribunals",
+        "matters": 108395,
+        "judgments": 52339,
+        "benches": 44,
+        "anomalous_dates": 2694,
+        "constitutional_basis": null
+      },
+      {
+        "code": "gst_aar",
+        "acronym": "GST AAR",
+        "full_name": "Goods and Services Tax Authority for Advance Ruling (22 State/UT Authorities)",
+        "matters": 2618,
+        "judgments": 2618,
+        "benches": 22,
+        "anomalous_dates": 581,
+        "constitutional_basis": null
+      },
+      {
+        "code": "ibbi",
+        "acronym": "IBBI",
+        "full_name": "Insolvency and Bankruptcy Board of India (Disciplinary Committee & Quasi-Judicial Orders)",
+        "matters": 1580,
+        "judgments": 1533,
+        "benches": 15,
+        "anomalous_dates": 0,
+        "constitutional_basis": null
+      },
+      {
+        "code": "itat",
+        "acronym": "ITAT",
+        "full_name": "Income Tax Appellate Tribunal (India's Oldest Statutory Tribunal, est. 25 Jan 1941)",
+        "matters": 115074,
+        "judgments": 115074,
+        "benches": 30,
+        "anomalous_dates": 0,
+        "constitutional_basis": null
+      },
+      {
+        "code": "nclt",
+        "acronym": "NCLT",
+        "full_name": "National Company Law Tribunal (Corporate & Insolvency Adjudicating Authority)",
+        "matters": 63487,
+        "judgments": 47970,
+        "benches": 16,
+        "anomalous_dates": 399,
+        "constitutional_basis": null
+      },
+      {
+        "code": "ngt",
+        "acronym": "NGT",
+        "full_name": "National Green Tribunal",
+        "matters": 34350,
+        "judgments": 34350,
+        "benches": 5,
+        "anomalous_dates": 0,
+        "constitutional_basis": null
+      },
+      {
+        "code": "rera",
+        "acronym": "RERA",
+        "full_name": "Real Estate Regulatory Authorities and Real Estate Appellate Tribunals (Punjab REAT, MahaRERA, Delhi REAT)",
+        "matters": 1530,
+        "judgments": 1530,
+        "benches": 3,
+        "anomalous_dates": 0,
+        "constitutional_basis": null
+      },
+      {
+        "code": "sat",
+        "acronym": "SAT",
+        "full_name": "Securities Appellate Tribunal",
+        "matters": 9296,
+        "judgments": 9296,
+        "benches": 3,
+        "anomalous_dates": 0,
+        "constitutional_basis": null
+      },
+      {
+        "code": "tdsat",
+        "acronym": "TDSAT",
+        "full_name": "Telecom Disputes Settlement and Appellate Tribunal (incl. merged Cyber & AERA Appellate Tribunals)",
+        "matters": 1348,
+        "judgments": 1348,
+        "benches": 1,
+        "anomalous_dates": 0,
+        "constitutional_basis": null
+      }
+    ],
+    "omitted_forums_count": 14,
+    "omitted_forums": [
+      {
+        "forum": "Consumer Commissions (NCDRC / 35 SCDRCs / 600+ DCDRCs)",
+        "statute": "Consumer Protection Act, 2019",
+        "tier": "Quasi-judicial / High citizen volume",
+        "status": "ABSENT"
+      },
+      {
+        "forum": "Armed Forces Tribunal (AFT)",
+        "statute": "Armed Forces Tribunal Act, 2007",
+        "tier": "Central Tribunal",
+        "status": "ABSENT"
+      },
+      {
+        "forum": "National Company Law Appellate Tribunal (NCLAT)",
+        "statute": "Companies Act, 2013 s. 410 / IBC 2016",
+        "tier": "Appellate Tribunal (NCLT present, NCLAT absent)",
+        "status": "ABSENT"
+      },
+      {
+        "forum": "Motor Accident Claims Tribunals (MACT)",
+        "statute": "Motor Vehicles Act, 1988 s. 165",
+        "tier": "District-level high-volume citizen tribunal",
+        "status": "ABSENT"
+      },
+      {
+        "forum": "Family Courts",
+        "statute": "Family Courts Act, 1984",
+        "tier": "District-level civil/personal law court",
+        "status": "ABSENT"
+      },
+      {
+        "forum": "Labour Courts & Industrial Tribunals (CGIT / State)",
+        "statute": "Industrial Disputes Act, 1947 / IR Code 2020",
+        "tier": "Employment & worker disputes",
+        "status": "ABSENT"
+      },
+      {
+        "forum": "Commercial Courts & Commercial Divisions",
+        "statute": "Commercial Courts Act, 2015",
+        "tier": "Business/contract disputes",
+        "status": "ABSENT"
+      },
+      {
+        "forum": "25 High Courts of India",
+        "statute": "Constitution Art. 214–231",
+        "tier": "Constitutional Courts (writ jurisdiction Art. 226)",
+        "status": "ABSENT (0 judgments, 0 HC rules)"
+      },
+      {
+        "forum": "District & Subordinate Courts (~20,000+ judicial officers)",
+        "statute": "Constitution Art. 233–237",
+        "tier": "Primary trial courts (criminal & civil)",
+        "status": "ABSENT"
+      },
+      {
+        "forum": "Supreme Court of India (full judgment corpus)",
+        "statute": "Constitution Art. 124–147",
+        "tier": "Apex Court",
+        "status": "PARTIAL (only curated sc_holdings.jsonl, no full judgment corpus)"
+      },
+      {
+        "forum": "Railway Claims Tribunal (RCT)",
+        "statute": "Railway Claims Tribunal Act, 1987",
+        "tier": "Central Tribunal",
+        "status": "ABSENT"
+      },
+      {
+        "forum": "Lokpal & State Lokayuktas / NHRC & SHRCs / CIC & SICs",
+        "statute": "Lokpal Act 2013 / PHRA 1993 / RTI Act 2005",
+        "tier": "Ombudsman & statutory commissions",
+        "status": "ABSENT"
+      },
+      {
+        "forum": "Central & State Information Commissions (CIC / SIC)",
+        "statute": "RTI Act, 2005",
+        "tier": "Citizen transparency appellate forum",
+        "status": "ABSENT"
+      },
+      {
+        "forum": "Revenue Courts (Collector / Commissioner / Board of Revenue)",
+        "statute": "State Land Revenue Codes",
+        "tier": "Rural land & mutation adjudication",
+        "status": "ABSENT"
+      }
+    ]
+  },
+  "tier6_trillion_bottoms": {
+    "street_level_categories": {
+      "land_revenue_collector_tehsildar_patwari": {
+        "label": "Land Revenue Codes (District Collector / SDM / Tehsildar / Patwari)",
+        "states_with_parent_act": 33,
+        "states_missing_parent_act_count": 3,
+        "states_missing_parent_act": [
+          "lakshadweep",
+          "meghalaya",
+          "nagaland"
+        ],
+        "total_parent_acts_across_36": 165,
+        "subordinate_rules_or_byelaws_titled_docs": 3,
+        "sample_parent_acts": [
+          {
+            "state": "andaman-nicobar",
+            "title": "The andaman and nicobar islands land revenue and reforms regulation 1966",
+            "sec_count": 142
+          },
+          {
+            "state": "andhra-pradesh",
+            "title": "The Andhra Pradesh Land Revenue (Enhancement) Act, 1967",
+            "sec_count": 18
+          },
+          {
+            "state": "arunachal-pradesh",
+            "title": "The ARUNACHAL PRADESH (LAND SETTLEMENT AND RECORDS) ACT-2000 AS AMENDED",
+            "sec_count": 85
+          },
+          {
+            "state": "assam",
+            "title": "The Sylhet Tenancy (Amendment) Act, 1970",
+            "sec_count": 2
+          },
+          {
+            "state": "bihar",
+            "title": "The SANTHAL PARGANAS TENANCY (SUPPLEMENTARY PROVISIONS) ACT, 1949",
+            "sec_count": 65
+          }
+        ],
+        "ground_truth_gap": "Parent Land Revenue Acts exist in most states, but operational Revenue Manuals, Standing Orders of the Board of Revenue, Patwari/Talathi mutation SOPs, and village-level circle/jantri rate tables are ABSENT."
+      },
+      "municipal_and_panchayat": {
+        "label": "Municipal Corporations & Gram Panchayats (Building Bye-Laws, Property Tax, Trade Licences, Birth/Death)",
+        "states_with_parent_act": 32,
+        "states_missing_parent_act_count": 4,
+        "states_missing_parent_act": [
+          "delhi",
+          "kerala",
+          "ladakh",
+          "lakshadweep"
+        ],
+        "total_parent_acts_across_36": 248,
+        "subordinate_rules_or_byelaws_titled_docs": 0,
+        "sample_parent_acts": [
+          {
+            "state": "andaman-nicobar",
+            "title": "The Andaman and Nicobar Islands Municipal Regulation 1994",
+            "sec_count": 78
+          },
+          {
+            "state": "andhra-pradesh",
+            "title": "The Andhra Pradesh Municipal Corporations Act, 1994",
+            "sec_count": 19
+          },
+          {
+            "state": "arunachal-pradesh",
+            "title": "The ARUNACHAL PRADESH MUNICIPAL ACT, 2OO7 (ACT No.4 OF 2008)",
+            "sec_count": 461
+          },
+          {
+            "state": "assam",
+            "title": "The Assam Panchayati Raj (4th Amendment) Act, 1976",
+            "sec_count": 3
+          },
+          {
+            "state": "bihar",
+            "title": "The BIHAR MUNICIPAL (AMENDMENT) ACT, 2020",
+            "sec_count": 1
+          }
+        ],
+        "ground_truth_gap": "Parent Municipal & Panchayat Acts exist in most states, but actual city-level Building Bye-Laws (e.g., UBBL Delhi, DCPR Mumbai, BBMP Bye-Laws), Property Tax Unit-Area schedules, Trade Licence schedules, and Gram Panchayat bye-laws (250,000+ local bodies) are ABSENT."
+      },
+      "state_police_and_standing_orders": {
+        "label": "State Police Acts & Standing Orders (Traffic Police, Beat Constables)",
+        "states_with_parent_act": 26,
+        "states_missing_parent_act_count": 10,
+        "states_missing_parent_act": [
+          "andaman-nicobar",
+          "goa",
+          "jharkhand",
+          "lakshadweep",
+          "madhya-pradesh",
+          "manipur",
+          "puducherry",
+          "punjab",
+          "tamil-nadu",
+          "uttar-pradesh"
+        ],
+        "total_parent_acts_across_36": 52,
+        "subordinate_rules_or_byelaws_titled_docs": 0,
+        "sample_parent_acts": [
+          {
+            "state": "andhra-pradesh",
+            "title": "The Andhra Pradesh Members of Police Force (Regulation of Transfers) Act, 1985.",
+            "sec_count": 5
+          },
+          {
+            "state": "arunachal-pradesh",
+            "title": "The ARUNACHAL ARMED POLICE ACT, 1993",
+            "sec_count": 32
+          },
+          {
+            "state": "assam",
+            "title": "The Assam Police Act, 2007 (Single Document)",
+            "sec_count": 1
+          },
+          {
+            "state": "bihar",
+            "title": "The BIHAR POLICE ACT, 2007",
+            "sec_count": 6
+          },
+          {
+            "state": "chandigarh",
+            "title": "The Punjab Police Act 2007 - Modificaton (U.T.,Chandigarh)",
+            "sec_count": 43
+          }
+        ],
+        "ground_truth_gap": "State Police Acts exist in a subset of states (others still rely on the colonial Police Act, 1861), while State Police Manuals / Police Standing Orders (PSO) / Traffic Police SOPs / Commissionerate orders that govern daily street policing are ABSENT."
+      },
+      "motor_vehicle_rules_and_rto": {
+        "label": "State Motor Vehicle Rules & RTO Circulars (Traffic / Licensing / Taxation)",
+        "states_with_parent_act": 29,
+        "states_missing_parent_act_count": 7,
+        "states_missing_parent_act": [
+          "andhra-pradesh",
+          "dadra-nagar-haveli",
+          "goa",
+          "gujarat",
+          "lakshadweep",
+          "meghalaya",
+          "tripura"
+        ],
+        "total_parent_acts_across_36": 86,
+        "subordinate_rules_or_byelaws_titled_docs": 0,
+        "sample_parent_acts": [
+          {
+            "state": "andaman-nicobar",
+            "title": "The Motor Vehicle Act, 1939",
+            "sec_count": 196
+          },
+          {
+            "state": "arunachal-pradesh",
+            "title": "The ARUNACHAL PRADESH MOTOR VEHICLES TAXATION ACT, 1984 (No. 5 of 1984) as amended",
+            "sec_count": 4
+          },
+          {
+            "state": "assam",
+            "title": "The ASSAM MOTOR VEHICLES TAXATION (AMENDMENT) ACT, 1939",
+            "sec_count": 1
+          },
+          {
+            "state": "bihar",
+            "title": "The BIHAR MOTOR VEHICLE TAXATION (AMENDMENT) ACT, 2019",
+            "sec_count": 2
+          },
+          {
+            "state": "chandigarh",
+            "title": "The Punjab Motor Vehicle Taxation Act 1924",
+            "sec_count": 8
+          }
+        ],
+        "ground_truth_gap": "State Motor Vehicle Taxation Acts exist in many states, but State Motor Vehicles Rules (governing driving tests, permits, auto/taxi fares, e-challan compounding slabs) and Transport Commissioner / RTO circulars are ABSENT."
+      },
+      "stamp_and_registration_sub_registrar": {
+        "label": "State Stamp & Registration Rules (Sub-Registrar / Property Deeds / Circle Rates)",
+        "states_with_parent_act": 31,
+        "states_missing_parent_act_count": 5,
+        "states_missing_parent_act": [
+          "andaman-nicobar",
+          "goa",
+          "haryana",
+          "lakshadweep",
+          "uttarakhand"
+        ],
+        "total_parent_acts_across_36": 113,
+        "subordinate_rules_or_byelaws_titled_docs": 0,
+        "sample_parent_acts": [
+          {
+            "state": "andhra-pradesh",
+            "title": "The Andhra Pradesh Societies Registration Act, 2001.",
+            "sec_count": 25
+          },
+          {
+            "state": "arunachal-pradesh",
+            "title": "The Arunachal Pradesh Court Fees Act, 2023.",
+            "sec_count": 24
+          },
+          {
+            "state": "assam",
+            "title": "The Registration (Assam Amendment) Act, 2009",
+            "sec_count": 1
+          },
+          {
+            "state": "bihar",
+            "title": "The Registration ACT 1908",
+            "sec_count": 77
+          },
+          {
+            "state": "chandigarh",
+            "title": "The PUNJAB MEDICAL REGISTRATION ACT, 1916",
+            "sec_count": 12
+          }
+        ],
+        "ground_truth_gap": "State Stamp & Court Fees Acts exist in many states, but State Registration Rules, Sub-Registrar instructions, and District Circle Rate / Ready Reckoner / Guidance Value schedules are ABSENT."
+      },
+      "everyday_private_power_landlord_employer_school_hospital": {
+        "label": "Landlord / Employer / School / Hospital (Rent Control, Shops & Establishments, Private Schools & Hospitals)",
+        "states_with_parent_act": 33,
+        "states_missing_parent_act_count": 3,
+        "states_missing_parent_act": [
+          "andaman-nicobar",
+          "lakshadweep",
+          "mizoram"
+        ],
+        "total_parent_acts_across_36": 160,
+        "subordinate_rules_or_byelaws_titled_docs": 0,
+        "sample_parent_acts": [
+          {
+            "state": "andhra-pradesh",
+            "title": "The Andhra Pradesh Intermediate Education Act, 1971.",
+            "sec_count": 21
+          },
+          {
+            "state": "arunachal-pradesh",
+            "title": "The Arunachal Pradesh State Council for Technical Education Act 2010",
+            "sec_count": 5
+          },
+          {
+            "state": "assam",
+            "title": "The Assam Shops and Establishments Act, 1971",
+            "sec_count": 5
+          },
+          {
+            "state": "bihar",
+            "title": "The Bihar Private Schools ( Fee Regulation) Act, 2019",
+            "sec_count": 1
+          },
+          {
+            "state": "chandigarh",
+            "title": "The Punjab Shops and Commercial Establishments Act, 1958",
+            "sec_count": 1
+          }
+        ],
+        "ground_truth_gap": "Parent Rent Control, Shops & Establishments, and Education Acts exist across many states, but half-yearly State Minimum Wages notifications, Shops & Establishments Rules, Private School Fee Regulatory orders, and Clinical Establishment tariff rules are ABSENT."
+      }
+    },
+    "granular_parent_act_coverage_out_of_36": {
+      "rent_control_act": {
+        "states_covered": 20,
+        "states_missing_count": 16,
+        "states_missing": [
+          "andaman-nicobar",
+          "bihar",
+          "chandigarh",
+          "delhi",
+          "gujarat",
+          "jammu-kashmir",
+          "ladakh",
+          "lakshadweep",
+          "madhya-pradesh",
+          "manipur",
+          "meghalaya",
+          "mizoram",
+          "nagaland",
+          "sikkim",
+          "tamil-nadu",
+          "uttarakhand"
+        ],
+        "total_acts": 34
+      },
+      "shops_and_establishments_act": {
+        "states_covered": 25,
+        "states_missing_count": 11,
+        "states_missing": [
+          "andaman-nicobar",
+          "arunachal-pradesh",
+          "bihar",
+          "chhattisgarh",
+          "jammu-kashmir",
+          "ladakh",
+          "lakshadweep",
+          "madhya-pradesh",
+          "mizoram",
+          "uttar-pradesh",
+          "uttarakhand"
+        ],
+        "total_acts": 30
+      },
+      "state_police_act": {
+        "states_covered": 25,
+        "states_missing_count": 11,
+        "states_missing": [
+          "andaman-nicobar",
+          "andhra-pradesh",
+          "goa",
+          "jharkhand",
+          "lakshadweep",
+          "madhya-pradesh",
+          "manipur",
+          "puducherry",
+          "punjab",
+          "tamil-nadu",
+          "uttar-pradesh"
+        ],
+        "total_acts": 46
+      },
+      "land_revenue_act_or_code": {
+        "states_covered": 23,
+        "states_missing_count": 13,
+        "states_missing": [
+          "arunachal-pradesh",
+          "bihar",
+          "haryana",
+          "jharkhand",
+          "karnataka",
+          "kerala",
+          "ladakh",
+          "lakshadweep",
+          "meghalaya",
+          "nagaland",
+          "puducherry",
+          "sikkim",
+          "west-bengal"
+        ],
+        "total_acts": 53
+      },
+      "municipal_act": {
+        "states_covered": 32,
+        "states_missing_count": 4,
+        "states_missing": [
+          "delhi",
+          "kerala",
+          "ladakh",
+          "lakshadweep"
+        ],
+        "total_acts": 216
+      },
+      "panchayat_act": {
+        "states_covered": 28,
+        "states_missing_count": 8,
+        "states_missing": [
+          "andaman-nicobar",
+          "gujarat",
+          "ladakh",
+          "lakshadweep",
+          "meghalaya",
+          "mizoram",
+          "nagaland",
+          "puducherry"
+        ],
+        "total_acts": 78
+      },
+      "stamp_act": {
+        "states_covered": 8,
+        "states_missing_count": 28,
+        "states_missing": [
+          "andaman-nicobar",
+          "andhra-pradesh",
+          "arunachal-pradesh",
+          "assam",
+          "bihar",
+          "chandigarh",
+          "chhattisgarh",
+          "dadra-nagar-haveli",
+          "delhi",
+          "goa",
+          "haryana",
+          "himachal-pradesh",
+          "jharkhand",
+          "ladakh",
+          "lakshadweep",
+          "manipur",
+          "meghalaya",
+          "mizoram",
+          "odisha",
+          "puducherry",
+          "punjab",
+          "sikkim",
+          "tamil-nadu",
+          "telangana",
+          "tripura",
+          "uttar-pradesh",
+          "uttarakhand",
+          "west-bengal"
+        ],
+        "total_acts": 12
+      },
+      "motor_vehicle_tax_act": {
+        "states_covered": 31,
+        "states_missing_count": 5,
+        "states_missing": [
+          "andaman-nicobar",
+          "andhra-pradesh",
+          "lakshadweep",
+          "meghalaya",
+          "tripura"
+        ],
+        "total_acts": 78
+      },
+      "education_or_school_act": {
+        "states_covered": 32,
+        "states_missing_count": 4,
+        "states_missing": [
+          "andaman-nicobar",
+          "chandigarh",
+          "jharkhand",
+          "lakshadweep"
+        ],
+        "total_acts": 93
+      },
+      "clinical_or_hospital_act": {
+        "states_covered": 16,
+        "states_missing_count": 20,
+        "states_missing": [
+          "andaman-nicobar",
+          "andhra-pradesh",
+          "arunachal-pradesh",
+          "chandigarh",
+          "chhattisgarh",
+          "haryana",
+          "himachal-pradesh",
+          "jammu-kashmir",
+          "jharkhand",
+          "ladakh",
+          "lakshadweep",
+          "madhya-pradesh",
+          "manipur",
+          "mizoram",
+          "nagaland",
+          "puducherry",
+          "rajasthan",
+          "telangana",
+          "uttar-pradesh",
+          "uttarakhand"
+        ],
+        "total_acts": 26
+      }
+    },
+    "state_corpus_subordinate_instrument_title_hits": {
+      "regulations_in_title": 54,
+      "rules_in_title": 54,
+      "standing_order_or_manual": 10,
+      "byelaws_in_title": 1
+    },
+    "citizen_rights_layer": {
+      "keys": [
+        "schema_version",
+        "lean_module",
+        "lean_theorems",
+        "total_checks",
+        "departments",
+        "verdict_counts",
+        "rules"
+      ],
+      "count": 7
+    },
+    "bottom_line_verdict": "IndiaCode state snapshots give strong PARENT STATUTE coverage for Panchayats, Municipalities, Land Revenue, and Stamps, but near-ZERO coverage of actual street-level subordinate law: municipal building bye-laws, property tax unit-area tables, police standing orders/manuals, state motor vehicle rules & RTO circulars, sub-registrar circle-rate schedules, state minimum wage notifications, and school/hospital fee orders."
+  }
+}

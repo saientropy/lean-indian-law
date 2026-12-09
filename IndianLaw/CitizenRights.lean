@@ -3,7 +3,7 @@ import IndianLaw.CitizenRights.Rules
 /-!
 # Citizen Rights & Authority-Check Engine (`IndianLaw.CitizenRights`)
 
-Root module re-exporting the 54 kernel-verified Indian Citizen Authority Checks
+Root module re-exporting the 58 kernel-verified Indian Citizen Authority Checks
 covering 9 departments (`rto`, `passport`, `police`, `land`, `tax`, `banking`,
 `consumer`, `institutions`, `corruption`) plus summary count theorems.
 -/

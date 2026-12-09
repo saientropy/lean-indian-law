@@ -1,0 +1,2356 @@
+{
+  "audit_metadata": {
+    "auditor": "pt-faults-precision",
+    "total_faults_audited_corpus": 21766,
+    "seed": 202604,
+    "sources_checked": [
+      "/home/antigravity/data_cache/vaquill",
+      "/home/antigravity/lean-indian-law/build/const/constitution.json"
+    ]
+  },
+  "overall_precision_estimate": {
+    "estimated_strict_true_positives": 14742,
+    "estimated_strict_precision_pct": 67.7,
+    "estimated_lenient_upper_bound_tp": 15461,
+    "estimated_lenient_upper_bound_pct": 71.0
+  },
+  "per_kind_precision_table": {
+    "refToInactive": {
+      "count": 11684,
+      "strict_precision_pct": 88.3,
+      "lenient_upper_bound_pct": 88.3,
+      "est_strict_tp": 10317,
+      "est_lenient_tp": 10317
+    },
+    "danglingRef": {
+      "count": 4033,
+      "strict_precision_pct": 36.7,
+      "lenient_upper_bound_pct": 50.0,
+      "est_strict_tp": 1480,
+      "est_lenient_tp": 2016
+    },
+    "punctuation": {
+      "count": 3454,
+      "strict_precision_pct": 43.3,
+      "lenient_upper_bound_pct": 43.3,
+      "est_strict_tp": 1496,
+      "est_lenient_tp": 1496
+    },
+    "duplicateDesignation": {
+      "count": 1671,
+      "strict_precision_pct": 67.5,
+      "lenient_upper_bound_pct": 67.5,
+      "est_strict_tp": 1128,
+      "est_lenient_tp": 1128
+    },
+    "staleName": {
+      "count": 450,
+      "strict_precision_pct": 60.0,
+      "lenient_upper_bound_pct": 60.0,
+      "est_strict_tp": 270,
+      "est_lenient_tp": 270
+    },
+    "wrongReference": {
+      "count": 222,
+      "strict_precision_pct": 3.3,
+      "lenient_upper_bound_pct": 53.3,
+      "est_strict_tp": 7,
+      "est_lenient_tp": 118
+    },
+    "circular": {
+      "count": 88,
+      "strict_precision_pct": 0.0,
+      "lenient_upper_bound_pct": 70.0,
+      "est_strict_tp": 0,
+      "est_lenient_tp": 62
+    },
+    "contradiction": {
+      "count": 80,
+      "strict_precision_pct": 0.0,
+      "lenient_upper_bound_pct": 0.0,
+      "est_strict_tp": 0,
+      "est_lenient_tp": 0
+    },
+    "heldUnconstitutional": {
+      "count": 43,
+      "strict_precision_pct": 79.1,
+      "lenient_upper_bound_pct": 97.7,
+      "est_strict_tp": 34,
+      "est_lenient_tp": 42
+    },
+    "designationGap": {
+      "count": 14,
+      "strict_precision_pct": 57.1,
+      "lenient_upper_bound_pct": 57.1,
+      "est_strict_tp": 8,
+      "est_lenient_tp": 8
+    },
+    "conflictingDefinition": {
+      "count": 13,
+      "strict_precision_pct": 0.0,
+      "lenient_upper_bound_pct": 0.0,
+      "est_strict_tp": 0,
+      "est_lenient_tp": 0
+    },
+    "figureSlip": {
+      "count": 10,
+      "strict_precision_pct": 0.0,
+      "lenient_upper_bound_pct": 10.0,
+      "est_strict_tp": 0,
+      "est_lenient_tp": 1
+    },
+    "wrongWord": {
+      "count": 2,
+      "strict_precision_pct": 100.0,
+      "lenient_upper_bound_pct": 100.0,
+      "est_strict_tp": 2,
+      "est_lenient_tp": 2
+    },
+    "gap": {
+      "count": 1,
+      "strict_precision_pct": 0.0,
+      "lenient_upper_bound_pct": 0.0,
+      "est_strict_tp": 0,
+      "est_lenient_tp": 0
+    },
+    "expired": {
+      "count": 1,
+      "strict_precision_pct": 0.0,
+      "lenient_upper_bound_pct": 100.0,
+      "est_strict_tp": 0,
+      "est_lenient_tp": 1
+    }
+  },
+  "verbatim_quote_fidelity_check": {
+    "sample_size": 600,
+    "exact_verbatim_count": 359,
+    "exact_verbatim_pct": 59.83,
+    "exact_or_ws_count": 391,
+    "exact_or_ws_pct": 65.17,
+    "faithful_including_md_and_ellipsis_count": 457,
+    "faithful_including_md_and_ellipsis_pct": 76.17,
+    "status_breakdown": {
+      "paraphrase_or_synthetic": 10,
+      "mismatch_not_found": 28,
+      "exact_verbatim": 359,
+      "missing_source": 3,
+      "ws_normalized": 32,
+      "mismatch_partial_overlap": 102,
+      "md_stripped": 34,
+      "ellipsis_verbatim": 25,
+      "ellipsis_md_stripped": 7
+    },
+    "by_corpus": {
+      "central": {
+        "ws_normalized": 5,
+        "mismatch_not_found": 6,
+        "mismatch_partial_overlap": 48,
+        "md_stripped": 9,
+        "exact_verbatim": 28
+      },
+      "constitution": {
+        "exact_verbatim": 6,
+        "ws_normalized": 1
+      },
+      "instrument": {
+        "paraphrase_or_synthetic": 6,
+        "exact_verbatim": 3
+      },
+      "regulator": {
+        "exact_verbatim": 116,
+        "mismatch_partial_overlap": 16,
+        "ws_normalized": 8,
+        "mismatch_not_found": 4,
+        "ellipsis_md_stripped": 1,
+        "ellipsis_verbatim": 4,
+        "md_stripped": 2
+      },
+      "state": {
+        "mismatch_not_found": 18,
+        "exact_verbatim": 206,
+        "md_stripped": 23,
+        "mismatch_partial_overlap": 38,
+        "ws_normalized": 18,
+        "ellipsis_verbatim": 21,
+        "ellipsis_md_stripped": 6
+      },
+      "tribunal": {
+        "missing_source": 3,
+        "paraphrase_or_synthetic": 4
+      }
+    },
+    "by_kind": {
+      "circular": {
+        "mismatch_partial_overlap": 17,
+        "ws_normalized": 6,
+        "exact_verbatim": 2
+      },
+      "conflictingDefinition": {
+        "ws_normalized": 4,
+        "mismatch_not_found": 2,
+        "mismatch_partial_overlap": 3,
+        "exact_verbatim": 2,
+        "md_stripped": 2
+      },
+      "contradiction": {
+        "mismatch_partial_overlap": 14,
+        "mismatch_not_found": 3,
+        "md_stripped": 5,
+        "exact_verbatim": 2,
+        "ws_normalized": 1
+      },
+      "danglingRef": {
+        "mismatch_partial_overlap": 10,
+        "exact_verbatim": 67,
+        "missing_source": 1
+      },
+      "designationGap": {
+        "paraphrase_or_synthetic": 1,
+        "mismatch_partial_overlap": 1,
+        "mismatch_not_found": 2,
+        "ellipsis_verbatim": 8,
+        "ellipsis_md_stripped": 2
+      },
+      "duplicateDesignation": {
+        "mismatch_partial_overlap": 24,
+        "ellipsis_md_stripped": 5,
+        "mismatch_not_found": 13,
+        "ellipsis_verbatim": 17,
+        "paraphrase_or_synthetic": 1
+      },
+      "expired": {
+        "mismatch_not_found": 1
+      },
+      "figureSlip": {
+        "paraphrase_or_synthetic": 1,
+        "exact_verbatim": 8,
+        "missing_source": 1
+      },
+      "gap": {
+        "paraphrase_or_synthetic": 1
+      },
+      "heldUnconstitutional": {
+        "mismatch_partial_overlap": 8,
+        "md_stripped": 6,
+        "mismatch_not_found": 1,
+        "exact_verbatim": 5,
+        "ws_normalized": 1,
+        "paraphrase_or_synthetic": 4
+      },
+      "punctuation": {
+        "exact_verbatim": 48,
+        "md_stripped": 13,
+        "mismatch_not_found": 2,
+        "ws_normalized": 2,
+        "mismatch_partial_overlap": 1
+      },
+      "refToInactive": {
+        "exact_verbatim": 176,
+        "mismatch_partial_overlap": 7,
+        "ws_normalized": 11,
+        "paraphrase_or_synthetic": 2,
+        "md_stripped": 4
+      },
+      "staleName": {
+        "mismatch_partial_overlap": 10,
+        "exact_verbatim": 17,
+        "ws_normalized": 7,
+        "mismatch_not_found": 4,
+        "md_stripped": 1,
+        "missing_source": 1
+      },
+      "wrongReference": {
+        "mismatch_partial_overlap": 7,
+        "exact_verbatim": 30,
+        "md_stripped": 3
+      },
+      "wrongWord": {
+        "exact_verbatim": 2
+      }
+    },
+    "sample_non_matches": [
+      {
+        "id": "UT-FAULT-02-LAKSHADWEEP-ART240-CORPUS-GAP",
+        "kind": "gap",
+        "corpus": "instrument",
+        "jurisdiction": "ut-regulations",
+        "citation": "The Waqf Act, 1995 (IND_state_10900)",
+        "status": "paraphrase_or_synthetic",
+        "source": "in_lakshadweep_legislation.parquet",
+        "words_snippet": "in_lakshadweep_legislation.parquet contains only 1 Act (The Waqf Act, 1995) and omits all 7 active Art. 240 Presidential Regulations."
+      },
+      {
+        "id": "d5da11111e1f",
+        "kind": "expired",
+        "corpus": "state",
+        "jurisdiction": "karnataka",
+        "citation": "The KARNATAKA LAND REFORMS ACT, 1961, s. 66",
+        "status": "mismatch_not_found",
+        "source": "in_karnataka_legislation.parquet",
+        "words_snippet": "but not having any irrigation facilities from a source of water belonging to the State Government, shall on or before the 31st day of December 1974][2] ; - (b) "
+      },
+      {
+        "id": "SPEC-FAULT-01-CPC-LIMITATION-1973-SLIP",
+        "kind": "figureSlip",
+        "corpus": "instrument",
+        "jurisdiction": "special-regimes",
+        "citation": "The Code of Civil Procedure, 1908 (IND_central_2191/OrderXXIII/1A)(fn1)",
+        "status": "paraphrase_or_synthetic",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "_See_ now the Limitation Act, 1973 (36 of 1963), ss. 4 and 5."
+      },
+      {
+        "id": "TRIB-FAULT-10-CCI-1970-EPOCH-AND-GSTAAR-DAMAN-DIU",
+        "kind": "figureSlip",
+        "corpus": "tribunal",
+        "jurisdiction": "tribunal",
+        "citation": "Tribunal 05 s. 7",
+        "status": "missing_source",
+        "source": "missing_in_parquet",
+        "words_snippet": "CCI parquet contains 1 Unix-epoch 1970-01-01 date artifact (pre-2003 establishment); GST AAR parquet retains stale UT bench name gst_aar_daman_and_diu post-2020"
+      },
+      {
+        "id": "737ce41e7682",
+        "kind": "conflictingDefinition",
+        "corpus": "central",
+        "jurisdiction": "central",
+        "citation": "The Income-tax Act, 1961, s. 70(4)(b)",
+        "status": "mismatch_not_found",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "\"unabsorbed depreciation\" means so much of the allowance for depreciation of the predecessor firm or the proprietary concern or the private company or unlisted "
+      },
+      {
+        "id": "cc8d1737e4a9",
+        "kind": "conflictingDefinition",
+        "corpus": "central",
+        "jurisdiction": "central",
+        "citation": "The Income-tax Act, 1961, s. 70(4)(b)",
+        "status": "mismatch_not_found",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "\"unabsorbed depreciation\" means so much of the allowance for depreciation of the predecessor firm or the proprietary concern or the private company or unlisted "
+      },
+      {
+        "id": "c15b5803dd8f",
+        "kind": "conflictingDefinition",
+        "corpus": "regulator",
+        "jurisdiction": "mca",
+        "citation": "G.S.R. 716(E), cl./reg. 2(9)",
+        "status": "mismatch_partial_overlap",
+        "source": "in_mca_regulations.parquet",
+        "words_snippet": "\"certified\" means in relation to a copy of a document as hereunder;- -"
+      },
+      {
+        "id": "6cf75266c2a8",
+        "kind": "conflictingDefinition",
+        "corpus": "regulator",
+        "jurisdiction": "trai",
+        "citation": "Cr Tcpr 28032025, cl./reg. 2(m)",
+        "status": "mismatch_partial_overlap",
+        "source": "in_trai_regulations.parquet",
+        "words_snippet": "\"service provider\" means a licensee to whom these regulations apply; -"
+      },
+      {
+        "id": "0a4e8f8ddd53",
+        "kind": "conflictingDefinition",
+        "corpus": "state",
+        "jurisdiction": "maharashtra",
+        "citation": "The Maharashtra Public Universities Act, 2016, s. 2(9)",
+        "status": "mismatch_partial_overlap",
+        "source": "in_maharashtra_legislation.parquet",
+        "words_snippet": "\"choice based credit system\" means the curricular system that offers multiple interdisciplinary choices for students to select from the courses (core, elective "
+      },
+      {
+        "id": "SPEC-FAULT-02-CPC-ORDER-VII-RULE-10-OCR-310",
+        "kind": "designationGap",
+        "corpus": "instrument",
+        "jurisdiction": "special-regimes",
+        "citation": "The Code of Civil Procedure, 1908 (IND_central_2191/OrderVII)(310)",
+        "status": "paraphrase_or_synthetic",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "310. Return of plaint.—(1) Subject to the provisions of rule 10A, the plaint shall at any stage of the suit be returned..."
+      },
+      {
+        "id": "eabb73fd0641",
+        "kind": "designationGap",
+        "corpus": "state",
+        "jurisdiction": "chandigarh",
+        "citation": "The INDIAN PARTNERSHIP ACT 1932, s. 55(2)(a)",
+        "status": "mismatch_partial_overlap",
+        "source": "in_chandigarh_legislation.parquet",
+        "words_snippet": "(a) use the firm name, [...] - (c) represent himself as carrying on the business of the firm, or"
+      },
+      {
+        "id": "21ed56326d2b",
+        "kind": "designationGap",
+        "corpus": "state",
+        "jurisdiction": "goa",
+        "citation": "The Goa Money Lenders and Accredited Loan Providers Act, 2013, s. 2(b)",
+        "status": "mismatch_not_found",
+        "source": "in_goa_legislation.parquet",
+        "words_snippet": "(b) notified in this behalf by the Government, in consultation with the Reserve Bank of India. [...] (d) \"borrower\" means a person to whom a loan is advanced an"
+      },
+      {
+        "id": "0eda13d7e361",
+        "kind": "designationGap",
+        "corpus": "state",
+        "jurisdiction": "madhya-pradesh",
+        "citation": "The MADHYA PRADESH CO-OPERATIVE SOCIETIES ACT, 1960, s. 37(2)",
+        "status": "mismatch_not_found",
+        "source": "in_madhya-pradesh_legislation.parquet",
+        "words_snippet": "(2) Notwithstanding anything contained in sub-section (1), a society may make a loan to a depositor on the security of his deposit. [...] (4) If an officer or e"
+      },
+      {
+        "id": "660fc1aaaf4a",
+        "kind": "heldUnconstitutional",
+        "corpus": "central",
+        "jurisdiction": "central",
+        "citation": "The Right of Children to Free and Compulsory Education Act, 2009, s. 12",
+        "status": "mismatch_partial_overlap",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "CHAPTER IV RESPONSIBILITIES OF SCHOOLS AND TEACHERS 12. Extent of school's responsibility for free and compulsory education.— (1) For the purposes of — this Act"
+      },
+      {
+        "id": "47a79c16d782",
+        "kind": "heldUnconstitutional",
+        "corpus": "central",
+        "jurisdiction": "central",
+        "citation": "The Representation of the People Act, 1951, s. 8",
+        "status": "mismatch_partial_overlap",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "8. Disqualification on conviction for certain offences.—[5] [(1) A person convicted of an offence punishable under — (a) section 153A (offence of promoting enmi"
+      },
+      {
+        "id": "74e7527b67be",
+        "kind": "heldUnconstitutional",
+        "corpus": "central",
+        "jurisdiction": "central",
+        "citation": "The Arbitration and Conciliation Act, 1996, s. 87",
+        "status": "mismatch_partial_overlap",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "1[ 87. Effect of arbitral and related court proceedings commenced prior to 23rd October, 2015.— Unless the parties otherwise agree, the amendments made to this "
+      },
+      {
+        "id": "f253885fc707",
+        "kind": "heldUnconstitutional",
+        "corpus": "central",
+        "jurisdiction": "central",
+        "citation": "The National Judicial Appointments Commission Act, 2014, s. 5",
+        "status": "mismatch_partial_overlap",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "5. Procedure for selection of Judge of Supreme Court.— (1) The Commission shall recommend for appointment the senior-most Judge of the Supreme Court as the Chie"
+      },
+      {
+        "id": "302b60dd7b76",
+        "kind": "heldUnconstitutional",
+        "corpus": "central",
+        "jurisdiction": "central",
+        "citation": "The Illegal Migrants (Determination by Tribunals) Act, 1983, s. 8",
+        "status": "mismatch_partial_overlap",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "8. References or applications to Tribunals. —(1) If any question arises as to whether any person is or is not an illegal migrant, the Central Government may, wh"
+      },
+      {
+        "id": "fa52f3b53ccd",
+        "kind": "heldUnconstitutional",
+        "corpus": "central",
+        "jurisdiction": "central",
+        "citation": "The Representation of the People Act, 1951, s. 29C",
+        "status": "mismatch_partial_overlap",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "29C. Declaration of donation received by the political parties.— (1) The treasurer of a political party or any other person authorised by the political party in"
+      },
+      {
+        "id": "2ce82ab3ba9d",
+        "kind": "heldUnconstitutional",
+        "corpus": "central",
+        "jurisdiction": "central",
+        "citation": "The Reserve Bank of India Act, 1934, s. 31(3)",
+        "status": "mismatch_partial_overlap",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "31. Issue of demand bills and notes.—[6] [(1)] No person in[7] [India] other than the Bank, or, as expressly authorised by this Act the[2] [Central Government] "
+      },
+      {
+        "id": "c4ac69d387a5",
+        "kind": "heldUnconstitutional",
+        "corpus": "central",
+        "jurisdiction": "central",
+        "citation": "The National Tax Tribunal Act, 2005, s. 3",
+        "status": "mismatch_partial_overlap",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "3. In section 27A, — (i) in sub-section (1), after the words and figures \"file on or after the 1st day of October, 1998\", the words \"but before the date of esta"
+      },
+      {
+        "id": "1ad6fb49456f",
+        "kind": "heldUnconstitutional",
+        "corpus": "central",
+        "jurisdiction": "central",
+        "citation": "The Cinematograph Act, 1952, s. 6",
+        "status": "mismatch_not_found",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "6. Revisional powers of the Central Government. - 6A. Information and documents to be given to distributors and exhibitors with respect to certified films. - 6A"
+      },
+      {
+        "id": "CO-FAULT-02-CO272-ART367-4-ULTRA-VIRES",
+        "kind": "heldUnconstitutional",
+        "corpus": "instrument",
+        "jurisdiction": "const-orders",
+        "citation": "Constitutional Order (IN/ConstOrder/07)(2)(d)",
+        "status": "paraphrase_or_synthetic",
+        "source": "constitution.json(all)",
+        "words_snippet": "Paragraph 2(d) of C.O. 272 inserting clause (4)(d) in Article 367 substituting Legislative Assembly for Constituent Assembly"
+      },
+      {
+        "id": "PARL-FAULT-01-TENTH-SCHED-PARA7-KIHOTO-HOLLOHAN",
+        "kind": "heldUnconstitutional",
+        "corpus": "instrument",
+        "jurisdiction": "parliament-rules",
+        "citation": "Const. of India, Sched10/Para7",
+        "status": "paraphrase_or_synthetic",
+        "source": "constitution.json",
+        "words_snippet": "Paragraph 7 of the Tenth Schedule: Notwithstanding anything in this Constitution, no court shall have any jurisdiction in respect of any matter connected with t"
+      },
+      {
+        "id": "TRIB-FAULT-01-ATA1985-S28-L-CHANDRA-KUMAR",
+        "kind": "heldUnconstitutional",
+        "corpus": "tribunal",
+        "jurisdiction": "tribunal",
+        "citation": "The Administrative Tribunals Act, 1985 (IND_central_1832/28)",
+        "status": "paraphrase_or_synthetic",
+        "source": "in_central_legislation.parquet",
+        "words_snippet": "28. Exclusion of jurisdiction of courts except the Supreme Court under article 136 of the Constitution... no court except (a) the Supreme Court; or (b) any Indu"
+      }
+    ]
+  },
+  "law_commission_advisory_report_effect": {
+    "law_commission_total_faults": 1439,
+    "pct_of_all_21766_faults": 6.61,
+    "pct_of_regulator_corpus": 24.25,
+    "by_kind": {
+      "danglingRef": 365,
+      "refToInactive": 720,
+      "duplicateDesignation": 51,
+      "figureSlip": 1,
+      "punctuation": 91,
+      "staleName": 211
+    },
+    "are_law_commission_reports_binding_law": false,
+    "explanation": "in_law-commission_regulations.parquet contains 558 Law Commission of India advisory reports and consultation papers (e.g. '060 Accessible (Pdf 8.65Mb)', 'Consultation Paper on Mode of Execution of Death Sentence', 'Dissent Note'). Vaquill mislabels them as instrument_type='regulatory', doc_type='legislation', act_status='in_force'. ALL 1,439 faults from law-commission are in non-binding advisory reports, NOT live statutes or regulations.",
+    "other_non_binding_report_like_faults_count": 39,
+    "other_non_binding_by_jurisdiction": {
+      "trai": 12,
+      "irdai": 6,
+      "rbi": 6,
+      "moefcc": 6,
+      "cbic": 5,
+      "dfs": 3,
+      "mca": 1
+    }
+  },
+  "per_kind_adversarial_audit": {
+    "refToInactive": {
+      "total_in_corpus": 11684,
+      "audited_sample_size": 60,
+      "verdict_breakdown": {
+        "TP_live_citation_to_repealed_act": 53,
+        "FP_historical_or_saving": 1,
+        "FP_repealed_source_act": 2,
+        "FP_advisory_report": 4
+      },
+      "verdict_by_corpus": {
+        "central": {
+          "TP_live_citation_to_repealed_act": 19,
+          "FP_historical_or_saving": 1
+        },
+        "state": {
+          "TP_live_citation_to_repealed_act": 18,
+          "FP_repealed_source_act": 2
+        },
+        "regulator": {
+          "TP_live_citation_to_repealed_act": 16,
+          "FP_advisory_report": 4
+        }
+      },
+      "strict_true_positive_pct": 88.3,
+      "lenient_including_labour_codes_pct": 88.3,
+      "full_corpus_structural_stats": {
+        "total": 11684,
+        "law_commission_count": 720,
+        "repealed_source_act_count": 1445,
+        "labour_codes_2019_2020_count": 869,
+        "known_non_live_or_disputed_floor_pct": 26.0,
+        "top_repealed_targets": [
+          [
+            "The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)",
+            5067
+          ],
+          [
+            "The Companies Act 1956, 1 of 1956, (Rep., Act 18 of 2013)",
+            1784
+          ],
+          [
+            "repealed act",
+            1096
+          ],
+          [
+            "The Indian Evidence Act, 1872, 1 of 1872 (Rep., Act 47 of 2023)",
+            782
+          ],
+          [
+            "The Factories Act, 1948, 63 of 1948 (Rep., Act 37 of 2020)",
+            340
+          ],
+          [
+            "The Motor Vehicles Act, 1939, 4 of 1939 (Rep., Act 59 of 1988)",
+            266
+          ],
+          [
+            "The Payment of Wages Act, 1936, 4 of 1936 (Rep., Act 29 of 2019)",
+            232
+          ],
+          [
+            "The Indian Limitation Act 1908, 9 of 1908 (Rep., Act 36 of 1963)",
+            138
+          ],
+          [
+            "The Indian Electricity Act, 1910, 9 of 1910 (Rep., Act 36 of 2003)",
+            127
+          ],
+          [
+            "The Mines Act, 1952, 35 of 1952 (Rep., Act 37 of 2020)",
+            122
+          ],
+          [
+            "The Indian Telegraph Act, 1885, 13 of 1885, (Rep., Act 44 of 2023)",
+            117
+          ],
+          [
+            "The Arbitration Act 1940, 10 of 1940, (Rep., Act 26 of 1996)",
+            114
+          ]
+        ]
+      },
+      "examples_by_verdict": {
+        "TP_live_citation_to_repealed_act": [
+          {
+            "id": "560f7de26802",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Prevention of Money-Laundering Act, 2002, s. 35",
+            "words": "of the Indian Penal Code (45 of 1860)",
+            "explanation": "Live in-force provision cites repealed instrument \"The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)\".",
+            "reason": "Live statutory provision directly cites a repealed Act"
+          },
+          {
+            "id": "0f2a59f1d33f",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Delhi Development Act, 1957, s. 2",
+            "words": "section 3 of the Land Acquisition Act, 1894 (1 of 1894)",
+            "explanation": "Live in-force provision cites repealed Central Act \"The Land Acquisition Act, 1894\" (The Right to Fair Compensation and Transparency in Land Acquisition, Rehabi",
+            "reason": "Live statutory provision directly cites a repealed Act"
+          },
+          {
+            "id": "eba789091908",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Central Goods and Services Tax Act, 2017, s. 111",
+            "words": "section 196 of the Indian Penal Code (45 of 1860)",
+            "explanation": "Live in-force provision cites repealed instrument \"The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)\".",
+            "reason": "Live statutory provision directly cites a repealed Act"
+          },
+          {
+            "id": "93a2c34baa36",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Bonded Labour System (Abolition) Act, 1976, s. 20",
+            "words": "in the Indian Penal Code (45 of 1860)",
+            "explanation": "Live in-force provision cites repealed instrument \"The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)\".",
+            "reason": "Live statutory provision directly cites a repealed Act"
+          },
+          {
+            "id": "132c68e9c3d5",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Public Examinations (Prevention of Unfair Means) Act, 2024, s. 14",
+            "words": "of the Indian Penal Code (45 of 1860)",
+            "explanation": "Live in-force provision cites repealed instrument \"The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)\".",
+            "reason": "Live statutory provision directly cites a repealed Act"
+          }
+        ],
+        "FP_historical_or_saving": [
+          {
+            "id": "6ff3357a5899",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Small Industries Development Bank of India Act, 1989, s. 1",
+            "words": "under the Companies Act, 1956 (1 of 1956)",
+            "explanation": "Live in-force provision cites repealed instrument \"The Companies Act 1956, 1 of 1956, (Rep., Act 18 of 2013)\".",
+            "reason": "Historical, saving, transitional, 'registered under Companies Act 1956', or repeal/amendment context"
+          }
+        ],
+        "FP_repealed_source_act": [
+          {
+            "id": "f0b40810919c",
+            "corpus": "state",
+            "jurisdiction": "chandigarh",
+            "citation": "The CODE OF CRIMINAL PROCEDURE, 1973, s. 143",
+            "words": "in the Indian Penal Code (45 of 1860)",
+            "explanation": "Live in-force provision cites repealed instrument \"The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)\".",
+            "reason": "Citing Act itself is repealed (The CODE OF CRIMINAL PROCEDURE, 1973) but marked in_force in parquet"
+          },
+          {
+            "id": "baf28faf4960",
+            "corpus": "state",
+            "jurisdiction": "chhattisgarh",
+            "citation": "The Code of Criminal Procedure, 1973, s. 196",
+            "words": "sub-section (3) of section 505 of the Indian Penal Code (45 of 1860)",
+            "explanation": "Live in-force provision cites repealed instrument \"The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)\".",
+            "reason": "Citing Act itself is repealed (The Code of Criminal Procedure, 1973) but marked in_force in parquet"
+          }
+        ],
+        "FP_advisory_report": [
+          {
+            "id": "d8acafa764f5",
+            "corpus": "regulator",
+            "jurisdiction": "law-commission",
+            "citation": "227 Accessible (Pdf 229Kb), cl./reg. 1",
+            "words": "of the Indian Penal Code",
+            "explanation": "Live in-force provision cites repealed instrument \"The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)\".",
+            "reason": "Non-binding report/advisory document (law-commission: 227 Accessible (Pdf 229Kb))"
+          },
+          {
+            "id": "91d0c9ca50f3",
+            "corpus": "regulator",
+            "jurisdiction": "law-commission",
+            "citation": "175 Accessible (Pdf 5.54Mb), cl./reg. 13",
+            "words": "of the Foreigners Act, 1946",
+            "explanation": "Live in-force provision cites repealed instrument \"The Foreigners Act, 1946, 31 of 1946 (Rep., Act 13 of 2025)\".",
+            "reason": "Non-binding report/advisory document (law-commission: 175 Accessible (Pdf 5.54Mb))"
+          },
+          {
+            "id": "de8ef701bc29",
+            "corpus": "regulator",
+            "jurisdiction": "law-commission",
+            "citation": "Notice :Consultation Paper on Reform of Family Law, cl./reg. 6",
+            "words": "ns framed under the Air Corporation Act 1953]. 2.99. It is ther",
+            "explanation": "Live in-force provision cites repealed instrument \"The Air Corporation Act 1953, 27 of 1953, (Rep., Act 13 of 1994)\".",
+            "reason": "Non-binding report/advisory document (law-commission: Notice :Consultation Paper on Reform of Family Law.)"
+          },
+          {
+            "id": "36cbeb14c0a7",
+            "corpus": "regulator",
+            "jurisdiction": "law-commission",
+            "citation": "198 Accessible (Pdf 1.92Mb), cl./reg. 22",
+            "words": "of the Indian Penal Code, 1860",
+            "explanation": "Live in-force provision cites repealed instrument \"The Indian Penal Code, 45 of 1860 (Rep., Act 45 of 2023)\".",
+            "reason": "Non-binding report/advisory document (law-commission: 198 Accessible (Pdf 1.92Mb))"
+          }
+        ]
+      }
+    },
+    "danglingRef": {
+      "total_in_corpus": 4033,
+      "audited_sample_size": 60,
+      "verdict_breakdown": {
+        "TP_probable_dangling_ref": 22,
+        "FP_vaquill_extraction_gap": 8,
+        "FP_vaquill_missing_section_in_range": 8,
+        "FP_ocr_section_number": 1,
+        "NEEDS_TARGET_TEXT_CHECK": 8,
+        "FP_misattributed_external_ref": 10,
+        "FP_repealed_source_act": 1,
+        "FP_advisory_report": 2
+      },
+      "verdict_by_corpus": {
+        "central": {
+          "TP_probable_dangling_ref": 4,
+          "FP_vaquill_extraction_gap": 5,
+          "FP_vaquill_missing_section_in_range": 4,
+          "FP_ocr_section_number": 1,
+          "NEEDS_TARGET_TEXT_CHECK": 5,
+          "FP_misattributed_external_ref": 1
+        },
+        "state": {
+          "TP_probable_dangling_ref": 7,
+          "FP_vaquill_missing_section_in_range": 4,
+          "NEEDS_TARGET_TEXT_CHECK": 3,
+          "FP_misattributed_external_ref": 2,
+          "FP_vaquill_extraction_gap": 3,
+          "FP_repealed_source_act": 1
+        },
+        "regulator": {
+          "TP_probable_dangling_ref": 11,
+          "FP_misattributed_external_ref": 7,
+          "FP_advisory_report": 2
+        }
+      },
+      "strict_true_positive_pct": 36.7,
+      "upper_bound_including_unverified_subdiv_pct": 50.0,
+      "full_corpus_structural_stats": {
+        "total": 4033,
+        "law_commission_count": 365,
+        "amendment_or_extension_act_intra_ref_count": 258,
+        "target_act_coverage_below_85pct_count": 583,
+        "notAmong_target_sec_within_max_range_count": 1028
+      },
+      "examples_by_verdict": {
+        "TP_probable_dangling_ref": [
+          {
+            "id": "37d2fe9a3c79",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Securities and Exchange Board of India Act, 1992, s. 15HA",
+            "words": "section 43 of the Information Technology Act, 2000 (21 of 2000)",
+            "explanation": "Cites non-existent section 43 of The Information Technology Act, 2000 (complete Act with 104 sections, max 92).",
+            "reason": "Target 'section 43 of the Information Technology Act, 2000 (21 of 2000)' exceeds complete Act bounds and has no nearby external Act name"
+          },
+          {
+            "id": "091d2cb68b19",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Biological Diversity Act, 2002, s. 50",
+            "words": "section 195",
+            "explanation": "Intra-Act citation \"section 195\" points to non-existent s.195 (complete Act with 62 sections, max 65).",
+            "reason": "Target 'section 195' exceeds complete Act bounds and has no nearby external Act name"
+          },
+          {
+            "id": "e24034f53ffb",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Ancient Monuments and Archaeological Sites and Remains Act, 1958, s. 3",
+            "words": "section 126 of the States Reorganisation Act, 1956 (37 of 1956)",
+            "explanation": "Cites non-existent section 126 of The States Reorganisation Act, 1956 (complete Act with 127 sections, max 130).",
+            "reason": "Target 'section 126 of the States Reorganisation Act, 1956 (37 of 1956)' exceeds complete Act bounds and has no nearby external Act name"
+          },
+          {
+            "id": "af37e0546963",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Central Road and Infrastructure Fund Act, 2000, s. 3",
+            "words": "sub-section (1) of section 109",
+            "explanation": "Intra-Act citation \"sub-section (1) of section 109\" points to non-existent s.109 (complete Act with 16 sections, max 15).",
+            "reason": "Target 'sub-section (1) of section 109' exceeds complete Act bounds and has no nearby external Act name"
+          },
+          {
+            "id": "196965bde691",
+            "corpus": "state",
+            "jurisdiction": "odisha",
+            "citation": "The ODISHA ADVOCATES' WELFARE FUND ACT, 1987, s. 2",
+            "words": "Section 22",
+            "explanation": "Intra-Act citation \"Section 22\" points to non-existent s.22 (complete Act with 15 sections, max 15).",
+            "reason": "Target 'Section 22' exceeds complete Act bounds and has no nearby external Act name"
+          }
+        ],
+        "FP_vaquill_extraction_gap": [
+          {
+            "id": "df6349c20d0c",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Central Laws (Extension to Jammu and Kashmir) Act, 1968, s. 6",
+            "words": "Section 9",
+            "explanation": "Intra-Act citation \"Section 9\" points to non-existent s.9 (complete Act with 8 sections, max 6).",
+            "reason": "Target Act IND_central_1555 has incomplete Vaquill extraction (coverage=0.011, 7/620)"
+          },
+          {
+            "id": "73e9703f89db",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The National Sports Governance Act, 2025, s. 1",
+            "words": "sub-section (1) of section 5",
+            "explanation": "Cites \"sub-section (1) of section 5\", but (1) does not exist and is printed nowhere in s.5.",
+            "reason": "Target Act IND_central_22045 has incomplete Vaquill extraction (coverage=0.333)"
+          },
+          {
+            "id": "c0039ce89181",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Reserve Bank of India Act, 1934, s. 58",
+            "words": "sub-section (12) of section 45ZI",
+            "explanation": "Intra-Act citation \"sub-section (12) of section 45ZI\" points to non-existent s.45ZI (complete Act with 115 sections, max 61).",
+            "reason": "Target Act IND_central_2398 has incomplete Vaquill extraction (coverage=0.028, 55/1937)"
+          },
+          {
+            "id": "9ceb37b5f387",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Insurance Regulatory and Development Authority Act, 1999, s. 46",
+            "words": "sub-section (1) of section 42",
+            "explanation": "Cites \"sub-section (1) of section 42\", but (1) does not exist and is printed nowhere in s.42.",
+            "reason": "Target Act IND_central_1893 has incomplete Vaquill extraction (coverage=0.429)"
+          },
+          {
+            "id": "8c5f3916f20d",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Securities Contracts (Regulation) Act, 1956, s. 22B",
+            "words": "section 195",
+            "explanation": "Intra-Act citation \"section 195\" points to non-existent s.195 (complete Act with 51 sections, max 30).",
+            "reason": "Target Act IND_central_1644 has incomplete Vaquill extraction (coverage=0.833, 25/30)"
+          }
+        ],
+        "FP_vaquill_missing_section_in_range": [
+          {
+            "id": "aeb1d86c07ee",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Airports Authority of India Act, 1994, s. 28D",
+            "words": "sub-section (2) of section 28C",
+            "explanation": "Intra-Act citation \"sub-section (2) of section 28C\" points to non-existent s.28C (complete Act with 56 sections, max 46).",
+            "reason": "Target s.28C <= max s.46 in IND_central_1979 (Vaquill PDF extraction dropped an existing/omitted section, e.g. IT Act s.43, SARFAESI s.17, SRA s.126)"
+          },
+          {
+            "id": "ac41d141d24e",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Information Technology Act, 2000, s. 69B",
+            "words": "section 43",
+            "explanation": "Intra-Act citation \"section 43\" points to non-existent s.43 (complete Act with 104 sections, max 92).",
+            "reason": "Target s.43 <= max s.92 in IND_central_1999 (Vaquill PDF extraction dropped an existing/omitted section, e.g. IT Act s.43, SARFAESI s.17, SRA s.126)"
+          },
+          {
+            "id": "a13f2a4b2de8",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Securitisation and Reconstruction of Financial Assets and Enforcement of Security Intere..., s. 18",
+            "words": "section 17",
+            "explanation": "Intra-Act citation \"section 17\" points to non-existent s.17 (complete Act with 49 sections, max 42).",
+            "reason": "Target s.17 <= max s.42 in IND_central_2006 (Vaquill PDF extraction dropped an existing/omitted section, e.g. IT Act s.43, SARFAESI s.17, SRA s.126)"
+          },
+          {
+            "id": "0471bcda59e6",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Chartered Accountants Act, 1949, s. 30",
+            "words": "section 20A",
+            "explanation": "Intra-Act citation \"section 20A\" points to non-existent s.20A (complete Act with 53 sections, max 32).",
+            "reason": "Target s.20A <= max s.32 in IND_central_1552 (Vaquill PDF extraction dropped an existing/omitted section, e.g. IT Act s.43, SARFAESI s.17, SRA s.126)"
+          },
+          {
+            "id": "58a9fb6ed269",
+            "corpus": "state",
+            "jurisdiction": "maharashtra",
+            "citation": "The Maharashtra Tenancy and Agricultural Lands Act, s. 82",
+            "words": "section 43B",
+            "explanation": "Intra-Act citation \"section 43B\" points to non-existent s.43B (complete Act with 155 sections, max 87).",
+            "reason": "Target s.43B <= max s.87 in IND_state_19824 (Vaquill PDF extraction dropped an existing/omitted section, e.g. IT Act s.43, SARFAESI s.17, SRA s.126)"
+          }
+        ],
+        "FP_ocr_section_number": [
+          {
+            "id": "c3168d5bcd1f",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The National Housing Bank Act, 1987, s. 28",
+            "words": "section 451 of the Reserve Bank of India Act, 1934 (2 of 1934)",
+            "explanation": "Cites non-existent section 451 of The Reserve Bank of India Act, 1934 (complete Act with 115 sections, max 61).",
+            "reason": "OCR misread 'section 45I' of RBI Act 1934 as 'section 451'"
+          }
+        ],
+        "NEEDS_TARGET_TEXT_CHECK": [
+          {
+            "id": "34f10d756ab9",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Employees Provident Funds and Miscellaneous Provisions Act, 1952, s. 14C",
+            "words": "sub-section (5) of section 17",
+            "explanation": "Cites \"sub-section (5) of section 17\", but (5) does not exist and is printed nowhere in s.17.",
+            "reason": "Subdivision 'sub-section (5) of section 17' not found in Vaquill's chunk for target section of IND_central_2152"
+          },
+          {
+            "id": "bbdd5d0b09a7",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Andhra Pradesh Reorganisation Act, 2014, s. 36",
+            "words": "sub-section (1) of section 30",
+            "explanation": "Cites \"sub-section (1) of section 30\", but (1) does not exist and is printed nowhere in s.30.",
+            "reason": "Subdivision 'sub-section (1) of section 30' not found in Vaquill's chunk for target section of IND_central_2123"
+          },
+          {
+            "id": "0b51e89c6748",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The African Development Fund Act, 1982, s. 7",
+            "words": "sub-section (2) of section 5",
+            "explanation": "Cites \"sub-section (2) of section 5\", but (2) does not exist and is printed nowhere in s.5.",
+            "reason": "Subdivision 'sub-section (2) of section 5' not found in Vaquill's chunk for target section of IND_central_1828"
+          },
+          {
+            "id": "0636b6b8e240",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Cinematograph Act, 1952, s. 8",
+            "words": "sub-section (2) of section 4",
+            "explanation": "Cites \"sub-section (2) of section 4\", but (2) does not exist and is printed nowhere in s.4.",
+            "reason": "Subdivision 'sub-section (2) of section 4' not found in Vaquill's chunk for target section of IND_central_2170"
+          },
+          {
+            "id": "6adc5fddb702",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Income-tax Act, 1961, s. 10BA",
+            "words": "sub-section (3) of section 74",
+            "explanation": "Cites \"sub-section (3) of section 74\", but (3) does not exist and is printed nowhere in s.74.",
+            "reason": "Subdivision 'sub-section (3) of section 74' not found in Vaquill's chunk for target section of IND_central_2435"
+          }
+        ],
+        "FP_misattributed_external_ref": [
+          {
+            "id": "06d521af4d2f",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Black Money (Undisclosed Foreign Income and Assets) and Imposition of Tax Act, 2015, s. 9",
+            "words": "section 193",
+            "explanation": "Intra-Act citation \"section 193\" points to non-existent s.193 (complete Act with 87 sections, max 88).",
+            "reason": "Context cites an external Act shortly after 'section 193', misclassified as intra-Act"
+          },
+          {
+            "id": "e9569e950eec",
+            "corpus": "state",
+            "jurisdiction": "goa",
+            "citation": "The Goa Tax on Entry of Goods Act, 2000, s. 37",
+            "words": "section 75",
+            "explanation": "Intra-Act citation \"section 75\" points to non-existent s.75 (complete Act with 54 sections, max 51).",
+            "reason": "Context cites an external Act shortly after 'section 75', misclassified as intra-Act"
+          },
+          {
+            "id": "b80288f29d5c",
+            "corpus": "state",
+            "jurisdiction": "chandigarh",
+            "citation": "The CUSTOMS ACT, 1962*, s. 127M",
+            "words": "section 196",
+            "explanation": "Intra-Act citation \"section 196\" points to non-existent s.196 (complete Act with 185 sections, max 161).",
+            "reason": "Context cites an external Act shortly after 'section 196', misclassified as intra-Act"
+          },
+          {
+            "id": "1b260cc37235",
+            "corpus": "regulator",
+            "jurisdiction": "irdai",
+            "citation": "IRDAI (Registration, capital structure, transfer of shares and amalgamation of insurers) Reg..., cl./reg. 60",
+            "words": "section 3A",
+            "explanation": "Intra-Act citation \"section 3A\" points to non-existent s.3A (complete Act with 51 sections, max 60).",
+            "reason": "Context cites an external Act shortly after 'section 3A', misclassified as intra-Act"
+          },
+          {
+            "id": "4b4e876bca0c",
+            "corpus": "regulator",
+            "jurisdiction": "trai",
+            "citation": "Direction – Standard Interconnection Agreements in CAS notified areas, cl./reg. 4",
+            "words": "section 11",
+            "explanation": "Intra-Act citation \"section 11\" points to non-existent s.11 (complete Act with 5 sections, max 5).",
+            "reason": "Context cites an external Act shortly after 'section 11', misclassified as intra-Act"
+          }
+        ],
+        "FP_repealed_source_act": [
+          {
+            "id": "514bb9dc8b7e",
+            "corpus": "state",
+            "jurisdiction": "rajasthan",
+            "citation": "The CRPC 1973, s. 327",
+            "words": "section 376DB",
+            "explanation": "Intra-Act citation \"section 376DB\" points to non-existent s.376DB (complete Act with 524 sections, max 484).",
+            "reason": "Citing Act itself is repealed (The CRPC 1973)"
+          }
+        ],
+        "FP_advisory_report": [
+          {
+            "id": "592c16425040",
+            "corpus": "regulator",
+            "jurisdiction": "law-commission",
+            "citation": "015 Accessible (Pdf 7.18Mb), cl./reg. 66",
+            "words": "section 34 of the Divorce Act, 1869",
+            "explanation": "Cites non-existent section 34 of The Divorce Act, 1869 (complete Act with 54 sections, max 62).",
+            "reason": "Law Commission/advisory report discussing external statute sections misread as intra-Act (section 34 of the Divorce Act, 1869)"
+          },
+          {
+            "id": "60e69d62f3d1",
+            "corpus": "regulator",
+            "jurisdiction": "law-commission",
+            "citation": "008 Accessible (Pdf 978Kb), cl./reg. 24",
+            "words": "section 60",
+            "explanation": "Intra-Act citation \"section 60\" points to non-existent s.60 (complete Act with 21 sections, max 29).",
+            "reason": "Law Commission/advisory report discussing external statute sections misread as intra-Act (section 60)"
+          }
+        ]
+      }
+    },
+    "punctuation": {
+      "total_in_corpus": 3454,
+      "audited_sample_size": 60,
+      "verdict_breakdown": {
+        "TP_probable_unbalanced_paren": 26,
+        "FP_chunk_truncation": 14,
+        "FP_chunk_or_cleaning_artifact": 3,
+        "FP_single_paren_list_marker": 14,
+        "FP_ocr_artifact": 2,
+        "FP_advisory_report": 1
+      },
+      "verdict_by_corpus": {
+        "central": {
+          "TP_probable_unbalanced_paren": 11,
+          "FP_chunk_truncation": 7,
+          "FP_chunk_or_cleaning_artifact": 2
+        },
+        "state": {
+          "FP_single_paren_list_marker": 3,
+          "TP_probable_unbalanced_paren": 12,
+          "FP_chunk_truncation": 3,
+          "FP_ocr_artifact": 1,
+          "FP_chunk_or_cleaning_artifact": 1
+        },
+        "regulator": {
+          "FP_single_paren_list_marker": 11,
+          "TP_probable_unbalanced_paren": 3,
+          "FP_chunk_truncation": 4,
+          "FP_ocr_artifact": 1,
+          "FP_advisory_report": 1
+        }
+      },
+      "strict_true_positive_pct": 43.3,
+      "full_corpus_structural_stats": {
+        "total": 3454,
+        "law_commission_count": 91,
+        "words_has_single_paren_list_marker": 1183,
+        "words_has_ocr_garble_signature": 66,
+        "negative_balance_count": 2274
+      },
+      "examples_by_verdict": {
+        "TP_probable_unbalanced_paren": [
+          {
+            "id": "7a98d70272fc",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The delhi rent control act, 1958, s. 38",
+            "words": "38. Appeal to the Tribunal.— (1) An appeal shall lie from every order of the Controller made under this Act[1] [only on questions of law] to",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=-1, min depth=-1).",
+            "reason": "Unbalanced parenthesis present in clean, complete raw section text"
+          },
+          {
+            "id": "91d8d5356e2a",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The National Commission for Homoeopathy Act, 2020, s. 54",
+            "words": "(a) the manner of appointing ten Members of the Commission on rotational basis from amongst the nominees of the States and Union territories",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=1, min depth=0).",
+            "reason": "Unbalanced parenthesis present in clean, complete raw section text"
+          },
+          {
+            "id": "5481ebf82869",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Telecommunications Act, 2023, s. 56",
+            "words": "(n) ) the timeline for granting permission for right of way for telecommunication network in public property; and the amount for administrat",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=-1, min depth=-1).",
+            "reason": "Unbalanced parenthesis present in clean, complete raw section text"
+          },
+          {
+            "id": "7c29b31f3289",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The National Nursing and Midwifery Commission Act, 2023, s. 52",
+            "words": "(c) the procedure in accordance with which and the number of experts and domain specialists are to be invited from foreign countries for mee",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=1, min depth=0).",
+            "reason": "Unbalanced parenthesis present in clean, complete raw section text"
+          },
+          {
+            "id": "625480dd6af2",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Delhi Sikh Gurdwaras Act, 1971, s. 29",
+            "words": "29. Audit of Accounts.— (1) The accounts of the Committee including those of the Gurdwaras, and Gurdwara property including educational and ",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=1, min depth=0).",
+            "reason": "Unbalanced parenthesis present in clean, complete raw section text"
+          }
+        ],
+        "FP_chunk_truncation": [
+          {
+            "id": "668131085329",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Prevention of Corruption Act, 1988, s. 16",
+            "words": "16. Matters to be taken into consideration for fixing fine .—Where a sentence of fine is imposed under[7] [section 7 or section 8 or section",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=1, min depth=0).",
+            "reason": "Vaquill chunk ends mid-sentence before closing parenthesis"
+          },
+          {
+            "id": "605d70bac278",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Central Goods and Services Tax Act, 2017, s. 53",
+            "words": "53. Transfer of input tax credit.— On utilisation of input tax credit availed under this Act for payment of tax dues under the Integrated Go",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=1, min depth=0).",
+            "reason": "Vaquill chunk ends mid-sentence before closing parenthesis"
+          },
+          {
+            "id": "808ee0cfd94a",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The India International Arbitration Centre Act, 2019, s. 31",
+            "words": "(b) the time and place and rules of procedure in regard to the transaction of business of the Centre or any Committee including the quorum a",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=1, min depth=0).",
+            "reason": "Vaquill chunk ends mid-sentence before closing parenthesis"
+          },
+          {
+            "id": "2676d6ce492b",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The School of Planning and Architecture Act, 2014, s. 13",
+            "words": "(f) the Members of the Board shall be entitled to such allowances, if any, from the School as may be specified in the Statutes, for attendin",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=1, min depth=0).",
+            "reason": "Vaquill chunk ends mid-sentence before closing parenthesis"
+          },
+          {
+            "id": "5ccd2a46f4b9",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Wealth-tax Act, 1957, s. 32",
+            "words": "Explanation I.— Any reference to section 173 and sub-section (2) or sub-section (6) or sub-section (7) of section 220 of the Income-tax Act ",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=1, min depth=0).",
+            "reason": "Vaquill chunk ends mid-sentence before closing parenthesis"
+          }
+        ],
+        "FP_chunk_or_cleaning_artifact": [
+          {
+            "id": "600935692bcb",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Airports Authority of India Act, 1994, s. 39",
+            "words": "Provided that the Central Government may, at any time before the expiration of the period of supersession, whether as originally specified u",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=1, min depth=0).",
+            "reason": "Parentheses are balanced in full raw section text; imbalance is a chunking/stripping artifact"
+          },
+          {
+            "id": "c4fee0056efd",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Apprentices Act, 1961, s. 10",
+            "words": "10. Related instruction of apprentices. —(1)[8] [A trade apprentice] who is undergoing practical training in an establishment shall, during ",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=-1, min depth=-1).",
+            "reason": "Parentheses are balanced in full raw section text; imbalance is a chunking/stripping artifact"
+          },
+          {
+            "id": "a3d3690e2529",
+            "corpus": "state",
+            "jurisdiction": "rajasthan",
+            "citation": "The Rajasthan Dacoity Affected Areas Act, 1986, s. 9",
+            "words": "- (a) for life under the Indian Penal Code, 1860 or (Central with AG XLV of the Code;",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=1, min depth=0).",
+            "reason": "Parentheses are balanced in full raw section text; imbalance is a chunking/stripping artifact"
+          }
+        ],
+        "FP_single_paren_list_marker": [
+          {
+            "id": "4da95ebcb416",
+            "corpus": "state",
+            "jurisdiction": "mizoram",
+            "citation": "The Mizoram Medical Council Act, 2010 Act No. 4 of 2010, s. 2",
+            "words": "- 1) In this Act, unless the context otherwise requires :-",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=-1, min depth=-1).",
+            "reason": "Standard single-parenthesis list numbering ('a)', '1)', 'i)') treated as unbalanced paren"
+          },
+          {
+            "id": "c174741b4295",
+            "corpus": "state",
+            "jurisdiction": "delhi",
+            "citation": "The Pre-natal Diagnostic Techniques (Regulation and Prevention of Misuse) Act, 1994, s. 16",
+            "words": "- i) to create public awareness against the practice of pre-conception sex selection and pre-natal determination of sex of foetus leading to",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=-1, min depth=-1).",
+            "reason": "Standard single-parenthesis list numbering ('a)', '1)', 'i)') treated as unbalanced paren"
+          },
+          {
+            "id": "e83026ad8af1",
+            "corpus": "state",
+            "jurisdiction": "nagaland",
+            "citation": "The NAGALAND NURSING COUNCIL ACT, 2019, s. 26",
+            "words": "- 1)[One Senior most Nursing Officer from the Directorate ]",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=-1, min depth=-1).",
+            "reason": "Standard single-parenthesis list numbering ('a)', '1)', 'i)') treated as unbalanced paren"
+          },
+          {
+            "id": "32f79b0602fe",
+            "corpus": "regulator",
+            "jurisdiction": "trai",
+            "citation": "48Forty Eight Amendment 01 Sep 2008, cl./reg. 19",
+            "words": "iii) In cases where a subscriber of an existing lifetime validity plan or unlimited validity plan opts for migration to a new lifetime valid",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=-1, min depth=-1).",
+            "reason": "Standard single-parenthesis list numbering ('a)', '1)', 'i)') treated as unbalanced paren"
+          },
+          {
+            "id": "21ee5769a26b",
+            "corpus": "regulator",
+            "jurisdiction": "rbi",
+            "citation": "Master Circular on Nomination facility in Relief/Savings bonds, cl./reg. 8",
+            "words": "- i) Ref. 'Memorandum of Procedure' for Relief bonds.",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=-1, min depth=-1).",
+            "reason": "Standard single-parenthesis list numbering ('a)', '1)', 'i)') treated as unbalanced paren"
+          }
+        ],
+        "FP_ocr_artifact": [
+          {
+            "id": "79a43df2e132",
+            "corpus": "state",
+            "jurisdiction": "kerala",
+            "citation": "The Kerala Forest Act, 1961, s. 62",
+            "words": "62. Penalty for counter jetting 01 defacmg marks on trees and for alteri11g boundary marks.-\\Vhoever, wtth mtent to cause damage or inJUI)' ",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=-1, min depth=-1).",
+            "reason": "Garbled PDF/OCR extraction (e.g. '(41 ' for '(4)', '(4 ' for '(4)', or corrupted text)"
+          },
+          {
+            "id": "23f98fac502f",
+            "corpus": "regulator",
+            "jurisdiction": "dfs",
+            "citation": "Insurance Act 1938 (957.59 KB), cl./reg. 428",
+            "words": "(4 Every contract as is referred to in sub-section (2), subsisting at the commencement of the lnsr.rrance[(Amendment) ] Act, 1950[(47 ][of ]",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=1, min depth=0).",
+            "reason": "Garbled PDF/OCR extraction (e.g. '(41 ' for '(4)', '(4 ' for '(4)', or corrupted text)"
+          }
+        ],
+        "FP_advisory_report": [
+          {
+            "id": "848ecd0ef906",
+            "corpus": "regulator",
+            "jurisdiction": "law-commission",
+            "citation": "030 Accessible (Pdf 3.86Mb), cl./reg. 117",
+            "words": "After anxious and mature consideration I have arrived at the conclusion that the decision in Khosla's case does not, strictly speaking, eith",
+            "explanation": "Unbalanced parentheses in official statutory text (final balance=-1, min depth=-1).",
+            "reason": "Non-binding Law Commission/advisory report (law-commission)"
+          }
+        ]
+      }
+    },
+    "duplicateDesignation": {
+      "total_in_corpus": 1671,
+      "audited_sample_size": 40,
+      "verdict_breakdown": {
+        "FP_bilingual_gazette_hindi_english": 6,
+        "TP_probable_duplicate_designation": 27,
+        "FP_schedule_or_table_collision": 1,
+        "FP_proviso_or_explanation_sublist": 5,
+        "FP_merged_sections_in_chunk": 1
+      },
+      "strict_true_positive_pct": 67.5,
+      "full_corpus_structural_stats": {
+        "total": 1671,
+        "law_commission_count": 51,
+        "words_contains_devanagari_bilingual": 169
+      },
+      "examples_by_verdict": {
+        "FP_bilingual_gazette_hindi_english": [
+          {
+            "id": "d346cd672f55",
+            "corpus": "regulator",
+            "jurisdiction": "mca",
+            "citation": "G.S.R, cl./reg. 24(i)(i)",
+            "words": "(क) अनुच्छेद ख8ख में, शब्द, संख्या, अक्षर और ब्रैकेट \"अनुच्छेद 35च(च)(i) में उस सूचना\", के स्थान पर शब्द, संख्या, अक्षर और ब्रैकेट \"अनुच्छेद",
+            "explanation": "Duplicate in-force designation \"i/i\" appears consecutively under the same parent in s.24 (distinct texts, similarity 0.00).",
+            "reason": "Bilingual Gazette of India PDF contains both Hindi and English versions of the same numbered clause in one chunk"
+          },
+          {
+            "id": "ef57e7f263a4",
+            "corpus": "regulator",
+            "jurisdiction": "dfs",
+            "citation": "IRDAI (Minimum Information Required for Investigation and Inspection) Regulations, 2020 (1.9..., cl./reg. 16(i)(i)",
+            "words": "- (i) संगिन चाटश; (ii) लाभकारी स्ट्िामी; (iii) संबद्ध संस्ट्थाएाँ; (iv) समूह कंपजनयाँ; तथा (v) सहायक संस्ट्थाएाँ प्रयोज्य जिजधयों, जिजनयमों ",
+            "explanation": "Duplicate in-force designation \"i/i\" appears consecutively under the same parent in s.16 (distinct texts, similarity 0.20).",
+            "reason": "Bilingual Gazette of India PDF contains both Hindi and English versions of the same numbered clause in one chunk"
+          },
+          {
+            "id": "80fa262baa4e",
+            "corpus": "regulator",
+            "jurisdiction": "state-gst",
+            "citation": "8Ced7Bf121296A977B6E41C7Ee0178C8, cl./reg. 30(1)",
+            "words": "- (1) धारा 12क के अधीन वापसी के ललए आवेिन, - - (क) सलमनत के गिन से पूवा, आवेिक द्वारा अंतररम समाधान व्यावसानयक के माध्यम से; - (ि) सलमनत के ",
+            "explanation": "Duplicate in-force designation \"1\" appears consecutively under the same parent in s.30 (distinct texts, similarity 0.00).",
+            "reason": "Bilingual Gazette of India PDF contains both Hindi and English versions of the same numbered clause in one chunk"
+          },
+          {
+            "id": "2f0f281f7935",
+            "corpus": "regulator",
+            "jurisdiction": "sebi",
+            "citation": "Securities and Exchange Board of India (Credit Rating Agencies) (Amendment) Regulations, 2026, cl./reg. 3(1)",
+            "words": "- (1) in regulation 9, in clause (f), [...] (1) THE GAZETTE OF INDIA : EXTRAORDINARY उिका अंग्रेिी रूप कोष्ठक में देििागरी में जलखा हुआ हो ि",
+            "explanation": "Duplicate in-force designation \"1\" appears consecutively under the same parent in s.3 (distinct texts, similarity 0.00).",
+            "reason": "Bilingual Gazette of India PDF contains both Hindi and English versions of the same numbered clause in one chunk"
+          },
+          {
+            "id": "32587ead907b",
+            "corpus": "regulator",
+            "jurisdiction": "sebi",
+            "citation": "Securities and Exchange Board of India (Intermediaries) (Second Amendment) Regulations, 2025, cl./reg. 3(I)",
+            "words": "- (I) after Chapter IIIB and before Chapter IV, the following Chapter shall be inserted, namely,— \"CHAPTER IIIC VERIFICATION OF PAST RISK AN",
+            "explanation": "Duplicate in-force designation \"I\" appears consecutively under the same parent in s.3 (distinct texts, similarity 0.00).",
+            "reason": "Bilingual Gazette of India PDF contains both Hindi and English versions of the same numbered clause in one chunk"
+          }
+        ],
+        "TP_probable_duplicate_designation": [
+          {
+            "id": "f25b8e7fc1ce",
+            "corpus": "state",
+            "jurisdiction": "nagaland",
+            "citation": "The Nagaland Goods & Services Tax Act, 2017, s. 7(2)",
+            "words": "- (2) Any registered person who fails to furnish the return required under the section 44 by the due date shall be liable to pay a late fee ",
+            "explanation": "Duplicate in-force designation \"2\" appears consecutively under the same parent in s.7 (distinct texts, similarity 0.24).",
+            "reason": "Duplicate designation in clean, monolingual, single-section text"
+          },
+          {
+            "id": "1993abafd6cc",
+            "corpus": "state",
+            "jurisdiction": "bihar",
+            "citation": "The BIHAR MOLASSES (CONTROL) ACT, 1947, s. 9B(2)",
+            "words": "- (2) The provisions of the Code of Criminal Procedure,[1] [1898 (V of 1898)] relating to arrests, detention in custody, searches, warrants ",
+            "explanation": "Duplicate in-force designation \"2\" appears consecutively under the same parent in s.9B (distinct texts, similarity 0.22).",
+            "reason": "Duplicate designation in clean, monolingual, single-section text"
+          },
+          {
+            "id": "c873c9129e77",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The &quot;Tribhuvan&quot; Sahkari University Act, 2025, s. 26(2)",
+            "words": "(2) The constitution of the Assessment and Improvement Council, the term of office of its members and its powers and functions shall be such",
+            "explanation": "Duplicate in-force designation \"2\" appears consecutively under the same parent in s.26 (distinct texts, similarity 0.43).",
+            "reason": "Duplicate designation in clean, monolingual, single-section text"
+          },
+          {
+            "id": "fbfa56c77058",
+            "corpus": "state",
+            "jurisdiction": "uttarakhand",
+            "citation": "The UTTAR PRADESH COMMISSION FOR MINORITIES ACT, 1994, s. 9(2)",
+            "words": "- (2) The Government shall cause the recommendations referred to in clause (c) of sub-section (1) to be laid before each house of State Legi",
+            "explanation": "Duplicate in-force designation \"2\" appears consecutively under the same parent in s.9 (distinct texts, similarity 0.16).",
+            "reason": "Duplicate designation in clean, monolingual, single-section text"
+          },
+          {
+            "id": "06071e5a79ce",
+            "corpus": "state",
+            "jurisdiction": "manipur",
+            "citation": "The Manipur University of Culture (Amendment) Act, 2015, s. 1(2)",
+            "words": "(2) It shall come into force on such date as the State Government may, by notification in the Official Gazette, appoint. 11. (1) The Executi",
+            "explanation": "Duplicate in-force designation \"2\" appears consecutively under the same parent in s.1 (distinct texts, similarity 0.14).",
+            "reason": "Duplicate designation in clean, monolingual, single-section text"
+          }
+        ],
+        "FP_schedule_or_table_collision": [
+          {
+            "id": "09622e00a4fe",
+            "corpus": "state",
+            "jurisdiction": "karnataka",
+            "citation": "The KARNATAKA STAMP ACT, 1957, s. 22(b)",
+            "words": "(b) in any other case EXEMPTION Counterpart of any lease granted to a cultivator when such lease is exempted from duty. 1.4.2003. w.e.f.1.4.",
+            "explanation": "Duplicate in-force designation \"b\" appears consecutively under the same parent in s.22 (distinct texts, similarity 0.10).",
+            "reason": "Schedule/Form/Table/Exemption numbering collision inside Vaquill chunk"
+          }
+        ],
+        "FP_proviso_or_explanation_sublist": [
+          {
+            "id": "e25738191802",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Architects Act, 1972, s. 44(2)",
+            "words": "(2) In particular and without prejudice to the generality of the foregoing power, such rules may provide for all or any of the following mat",
+            "explanation": "Duplicate in-force designation \"2\" appears consecutively under the same parent in s.44 (distinct texts, similarity 0.13).",
+            "reason": "Sub-list under a Proviso/Explanation/Illustration restarts numbering, misread as duplicate sibling"
+          },
+          {
+            "id": "178153e1b303",
+            "corpus": "state",
+            "jurisdiction": "karnataka",
+            "citation": "The KARNATAKA EXCISE ACT, 1965, s. 32(2)(g)(ii)",
+            "words": "(ii) for the second and subsequent offences shall be not less than[2] [one year rigorous imprisonment and fine of not less than ten thousand",
+            "explanation": "Duplicate in-force designation \"2/g/ii\" appears consecutively under the same parent in s.32 (distinct texts, similarity 0.32).",
+            "reason": "Sub-list under a Proviso/Explanation/Illustration restarts numbering, misread as duplicate sibling"
+          },
+          {
+            "id": "df6b8e253ce6",
+            "corpus": "regulator",
+            "jurisdiction": "cbic",
+            "citation": "Cgst Act 2017 Amended 01012022, cl./reg. 168(2)",
+            "words": "(2) The Commissioner specified in clause (91) of section 2, sub-section (3) of section 5, clause (b) of sub-section (9) of section 25, sub-s",
+            "explanation": "Duplicate in-force designation \"2\" appears consecutively under the same parent in s.168 (distinct texts, similarity 0.13).",
+            "reason": "Sub-list under a Proviso/Explanation/Illustration restarts numbering, misread as duplicate sibling"
+          },
+          {
+            "id": "95d88e92ba9d",
+            "corpus": "state",
+            "jurisdiction": "maharashtra",
+            "citation": "The Maharashtra Motor Vehicles Tax Act, 1958, s. 14(2)",
+            "words": "(2) The appeal shall be heard and decided in such manner as may be prescribed. - 1 These words were substituted for the words \"until the tax",
+            "explanation": "Duplicate in-force designation \"2\" appears consecutively under the same parent in s.14 (distinct texts, similarity 0.20).",
+            "reason": "Sub-list under a Proviso/Explanation/Illustration restarts numbering, misread as duplicate sibling"
+          },
+          {
+            "id": "de1668fdd78a",
+            "corpus": "central",
+            "jurisdiction": "central",
+            "citation": "The Income-tax Act, 1961, s. 271AA(2)",
+            "words": "9[(2) If any person fails to furnish the information and the document as required under sub-section (4) of section 92D, the prescribed incom",
+            "explanation": "Duplicate in-force designation \"2\" appears consecutively under the same parent in s.271AA (distinct texts, similarity 0.21).",
+            "reason": "Sub-list under a Proviso/Explanation/Illustration restarts numbering, misread as duplicate sibling"
+          }
+        ],
+        "FP_merged_sections_in_chunk": [
+          {
+            "id": "7d21bdba3813",
+            "corpus": "state",
+            "jurisdiction": "karnataka",
+            "citation": "The KARNATAKA TOWN AND COUNTRY PLANNING ACT, 1961, s. 82(1)",
+            "words": "(1) Notwithstanding anything contained[1] [in this Act][1] , every Planning Authority, making an[2] [Master Plan][2] or a Town Planning sche",
+            "explanation": "Duplicate in-force designation \"1\" appears consecutively under the same parent in s.82 (distinct texts, similarity 0.02).",
+            "reason": "Vaquill merged 2 distinct sections into one chunk, colliding their sub-section labels"
+          }
+        ]
+      }
+    },
+    "figureSlip": {
+      "total_in_corpus": 10,
+      "audited_sample_size": 10,
+      "exhaustive": true,
+      "verdict_breakdown": {
+        "BORDERLINE_editorial_footnote_slip": 1,
+        "FP_ocr_and_advisory_report": 1,
+        "FP_unit_conversion": 2,
+        "FP_regex_double_space": 1,
+        "FP_next_subsection_number": 4,
+        "FP_parquet_metadata_bug": 1
+      },
+      "strict_true_positive_pct": 0.0,
+      "lenient_including_editorial_footnote_pct": 10.0,
+      "all_items": [
+        {
+          "id": "SPEC-FAULT-01-CPC-LIMITATION-1973-SLIP",
+          "citation": "The Code of Civil Procedure, 1908 (IND_central_2191/OrderXXIII/1A)(fn1)",
+          "words": "_See_ now the Limitation Act, 1973 (36 of 1963), ss. 4 and 5.",
+          "verdict": "BORDERLINE_editorial_footnote_slip",
+          "reason": "Real typo ('Limitation Act, 1973 (36 of 1963)') in India Code editorial footnote '_See_ now...', NOT enacted statutory text"
+        },
+        {
+          "id": "b88c384d41dc",
+          "citation": "Dissent Note, cl./reg. 3",
+          "words": "Rs.50,0001 (Rupees Fifty Thousand only)",
+          "verdict": "FP_ocr_and_advisory_report",
+          "reason": "Law Commission Dissent Note (advisory report) + OCR turned 'Rs.50,000/-' into 'Rs.50,0001'"
+        },
+        {
+          "id": "e69b61f7c12c",
+          "citation": "Securities and Exchange Board of India (Employees' Service) (Amendment) Regulations, 2018, cl./reg. 3",
+          "words": "ten months (300 days)",
+          "verdict": "FP_unit_conversion",
+          "reason": "Unit equivalence ('ten months (300 days)' and 'two months (60) days'), NOT a numeral contradiction"
+        },
+        {
+          "id": "96654cd7fcc1",
+          "citation": "Direction to M/s Tata Sky Limited to ensure compliance to Direct to Home Broadcasting Servic..., cl./reg. 6",
+          "words": "one (21) days",
+          "verdict": "FP_regex_double_space",
+          "reason": "Raw text says 'twenty  one (21) days'; double space broke regex into 'one (21)'"
+        },
+        {
+          "id": "1332a0363a8b",
+          "citation": "The ARUNACHAL PRADESH STATE COMMISSION FOR WOMEN ACT, 2002 (ACT NO. 4 OF 2002), s. 16",
+          "words": "two months (60)",
+          "verdict": "FP_unit_conversion",
+          "reason": "Unit equivalence ('ten months (300 days)' and 'two months (60) days'), NOT a numeral contradiction"
+        },
+        {
+          "id": "2390bfbb3410",
+          "citation": "The BRUHAT BENGALURU MAHANAGARA PALIKE ACT, 2020, s. 144",
+          "words": "five percent. (3)",
+          "verdict": "FP_next_subsection_number",
+          "reason": "Parenthesized numeral '(3)' or '(4)' is the NEXT sub-section/item number, not a numeral gloss of the preceding word"
+        },
+        {
+          "id": "8b5bff483706",
+          "citation": "The KARNATAKA MUNICIPAL CORPORATIONS ACT, 1976, s. 321",
+          "words": "twenty five percent. (3)",
+          "verdict": "FP_next_subsection_number",
+          "reason": "Parenthesized numeral '(3)' or '(4)' is the NEXT sub-section/item number, not a numeral gloss of the preceding word"
+        },
+        {
+          "id": "9d6f2f4a6cba",
+          "citation": "The Mizoram Revenue Assessment (Amendment) Act, 1992, s. 3",
+          "words": "Eight rupees (3)",
+          "verdict": "FP_next_subsection_number",
+          "reason": "Parenthesized numeral '(3)' or '(4)' is the NEXT sub-section/item number, not a numeral gloss of the preceding word"
+        },
+        {
+          "id": "a3c080e71d89",
+          "citation": "The Mizoram Revenue Assessment (Amendment) Act, 1992, s. 3",
+          "words": "Seven rupees (4)",
+          "verdict": "FP_next_subsection_number",
+          "reason": "Parenthesized numeral '(3)' or '(4)' is the NEXT sub-section/item number, not a numeral gloss of the preceding word"
+        },
+        {
+          "id": "TRIB-FAULT-10-CCI-1970-EPOCH-AND-GSTAAR-DAMAN-DIU",
+          "citation": "Tribunal 05 s. 7",
+          "words": "CCI parquet contains 1 Unix-epoch 1970-01-01 date artifact (pre-2003 establishment); GST AAR parquet retains stale UT bench name gst_aar_daman_and_diu post-2020 DNHDD merger.",
+          "verdict": "FP_parquet_metadata_bug",
+          "reason": "Vaquill parquet 1970-01-01 Unix epoch metadata bug, NOT a statutory figure slip"
+        }
+      ]
+    },
+    "conflictingDefinition": {
+      "total_in_corpus": 13,
+      "audited_sample_size": 13,
+      "exhaustive": true,
+      "verdict_breakdown": {
+        "FP_chapter_scoped_definition": 6,
+        "FP_section_scoped_explanation_and_vaquill_sec_bug": 2,
+        "FP_delegated_legislation_narrowing": 2,
+        "FP_scoped_definition_overlap": 2,
+        "FP_schedule_explanation_collision": 1
+      },
+      "strict_true_positive_pct": 0.0,
+      "all_items": [
+        {
+          "id": "a994c352f3c3",
+          "citation": "The Manipur Land Revenue and Land Reforms Act, 1960, s. 151(a)",
+          "verdict": "FP_chapter_scoped_definition",
+          "reason": "Intentional chapter-specific definition ('In this Chapter...') overriding general s. 2 Act-wide definition"
+        },
+        {
+          "id": "3af0f2188c63",
+          "citation": "The Tripura Land Revenue and Land Reforms Act, 1960, s. 179(a)",
+          "verdict": "FP_chapter_scoped_definition",
+          "reason": "Intentional chapter-specific definition ('In this Chapter...') overriding general s. 2 Act-wide definition"
+        },
+        {
+          "id": "737ce41e7682",
+          "citation": "The Income-tax Act, 1961, s. 70(4)(b)",
+          "verdict": "FP_section_scoped_explanation_and_vaquill_sec_bug",
+          "reason": "Income-tax Act s.72A/72AA/72AB each have section-scoped 'For the purposes of this section' Explanations (and Vaquill mislabeled s.72A as s.70)"
+        },
+        {
+          "id": "cc8d1737e4a9",
+          "citation": "The Income-tax Act, 1961, s. 70(4)(b)",
+          "verdict": "FP_section_scoped_explanation_and_vaquill_sec_bug",
+          "reason": "Income-tax Act s.72A/72AA/72AB each have section-scoped 'For the purposes of this section' Explanations (and Vaquill mislabeled s.72A as s.70)"
+        },
+        {
+          "id": "c15b5803dd8f",
+          "citation": "G.S.R. 716(E), cl./reg. 2(9)",
+          "verdict": "FP_delegated_legislation_narrowing",
+          "reason": "Standard delegated-legislation scoping: Rules/Regulations narrow term for their own scope vs parent Act"
+        },
+        {
+          "id": "6cf75266c2a8",
+          "citation": "Cr Tcpr 28032025, cl./reg. 2(m)",
+          "verdict": "FP_delegated_legislation_narrowing",
+          "reason": "Standard delegated-legislation scoping: Rules/Regulations narrow term for their own scope vs parent Act"
+        },
+        {
+          "id": "0d2776cfbeb4",
+          "citation": "The Maharashtra Co-operative Societies Act 1960, s. 154B(3)(a)",
+          "verdict": "FP_chapter_scoped_definition",
+          "reason": "Intentional chapter-specific definition ('In this Chapter...') overriding general s. 2 Act-wide definition"
+        },
+        {
+          "id": "900d73d59c88",
+          "citation": "The Delhi Agricultural Produce Marketing (Regulation) Act, 1998, s. 1(p)",
+          "verdict": "FP_chapter_scoped_definition",
+          "reason": "Intentional chapter-specific definition ('In this Chapter...') overriding general s. 2 Act-wide definition"
+        },
+        {
+          "id": "05850d84d754",
+          "citation": "The Maharashtra Co-operative Societies Act, 1960, s. 154B(3)(a)",
+          "verdict": "FP_chapter_scoped_definition",
+          "reason": "Intentional chapter-specific definition ('In this Chapter...') overriding general s. 2 Act-wide definition"
+        },
+        {
+          "id": "ddc98a784eaf",
+          "citation": "The Maharashtra Debt Relief Act, 1975, s. 2(e)",
+          "verdict": "FP_chapter_scoped_definition",
+          "reason": "Intentional chapter-specific definition ('In this Chapter...') overriding general s. 2 Act-wide definition"
+        },
+        {
+          "id": "0a4e8f8ddd53",
+          "citation": "The Maharashtra Public Universities Act, 2016, s. 2(9)",
+          "verdict": "FP_scoped_definition_overlap",
+          "reason": "Section/Rule-scoped definition vs Act/Rules-wide definition — standard statutory drafting, not a conflict"
+        },
+        {
+          "id": "36d4744ede4b",
+          "citation": "The PUDUCHERRY OCCUPANTS OF KUDIYIRUPPU (CONFERMENT OF OWNERSHIP) ACT, 1973, s. 2(i)",
+          "verdict": "FP_schedule_explanation_collision",
+          "reason": "Puducherry Act Schedule para 2 'Explanation' collided with s. 3 Act definition"
+        },
+        {
+          "id": "7c2ee274e8f5",
+          "citation": "The Rajasthan Ground Water Service Rules,1973, s. 2",
+          "verdict": "FP_scoped_definition_overlap",
+          "reason": "Section/Rule-scoped definition vs Act/Rules-wide definition — standard statutory drafting, not a conflict"
+        }
+      ]
+    },
+    "designationGap": {
+      "total_in_corpus": 14,
+      "audited_sample_size": 14,
+      "exhaustive": true,
+      "verdict_breakdown": {
+        "FP_vaquill_ocr_artifact": 1,
+        "PROBABLE_TP_or_unmarked_omission": 8,
+        "FP_vaquill_omitted_image": 1,
+        "FP_ocr_artifact": 1,
+        "FP_ocr_merged_clause": 1,
+        "DUPLICATE_act_in_state_parquet": 2
+      },
+      "strict_true_positive_pct": 57.1,
+      "all_items": [
+        {
+          "id": "SPEC-FAULT-02-CPC-ORDER-VII-RULE-10-OCR-310",
+          "citation": "The Code of Civil Procedure, 1908 (IND_central_2191/OrderVII)(310)",
+          "verdict": "FP_vaquill_ocr_artifact",
+          "reason": "Footnote marker '3' fused with Rule 10 -> '310' in Vaquill parquet, NOT a statutory fault"
+        },
+        {
+          "id": "eabb73fd0641",
+          "citation": "The INDIAN PARTNERSHIP ACT 1932, s. 55(2)(a)",
+          "verdict": "PROBABLE_TP_or_unmarked_omission",
+          "reason": "Sequence jump genuinely present in raw parquet text without omission marker (may still be unmarked historical amendment or PDF drop)"
+        },
+        {
+          "id": "21ed56326d2b",
+          "citation": "The Goa Money Lenders and Accredited Loan Providers Act, 2013, s. 2(b)",
+          "verdict": "PROBABLE_TP_or_unmarked_omission",
+          "reason": "Sequence jump genuinely present in raw parquet text without omission marker (may still be unmarked historical amendment or PDF drop)"
+        },
+        {
+          "id": "bff1c729f06c",
+          "citation": "The Industrial Development Corporation Act, 1965, s. 13(b)",
+          "verdict": "FP_vaquill_omitted_image",
+          "reason": "Raw parquet literally says '**==> picture [25 x 12] intentionally omitted <==**' where clause (c) was!"
+        },
+        {
+          "id": "0eda13d7e361",
+          "citation": "The MADHYA PRADESH CO-OPERATIVE SOCIETIES ACT, 1960, s. 37(2)",
+          "verdict": "PROBABLE_TP_or_unmarked_omission",
+          "reason": "Sequence jump genuinely present in raw parquet text without omission marker (may still be unmarked historical amendment or PDF drop)"
+        },
+        {
+          "id": "58b241c60610",
+          "citation": "The MIZORAM DRUG (CONTROLLED SUBSTANCES) ACT, 2016 AN ACT, s. 33(2)",
+          "verdict": "PROBABLE_TP_or_unmarked_omission",
+          "reason": "Sequence jump genuinely present in raw parquet text without omission marker (may still be unmarked historical amendment or PDF drop)"
+        },
+        {
+          "id": "c4f4fe60571b",
+          "citation": "The Nagaland Road Safety Authority Act, 2013, s. 2(1)(e)",
+          "verdict": "FP_ocr_artifact",
+          "reason": "Clause (f) was OCR'd as '_(0_[' in Nagaland Road Safety Authority Act s. 2(1)"
+        },
+        {
+          "id": "bdfb701220d7",
+          "citation": "The Biological Diversity Act 2002, s. 47(6)(e)",
+          "verdict": "FP_ocr_merged_clause",
+          "reason": "Biological Diversity Act 2002 s. 47(6): clause (f) text ('dismissing an application...') is present but its '(f)' label was dropped by OCR into (e)"
+        },
+        {
+          "id": "332c36e1162e",
+          "citation": "The TAMIL NADU AGRICULTURAL PRODUCE MARKETING REGULATION ACT, 1987, s. 44(4)(d)",
+          "verdict": "PROBABLE_TP_or_unmarked_omission",
+          "reason": "Sequence jump genuinely present in raw parquet text without omission marker (may still be unmarked historical amendment or PDF drop)"
+        },
+        {
+          "id": "8788886e685d",
+          "citation": "The Tamil Nadu Highways Act, 2001, s. 35(a)",
+          "verdict": "PROBABLE_TP_or_unmarked_omission",
+          "reason": "Sequence jump genuinely present in raw parquet text without omission marker (may still be unmarked historical amendment or PDF drop)"
+        },
+        {
+          "id": "5c100fc50f67",
+          "citation": "The Tamil Nadu Khadi and Village Industries Board Act, 1959, s. 30(2)(f)",
+          "verdict": "PROBABLE_TP_or_unmarked_omission",
+          "reason": "Sequence jump genuinely present in raw parquet text without omission marker (may still be unmarked historical amendment or PDF drop)"
+        },
+        {
+          "id": "6565cd209302",
+          "citation": "The TAMIL NADU OPEN UNIVERSITY ACT, s. 21(2)(i)",
+          "verdict": "PROBABLE_TP_or_unmarked_omission",
+          "reason": "Sequence jump genuinely present in raw parquet text without omission marker (may still be unmarked historical amendment or PDF drop)"
+        },
+        {
+          "id": "87d77adc0ff2",
+          "citation": "The Tamil Nadu Open University Act, s. 21(2)(i)",
+          "verdict": "DUPLICATE_act_in_state_parquet",
+          "reason": "Exact duplicate of another fault (same Tamil Nadu Act ingested twice under two act_ids)"
+        },
+        {
+          "id": "7904a4cd57d9",
+          "citation": "The Tamil Nadu Agricultural Produce Marketing Regulation Act, 1987, s. 44(4)(d)",
+          "verdict": "DUPLICATE_act_in_state_parquet",
+          "reason": "Exact duplicate of another fault (same Tamil Nadu Act ingested twice under two act_ids)"
+        }
+      ]
+    },
+    "expired": {
+      "total_in_corpus": 1,
+      "audited_sample_size": 1,
+      "exhaustive": true,
+      "verdict_breakdown": {
+        "BORDERLINE_spent_transitional_deadline": 1
+      },
+      "strict_true_positive_pct": 0.0,
+      "lenient_pct": 100.0,
+      "note": "Karnataka Land Reforms Act 1961 s. 66(1)(a) 'on or before the 31st day of December 1974' was a one-time transitional filing deadline for landholders as of commencement of the 1974 Amendment Act — spent transitional provision, not a broken 'live mandatory deadline'."
+    },
+    "heldUnconstitutional": {
+      "total_in_corpus": 43,
+      "audited_sample_size": 43,
+      "exhaustive": true,
+      "verdict_breakdown": {
+        "TP_verified_sc_holding": 34,
+        "PARTIAL_TP_wrong_section_pointer": 2,
+        "DUPLICATE_across_corpora": 6,
+        "FP_misclassified_provision": 1
+      },
+      "strict_unique_exact_provision_pct": 79.1,
+      "substantive_sc_holding_pct": 97.7,
+      "issues_found": [
+        {
+          "id": "b863930acdcd",
+          "corpus": "central",
+          "citation": "The Delhi Special Police Establishment Act, 1946, s. 5(1)",
+          "verdict": "PARTIAL_TP_wrong_section_pointer",
+          "reason": "Cites s. 5(1) of DSPE Act 1946, but Subramanian Swamy struck down s. 6A(1)"
+        },
+        {
+          "id": "CO-FAULT-03-ART371D-5-PROVISO-SAMBAMURTHY",
+          "corpus": "instrument",
+          "citation": "Constitutional Order (IN/ConstOrder/13)(5) proviso",
+          "verdict": "DUPLICATE_across_corpora",
+          "reason": "Substantively valid SC holding, but duplicates an existing central/constitution heldUnconstitutional entry"
+        },
+        {
+          "id": "PARL-FAULT-03-ART213-SERIAL-REPROMULGATION",
+          "corpus": "instrument",
+          "citation": "Const. of India, Art213(2)(a)",
+          "verdict": "FP_misclassified_provision",
+          "reason": "Art. 213(2)(a) was NOT held unconstitutional; SC enforced Art. 213(2)(a) against executive ordinance re-promulgation"
+        },
+        {
+          "id": "PARL-FAULT-01-TENTH-SCHED-PARA7-KIHOTO-HOLLOHAN",
+          "corpus": "instrument",
+          "citation": "Const. of India, Sched10/Para7",
+          "verdict": "DUPLICATE_across_corpora",
+          "reason": "Substantively valid SC holding, but duplicates an existing central/constitution heldUnconstitutional entry"
+        },
+        {
+          "id": "SPEC-FAULT-03-SHAYARA-BANO-TRIPLE-TALAQ",
+          "corpus": "instrument",
+          "citation": "The Muslim Personal Law (Shariat) Application Act, 1937 (IND_central_2303/2)(talaq-e-biddat)",
+          "verdict": "DUPLICATE_across_corpora",
+          "reason": "Substantively valid SC holding, but duplicates an existing central/constitution heldUnconstitutional entry"
+        },
+        {
+          "id": "6c8962673d84",
+          "corpus": "state",
+          "citation": "The Kerala Irrigation and Water Conservation Act, 2003, s. 58",
+          "verdict": "PARTIAL_TP_wrong_section_pointer",
+          "reason": "Cites s. 58 (words show s. 57) of Kerala Irrigation Act 2003; struck-down Mullaperiyar 136 ft cap was s. 62(1)(e)/Second Schedule"
+        },
+        {
+          "id": "TRIB-FAULT-02-TRA2021-S3-1-MIN-AGE-50",
+          "corpus": "tribunal",
+          "citation": "The Tribunals Reforms Act, 2021 (IND_central_16901/3)(1) proviso1",
+          "verdict": "DUPLICATE_across_corpora",
+          "reason": "Substantively valid SC holding, but duplicates an existing central/constitution heldUnconstitutional entry"
+        },
+        {
+          "id": "TRIB-FAULT-03-TRA2021-S3-7-TWO-NAME-PANEL",
+          "corpus": "tribunal",
+          "citation": "The Tribunals Reforms Act, 2021 (IND_central_16901/3)(7)",
+          "verdict": "DUPLICATE_across_corpora",
+          "reason": "Substantively valid SC holding, but duplicates an existing central/constitution heldUnconstitutional entry"
+        },
+        {
+          "id": "TRIB-FAULT-04-TRA2021-S5-FOUR-YEAR-TENURE",
+          "corpus": "tribunal",
+          "citation": "The Tribunals Reforms Act, 2021 (IND_central_16901/5)(i)",
+          "verdict": "DUPLICATE_across_corpora",
+          "reason": "Substantively valid SC holding, but duplicates an existing central/constitution heldUnconstitutional entry"
+        }
+      ]
+    },
+    "wrongWord": {
+      "total_in_corpus": 2,
+      "audited_sample_size": 2,
+      "exhaustive": true,
+      "verdict_breakdown": {
+        "TP_verified_official_title_typo": 2
+      },
+      "strict_true_positive_pct": 100.0,
+      "note": "Both are verified India Code official title typos ('REGULAATION' in 1823 Assam Regulation, 'regulati0n' in 2012 A&N Regulation), though minor portal-metadata typos."
+    },
+    "gap": {
+      "total_in_corpus": 1,
+      "audited_sample_size": 1,
+      "exhaustive": true,
+      "verdict_breakdown": {
+        "FP_corpus_coverage_meta_note": 1
+      },
+      "strict_true_positive_pct": 0.0,
+      "note": "UT-FAULT-02-LAKSHADWEEP-ART240-CORPUS-GAP is a Vaquill dataset coverage gap, NOT a fault in Indian law."
+    },
+    "circular": {
+      "total_in_corpus": 88,
+      "audited_sample_size": 30,
+      "verdict_breakdown": {
+        "FP_grounded_mutual_cross_ref": 9,
+        "BORDERLINE_mutual_ref": 21
+      },
+      "strict_true_positive_pct": 0.0,
+      "borderline_mutual_ref_pct": 70.0,
+      "note": "Automated 2-step mutual mention detector flags paired statutory definitions grounded in external conventions or descriptive criteria, not vacuously circular definitions.",
+      "examples_by_verdict": {
+        "FP_grounded_mutual_cross_ref": [
+          {
+            "id": "581534f49043",
+            "citation": "Ca 24022009, cl./reg. 2(u)",
+            "words": "\"service provider\" means the Government as a service provider and includes a licensee as well as any broadcaster, multi system operator (MSO",
+            "explanation": "Direct circular definition: \"service provider\" defines itself tautologically via \"service provider\" without external statutory grounding.",
+            "reason": "Mutually cross-referencing paired terms grounded in external convention/Act or descriptive criteria, not vacuously circular"
+          },
+          {
+            "id": "9f22c06a8de4",
+            "citation": "Regulation24 Feb09[1], cl./reg. 2(u)",
+            "words": "\"service provider\" means the Government as a service provider and includes a licensee as well as any broadcaster, multi system operator(MSO)",
+            "explanation": "Direct circular definition: \"service provider\" defines itself tautologically via \"service provider\" without external statutory grounding.",
+            "reason": "Mutually cross-referencing paired terms grounded in external convention/Act or descriptive criteria, not vacuously circular"
+          },
+          {
+            "id": "41e36e442167",
+            "citation": "Ca 21072010, cl./reg. 3(1)(zb)",
+            "words": "\"service provider\" means the Government as a service provider and includes a licensee as well as any broadcaster, direct to home operator, H",
+            "explanation": "Direct circular definition: \"service provider\" defines itself tautologically via \"service provider\" without external statutory grounding.",
+            "reason": "Mutually cross-referencing paired terms grounded in external convention/Act or descriptive criteria, not vacuously circular"
+          },
+          {
+            "id": "9a2c26d512b0",
+            "citation": "The Tripura Rickshaw Regulation Act,2014, Preamble / Intro(m)",
+            "words": "\"rickshaw\" means any class of rickshaw and includes a three-wheeled cyclerickshaw driven manually or a battery operated rickshaw or a e-rick",
+            "explanation": "Direct circular definition: \"rickshaw\" defines itself tautologically via \"rickshaw\" without external statutory grounding.",
+            "reason": "Mutually cross-referencing paired terms grounded in external convention/Act or descriptive criteria, not vacuously circular"
+          },
+          {
+            "id": "d21d9f7db294",
+            "citation": "The ORISSA MONEY-LENDERS' ACT, 1939, s. 2(h)",
+            "words": "\"interest\" means a rate of interest and includes the return to be made over and above what was actually lent whether the same is charged or ",
+            "explanation": "Direct circular definition: \"interest\" defines itself tautologically via \"interest\" without external statutory grounding.",
+            "reason": "Mutually cross-referencing paired terms grounded in external convention/Act or descriptive criteria, not vacuously circular"
+          }
+        ],
+        "BORDERLINE_mutual_ref": [
+          {
+            "id": "5c55b18dfc94",
+            "citation": "The Beedi and Cigar Workers (Conditions of Employment) Act (CENTRAL ACT), s. 2(e)",
+            "words": "\"contract labour\" means any person engaged or employed in any premises by or through contractor, with or without the knowledge of the employ",
+            "explanation": "Mutual 2-step circular definition: \"contract labour\" and \"contractor\" each define the other without external statutory grounding.",
+            "reason": "Mutual 2-step definition reference (paired contextual terms, rarely genuinely vacuous)"
+          },
+          {
+            "id": "1d0922a4868f",
+            "citation": "The Himachal Pradesh Water Cess On Hydropower Generation Act, 2023, s. 2(c)",
+            "words": "\"hydropower\" means a renewable source of energy that generates power by using water drawn from any water source flowing within the territory",
+            "explanation": "Mutual 2-step circular definition: \"hydropower\" and \"water source\" each define the other without external statutory grounding.",
+            "reason": "Mutual 2-step definition reference (paired contextual terms, rarely genuinely vacuous)"
+          },
+          {
+            "id": "46916e79d401",
+            "citation": "The west bengal paddy purchase tax act, 1970, s. 2(4)",
+            "words": "\"purchased\" means purchased and delivered; -",
+            "explanation": "Direct circular definition: \"purchased\" defines itself tautologically via \"purchased\" without external statutory grounding.",
+            "reason": "Mutual 2-step definition reference (paired contextual terms, rarely genuinely vacuous)"
+          },
+          {
+            "id": "960ef4993bd3",
+            "citation": "Plastic Waste Management Rules, 2016, as amended, 2018, cl./reg. 3",
+            "words": "\"plastic sheet\" means Plastic sheet is the sheet made of plastic; -",
+            "explanation": "Direct circular definition: \"plastic sheet\" defines itself tautologically via \"plastic sheet\" without external statutory grounding.",
+            "reason": "Mutual 2-step definition reference (paired contextual terms, rarely genuinely vacuous)"
+          },
+          {
+            "id": "96024f0d2885",
+            "citation": "The Bonded Labour System (Abolition) Act, 1976, s. 2(d)",
+            "words": "\"bonded debt\" means an advance obtained, or presumed to have been obtained, by a bonded labourer under, or in pursuance of, the bonded labou",
+            "explanation": "Mutual 2-step circular definition: \"bonded debt\" and \"bonded labourer\" each define the other without external statutory grounding.",
+            "reason": "Mutual 2-step definition reference (paired contextual terms, rarely genuinely vacuous)"
+          }
+        ]
+      }
+    },
+    "contradiction": {
+      "total_in_corpus": 80,
+      "audited_sample_size": 30,
+      "all_80_are_competing_non_obstante": true,
+      "verdict_breakdown": {
+        "FP_overclaim_unproven_subject_overlap": 30
+      },
+      "strict_true_positive_pct": 0.0,
+      "note": "80/80 (100%) are merely pairs of 'Notwithstanding anything contained in this Act' clauses in the same Act without proving subject-matter overlap or incompatible legal commands.",
+      "sample_examples": [
+        {
+          "id": "349ec5884a0b",
+          "citation": "The Major Port Authorities Act, 2021, s. 41",
+          "explanation": "Uncoordinated competing Act-wide non-obstante clauses: both s.41 and s.50 unconditionally override \"anything contained in this Act\" with no statutory priority rule between them."
+        },
+        {
+          "id": "89afca824074",
+          "citation": "The Water (Prevention and Control of Pollution) Act, 1974, s. 15",
+          "explanation": "Uncoordinated competing Act-wide non-obstante clauses: both s.15 and s.19 unconditionally override \"anything contained in this Act\" with no statutory priority rule between them."
+        },
+        {
+          "id": "d3ccf534dc41",
+          "citation": "The Protection of Plant Varieties and Farmers Rights Act, 2001, s. 29",
+          "explanation": "Uncoordinated competing Act-wide non-obstante clauses: both s.29 and s.40 unconditionally override \"anything contained in this Act\" with no statutory priority rule between them."
+        },
+        {
+          "id": "47de7c58be76",
+          "citation": "The Trade Marks Act, 1999, s. 112B",
+          "explanation": "Uncoordinated competing Act-wide non-obstante clauses: both s.112B and s.76 unconditionally override \"anything contained in this Act\" with no statutory priority rule between them."
+        },
+        {
+          "id": "ce868f920af9",
+          "citation": "The Income-tax Act, 1961, s. 10BA",
+          "explanation": "Uncoordinated competing Act-wide non-obstante clauses: both s.10BA and s.115J unconditionally override \"anything contained in this Act\" with no statutory priority rule between them"
+        },
+        {
+          "id": "5dd34a2bb809",
+          "citation": "The Electricity Act, 2003, s. 109",
+          "explanation": "Uncoordinated competing Act-wide non-obstante clauses: both s.109 and s.117A unconditionally override \"anything contained in this Act\" with no statutory priority rule between them."
+        }
+      ]
+    },
+    "staleName": {
+      "total_in_corpus": 450,
+      "audited_sample_size": 30,
+      "verdict_breakdown": {
+        "TP_live_stale_name": 18,
+        "FP_advisory_report": 10,
+        "FP_repealed_source_act": 1,
+        "FP_historical_or_transitional": 1
+      },
+      "strict_true_positive_pct": 60.0,
+      "full_corpus_structural_stats": {
+        "total": 450,
+        "law_commission_count": 211,
+        "law_commission_pct": 46.9,
+        "repealed_source_act_count": 19,
+        "constitution_duplicate_in_state_gst": 2
+      },
+      "examples_by_verdict": {
+        "TP_live_stale_name": [
+          {
+            "id": "7f34944d5b6a",
+            "jurisdiction": "bihar",
+            "citation": "The EMPLOYEES’ PROVIDENT FUNDS AND MISCELLANEOUS PROVISIONS ACT, 1952, s. 14B",
+            "words": "h is a sick industrial company and in respect of which a scheme for rehabilitation has been sanctioned by the Board for Industrial",
+            "reason": "Live statutory provision retains abolished body / colonial sovereign term"
+          },
+          {
+            "id": "9b98c007435c",
+            "jurisdiction": "rbi",
+            "citation": "Master Circular on Money Transfer Service Scheme, cl./reg. 3",
+            "words": "sion exists for taking up money transfer business or an appropriate amendment thereto has been filed with the Company Law Board. i",
+            "reason": "Live statutory provision retains abolished body / colonial sovereign term"
+          },
+          {
+            "id": "adfb45e08925",
+            "jurisdiction": "assam",
+            "citation": "The Assam Municipal (Amendment) Act, 1948, Preamble / Intro",
+            "words": "4th June 1948 No. L.93/48/6.— The following Act of the Assam Legislative Assembly, having been assented to in His Majesty's name b",
+            "reason": "Live statutory provision retains abolished body / colonial sovereign term"
+          },
+          {
+            "id": "622433982471",
+            "jurisdiction": "central",
+            "citation": "The Indian Naval Armament Act, 1923, s. preamble",
+            "words": "aval Armament and for the Exchange of Information concerning Naval Construction signed in London on behalf of His Majesty on the t",
+            "reason": "Live statutory provision retains abolished body / colonial sovereign term"
+          },
+          {
+            "id": "61fe4fa045f0",
+            "jurisdiction": "mca",
+            "citation": "Notification, cl./reg. 16",
+            "words": "16. Applicability of rules:- Chairman and Members of the Company Law Board, who fulfill the qualifications and requirements provid",
+            "reason": "Live statutory provision retains abolished body / colonial sovereign term"
+          }
+        ],
+        "FP_advisory_report": [
+          {
+            "id": "02f8f604dcb1",
+            "jurisdiction": "law-commission",
+            "citation": "013 Accessible (Pdf 7.03Mb), cl./reg. 100",
+            "words": "rpose of the sale was defeated. Holding that the plaintiff was entitled to a decree for recovery of land, the Privy Council made t",
+            "reason": "Non-binding report discussing historical bodies (law-commission: 013 Accessible (Pdf 7.03Mb))"
+          },
+          {
+            "id": "0f69607e8c42",
+            "jurisdiction": "law-commission",
+            "citation": "069 Accessible Part 3(Pdf 8.13Mb), cl./reg. 317",
+            "words": "0.14. The underlying principle is that documentary proof is always regarded the better type of testimony. The Privy Council has ob",
+            "reason": "Non-binding report discussing historical bodies (law-commission: 069 Accessible Part 3(Pdf 8.13Mb))"
+          },
+          {
+            "id": "e02337372230",
+            "jurisdiction": "law-commission",
+            "citation": "027 Accessible (Pdf 6.23Mb), cl./reg. 11",
+            "words": "ew, held that the existing section covers execution proceedings¹. The Calcutta decision mainly relies on the Privy Council case² u",
+            "reason": "Non-binding report discussing historical bodies (law-commission: 027 Accessible (Pdf 6.23Mb))"
+          },
+          {
+            "id": "034daebb72bc",
+            "jurisdiction": "law-commission",
+            "citation": "272 Accessible (Pdf 1.28Mb), cl./reg. 2",
+            "words": "f the judicial conscience.'_ 7.17 In Nagendra Nath Dey v. Suresh Chandra Dey,[130] a five-judge bench of the Privy Council held th",
+            "reason": "Non-binding report discussing historical bodies (law-commission: 272 Accessible (Pdf 1.28Mb))"
+          },
+          {
+            "id": "e6da3556e296",
+            "jurisdiction": "moefcc",
+            "citation": "एचएलडब्ल्यूजी-रिपोर्ट-भाग-1_0, cl./reg. 24",
+            "words": "24. The Planning Commission is currently working on a ranking of States based on Environmental Performance Index (EPI) developed b",
+            "reason": "Non-binding report discussing historical bodies (moefcc: एचएलडब्ल्यूजी-रिपोर्ट-भाग-1_0)"
+          }
+        ],
+        "FP_repealed_source_act": [
+          {
+            "id": "1e0f0186385e",
+            "jurisdiction": "central",
+            "citation": "The Sick Industrial Companies (Special Provisions) Repeal Act, 2003, s. 2",
+            "words": "ection 5 of the Sick Industrial Companies (Special Provisions) Act, 1985 (1 of 1986); (b) \"Board'' means the Board for Industrial ",
+            "reason": "Source Act itself is repealed (The Sick Industrial Companies (Special Provisions))"
+          }
+        ],
+        "FP_historical_or_transitional": [
+          {
+            "id": "1bbc2fd65efc",
+            "jurisdiction": "central",
+            "citation": "The States Reorganisation Act, 1956, s. 16",
+            "words": "as Advisers to assist the Council in the performance of its duties, namely:― (a) one person nominated by the Planning Commission; ",
+            "reason": "Historical/transitional/reorganisation provision legitimately referring to abolished body in past tense"
+          }
+        ]
+      }
+    },
+    "wrongReference": {
+      "total_in_corpus": 222,
+      "audited_sample_size": 30,
+      "verdict_breakdown": {
+        "BORDERLINE_level_word_terminology": 11,
+        "FP_drafting_convention_clause_num": 8,
+        "FP_ocr_1_as_l_or_i": 5,
+        "BORDERLINE_stylistic_self_ref": 4,
+        "FP_merged_sections_in_chunk": 1,
+        "TP_wrong_reference": 1
+      },
+      "strict_true_positive_pct": 3.3,
+      "lenient_including_stylistic_pct": 53.3,
+      "full_corpus_structural_stats": {
+        "total": 222,
+        "ocr_1_as_l_or_i_count": 52,
+        "ocr_1_as_l_or_i_pct": 23.4,
+        "cause_breakdown": {
+          "level word": 186,
+          "self-reference": 36
+        }
+      },
+      "examples_by_verdict": {
+        "BORDERLINE_level_word_terminology": [
+          {
+            "id": "4951cfa639ee",
+            "jurisdiction": "puducherry",
+            "citation": "The PUDUCHERRY EXCISE ACT, 1970, s. 1",
+            "words": "clause (18)",
+            "cause": "level word",
+            "reason": "Uses 'clause (18)' instead of 'sub-section (N)' — minor terminological inconsistency"
+          },
+          {
+            "id": "6dc51f93f8e0",
+            "jurisdiction": "central",
+            "citation": "The Sikkim University Act, 2006, s. 40",
+            "words": "clause (7)",
+            "cause": "level word",
+            "reason": "Uses 'clause (7)' instead of 'sub-section (N)' — minor terminological inconsistency"
+          },
+          {
+            "id": "d811376a499d",
+            "jurisdiction": "gujarat",
+            "citation": "The Gujarat Rents, Hotel and Lodging House Rates Control Act, 1947, s. 15",
+            "words": "clause (1)",
+            "cause": "level word",
+            "reason": "Uses 'clause (1)' instead of 'sub-section (N)' — minor terminological inconsistency"
+          },
+          {
+            "id": "eaec2d5f3755",
+            "jurisdiction": "tamil-nadu",
+            "citation": "The MADURAI KAMARAJ UNIVERSITY ACT, 1965, s. 24",
+            "words": "clause (1)",
+            "cause": "level word",
+            "reason": "Uses 'clause (1)' instead of 'sub-section (N)' — minor terminological inconsistency"
+          },
+          {
+            "id": "ff26165f015d",
+            "jurisdiction": "central",
+            "citation": "The Babasaheb Bhimrao Ambedkar University Act, 1994, s. 40",
+            "words": "clause (2)",
+            "cause": "level word",
+            "reason": "Uses 'clause (2)' instead of 'sub-section (N)' — minor terminological inconsistency"
+          }
+        ],
+        "FP_drafting_convention_clause_num": [
+          {
+            "id": "347fe7dfd68e",
+            "jurisdiction": "rbi",
+            "citation": "Reserve Bank of India (Payments Banks – Know Your Customer) Directions, 2025 (Updated as on..., cl./reg. 23",
+            "words": "clause (2)",
+            "cause": "level word",
+            "reason": "Delegated legislation legitimately uses 'clause (N)' (clause (2))"
+          },
+          {
+            "id": "d751d0bd80a9",
+            "jurisdiction": "rbi",
+            "citation": "Reserve Bank of India (All India Financial Institutions – Undertaking of Financial Services)..., cl./reg. 4",
+            "words": "clause (5)",
+            "cause": "level word",
+            "reason": "Delegated legislation legitimately uses 'clause (N)' (clause (5))"
+          },
+          {
+            "id": "51c46b269719",
+            "jurisdiction": "rbi",
+            "citation": "Reserve Bank of India (Payments Banks – Know Your Customer) Directions, 2025 (Updated as on..., cl./reg. 23",
+            "words": "clause (4)",
+            "cause": "level word",
+            "reason": "Delegated legislation legitimately uses 'clause (N)' (clause (4))"
+          },
+          {
+            "id": "358f34f388ff",
+            "jurisdiction": "mca",
+            "citation": "G.S.R 533(E), cl./reg. 40",
+            "words": "clause (2)",
+            "cause": "level word",
+            "reason": "Delegated legislation legitimately uses 'clause (N)' (clause (2))"
+          },
+          {
+            "id": "36d546e6d35b",
+            "jurisdiction": "mca",
+            "citation": "G.S.R 533(E), cl./reg. 40",
+            "words": "clause (1)",
+            "cause": "level word",
+            "reason": "Delegated legislation legitimately uses 'clause (N)' (clause (1))"
+          }
+        ],
+        "FP_ocr_1_as_l_or_i": [
+          {
+            "id": "76ae52b42f95",
+            "jurisdiction": "rbi",
+            "citation": "Foreign Exchange Management (Export of goods and services) Regulations, 2000, cl./reg. 6",
+            "words": "Sub-Section (i)",
+            "cause": "level word",
+            "reason": "OCR misread digit '1' as letter in 'Sub-Section (i)'"
+          },
+          {
+            "id": "68cc2dc29202",
+            "jurisdiction": "state-gst",
+            "citation": "931 The Gazette Of India Regarding Group A And B Hindi Posts Recruitment Rules 2016, cl./reg. 3",
+            "words": "Sub-section (i)",
+            "cause": "level word",
+            "reason": "OCR misread digit '1' as letter in 'Sub-section (i)'"
+          },
+          {
+            "id": "4447c209a7dd",
+            "jurisdiction": "rbi",
+            "citation": "EEFC Account of Units in SEZs, cl./reg. 2",
+            "words": "Sub-Section (i)",
+            "cause": "level word",
+            "reason": "OCR misread digit '1' as letter in 'Sub-Section (i)'"
+          },
+          {
+            "id": "3bed2a1e42bc",
+            "jurisdiction": "rajasthan",
+            "citation": "The RAJASTHAN AGRICULTURAL PRODUCE MARKETS ACT, 1961, s. 7",
+            "words": "sub-section(i)",
+            "cause": "level word",
+            "reason": "OCR misread digit '1' as letter in 'sub-section(i)'"
+          },
+          {
+            "id": "3dfe9b20c055",
+            "jurisdiction": "rbi",
+            "citation": "Foreign Exchange Management (Permissible capital account transactions) Regulations, 2000, cl./reg. 6",
+            "words": "sub-Section(i)",
+            "cause": "level word",
+            "reason": "OCR misread digit '1' as letter in 'sub-Section(i)'"
+          }
+        ],
+        "BORDERLINE_stylistic_self_ref": [
+          {
+            "id": "8fd2cad6e9b2",
+            "jurisdiction": "odisha",
+            "citation": "The Odisha Forest Act, 1972, s. 55",
+            "words": "to the contrary contained in any law, contract, grant or other instruments but save as provided in Section 55-B. - (i) a",
+            "cause": "self-reference",
+            "reason": "Cites own section number by number instead of 'this section' — stylistic, legally unambiguous"
+          },
+          {
+            "id": "62093a26d2f1",
+            "jurisdiction": "karnataka",
+            "citation": "The KARNATAKA ELECTRICITY (TAXATION ON CONSUMPTION OR SALE) ACT, 1959, s. 8",
+            "words": "rt or in any contract or instrument having force by virtue of any such law, but subject to section 8,(a) the performance",
+            "cause": "self-reference",
+            "reason": "Cites own section number by number instead of 'this section' — stylistic, legally unambiguous"
+          },
+          {
+            "id": "2096ab20a4f4",
+            "jurisdiction": "west-bengal",
+            "citation": "The West Bengal Acquisition And Settlement Of Homestead Land Act, 1969, s. 10",
+            "words": "ing revenue or rent under section 8; - (e) the manner of issuing a certificate referred to in section 10; - (f) any othe",
+            "cause": "self-reference",
+            "reason": "Cites own section number by number instead of 'this section' — stylistic, legally unambiguous"
+          },
+          {
+            "id": "bdec92c790d3",
+            "jurisdiction": "madhya-pradesh",
+            "citation": "The Public Money Recovery Act, s. 3",
+            "words": "of an interest referred to in clause (a). (2) Where the property of any person referred to in section 3 is subject to an",
+            "cause": "self-reference",
+            "reason": "Cites own section number by number instead of 'this section' — stylistic, legally unambiguous"
+          }
+        ],
+        "FP_merged_sections_in_chunk": [
+          {
+            "id": "0c8daea86033",
+            "jurisdiction": "uttarakhand",
+            "citation": "The Uttarakhand Open University, s. 36",
+            "words": "al of Arbitration 38. (1) Any dispute arising out of a contract of employment referred to in section 36 between the Univ",
+            "cause": "self-reference",
+            "reason": "Apparent self-reference caused by Vaquill merging adjacent sections"
+          }
+        ],
+        "TP_wrong_reference": [
+          {
+            "id": "63a87814737b",
+            "jurisdiction": "bihar",
+            "citation": "The BOILERS ACT, 1923, Preamble / Intro",
+            "words": "sub-section (b)",
+            "cause": "level word",
+            "reason": "Genuine level-word / reference slip (sub-section (b))"
+          }
+        ]
+      }
+    }
+  },
+  "major_false_positive_patterns": [
+    "1. Law Commission Advisory Reports (1,439 faults = 6.6% of entire dataset, 24.2% of regulator corpus): Non-binding Law Commission PDFs mislabeled in Vaquill as in-force regulations.",
+    "2. Repealed Source Acts Marked in_force in State Parquets (1,337+ refToInactive faults alone): State parquets still carry stale copies of repealed Central Acts (IPC 1860, CrPC 1973, IEA 1872, Companies Act 1956) marked in_force=True, generating phantom 'live statute cites repealed Act' faults.",
+    "3. Punctuation / Unbalanced Parens (3,454 faults): Heavily polluted by standard single-paren list markers ('a)', '1)', 'i)' = 1,183+ in words alone), garbled PDF OCR ('(41 ', 'subseeti)J', 'defacmg'), and Vaquill chunk boundary truncations ('environment), is involved...'). Genuine statutory paren typos exist (e.g. Telecommunications Act 2023 s. 56 '(n) )') but are a minority.",
+    "4. Dangling References (4,033 faults): Massively polluted by Vaquill PDF extraction gaps (dropping real sections like IT Act 2000 s. 43, SARFAESI Act s. 17, States Reorganisation Act 1956 s. 126), Law Commission reports (365), Amendment/Extension Acts quoting principal Acts (258), external Act references misclassified as intra-Act ('section 195 and Chapter XXVI of CrPC'), and OCR ('45I' -> '451').",
+    "5. Duplicate Designation (1,671 faults): Heavily polluted by bilingual Gazette of India Hindi+English notifications colliding clause numbers in one chunk, Vaquill merging multiple sections/Schedules into one chunk (e.g. Nagaland GST s. 47(2) stuffed into s. 7), and Proviso/Explanation sub-lists restarting numbering.",
+    "6. Automated Figure Slips (0/8 automated TP; 1/10 lenient): Regex tripped on unit conversions ('ten months (300 days)'), double-spaced words ('twenty  one (21)'), next sub-section numbers ('five percent. (3)'), and OCR ('Rs.50,0001').",
+    "7. Conflicting Definitions (0/13 TP): 100% are intentional chapter-, section-, or rule-scoped definitions overriding general Act-wide definitions — standard statutory drafting.",
+    "8. Contradictions (0/80 proven contradictions): 100% are pairs of non-obstante clauses in the same Act without proving subject-matter overlap or incompatible legal commands.",
+    "9. Circular Definitions (88 faults): Paired statutory terms ('aircraft'/'airframes', 'Contracting Organisation'/'Contracting Party') grounded in external conventions or descriptive predicates.",
+    "10. Wrong References (222 faults): 52/222 (23.4%) are OCR turning 'sub-section (1)' into 'sub-section (l)' / '(i)'; most of the rest are standard delegated-legislation 'clause (N)' terminology or stylistic self-references."
+  ],
+  "cleanest_rock_solid_subsets": [
+    "heldUnconstitutional (34/43 strict unique exact-provision TP; 42/43 substantive SC holdings — deduplicate 6 cross-corpus repeats, fix 2 wrong section pointers, remove Art. 213(2)(a) mislabel).",
+    "refToInactive on genuinely LIVE Central/State/Regulator Acts (excluding 720 law-commission, 1,337 repealed source Acts, 743 Labour Code 2019/2020 repeals, and saving/transitional clauses): ~70-75% of 11,684 are real un-updated live statutory citations to IPC 1860, CrPC 1973, IEA 1872, Companies Act 1956, Land Acquisition Act 1894, etc.",
+    "wrongWord (2/2 verified official India Code title typos, though minor portal-metadata typos).",
+    "Clean subset of Central Act punctuation typos where full raw section text is clean and has literal double-paren typos like Telecommunications Act 2023 s. 56 '(n) )'."
+  ]
+}

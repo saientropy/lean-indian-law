@@ -933,6 +933,8 @@ class IndianLawCorpus:
 
 def parse_bill_json(path: Path) -> Bill:
     data = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(data, dict):
+        raise ValueError(f"Expected a JSON object at root, got {type(data).__name__}")
     clauses: List[Clause] = []
     for c in data.get("clauses", []):
         subs: List[Subdivision] = []
@@ -2872,9 +2874,17 @@ def main(argv: Optional[List[str]] = None) -> int:
             print(f"ERROR: Bill file not found: {bpath}", file=sys.stderr)
             return 2
         if bpath.suffix.lower() == ".json":
-            bill = parse_bill_json(bpath)
+            try:
+                bill = parse_bill_json(bpath)
+            except (json.JSONDecodeError, UnicodeDecodeError, KeyError, TypeError, ValueError) as exc:
+                print(f"ERROR: Failed to parse JSON bill {bpath}: {exc}", file=sys.stderr)
+                return 1
         else:
-            bill = parse_bill_text(bpath)
+            try:
+                bill = parse_bill_text(bpath)
+            except UnicodeDecodeError as exc:
+                print(f"ERROR: Failed to read bill file {bpath}: {exc}", file=sys.stderr)
+                return 1
 
     linter = BillLinter(bill, corpus)
     faults, refs = linter.run_all_checks()

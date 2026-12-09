@@ -1,0 +1,159 @@
+{
+  "suite": "lean-indian-law adversarial kernel mutation suite",
+  "repo": "/home/antigravity/lean-indian-law",
+  "total_tests": 10,
+  "passed": 8,
+  "failed": 2,
+  "all_passed": false,
+  "total_elapsed_s": 107.319,
+  "results": [
+    {
+      "test": "1_forbidden_construct_scan",
+      "passed": true,
+      "files_scanned": 2143,
+      "code_hits_count": 0,
+      "code_hits": [],
+      "comment_or_string_hits_ignored": 184,
+      "elapsed_s": 93.649
+    },
+    {
+      "test": "2_print_axioms_audit",
+      "passed": false,
+      "theorems_audited": 62,
+      "theorems_parsed": 56,
+      "libraries_covered": [
+        "BasicStructure",
+        "BillLint",
+        "Central",
+        "CitizenRights",
+        "Const",
+        "Faults",
+        "Instruments",
+        "Kernel",
+        "Regulators",
+        "Rules",
+        "ScHoldings",
+        "States",
+        "States.Faults",
+        "TerritorialCoverage",
+        "Tribunals"
+      ],
+      "non_standard_axioms": [],
+      "missing_theorems": [
+        "IndianLaw.Tribunals.Registry.tribunal_count",
+        "IndianLaw.Tribunals.Registry.all_tribunal_faults_ok",
+        "IndianLaw.Tribunals.Registry.customs_corpus_lacks_s129",
+        "IndianLaw.Tribunals.Registry.tribunal_coverage_ok",
+        "IndianLaw.Instruments.SpecialRegimes.all_special_regime_faults_ok",
+        "BasicStructure.no_coalition_defeats_basic_structure"
+      ],
+      "unique_axioms_seen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "returncode": 1,
+      "elapsed_s": 0.91,
+      "stderr": ""
+    },
+    {
+      "test": "3_mutation_1_ref_ok",
+      "passed": false,
+      "control_passed": false,
+      "mutation_rejected": true,
+      "control_elapsed_s": 0.578,
+      "mutation_elapsed_s": 0.47,
+      "mutation_error_excerpt": "/tmp/pt_mut/mut1_ref_ok_mutated.lean:7:43: error: Tactic `decide` proved that the proposition\n  badRef.ok = true\nis false"
+    },
+    {
+      "test": "4_mutation_2_index_part",
+      "passed": true,
+      "control_passed": true,
+      "subcases": {
+        "drop_1_section": {
+          "rejected": true,
+          "elapsed_s": 0.616,
+          "error_excerpt": "/tmp/pt_mut/mut2_index_drop.lean:6:59: error: Tactic `decide` proved that the proposition\n  Group.indexes false \"/in/const/sch\" groups (List.drop 1 secs) = true\nis false"
+        },
+        "swap_2_sections": {
+          "rejected": true,
+          "elapsed_s": 0.718,
+          "error_excerpt": "/tmp/pt_mut/mut2_index_swap.lean:9:59: error: Tactic `decide` proved that the proposition\n  Group.indexes false \"/in/const/sch\" groups swappedSecs = true\nis false"
+        },
+        "alter_1_char_pfx": {
+          "rejected": true,
+          "elapsed_s": 0.469,
+          "error_excerpt": "/tmp/pt_mut/mut2_index_pfx.lean:6:52: error: Tactic `decide` proved that the proposition\n  Group.indexes false \"/in/const/scX\" groups secs = true\nis false"
+        }
+      }
+    },
+    {
+      "test": "5_mutation_3_not_among",
+      "passed": true,
+      "control_passed": true,
+      "mutation_rejected": true,
+      "control_elapsed_s": 0.624,
+      "mutation_elapsed_s": 0.735,
+      "mutation_error_excerpt": "/tmp/pt_mut/mut3_notamong_mutated.lean:9:43: error: Tactic `decide` proved that the proposition\n  f_mutated.ok = true\nis false"
+    },
+    {
+      "test": "6_mutation_4_parens_unbalanced",
+      "passed": true,
+      "control_passed": true,
+      "mutation_rejected": true,
+      "control_elapsed_s": 0.697,
+      "mutation_elapsed_s": 0.551,
+      "mutation_error_excerpt": "/tmp/pt_mut/mut4_parens_mutated.lean:11:51: error: Tactic `decide` proved that the proposition\n  f_balanced.ok = true\nis false"
+    },
+    {
+      "test": "7_mutation_5_fault_counted",
+      "passed": true,
+      "control_passed": true,
+      "mutation_rejected": true,
+      "control_elapsed_s": 0.717,
+      "mutation_elapsed_s": 1.291,
+      "mutation_error_excerpt": "/tmp/pt_mut/mut5_counted_mutated.lean:14:0: error: Not a definitional equality: the left-hand side\n  f_tampered.words\nis not definitionally equal to the right-hand side\n  String.ofList w_tampered\n/tmp/pt_mut/mut5_counted_mutated.lean:14:44: error: Type mismatch\n  rfl\nhas type\n  ?m.2 = ?m.2\nbut is expected to have type\n  f_tampered.counted"
+    },
+    {
+      "test": "8_mutation_6_basic_structure",
+      "passed": true,
+      "subcases": {
+        "loophole_basicStructure1973_2026": {
+          "rejected": true,
+          "elapsed_s": 1.034,
+          "error_excerpt": "/tmp/pt_mut/mut6_bs_loophole.lean:7:2: error: Tactic `decide` proved that the proposition\n  Loophole Reading.basicStructure1973 2026 Actor.primeMinister Const2026.rules\nis false"
+        },
+        "emergency_1975_on_Const2026": {
+          "rejected": true,
+          "elapsed_s": 0.586,
+          "error_excerpt": "/tmp/pt_mut/mut6_bs_emergency.lean:7:2: error: Tactic `decide` proved that the proposition\n  EmergencyLawful Const2026.rules june1975Proclamation\nis false"
+        }
+      }
+    },
+    {
+      "test": "9_mutation_7_territorial_coverage",
+      "passed": true,
+      "subcases": {
+        "drop_goa_all_28_states": {
+          "rejected": true,
+          "elapsed_s": 1.034,
+          "error_excerpt": "/tmp/pt_mut/mut7_terr_drop_goa.lean:11:54: error: Tactic `decide` proved that the proposition\n  statesNoGoa.length = 28\nis false"
+        },
+        "change_1_sq_km_total_land": {
+          "rejected": true,
+          "elapsed_s": 0.88,
+          "error_excerpt": "/tmp/pt_mut/mut7_terr_area_1sqkm.lean:12:59: error: Tactic `decide` proved that the proposition\n  totalLandTampered = 3287263\nis false"
+        }
+      }
+    },
+    {
+      "test": "10_mutation_8_citizen_rights",
+      "passed": true,
+      "control_passed": true,
+      "mutation_rejected": true,
+      "control_elapsed_s": 0.51,
+      "mutation_elapsed_s": 0.443,
+      "mutation_error_excerpt": "/tmp/pt_mut/mut8_citizen_mutated.lean:14:73: error: Tactic `decide` proved that the proposition\n  mutatedChecks.all AuthorityCheck.ok = true\nis false"
+    }
+  ]
+}

@@ -13,7 +13,7 @@ Writes:
   - build/citizen/rules_verified.json
   - build/citizen/repealed_lookup.json
 
-Every single statutory and constitutional citation across all 54 citizen
+Every single statutory and constitutional citation across all 58 citizen
 authority checks is resolved to a real compiled `Sec` declaration in
 `IndianLaw.Central.*` or `IndianLaw.Const.*` and verified `.inForce` by
 Lean 4's kernel (`by decide +kernel`, zero `sorry`, zero `native_decide`,
@@ -61,16 +61,20 @@ TELECOM_2023 = "/in/central/IND_central_20101"    # Telecommunications Act, 2023
 COMP_2013 = "/in/central/IND_central_2114"        # Companies Act, 2013
 FEMA_1999 = "/in/central/IND_central_1988"        # Foreign Exchange Management Act, 1999
 CCI_2002 = "/in/central/IND_central_2010"         # Competition Act, 2002
+TPA_1882 = "/in/central/IND_central_2338"         # Transfer of Property Act, 1882
+WAGES_2019 = "/in/central/IND_central_15793"      # Code on Wages, 2019
+EPF_1952 = "/in/central/IND_central_2152"         # Employees' Provident Funds and Miscellaneous Provisions Act, 1952
+CANTON_2006 = "/in/central/IND_central_2066"      # Cantonments Act, 2006
 
 DEPT_LABELS = {
     "rto": "RTO & Traffic Police",
     "passport": "Passport Office (PSK) & Police Verification",
     "police": "Police Station, FIR & Arrest",
-    "land": "Municipal, Land, Sub-Registrar & Tehsildar",
+    "land": "Municipal, Land, Sub-Registrar, Tehsildar & Cantonments",
     "tax": "Income Tax, GST & Customs",
     "banking": "Banks, RBI, Loan Apps & Recovery Agents",
     "consumer": "Electricity, Telecom, Airlines & Consumer",
-    "institutions": "Colleges, Hospitals, Employers & Private Aadhaar",
+    "institutions": "Colleges, Hospitals, Landlords, Employers & Private Aadhaar",
     "corruption": "Bribery, Public Servants & RTI Refusals",
 }
 
@@ -190,7 +194,7 @@ CHECKS: list[dict[str, Any]] = [
         "rti_questions": [
             "Please provide a certified copy of the current State Government Gazette notification under s. 200(1) of the Motor Vehicles Act, 1988 specifying the ranks of officers authorized to compound offences.",
             "Please confirm the rank and authorization status under s. 200 MV Act of the officer bearing the specified name/buckle number who issued my challan.",
-            "Please clarify whether a Traffic Constable / Home Guard is authorized to collect spot fines or issue compounding challans independently.",
+            "Please provide a certified copy of any departmental circular or standing order specifying whether a Traffic Constable or Home Guard is empowered to collect spot fines or issue compounding challans independently.",
             "Please provide the procedure to contest and cancel a challan issued by an officer lacking s. 200 statutory authorization.",
         ],
         "rti_life_liberty": False,
@@ -203,7 +207,7 @@ CHECKS: list[dict[str, Any]] = [
         "dept": "rto",
         "verdict": "illegal",
         "claim": "RTO official demands an 'agent / tout fee' or refuses a direct online Parivahan / Sarathi application",
-        "keywords": ["rto", "agent", "tout", "broker", "sarathi", "parivahan", "driving licence", "registration", "fee"],
+        "keywords": ["rto", "agent", "tout", "broker", "sarathi", "parivahan", "driving licence", "registration", "fee", "bribe"],
         "primary_ref": C(MV_1988, "9", "1"),
         "secondary_refs": [C(MV_1988, "41", "1"), C(PC_1988, "7A")],
         "rti_ref": RTI_S6,
@@ -218,7 +222,7 @@ CHECKS: list[dict[str, Any]] = [
             "Please provide the current day-by-day processing status and officer-wise file movement log of my Parivahan/Sarathi application number.",
             "Please state the specific statutory deficiency, if any, recorded in writing for delaying or refusing my application.",
             "Please provide a copy of the Citizen Charter timeline for issuance of Driving Licence / RC / transfer at this RTO.",
-            "Please provide the official schedule of government fees applicable to my service and confirm whether any private agent or intermediary is legally required.",
+            "Please provide a certified copy of the official schedule of government fees applicable to my service and any departmental circular regarding the role of private agents or intermediaries.",
         ],
         "rti_life_liberty": False,
         "escalation_portal_name": "Parivahan Grievance / CPGRAMS / State Transport Vigilance",
@@ -234,7 +238,7 @@ CHECKS: list[dict[str, Any]] = [
         "primary_ref": C(MV_1988, "129"),
         "secondary_refs": [C(MV_1988, "177"), C(MV_1988, "200", "1")],
         "rti_ref": RTI_S6,
-        "law_citation": "Motor Vehicles Act, 1988 s. 129, s. 177 & s. 200 + Constitution Art. 20(2) (Double Jeopardy principle)",
+        "law_citation": "Motor Vehicles Act, 1988 s. 129, s. 177 & s. 200(2) + State Traffic Police Circulars",
         "statutory_rule": "Under s. 200(2) of the Motor Vehicles Act, 1988, once an offence is compounded, no further proceeding shall be taken against the offender in respect of that same offence. A compounding receipt for a single-day helmet or missing-document violation protects you from being fined repeatedly for the same continuing trip on that calendar day (barring a fresh distinct violation like jumping a red light or speeding).",
         "sc_or_regulator_mandate": "MoRTH / State Traffic Police circulars recognize same-day challan receipts for non-carrying of helmet/documents to allow the motorist to return home/procure the item without repeated harassment.",
         "what_to_say": "Sir, I have already been issued and paid an official challan today for this exact offence—here is the e-Challan receipt with timestamp. Under s. 200(2) MV Act, a compounded offence cannot be penalized again for the same trip.",
@@ -271,7 +275,7 @@ CHECKS: list[dict[str, Any]] = [
         "rti_questions": [
             "Please provide the exact date of receipt of my Form 28 NOC / re-registration application and its current file movement status on Vahan.",
             "Please provide a copy of the written order with recorded reasons, if my NOC was refused under s. 48(3) of the Motor Vehicles Act, 1988.",
-            "Since 30 days have elapsed since application, please confirm whether deemed grant under s. 48(4) MV Act has taken effect.",
+            "Please provide a certified copy of the file notings and status record showing whether my Form 28 application crossed the 30-day statutory period under s. 48(4) MV Act without a communicated refusal order.",
             "Please provide the name and designation of the officer responsible for pending verification beyond the Citizen Charter timeline.",
         ],
         "rti_life_liberty": False,
@@ -332,7 +336,7 @@ CHECKS: list[dict[str, Any]] = [
             "Please confirm whether an opportunity of personal hearing or written representation was granted prior to the adverse decision.",
             "Please provide the name, designation, and address of the Appellate Authority under s. 11 of the Passports Act, 1967.",
         ],
-        "rti_life_liberty": True,
+        "rti_life_liberty": False,
         "escalation_portal_name": "Passport Seva Grievance / MADAD / CPGRAMS",
         "escalation_portal_url": "https://portal2.passportindia.gov.in/",
         "bribe_relevant": False,
@@ -355,9 +359,9 @@ CHECKS: list[dict[str, Any]] = [
         "rti_authority": "Central Public Information Officer (CPIO), Regional Passport Office (RPO), MEA",
         "rti_questions": [
             "Please provide a copy of the MEA circular/rule under which the PSK counter officer demanded a marriage certificate / husband's NOC for my Passport File Number.",
-            "Please confirm whether MEA's December 2016 Passport Rules notification abolishing mandatory marriage certificates remains in force.",
+            "Please provide a certified copy of MEA's December 2016 Passport Rules notification abolishing mandatory marriage certificates and any subsequent superseding notification on record.",
             "Please provide the exact written deficiency note recorded on my file during my PSK appointment.",
-            "Please confirm the date by which my application will be processed without requiring unauthorized spousal documents.",
+            "Please provide a certified copy of the MEA Citizen Charter processing timeline applicable to my Passport File Number.",
         ],
         "rti_life_liberty": False,
         "escalation_portal_name": "Passport Seva Grievance Portal (MEA)",
@@ -371,7 +375,7 @@ CHECKS: list[dict[str, Any]] = [
         "claim": "Police verification officer demands extra documents not in the MEA checklist (e.g., landlord affidavit, parents' birth certificates)",
         "keywords": ["extra documents", "landlord", "parents birth certificate", "police verification", "passport", "checklist", "mea"],
         "primary_ref": C(PASS_1967, "5", "2"),
-        "secondary_refs": [C(PASS_1967, "5")],
+        "secondary_refs": [K("21")],
         "rti_ref": RTI_S6,
         "law_citation": "Passports Act, 1967 s. 5(1) & s. 5(2) + MEA Police Verification Guidelines",
         "statutory_rule": "Under s. 5(2) of the Passports Act, 1967, inquiry is limited to verifying citizenship, identity, current residential address, and absence of disqualifying criminal proceedings under s. 6(2). Police officers cannot invent extra-statutory document demands outside the MEA Document Advisor checklist.",
@@ -401,19 +405,19 @@ CHECKS: list[dict[str, Any]] = [
         "secondary_refs": [K("21")],
         "rti_ref": RTI_S6,
         "law_citation": "Passports Act, 1967 s. 6(2)(f) + Constitution Art. 21 + GSR 570(E)",
-        "statutory_rule": "Under s. 6(2)(f) of the Passports Act, 1967, a passport can be refused ONLY if 'proceedings in respect of an offence alleged to have been committed by the applicant are pending before a criminal court in India'. A mere FIR at the police investigation stage, where no chargesheet has been filed and no Magistrate has taken cognizance, is NOT a pending criminal court proceeding!",
-        "sc_or_regulator_mandate": "Consistent High Court & Supreme Court jurisprudence (including Bombay, Madras, Delhi, Telangana HCs and MEA Office Memorandum VI/401/1/5/2019 dated 10 Oct 2019) confirms that mere registration of an FIR does not bar issuance/renewal of a passport under s. 6(2)(f).",
-        "what_to_say": "Sir, under s. 6(2)(f) of the Passports Act and MEA's Office Memorandum dated 10.10.2019, mere pendency of an FIR without a court taking cognizance does not bar passport issuance. Please issue my passport or record written reasons under s. 5(3).",
-        "do_not": "Do not conceal a pending FIR on the application form (suppression is a separate ground under s. 12)—disclose it transparently and cite MEA OM dated 10.10.2019.",
+        "statutory_rule": "Under s. 6(2)(f) of the Passports Act, 1967, a passport can be refused ONLY if 'proceedings in respect of an offence alleged to have been committed by the applicant are pending before a criminal court in India'. A mere FIR at the police investigation stage, where no chargesheet has been filed and no Magistrate has taken cognizance, is NOT a pending criminal court proceeding! However, once a criminal court has taken cognizance / chargesheet is pending in court, s. 6(2)(f) DOES apply and you must obtain prior Court permission / NOC under MEA Notification GSR 570(E) (1993) (typically issued for 1-year validity unless the court specifies a longer period).",
+        "sc_or_regulator_mandate": "Consistent High Court & Supreme Court jurisprudence (including Bombay, Madras, Delhi, Telangana HCs and MEA Office Memorandum VI/401/1/5/2019 dated 10 Oct 2019) confirms that mere registration of an FIR without court cognizance does not bar passport issuance/renewal under s. 6(2)(f), while GSR 570(E) provides the statutory court-permission exemption once cognizance is taken.",
+        "what_to_say": "Sir, under s. 6(2)(f) of the Passports Act and MEA's Office Memorandum dated 10.10.2019, mere pendency of an FIR without a court taking cognizance does not bar passport issuance (and where court cognizance exists, GSR 570(E) allows issuance with court permission). Please issue my passport or record written reasons under s. 5(3).",
+        "do_not": "Do not conceal a pending FIR on the application form (suppression is a separate ground under s. 12)—disclose it transparently and cite MEA OM dated 10.10.2019 (or attach court permission under GSR 570(E) if cognizance has been taken).",
         "officer_penalty": "Refusal order is routinely set aside by High Courts under Art. 226 with directions to issue the passport within 2–4 weeks.",
         "rti_authority": "Central Public Information Officer (CPIO), Regional Passport Office (RPO), MEA",
         "rti_questions": [
             "Please provide a copy of MEA Office Memorandum No. VI/401/1/5/2019 dated 10.10.2019 regarding issuance of passports where only an FIR is pending without court cognizance.",
             "Please confirm whether the RPO has any record showing a criminal court has taken cognizance against me in relation to my Passport File Number.",
             "Please provide a copy of the written order under s. 5(3) recording reasons for holding/refusing my passport application.",
-            "Please state the timeline for clearing my file upon verification that no proceedings are pending before a criminal court.",
+            "Please provide a certified copy of the MEA standard operating procedure and Citizen Charter processing timeline for clearing passport files where no court cognizance is on record.",
         ],
-        "rti_life_liberty": True,
+        "rti_life_liberty": False,
         "escalation_portal_name": "Passport Seva Grievance / CPGRAMS",
         "escalation_portal_url": "https://portal2.passportindia.gov.in/",
         "bribe_relevant": False,
@@ -436,7 +440,7 @@ CHECKS: list[dict[str, Any]] = [
         "rti_authority": "Central Public Information Officer (CPIO), Regional Passport Office (RPO), MEA",
         "rti_questions": [
             "Please provide the complete date-wise movement log and current stage of my Passport File Number from submission till date.",
-            "Please state the exact reason why my passport has not been dispatched despite crossing the MEA Citizen Charter timeline.",
+            "Please provide a certified copy of the recorded file notings and written grounds, if any, for non-dispatch of my passport beyond the MEA Citizen Charter timeline.",
             "Please provide the name and designation of the officer currently holding my file for action.",
             "Please provide the date on which the RPO sent a reminder to the Police Department regarding pending Police Verification, if applicable.",
         ],
@@ -471,7 +475,7 @@ CHECKS: list[dict[str, Any]] = [
             "Please state the action taken on my written complaint sent to the SP/DCP under s. 173(4) BNSS, 2023.",
             "Please provide a copy of the departmental circular issued to SHOs regarding mandatory registration of Zero FIR under s. 173(1) BNSS, 2023.",
         ],
-        "rti_life_liberty": True,
+        "rti_life_liberty": False,
         "escalation_portal_name": "State Police CCTNS / e-FIR Portal / SP Office (BNSS s. 173(4))",
         "escalation_portal_url": "https://digitalpolice.gov.in/",
         "bribe_relevant": True,
@@ -483,7 +487,7 @@ CHECKS: list[dict[str, Any]] = [
         "claim": "Police refuses to register an FIR for a cognizable offence or refuses to give a free copy of the FIR",
         "keywords": ["fir", "refuse fir", "free copy", "cognizable", "lalita kumari", "bnss 173", "sho", "complaint"],
         "primary_ref": C(BNSS_2023, "173", "2"),
-        "secondary_refs": [C(BNSS_2023, "173"), C(BNS_2023, "198")],
+        "secondary_refs": [C(BNS_2023, "198")],
         "rti_ref": RTI_S6,
         "law_citation": "BNSS, 2023 s. 173(1) & s. 173(2) + Lalita Kumari v. Govt. of UP (2014) 2 SCC 1",
         "statutory_rule": "Under s. 173(1) BNSS, registration of an FIR is mandatory whenever information discloses a cognizable offence. Under s. 173(2) BNSS, a copy of the registered FIR MUST be given forthwith, FREE OF COST, to the informant or victim.",
@@ -498,7 +502,7 @@ CHECKS: list[dict[str, Any]] = [
             "Please provide a certified copy of the FIR free of cost as mandated by s. 173(2) BNSS, 2023, if registered.",
             "Please provide the action taken report on my representation sent to the SP/DCP under s. 173(4) BNSS.",
         ],
-        "rti_life_liberty": True,
+        "rti_life_liberty": False,
         "escalation_portal_name": "Digital Police / State Police Grievance / Magistrate (BNSS s. 175(3))",
         "escalation_portal_url": "https://digitalpolice.gov.in/",
         "bribe_relevant": True,
@@ -512,10 +516,10 @@ CHECKS: list[dict[str, Any]] = [
         "primary_ref": C(BNSS_2023, "35", "1"),
         "secondary_refs": [K("21"), K("22", "1")],
         "rti_ref": RTI_S7,
-        "law_citation": "BNSS, 2023 s. 35(1)(b) & s. 35(3) (formerly CrPC s. 41/41A) + Arnesh Kumar v. State of Bihar (2014) 8 SCC 273",
-        "statutory_rule": "Under s. 35(1)(b) and s. 35(3) of BNSS, 2023, for any offence punishable with imprisonment up to 7 years, police CANNOT arrest mechanically—they must first issue a written Notice of Appearance under s. 35(3). Arrest is permitted ONLY if the officer records specific written reasons justifying necessity (preventing further offence, tampering with evidence, or absconding).",
+        "law_citation": "BNSS, 2023 s. 35(1)(a)-(b) & s. 35(3) (formerly CrPC s. 41/41A) + Arnesh Kumar v. State of Bihar (2014) 8 SCC 273",
+        "statutory_rule": "Under s. 35(1)(b) and s. 35(3) of BNSS, 2023, for any offence punishable with imprisonment up to 7 years (other than a cognizable offence committed in the police officer's presence under s. 35(1)(a)), police CANNOT arrest mechanically—they must first issue a written Notice of Appearance under s. 35(3). Arrest without warrant is permitted ONLY if the officer records specific written reasons establishing at least one of the 5 statutory necessity grounds under s. 35(1)(b)(ii): (a) preventing further offence, (b) proper investigation of the offence, (c) preventing disappearance or tampering with evidence, (d) preventing inducement, threat, or promise to any witness, or (e) ensuring presence before the Court (preventing absconding).",
         "sc_or_regulator_mandate": "In Arnesh Kumar v. State of Bihar (2014) and Satender Kumar Antil v. CBI (2022), the Supreme Court held that police officers who arrest in violation of s. 41/41A (now BNSS s. 35) face BOTH departmental action AND Contempt of Court proceedings before the High Court.",
-        "what_to_say": "Sir, this offence is punishable with up to 7 years. Under BNSS s. 35(3) and the Supreme Court's Arnesh Kumar judgment, I am willing to cooperate with the investigation upon receiving a s. 35(3) notice. Please record written reasons if you still intend to arrest.",
+        "what_to_say": "Sir, this offence is punishable with up to 7 years. Under BNSS s. 35(3) and the Supreme Court's Arnesh Kumar judgment, I am willing to cooperate with the investigation upon receiving a s. 35(3) notice. Please record written reasons under s. 35(1)(b)(ii) if you still intend to arrest.",
         "do_not": "Do not resist physically or flee—insist calmly that the officer serve the s. 35(3) notice or record written grounds of arrest, and immediately inform your lawyer and family.",
         "officer_penalty": "Contempt of Court proceedings in the High Court + departmental inquiry (Arnesh Kumar v. State of Bihar); illegal detention compensation under Art. 21.",
         "rti_authority": "Public Information Officer, Office of the SP / DCP (mark 'LIFE & LIBERTY — 48 HOURS under s. 7(1) proviso')",
@@ -537,7 +541,7 @@ CHECKS: list[dict[str, Any]] = [
         "claim": "Police arrests a woman after sunset and before sunrise without a Magistrate's prior written permission & female officer",
         "keywords": ["woman arrest", "sunset", "sunrise", "night arrest", "female officer", "bnss 43", "magistrate permission"],
         "primary_ref": C(BNSS_2023, "43", "5"),
-        "secondary_refs": [K("21"), C(BNSS_2023, "43", "1")],
+        "secondary_refs": [K("21")],
         "rti_ref": RTI_S7,
         "law_citation": "BNSS, 2023 s. 43(5) & s. 43(1) proviso + Constitution Art. 21",
         "statutory_rule": "Under s. 43(5) of BNSS, 2023, SAVE IN EXCEPTIONAL CIRCUMSTANCES, NO WOMAN shall be arrested after sunset and before sunrise; and where exceptional circumstances exist, a WOMAN POLICE OFFICER must make a written report and obtain PRIOR PERMISSION of the Judicial Magistrate of the First Class before making the arrest.",
@@ -633,14 +637,14 @@ CHECKS: list[dict[str, Any]] = [
             "Please confirm the date of alleged offence and whether BNS 2023 / BNSS 2023 applies under s. 358 BNS and s. 531 BNSS.",
             "Please provide the name and designation of the officer who issued the notice or summons.",
         ],
-        "rti_life_liberty": True,
+        "rti_life_liberty": False,
         "escalation_portal_name": "National Cyber Crime / NHRC / High Court Quashing (BNSS s. 528)",
         "escalation_portal_url": "https://hrcnet.nic.in/",
         "bribe_relevant": True,
     },
 
     # =========================================================================
-    # 4. MUNICIPAL, LAND, SUB-REGISTRAR & TEHSILDAR (6 checks)
+    # 4. MUNICIPAL, LAND, SUB-REGISTRAR, TEHSILDAR & CANTONMENTS (7 checks)
     # =========================================================================
     {
         "id": "land_01",
@@ -652,8 +656,8 @@ CHECKS: list[dict[str, Any]] = [
         "secondary_refs": [K("300A"), K("14")],
         "rti_ref": RTI_S7,
         "law_citation": "Constitution of India Art. 21 & Art. 300A + In Re: Directions in the Matter of Demolition of Structures (2024 SCC OnLine SC 3291)",
-        "statutory_rule": "Under Article 21 (right to shelter) and Article 300A (no deprivation of property save by authority of law), NO authority can demolish any residential or commercial structure without strict due process. Being accused or even convicted of a crime is NEVER a ground for demolition.",
-        "sc_or_regulator_mandate": "In its landmark 13 Nov 2024 pan-India judgment (In Re: Demolition of Structures), the Supreme Court mandated: (1) minimum 15-day prior Show Cause Notice via Registered Post + affixation, (2) personal hearing, (3) reasoned final speaking order, (4) 15-day window to appeal/vacate, and (5) full videography of demolition—binding on ALL states under Art. 142.",
+        "statutory_rule": "Under Article 21 (right to shelter) and Article 300A (no deprivation of property save by authority of law), NO authority can demolish any residential or commercial structure without strict due process. Being accused or even convicted of a crime is NEVER a ground for demolition. Note: The Supreme Court's 13 Nov 2024 pan-India 15-day guidelines expressly carve out unauthorized structures on public roads, streets, footpaths, railway lines, waterbodies/riverbeds, and demolitions carried out pursuant to a Court order.",
+        "sc_or_regulator_mandate": "In its landmark 13 Nov 2024 pan-India judgment (In Re: Demolition of Structures), the Supreme Court mandated: (1) minimum 15-day prior Show Cause Notice via Registered Post + affixation, (2) personal hearing, (3) reasoned final speaking order, (4) 15-day window to appeal/vacate, and (5) full videography of demolition—binding on ALL states under Art. 142 (except encroachments on public roads/footpaths/railway lines/waterbodies or Court-ordered demolitions).",
         "what_to_say": "Under the Supreme Court's binding pan-India judgment dated 13.11.2024 (In Re: Demolition of Structures), demolition requires a 15-day prior registered Show Cause Notice, personal hearing, and a reasoned speaking order with a 15-day appellate window. Any demolition without this is Contempt of the Supreme Court.",
         "do_not": "Do not obstruct officials physically—record video, demand the written speaking order, and immediately move the High Court / District Court for an urgent stay and Contempt petition.",
         "officer_penalty": "Personal Contempt of Supreme Court + criminal prosecution + personal financial liability of the erring officer to pay restitution and rebuild the demolished structure out of their own pocket!",
@@ -741,11 +745,11 @@ CHECKS: list[dict[str, Any]] = [
         "rti_authority": "Public Information Officer, District Social Welfare / Food & Civil Supplies / Concerned Department",
         "rti_questions": [
             "Please provide a copy of the departmental Exception Handling SOP for beneficiaries whose Aadhaar biometric authentication fails under s. 7 proviso of the Aadhaar Act, 2016.",
-            "Please provide the entry from the Exception Register showing why my benefit/ration/service was withheld on the specified date.",
+            "Please provide a certified copy of the entry in the Exception Register recording the status and recorded grounds for withholding my benefit/ration/service on the specified date.",
             "Please confirm whether Masked Aadhaar or alternate government ID is accepted at your office.",
-            "Please state the exact date by which my withheld benefit/service will be released.",
+            "Please provide a certified copy of the official departmental order or Citizen Charter schedule governing release of withheld benefits after exception verification.",
         ],
-        "rti_life_liberty": True,
+        "rti_life_liberty": False,
         "escalation_portal_name": "UIDAI Grievance Portal / CPGRAMS",
         "escalation_portal_url": "https://myaadhaar.uidai.gov.in/",
         "bribe_relevant": False,
@@ -804,6 +808,33 @@ CHECKS: list[dict[str, Any]] = [
         "escalation_portal_url": "https://pgportal.gov.in/",
         "bribe_relevant": True,
     },
+    {
+        "id": "land_07",
+        "dept": "land",
+        "verdict": "illegal",
+        "claim": "Cantonment Board issues arbitrary demolition/sealing threat, refuses building plan, or makes illegal demand in any of India's 62 Military Cantonments",
+        "keywords": ["cantonment", "cantonment board", "ceo", "defence estates", "demolition", "sealing", "building plan", "appeal", "dgde", "cantt"],
+        "primary_ref": C(CANTON_2006, "340", "1"),
+        "secondary_refs": [C(CANTON_2006, "320"), C(CANTON_2006, "249", "1"), K("300A")],
+        "rti_ref": RTI_S6,
+        "law_citation": "Cantonments Act, 2006 s. 249, s. 320 & s. 340 + Constitution Art. 21 & Art. 300A",
+        "statutory_rule": "In all 62 Military Cantonments across India, the Cantonment Board and its Chief Executive Officer (CEO) are strictly bound by the Cantonments Act, 2006. No sealing (s. 249) or demolition/stop-work order (s. 320) can be executed without written statutory notice and due process, and EVERY aggrieved resident has a statutory right of appeal under s. 340 within 30 days to the Appellate Authority (Principal Director, Defence Estates / GOC-in-C) with stay power.",
+        "sc_or_regulator_mandate": "Supreme Court's 13 Nov 2024 pan-India demolition guidelines (In Re: Demolition of Structures) and High Court rulings bind Cantonment Boards equally—arbitrary sealing, oral refusals of building plans, or speed-money demands by Cantonment staff violate the Cantonments Act, 2006 and PC Act, 1988.",
+        "what_to_say": "Under the Cantonments Act, 2006 (s. 249, s. 320 & s. 340), any sealing, demolition, or building-plan refusal requires a written speaking order with a 30-day statutory appeal window to the Appellate Authority. Please serve a formal written order—I will not comply with oral threats or unofficial demands.",
+        "do_not": "Do not ignore a written Cantonment Board notice—file your statutory appeal under s. 340 with a stay application within 30 days on eChhawani / before the Principal Director, Defence Estates, and never pay unofficial cash to Cantonment staff.",
+        "officer_penalty": "Order without notice/hearing is stayed and quashed under s. 340 appeal or Art. 226 writ; illegal demands attract CBI / CVC action under PC Act s. 7 / s. 7A (3–7 years jail) since Cantonment Boards fall under the Ministry of Defence.",
+        "rti_authority": "Central Public Information Officer (CPIO), Office of the Chief Executive Officer (CEO), Concerned Cantonment Board (Ministry of Defence)",
+        "rti_questions": [
+            "Please provide a certified copy of the written notice, inspection report, and speaking order issued under the Cantonments Act, 2006 for my property / building-plan application.",
+            "Please provide the complete date-wise file movement log of my building-plan / mutation / civic-service application on eChhawani / Cantonment Board records.",
+            "Please provide the name, designation, and official address of the Appellate Authority under s. 340 of the Cantonments Act, 2006 for this Cantonment.",
+            "Please provide a certified copy of the schedule of official Cantonment Board fees applicable to my application.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "eChhawani Portal (MoD / DGDE) / CPGRAMS / CVC",
+        "escalation_portal_url": "https://echhawani.gov.in/",
+        "bribe_relevant": True,
+    },
 
     # =========================================================================
     # 5. INCOME TAX, GST & CUSTOMS (5 checks)
@@ -818,9 +849,9 @@ CHECKS: list[dict[str, Any]] = [
         "secondary_refs": [C(ITAX_1961, "282", "1"), C(ITAX_1961, "120", "1")],
         "rti_ref": RTI_S6,
         "law_citation": "CGST Act, 2017 s. 168 + Income-tax Act, 1961 s. 119 / s. 282 + CBDT Circular 19/2019 & CBIC Circular 122/41/2019-GST",
-        "statutory_rule": "Under binding CBDT Circular No. 19/2019 (Income Tax) and CBIC Circular No. 122/41/2019-GST & 128/47/2019-GST (issued under s. 168 CGST Act), EVERY communication, notice, summons, search authorization, or order issued by Income Tax or Central GST officers MUST bear a computer-generated DIN. Any communication without a valid DIN is treated as INVALID and 'non-est' (deemed NEVER to have been issued)!",
-        "sc_or_regulator_mandate": "In Pradeep Goyal v. Union of India (2022) and CIT v. Brandix Mauritius Holdings (Delhi HC 2023), courts strictly enforced that a DIN-less Income Tax/CBIC notice or order is void ab initio and cannot be cured later.",
-        "what_to_say": "Sir, under CBDT Circular 19/2019 and CBIC Circular 122/2019-GST, any tax notice or summons without a verifiable computer-generated DIN is non-est and legally invalid. Please re-issue a valid notice with a DIN verifiable on the e-Filing / CBIC portal.",
+        "statutory_rule": "Under binding CBDT Circular No. 19/2019 (Income Tax) and CBIC Circular No. 122/41/2019-GST & 128/47/2019-GST (issued under s. 168 CGST Act), EVERY communication, notice, summons, search authorization, or order issued by Income Tax or Central GST (CBIC) officers MUST bear a computer-generated DIN (subject only to 5 narrow technical-difficulty exceptions under CBDT Circular 19/2019 requiring prior Chief Commissioner/DGIT written approval and regularization within 15 working days). Any such Income Tax or Central GST communication without a valid DIN is treated as INVALID and 'non-est'. Note: CBIC circulars bind Central GST (CGST) officers; for State GST (SGST) officers, DIN mandatory applicability depends on individual State GST adoption (following the Supreme Court's recommendation in Pradeep Goyal v. UOI, 2022).",
+        "sc_or_regulator_mandate": "In Pradeep Goyal v. Union of India (2022) and CIT v. Brandix Mauritius Holdings (Delhi HC 2023), courts strictly enforced that a DIN-less Income Tax/CBIC notice or order is void ab initio and cannot be cured later, and recommended all States implement DIN for State GST (SGST) as well.",
+        "what_to_say": "Sir, under CBDT Circular 19/2019 and CBIC Circular 122/2019-GST, any Income Tax or Central GST notice or summons without a verifiable computer-generated DIN is non-est and legally invalid. Please re-issue a valid notice with a DIN verifiable on the e-Filing / CBIC portal.",
         "do_not": "Do not comply with WhatsApp/unofficial notices or pay any money on a DIN-less letter—verify every DIN on incometax.gov.in or esanchar.cbic.gov.in/DIN.",
         "officer_penalty": "Entire assessment/summons proceedings are quashed as void; issuing unofficial notices to intimidate taxpayers attracts departmental vigilance action.",
         "rti_authority": "Central Public Information Officer (CPIO), Principal Commissioner of Income Tax / Central GST Commissionerate",
@@ -842,7 +873,7 @@ CHECKS: list[dict[str, Any]] = [
         "claim": "GST officer enters business premises for inspection or search without written authorization (Form GST INS-01) or panchnama",
         "keywords": ["gst raid", "inspection", "search", "ins-01", "panchnama", "cgst 67", "authorization", "joint commissioner"],
         "primary_ref": C(CGST_2017, "67", "2"),
-        "secondary_refs": [C(CGST_2017, "67")],
+        "secondary_refs": [C(CGST_2017, "168", "1")],
         "rti_ref": RTI_S6,
         "law_citation": "CGST Act, 2017 s. 67(1) & s. 67(2) + CGST Rules Form GST INS-01 & INS-02",
         "statutory_rule": "Under s. 67(1) and s. 67(2) of the CGST Act, 2017, NO GST officer can inspect or search business premises unless authorized IN WRITING (Form GST INS-01 with valid DIN) by an officer NOT BELOW THE RANK OF JOINT COMMISSIONER who has recorded 'reasons to believe' tax evasion. Any seizure MUST be recorded in Form GST INS-02 and a signed Panchnama with two independent witnesses.",
@@ -904,14 +935,14 @@ CHECKS: list[dict[str, Any]] = [
         "what_to_say": "Sir, under s. 69 and s. 132 of the CGST Act and CBIC Instruction 02/2022-23, arrest requires tax evasion exceeding ₹2 crore and the Commissioner's prior written authorization with DIN and written grounds of arrest. Threatening arrest for a routine mismatch is illegal.",
         "do_not": "Do not pay cash or sign a false confessional statement under threat of arrest—demand any summons under s. 70 with a valid DIN and consult a tax advocate immediately.",
         "officer_penalty": "Arrest without Commissioner's recorded reasons is declared illegal by High Courts; officer faces departmental vigilance inquiry and PC Act s. 7A if threatening arrest to extort money.",
-        "rti_authority": "Central Public Information Officer (CPIO), Principal Commissioner of Central GST / DGGI (mark 'LIFE & LIBERTY')",
+        "rti_authority": "Central Public Information Officer (CPIO), Principal Commissioner of Central GST / DGGI",
         "rti_questions": [
             "Please provide a copy of the Commissioner's written authorization with DIN under s. 69(1) CGST Act, if any, issued in my case.",
             "Please provide the quantified tax evasion figure alleged under s. 132 CGST Act and confirm whether it exceeds the ₹2 crore statutory threshold.",
             "Please provide a copy of CBIC Instruction No. 02/2022-23 (GST-Investigation) dated 17.08.2022 on arrest guidelines.",
             "Please provide copies of all DIN-bearing summons issued to me under s. 70 CGST Act.",
         ],
-        "rti_life_liberty": True,
+        "rti_life_liberty": False,
         "escalation_portal_name": "CBIC Vigilance / CPGRAMS / Anticipatory Bail (BNSS s. 482)",
         "escalation_portal_url": "https://pgportal.gov.in/",
         "bribe_relevant": True,
@@ -935,7 +966,7 @@ CHECKS: list[dict[str, Any]] = [
         "rti_questions": [
             "Please provide the exact date and DIN of the prior written intimation issued to me under s. 245 of the Income-tax Act, 1961 before withholding/adjusting my refund for the specified Assessment Year.",
             "Please provide the complete computation of statutory refund interest under s. 244A of the Income-tax Act, 1961.",
-            "Please state the specific reason and legal section under which my verified refund remains unpaid after processing under s. 143(1).",
+            "Please provide a certified copy of the file notings, recorded reasons on file, and legal section cited on record for non-payment of my verified refund processed under s. 143(1).",
             "Please provide the action taken on my e-Nivaran grievance ticket number.",
         ],
         "rti_life_liberty": False,
@@ -957,7 +988,7 @@ CHECKS: list[dict[str, Any]] = [
         "secondary_refs": [C(BR_1949, "36", "1"), K("21")],
         "rti_ref": RTI_S6,
         "law_citation": "RBI Act, 1934 s. 45L + Banking Regulation Act, 1949 s. 35A/s. 36 + RBI Outsourcing of Financial Services & Recovery Agents Circular (12 Aug 2022)",
-        "statutory_rule": "Under binding RBI Directions (Circular DOR.ORG.REC.65/21.04.158/2022-23 dated 12 Aug 2022), recovery agents CANNOT call or contact borrowers before 8:00 AM or after 7:00 PM, CANNOT intimidate, abuse, or harass verbally/physically, CANNOT contact friends/family/colleagues to shame the borrower, and MUST carry bank authorization & ID.",
+        "statutory_rule": "Under binding RBI Directions (Circular DOR.ORG.REC.65/21.04.158/2022-23 dated 12 Aug 2022), recovery agents of RBI-regulated Banks and NBFCs CANNOT call or contact borrowers before 8:00 AM or after 7:00 PM, CANNOT intimidate, abuse, or harass verbally/physically, CANNOT contact friends/family/colleagues to shame the borrower, and MUST carry bank authorization & ID. Note: Illegal unregistered loan apps fall outside RBI Ombudsman jurisdiction—report them immediately to National Cyber Crime Portal (cybercrime.gov.in / 1930) and local Police for criminal extortion (BNS s. 308).",
         "sc_or_regulator_mandate": "In ICICI Bank Ltd. v. Prakash Kaur (2007) 2 SCC 711, the Supreme Court condemned recovery by musclemen/goondas and held that banks are vicariously and criminally liable for illegal acts of their recovery agents.",
         "what_to_say": "You are violating RBI's binding 12 Aug 2022 Recovery Agent Guidelines. Calling outside 8 AM–7 PM, threatening me, or contacting my references is illegal. I am recording this call and filing a complaint with the RBI Integrated Ombudsman and Cyber Crime Police.",
         "do_not": "Do not pay cash directly to a recovery agent without an official bank receipt, and never install screen-sharing apps or grant contact permissions to unregulated loan apps.",
@@ -984,14 +1015,14 @@ CHECKS: list[dict[str, Any]] = [
         "secondary_refs": [C(RBI_1934, "45JA", "1"), C(CPA_2019, "2")],
         "rti_ref": RTI_S6,
         "law_citation": "Banking Regulation Act, 1949 s. 35A/s. 36 + RBI Zero Liability Circular (DBR.No.Leg.BC.78/09.07.005/2017-18 dated 06.07.2017)",
-        "statutory_rule": "Under RBI's binding 6 July 2017 Customer Protection Circular, a customer has ZERO LIABILITY for any unauthorized electronic banking transaction due to bank negligence OR third-party breach (where neither bank nor customer is at fault) if reported within 3 WORKING DAYS. The bank MUST shadow-credit the disputed amount within 10 WORKING DAYS and resolve within 90 days. The burden of proving customer negligence lies ON THE BANK!",
+        "statutory_rule": "Under RBI's binding 6 July 2017 Customer Protection Circular, a customer has ZERO LIABILITY for any unauthorized electronic banking transaction due to bank negligence OR third-party breach (where neither bank nor customer is at fault) if reported within 3 WORKING DAYS. The bank MUST shadow-credit the disputed amount within 10 WORKING DAYS and resolve within 90 days, and the burden of proving customer negligence lies ON THE BANK. Two key slabs also apply: (a) if the loss is due to customer negligence (e.g., sharing OTP/PIN), the customer bears the entire loss until reported to the bank; (b) reporting a third-party breach within 4 to 7 working days triggers capped limited liability (₹5,000 to ₹25,000 depending on account/card type).",
         "sc_or_regulator_mandate": "RBI Circular dated 06.07.2017 + National Consumer Disputes Redressal Commission (NCDRC) rulings mandate that banks cannot mechanically reject fraud claims without proving the customer willingly shared OTP/PIN.",
         "what_to_say": "Under RBI's binding Circular dated 6 July 2017, since I reported this unauthorized transaction within 3 working days, I have ZERO LIABILITY and you are legally required to credit the amount within 10 working days while investigating.",
-        "do_not": "Do not delay reporting—call 1930 (National Cyber Crime Helpline) and block your card/account via bank helpline/email IMMEDIATELY so you have a timestamped complaint number.",
+        "do_not": "Do not delay reporting—call 1930 (National Cyber Crime Helpline) and block your card/account via bank helpline/email IMMEDIATELY so you have a timestamped complaint number. Note: Private banks (HDFC/ICICI/Axis) are NOT 'Public Authorities' under RTI Act s. 2(h), so file RTI only with Public Sector Banks (SBI/PNB/BoB) or with RBI for your Ombudsman complaint, and use RBI CMS (cms.rbi.org.in) for private banks.",
         "officer_penalty": "RBI Integrated Ombudsman orders full refund + interest + compensation for harassment; Consumer Commission awards damages for deficiency in service.",
-        "rti_authority": "Central Public Information Officer (CPIO), Public Sector Bank / Reserve Bank of India (RBI)",
+        "rti_authority": "Central Public Information Officer (CPIO), Public Sector Bank (PSU banks only; non-PSU lenders are outside RTI s. 2(h) — escalate via RBI CMS) / Reserve Bank of India (RBI)",
         "rti_questions": [
-            "Please provide the exact date and time my unauthorized transaction report was logged and explain why shadow reversal within 10 working days under RBI Circular dated 06.07.2017 was not done.",
+            "Please provide the exact date and time my unauthorized transaction report was logged and a certified copy of the file notings/order recorded on my shadow-reversal request under RBI Circular dated 06.07.2017.",
             "Please provide the complete forensic/transaction audit trail (IP address, device ID, SMS/OTP delivery logs) relied upon by the bank.",
             "Please provide the name and designation of the Nodal Officer who reviewed my zero-liability claim.",
             "Please provide a copy of the bank's Board-approved Customer Compensation Policy for unauthorized electronic transactions.",
@@ -1041,14 +1072,14 @@ CHECKS: list[dict[str, Any]] = [
         "statutory_rule": "Under RBI's binding Circular dated 13 September 2023 (effective 1 Dec 2023), EVERY Bank, NBFC, and Housing Finance Company MUST release all original movable/immovable property documents and remove registry charges within 30 DAYS of full loan repayment. For every day of delay beyond 30 days, the lender MUST pay you ₹5,000 PER DAY as statutory compensation!",
         "sc_or_regulator_mandate": "RBI Circular dated 13.09.2023 further mandates that if original property documents are lost or damaged by the lender, the lender must assist in obtaining certified duplicates at its own cost, gets an extra 30 days (total 60), and then pays ₹5,000/day penalty + damages.",
         "what_to_say": "My loan was fully repaid over 30 days ago. Under RBI's binding Circular dated 13 September 2023, you are legally bound to return my original title deeds immediately AND credit ₹5,000 per day of delay to my account.",
-        "do_not": "Do not sign any 'no-claim' waiver forfeiting your ₹5,000/day compensation just to get your papers back—claim both your documents and the RBI compensation via RBI CMS.",
+        "do_not": "Do not sign any 'no-claim' waiver forfeiting your ₹5,000/day compensation just to get your papers back—claim both your documents and the RBI compensation via RBI CMS. Note: Private banks/NBFCs are NOT 'Public Authorities' under RTI s. 2(h) (file RTI with Public Sector Banks directly, or escalate private banks via RBI CMS).",
         "officer_penalty": "Mandatory ₹5,000/day compensation payable to borrower by the Bank/NBFC + additional mental agony damages by RBI Ombudsman / Consumer Commission.",
-        "rti_authority": "Central Public Information Officer (CPIO), Public Sector Bank / Reserve Bank of India",
+        "rti_authority": "Central Public Information Officer (CPIO), Public Sector Bank (PSU banks only; non-PSU lenders/NBFCs are outside RTI s. 2(h) — escalate via RBI CMS) / Reserve Bank of India",
         "rti_questions": [
             "Please confirm the exact date of full closure of my loan account and the current physical location of my original property title deeds.",
-            "Please state the reason why my original property documents have not been returned within 30 days as mandated by RBI Circular DOR.MCS.REC.38 dated 13.09.2023.",
+            "Please provide a certified copy of the recorded file notings and official correspondence on record regarding non-return of my original property documents within 30 days under RBI Circular DOR.MCS.REC.38 dated 13.09.2023.",
             "Please provide the calculation of ₹5,000/day statutory compensation accrued to my account from Day 31 onwards.",
-            "Please confirm the date by which the bank will remove its hypothecation/mortgage charge from CERSAI and the Sub-Registrar office.",
+            "Please provide a certified copy of the current CERSAI and Sub-Registrar mortgage/hypothecation satisfaction filing record or pending request status for my closed loan account.",
         ],
         "rti_life_liberty": False,
         "escalation_portal_name": "RBI Integrated Ombudsman (CMS)",
@@ -1068,12 +1099,12 @@ CHECKS: list[dict[str, Any]] = [
         "statutory_rule": "Under RBI's binding Circular dated 26 October 2023 (effective 26 April 2024), a Credit Institution (Bank/NBFC) has 21 days and a Credit Information Company (CIBIL, Experian, Equifax, CRIF) has 9 days—total 30 CALENDAR DAYS—to resolve a credit report dispute. If unresolved beyond 30 days, the defaulting bank/CIC MUST pay you ₹100 PER DAY compensation!",
         "sc_or_regulator_mandate": "RBI Circular (DoR.FIN.REC.48/20.16.003/2023-24) mandates automatic credit of ₹100/day compensation directly to the complainant's bank account within 5 working days of dispute resolution, plus free full annual credit report.",
         "what_to_say": "Under RBI's binding Circular dated 26 October 2023, my CIBIL/credit dispute must be corrected within 30 calendar days, failing which you owe me ₹100 per day compensation. Please update the record and credit the accrued penalty.",
-        "do_not": "Do not pay 'credit repair agencies' claiming they can boost your CIBIL score—raise the dispute directly with both the Bank and the CIC via email so the 30-day clock is formally documented.",
+        "do_not": "Do not pay 'credit repair agencies' claiming they can boost your CIBIL score—raise the dispute directly with both the Bank and the CIC via email so the 30-day clock is formally documented. Note: Private banks and CICs are NOT 'Public Authorities' under RTI s. 2(h) — file RTI with Public Sector Banks directly or escalate private lenders/CICs via RBI CMS.",
         "officer_penalty": "Mandatory ₹100/day penalty payable by Bank/CIC + RBI Ombudsman award for credit defamation / loan rejection damages.",
-        "rti_authority": "Central Public Information Officer (CPIO), Public Sector Bank / Reserve Bank of India",
+        "rti_authority": "Central Public Information Officer (CPIO), Public Sector Bank (PSU banks only; non-PSU lenders/CICs are outside RTI s. 2(h) — escalate via RBI CMS) / Reserve Bank of India",
         "rti_questions": [
             "Please provide the exact date on which my credit report dispute was received and the date corrected data was transmitted to CIBIL/Experian/Equifax/CRIF.",
-            "Please explain why the erroneous default/overdue entry remained uncorrected beyond the 21/30-day deadline under RBI Circular dated 26.10.2023.",
+            "Please provide a certified copy of the file notings, dispute log, and official correspondence on record regarding the unresolved credit report entry beyond the 21/30-day deadline under RBI Circular dated 26.10.2023.",
             "Please provide the calculation and payment date of the ₹100/day statutory compensation due to me.",
             "Please provide a copy of the updated credit data confirmation sent to the Credit Information Company.",
         ],
@@ -1120,7 +1151,7 @@ CHECKS: list[dict[str, Any]] = [
         "claim": "Electricity DISCOM disconnects your power supply without 15 clear days' prior written notice",
         "keywords": ["electricity", "power cut", "disconnection", "discom", "15 days notice", "electricity act 56", "meter", "bill"],
         "primary_ref": C(ELEC_2003, "56", "1"),
-        "secondary_refs": [C(ELEC_2003, "56", "2"), C(CPA_2019, "2")],
+        "secondary_refs": [C(CPA_2019, "2")],
         "rti_ref": RTI_S6,
         "law_citation": "Electricity Act, 2003 s. 56(1) & s. 56(2) + Electricity (Rights of Consumers) Rules, 2020",
         "statutory_rule": "Under s. 56(1) of the Electricity Act, 2003, a distribution licensee (DISCOM) CANNOT cut off your electricity supply for unpaid dues without giving NOT LESS THAN 15 CLEAR DAYS' NOTICE IN WRITING. Further, under s. 56(2), no sum due for more than 2 years can be recovered unless shown continuously as recoverable arrears!",
@@ -1135,7 +1166,7 @@ CHECKS: list[dict[str, Any]] = [
             "Please provide the name and designation of the Junior Engineer / Executive Engineer who authorized the disconnection.",
             "Please provide the contact details of the Consumer Grievance Redressal Forum (CGRF) and Electricity Ombudsman for this division.",
         ],
-        "rti_life_liberty": True,
+        "rti_life_liberty": False,
         "escalation_portal_name": "DISCOM CGRF / Electricity Ombudsman / National Consumer Helpline (1915)",
         "escalation_portal_url": "https://consumerhelpline.gov.in/",
         "bribe_relevant": True,
@@ -1147,11 +1178,11 @@ CHECKS: list[dict[str, Any]] = [
         "claim": "Restaurant or hotel forces a mandatory 'Service Charge' on your food bill against your consent",
         "keywords": ["service charge", "restaurant", "hotel", "food bill", "ccpa", "tip", "mandatory", "consumer"],
         "primary_ref": C(CPA_2019, "2"),
-        "secondary_refs": [C(CPA_2019, "2")],
+        "secondary_refs": [C(CPA_2019, "35")],
         "rti_ref": RTI_S6,
-        "law_citation": "Consumer Protection Act, 2019 s. 2(47) (Unfair Trade Practice) + CCPA Guidelines (4 July 2022) upheld by Delhi HC (28 March 2025)",
+        "law_citation": "Consumer Protection Act, 2019 s. 2(47) (Unfair Trade Practice) + CCPA Guidelines (4 July 2022) upheld by Delhi HC Single Judge (28 March 2025; DB appeal LPA 286/2025)",
         "statutory_rule": "Adding 'Service Charge' automatically or by default to a restaurant/hotel food bill and forcing consumers to pay it is an Unfair Trade Practice under s. 2(47) of the Consumer Protection Act, 2019. A tip or service charge is strictly VOLUNTARY and optional.",
-        "sc_or_regulator_mandate": "In NRAI v. Union of India (Delhi High Court, 28 March 2025), the High Court UPHELD the Central Consumer Protection Authority (CCPA) Guidelines of 4 July 2022 and imposed ₹1 lakh costs, holding that mandatory collection of service charge (or GST on service charge) is contrary to law!",
+        "sc_or_regulator_mandate": "In NRAI v. Union of India (Delhi High Court Single Judge, 28 March 2025, following earlier 2022 interim stay litigation), the Court UPHELD the Central Consumer Protection Authority (CCPA) Guidelines of 4 July 2022 and imposed ₹1 lakh costs, holding that mandatory collection of service charge (or GST on service charge) is contrary to law; note that NRAI/FHRAI have filed a Division Bench appeal (LPA 286/2025).",
         "what_to_say": "Under CCPA Guidelines upheld by the Delhi High Court in March 2025, Service Charge is strictly optional and cannot be added by default. Please remove the Service Charge and reissue the GST invoice.",
         "do_not": "Do not confuse GST (which is a legal tax) with 'Service Charge' (which goes straight to the restaurant)—pay the food bill + GST, keep the bill photo, and complain on NCH 1915 / e-Daakhil if they refuse to remove it.",
         "officer_penalty": "CCPA penalty up to ₹10 lakh + District Consumer Commission order for refund + compensation for unfair trade practice.",
@@ -1201,7 +1232,7 @@ CHECKS: list[dict[str, Any]] = [
         "claim": "Store or e-commerce seller puts 'No Refund / No Return' on defective goods or deficient services",
         "keywords": ["no refund", "no return", "defective", "exchange", "store policy", "ecommerce", "consumer", "warranty"],
         "primary_ref": C(CPA_2019, "2"),
-        "secondary_refs": [C(CPA_2019, "2")],
+        "secondary_refs": [C(CPA_2019, "35")],
         "rti_ref": RTI_S6,
         "law_citation": "Consumer Protection Act, 2019 s. 2(47)(viii) + Consumer Protection (E-Commerce) Rules, 2020 Rule 6(3)",
         "statutory_rule": "Under s. 2(47)(viii) of the Consumer Protection Act, 2019, refusing to take back or withdraw DEFECTIVE goods or discontinue DEFICIENT services and refusing to refund the consideration within the bill's stipulated period (or 30 days) is a statutory UNFAIR TRADE PRACTICE. A shop's 'Goods once sold will not be taken back / No Refund' board has ZERO legal validity for defective items!",
@@ -1228,7 +1259,7 @@ CHECKS: list[dict[str, Any]] = [
         "claim": "Airline denies boarding (overbooking) or cancels flight without statutory refund, meals, or DGCA compensation",
         "keywords": ["airline", "flight cancelled", "denied boarding", "dgca", "refund", "compensation", "airsewa", "overbooked"],
         "primary_ref": C(CPA_2019, "2"),
-        "secondary_refs": [C(CPA_2019, "2")],
+        "secondary_refs": [C(CPA_2019, "35")],
         "rti_ref": RTI_S6,
         "law_citation": "Consumer Protection Act, 2019 s. 2(11) (Deficiency in Service) + DGCA Civil Aviation Requirement (CAR) Section 3, Series M, Part IV",
         "statutory_rule": "Under binding DGCA Passenger Charter (CAR Section 3, Series M, Part IV): (1) For involuntary denied boarding due to overbooking, airline must pay up to ₹20,000 compensation + alternate flight/refund; (2) For cancellation without 2 weeks' prior notice, full refund OR alternate flight + ₹5,000–₹10,000 compensation; (3) For delays >2–6 hours, FREE meals/refreshments and hotel stay (for overnight delays).",
@@ -1277,7 +1308,7 @@ CHECKS: list[dict[str, Any]] = [
     },
 
     # =========================================================================
-    # 8. COLLEGES, HOSPITALS, EMPLOYERS & PRIVATE AADHAAR (5 checks)
+    # 8. COLLEGES, HOSPITALS, LANDLORDS, EMPLOYERS & PRIVATE AADHAAR (8 checks)
     # =========================================================================
     {
         "id": "inst_01",
@@ -1297,7 +1328,7 @@ CHECKS: list[dict[str, Any]] = [
         "rti_authority": "Central Public Information Officer (CPIO), University Grants Commission (UGC) / AICTE / Public University PIO",
         "rti_questions": [
             "Please provide the action taken report on my UGC e-Samadhaan / AICTE complaint against the specified institution for withholding original certificates / fee refund.",
-            "Please confirm whether the specified college/university is bound by UGC's Notification on Non-Retention of Original Certificates and the latest UGC Fee Refund Policy.",
+            "Please provide a certified copy of the UGC Notification on Non-Retention of Original Certificates (Oct 2018) and UGC Fee Refund Policy 2024-25 along with the list of institutions/categories to which they apply.",
             "Please state the punitive action initiated by UGC/AICTE against the institution for violating refund/certificate norms.",
             "Please provide the name and contact details of the University Ombudsperson designated under UGC Redressal of Grievances of Students Regulations, 2023.",
         ],
@@ -1315,12 +1346,12 @@ CHECKS: list[dict[str, Any]] = [
         "primary_ref": K("21"),
         "secondary_refs": [C(CEA_2010, "12", "1")],
         "rti_ref": RTI_S7,
-        "law_citation": "Constitution of India Art. 21 + Clinical Establishments Act, 2010 s. 12 + MoHFW / NHRC Charter of Patients' Rights",
-        "statutory_rule": "A hospital has ZERO legal right to detain a live patient (wrongful confinement under BNS s. 127) OR withhold a deceased patient's body (violation of dignity of the dead under Art. 21) over a disputed or unpaid hospital bill. A hospital's only lawful remedy for unpaid bills is a civil recovery suit—never holding a human being or dead body hostage!",
+        "law_citation": "Constitution of India Art. 21 + Clinical Establishments Act, 2010 s. 12 (in adopting States/UTs) / State Nursing Homes Acts + MoHFW / NHRC Charter of Patients' Rights",
+        "statutory_rule": "A hospital has ZERO legal right to detain a live patient (wrongful confinement under BNS s. 127) OR withhold a deceased patient's body (violation of dignity of the dead under Art. 21) over a disputed or unpaid hospital bill. A hospital's only lawful remedy for unpaid bills is a civil recovery suit—never holding a human being or dead body hostage! Note: The Art. 21 constitutional prohibition applies pan-India; the Clinical Establishments Act, 2010 (an Art. 252 statute) applies in adopting States (~11–12 States) and most UTs, while non-adopting States (e.g., Maharashtra, Tamil Nadu, Karnataka, Kerala, Gujarat, West Bengal, Delhi, MP) enforce equivalent hospital registration duties under their own State Nursing Homes / Clinical Establishments Acts.",
         "sc_or_regulator_mandate": "Bombay High Court (Sanjay Prajapati v. State of Maharashtra), Delhi High Court, and the NHRC/MoHFW Charter of Patients' Rights (Clause 15) explicitly declare detaining a patient or dead body for unpaid bills ILLEGAL and direct police to immediately secure release.",
         "what_to_say": "Detaining a patient or withholding a deceased body over an unpaid bill is illegal wrongful confinement under BNS s. 127 and violates Article 21 and the NHRC Patients' Rights Charter. Release the patient/body immediately and give us the itemized bill, or we are calling Police 112 and the Chief Medical Officer right now.",
         "do_not": "Do not get into a physical scuffle with hospital security—immediately dial 112 (Police) and the District Chief Medical Officer (CMO), and record the refusal on video.",
-        "officer_penalty": "Criminal FIR for wrongful confinement (BNS s. 127) + cancellation of hospital registration under Clinical Establishments Act + heavy NHRC/Consumer Court damages.",
+        "officer_penalty": "Criminal FIR for wrongful confinement (BNS s. 127) + cancellation of hospital registration under Clinical Establishments Act / State Nursing Homes Act + heavy NHRC/Consumer Court damages.",
         "rti_authority": "Public Information Officer, Office of the Chief Medical Officer (CMO) / State Health Department (mark 'LIFE & LIBERTY — 48 HOURS')",
         "rti_questions": [
             "Please provide the registration status and licence validity of the specified hospital under the Clinical Establishments Act / State Nursing Homes Act.",
@@ -1342,10 +1373,10 @@ CHECKS: list[dict[str, Any]] = [
         "primary_ref": K("21"),
         "secondary_refs": [C(AADHAAR_2016, "7"), C(AADHAAR_2016, "29", "1")],
         "rti_ref": RTI_S6,
-        "law_citation": "Constitution of India Art. 21 + Aadhaar Act, 2016 s. 7 & s. 29 (s. 57 struck down in K.S. Puttaswamy 2018)",
-        "statutory_rule": "Section 57 of the Aadhaar Act, 2016—which previously allowed private companies to demand Aadhaar—was STRUCK DOWN AS UNCONSTITUTIONAL by the Supreme Court in 2018! No private hotel, school, gym, telecom shop, or private employer can force you to hand over your Aadhaar card when you offer another valid government photo ID (Voter ID, Passport, Driving Licence). Even where you voluntarily share Aadhaar, UIDAI permits Masked Aadhaar.",
+        "law_citation": "Constitution of India Art. 21 + Aadhaar Act, 2016 s. 7, s. 29 & s. 4(3) (Aadhaar Amendment Act, 2019; s. 57 struck down in K.S. Puttaswamy 2018)",
+        "statutory_rule": "Section 57 of the Aadhaar Act, 2016—which previously allowed private companies to demand Aadhaar—was STRUCK DOWN AS UNCONSTITUTIONAL by the Supreme Court in 2018 and omitted by the 2019 Amendment! No private hotel, school, gym, telecom shop, or private employer can force you to hand over your Aadhaar card when you offer another valid government photo ID (Voter ID, Passport, Driving Licence). Note: Under the Aadhaar and Other Laws (Amendment) Act, 2019 s. 4(3)/(4), banks (under PMLA s. 11A), telecom licensees, and UIDAI-authorized entities may perform Aadhaar authentication ONLY when voluntarily chosen by the citizen—never compulsorily. Even where you voluntarily share Aadhaar, UIDAI permits Masked Aadhaar.",
         "sc_or_regulator_mandate": "In K.S. Puttaswamy (Aadhaar, 2018 5-Judge Bench), the Supreme Court held private entities cannot mandate Aadhaar authentication, and UIDAI's official advisory warns citizens against sharing unmasked Aadhaar photocopies with unlicensed private entities.",
-        "what_to_say": "Under the Supreme Court's Puttaswamy judgment (which struck down s. 57 of the Aadhaar Act), private entities cannot force Aadhaar when I am offering my valid Passport/Driving Licence/Voter ID. If you still note ID, I will only show Masked Aadhaar or an alternate government ID.",
+        "what_to_say": "Under the Supreme Court's Puttaswamy judgment (which struck down s. 57 of the Aadhaar Act) and s. 4(3) of the 2019 Amendment, private entities cannot force Aadhaar when I am offering my valid Passport/Driving Licence/Voter ID. If you still note ID, I will only show Masked Aadhaar or an alternate government ID.",
         "do_not": "Do not let private reception desks photocopy or WhatsApp your unmasked 12-digit Aadhaar number—use UIDAI's Masked Aadhaar (last 4 digits only) if you choose to share it.",
         "officer_penalty": "UIDAI penalty up to ₹1 crore under Aadhaar Act for unauthorized collection/use of Aadhaar + privacy tort damages under Art. 21 & DPDP Act 2023.",
         "rti_authority": "Central Public Information Officer (CPIO), Unique Identification Authority of India (UIDAI)",
@@ -1369,12 +1400,12 @@ CHECKS: list[dict[str, Any]] = [
         "primary_ref": C(DPDP_2023, "6"),
         "secondary_refs": [C(DPDP_2023, "12", "1"), K("21")],
         "rti_ref": RTI_S6,
-        "law_citation": "Digital Personal Data Protection (DPDP) Act, 2023 s. 6 & s. 12 + Constitution Art. 21 (Puttaswamy Right to Privacy)",
-        "statutory_rule": "Under s. 6 of the DPDP Act, 2023, consent to process personal data MUST be free, specific, informed, unconditional, and unambiguous—and you have the right to WITHDRAW consent as easily as you gave it. Under s. 12, you have the statutory right to correction, completion, updating, and ERASURE of your personal data.",
-        "sc_or_regulator_mandate": "In Justice K.S. Puttaswamy v. UOI (2017, 9-Judge Bench), the Supreme Court declared Right to Privacy a Fundamental Right under Art. 21; the DPDP Act, 2023 empowers the Data Protection Board of India to levy penalties up to ₹250 crore for breaches!",
-        "what_to_say": "Under s. 6 and s. 12 of the Digital Personal Data Protection Act, 2023 and Art. 21, I formally withdraw my consent and demand immediate erasure of my personal data and confirmation from your Data Protection / Grievance Officer.",
-        "do_not": "Do not ignore unsolicited data sharing—send a written email to the company's Grievance Officer citing DPDP Act s. 6(4) & s. 12(3) to create a legally enforceable record.",
-        "officer_penalty": "Penalties up to ₹50 crore to ₹250 crore under the Schedule to the DPDP Act, 2023 by the Data Protection Board of India + Consumer Court damages.",
+        "law_citation": "Digital Personal Data Protection (DPDP) Act, 2023 s. 1(2), s. 6 & s. 12 + Constitution Art. 21 (Puttaswamy Right to Privacy)",
+        "statutory_rule": "Under s. 6 of the DPDP Act, 2023, consent to process personal data MUST be free, specific, informed, unconditional, and unambiguous—and you have the right to WITHDRAW consent as easily as you gave it. Under s. 12, you have the statutory right to correction, completion, updating, and ERASURE of your personal data. Commencement caveat: Under s. 1(2) of the DPDP Act, 2023, substantive enforcement provisions (s. 6, s. 12) and Data Protection Board penalties operate in phases as notified by the Central Government along with the DPDP Rules; until full commencement, citizens can immediately invoke Art. 21 Right to Privacy, IT Act s. 43A / SPDI Rules, and Consumer Protection Act remedies.",
+        "sc_or_regulator_mandate": "In Justice K.S. Puttaswamy v. UOI (2017, 9-Judge Bench), the Supreme Court declared Right to Privacy a Fundamental Right under Art. 21; once fully commenced under s. 1(2) & notified Rules, the DPDP Act, 2023 empowers the Data Protection Board of India to levy penalties up to ₹250 crore for breaches.",
+        "what_to_say": "Under Article 21 (Right to Privacy) and the statutory principles of s. 6 and s. 12 of the Digital Personal Data Protection Act, 2023, I formally withdraw my consent and demand immediate erasure of my personal data and confirmation from your Data Protection / Grievance Officer.",
+        "do_not": "Do not ignore unsolicited data sharing—send a written email to the company's Grievance Officer citing Art. 21 and DPDP Act s. 6(4) & s. 12(3) to create a legally enforceable record.",
+        "officer_penalty": "Penalties up to ₹50 crore to ₹250 crore under the Schedule to the DPDP Act, 2023 by the Data Protection Board of India (upon s. 1(2) commencement notification) + immediate Consumer Court & CERT-In / IT Act remedies.",
         "rti_authority": "Central Public Information Officer (CPIO), Ministry of Electronics and Information Technology (MeitY)",
         "rti_questions": [
             "Please provide the current notification status and effective dates of rules under the Digital Personal Data Protection Act, 2023.",
@@ -1396,15 +1427,15 @@ CHECKS: list[dict[str, Any]] = [
         "primary_ref": C(CEA_2010, "12", "2"),
         "secondary_refs": [K("21")],
         "rti_ref": RTI_S7,
-        "law_citation": "Clinical Establishments Act, 2010 s. 12(2) + Constitution of India Art. 21 (Pt. Parmanand Katara v. UOI 1989)",
-        "statutory_rule": "Under s. 12(2) of the Clinical Establishments Act, 2010, EVERY hospital (government OR private) is legally bound to provide immediate emergency medical examination and stabilizing treatment to any person brought in an emergency medical condition—WITHOUT demanding advance payment or waiting for a police FIR!",
-        "sc_or_regulator_mandate": "In Pt. Parmanand Katara v. Union of India (1989 AIR 2039), the Supreme Court held that preservation of human life is paramount under Art. 21: EVERY doctor and hospital has an absolute professional & constitutional obligation to extend immediate emergency care without procedural/police/payment delays. Also protected by MoRTH Good Samaritan Rules (MV Act s. 134A).",
-        "what_to_say": "Under Article 21 (Pt. Parmanand Katara v. UOI) and s. 12(2) of the Clinical Establishments Act, 2010, refusing emergency stabilizing treatment for want of an advance deposit or police report is illegal. Stabilize the patient immediately—I am recording this and calling 112 and the District CMO.",
+        "law_citation": "Constitution of India Art. 21 (Pt. Parmanand Katara v. UOI 1989) + Clinical Establishments Act, 2010 s. 12(2) (in adopting States/UTs) / State Nursing Homes Acts",
+        "statutory_rule": "Under Article 21 of the Constitution (binding pan-India on EVERY government and private hospital) and s. 12(2) of the Clinical Establishments Act, 2010 (an Art. 252 statute in force in ~11–12 adopting States & most UTs, with equivalent emergency-care duties under State Nursing Homes / Clinical Establishments Acts in non-adopting States such as MH, TN, KA, KL, GJ, WB, DL, MP), EVERY hospital is legally bound to provide immediate emergency medical examination and stabilizing treatment to any person brought in an emergency medical condition—WITHOUT demanding advance payment or waiting for a police FIR!",
+        "sc_or_regulator_mandate": "In Pt. Parmanand Katara v. Union of India (1989 AIR 2039), the Supreme Court held that preservation of human life is paramount under Art. 21: EVERY doctor and hospital across India has an absolute professional & constitutional obligation to extend immediate emergency care without procedural/police/payment delays. Also protected by MoRTH Good Samaritan Rules (MV Act s. 134A).",
+        "what_to_say": "Under Article 21 (Pt. Parmanand Katara v. UOI) and Clinical Establishments / State Hospital laws, refusing emergency stabilizing treatment for want of an advance deposit or police report is illegal. Stabilize the patient immediately—I am recording this and calling 112 and the District CMO.",
         "do_not": "Do not delay moving a critical patient if a private hospital stubbornly refuses—record the refusal on video for later prosecution/licence cancellation while rushing to the nearest emergency trauma centre (call 108/112).",
         "officer_penalty": "Cancellation of hospital licence + National Medical Commission (NMC) suspension of doctor's licence + criminal negligence liability + heavy Art. 21 compensation.",
         "rti_authority": "Public Information Officer, Office of the Chief Medical Officer (CMO) / State Medical Council (mark 'LIFE & LIBERTY — 48 HOURS')",
         "rti_questions": [
-            "Please provide the inquiry and action taken report against the specified hospital for refusing emergency stabilizing treatment under s. 12(2) of the Clinical Establishments Act, 2010.",
+            "Please provide the inquiry and action taken report against the specified hospital for refusing emergency stabilizing treatment under s. 12(2) of the Clinical Establishments Act, 2010 / applicable State Act.",
             "Please provide a copy of the State Health Department circular enforcing Pt. Parmanand Katara (1989 SC) emergency care obligations on private hospitals.",
             "Please confirm the registration/licence number of the hospital and whether show-cause notice for suspension has been issued.",
             "Please provide the emergency casualty register entry for the specified date and time.",
@@ -1412,6 +1443,87 @@ CHECKS: list[dict[str, Any]] = [
         "rti_life_liberty": True,
         "escalation_portal_name": "Emergency 112 / NHRC / National Medical Commission (NMC)",
         "escalation_portal_url": "https://hrcnet.nic.in/",
+        "bribe_relevant": False,
+    },
+    {
+        "id": "inst_06",
+        "dept": "institutions",
+        "verdict": "illegal",
+        "claim": "Landlord unlawfully withholds your security deposit or threatens forceful eviction / cutting water-electricity without due process",
+        "keywords": ["landlord", "security deposit", "rent", "eviction", "tenant", "lease", "notice", "transfer of property", "106", "rent control"],
+        "primary_ref": C(TPA_1882, "106"),
+        "secondary_refs": [C(TPA_1882, "108", "c"), K("21")],
+        "rti_ref": RTI_S6,
+        "law_citation": "Transfer of Property Act, 1882 s. 106 & s. 108 + State Rent Control / Tenancy Acts + BNS, 2023 s. 126/s. 329",
+        "statutory_rule": "Under s. 106 and s. 108 of the Transfer of Property Act, 1882 read with State Rent Control / Model Tenancy Acts, a landlord CANNOT forcefully evict a tenant, change locks, throw out belongings, or disconnect essential utilities (water/electricity) without due process of law and valid written statutory notice (minimum 15 days for monthly residential leases under s. 106, or as stipulated in the registered rent agreement / State Rent Act). Unlawfully withholding a refundable security deposit without itemized lawful deductions (beyond normal wear and tear) is actionable before the Rent Authority / Civil Court / Consumer Commission.",
+        "sc_or_regulator_mandate": "The Supreme Court (S.R. Ejaz v. T.N. Handloom Weavers' Co-op Society; Rame Gowda v. M. Varadappa Naidu) holds that even a landlord cannot take the law into their own hands to dispossess a tenant forcibly—eviction requires a court/Rent Controller decree, and essential services cannot be cut off to coerce vacating.",
+        "what_to_say": "Under s. 106 & s. 108 of the Transfer of Property Act, 1882 and State Rent Control law, forceful eviction or cutting water/electricity is illegal, and my security deposit must be refunded with itemized lawful deductions only. Please provide any claim in writing or I will approach the Rent Authority / Police (112) / Civil Court.",
+        "do_not": "Do not pay rent or security deposit in undocumented cash—always pay via UPI/bank transfer, keep a signed rent agreement, and take dated move-in and move-out photos/videos of the flat.",
+        "officer_penalty": "Rent Authority / Civil Court decree ordering full security deposit refund with interest + damages; forceful dispossession or utility cut attracts criminal FIR (wrongful restraint BNS s. 126 / criminal trespass BNS s. 329) and Rent Controller restoration order.",
+        "rti_authority": "Public Information Officer, Office of the Rent Controller / Rent Authority / Concerned Police Station (if forcible eviction complaint filed)",
+        "rti_questions": [
+            "Please provide the current status and action taken report on my police complaint / Rent Authority application regarding unlawful forceful eviction / utility disconnection.",
+            "Please provide a certified copy of the State Rent Control / Tenancy Rules governing security deposit caps and refund timelines in this jurisdiction.",
+            "Please provide the name, office address, and jurisdiction of the designated Rent Authority / Rent Controller for this area.",
+            "Please provide a copy of the General Diary entry recorded on my emergency 112 / police station complaint on the specified date.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "State Rent Authority / Emergency Police 112 / NALSA Legal Aid (15100)",
+        "escalation_portal_url": "https://nalsa.gov.in/",
+        "bribe_relevant": False,
+    },
+    {
+        "id": "inst_07",
+        "dept": "institutions",
+        "verdict": "illegal",
+        "claim": "Employer withholds earned salary/wages, delays full-and-final settlement, or makes unauthorized salary deductions",
+        "keywords": ["salary", "wages", "employer", "unpaid salary", "full and final", "fnf", "deduction", "labour commissioner", "code on wages", "samadhan"],
+        "primary_ref": C(WAGES_2019, "17", "1"),
+        "secondary_refs": [C(WAGES_2019, "18", "1"), K("21")],
+        "rti_ref": RTI_S6,
+        "law_citation": "Code on Wages, 2019 s. 17 & s. 18 (subject to Labour Code commencement; Payment of Wages Act, 1936 & State Shops & Establishments Acts)",
+        "statutory_rule": "Under s. 17 of the Code on Wages, 2019 (and corresponding Payment of Wages Act, 1936 / State Shops & Establishments Acts until full Labour Code notification), monthly wages MUST be paid before the expiry of the 7th day of the succeeding month, and on termination/resignation/dismissal, earned wages MUST be paid within 2 working days (under s. 17(2) Code on Wages) or the applicable statutory F&F timeline. Under s. 18, NO deductions from wages are permissible except explicitly authorized statutory deductions (PF, ESI, TDS, authorized absence).",
+        "sc_or_regulator_mandate": "Supreme Court and High Courts repeatedly hold that earned salary/wages are property under Art. 300A and livelihood under Art. 21—employers cannot arbitrarily withhold earned salary or force employees to sign away dues.",
+        "what_to_say": "Withholding my earned salary or making unauthorized deductions violates statutory wage-payment laws (Code on Wages s. 17–18 / State Shops & Establishments Act). Please clear my earned dues and issue a full payslip/F&F statement in writing within 7 days, failing which I will file a formal claim on the Ministry of Labour SAMADHAN portal and before the Labour Commissioner.",
+        "do_not": "Do not resign verbally without an email trail—preserve your offer letter, payslips, attendance/work emails, bank statements, and send a formal written demand email to HR/Management.",
+        "officer_penalty": "Labour Authority / Commissioner awards full unpaid wages + statutory compensation up to 10x the deducted/delayed amount + fine up to ₹50,000–₹1,00,000 and imprisonment for repeat offences.",
+        "rti_authority": "Central / State Public Information Officer, Office of the Chief Labour Commissioner (Central) / State Labour Commissioner",
+        "rti_questions": [
+            "Please provide the current status, diary number, and inspection/action taken report on my SAMADHAN / Labour Commissioner wage-recovery complaint against the specified employer.",
+            "Please provide the name and designation of the Labour Enforcement Officer / Inspector assigned to my complaint.",
+            "Please provide a certified copy of the applicable State Shops & Establishments / Payment of Wages statutory timeline for full-and-final wage settlement.",
+            "Please provide the date-wise hearing/conciliation record maintained by the Assistant Labour Commissioner on my claim.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "Ministry of Labour SAMADHAN Portal / State Labour Commissioner",
+        "escalation_portal_url": "https://samadhan.labour.gov.in/",
+        "bribe_relevant": False,
+    },
+    {
+        "id": "inst_08",
+        "dept": "institutions",
+        "verdict": "illegal",
+        "claim": "Employer deducts PF (EPF) from your salary but fails to deposit it into your EPFO UAN account",
+        "keywords": ["pf", "epf", "epfo", "provident fund", "uan", "not deposited", "employer", "criminal breach of trust", "bns 316", "epfiGms"],
+        "primary_ref": C(EPF_1952, "14", "1"),
+        "secondary_refs": [C(EPF_1952, "14B"), C(BNS_2023, "316", "2")],
+        "rti_ref": RTI_S6,
+        "law_citation": "Employees' Provident Funds and Miscellaneous Provisions Act, 1952 s. 14 & s. 14B + Bharatiya Nyaya Sanhita (BNS), 2023 s. 316 (Criminal Breach of Trust)",
+        "statutory_rule": "Under s. 14 of the EPF & MP Act, 1952, an employer who deducts the employee's Provident Fund share from salary and FAILS to deposit it with EPFO (by the 15th of the next month) commits a serious criminal offence punishable with mandatory imprisonment (1 to 3 years) + fine, AND attracts penal damages up to 100% of arrears under s. 14B plus 12% p.a. statutory interest under s. 7Q! Further, under BNS s. 316 (formerly IPC s. 405/406 Explanation 1), deducting an employee's PF contribution and not depositing it is statutory CRIMINAL BREACH OF TRUST!",
+        "sc_or_regulator_mandate": "The Supreme Court (ESI Corp. v. S.K. Aggarwal / Organo Chemical Industries) and EPFO circulars confirm that non-deposit of deducted employee PF is both a statutory prosecution offence under EPF Act s. 14 and cognizable Criminal Breach of Trust, recoverable by EPFO via bank-account attachment (s. 8F).",
+        "what_to_say": "My payslips show PF was deducted from my salary but not credited to my EPFO UAN passbook. Non-deposit of deducted PF is a criminal offence under s. 14 of the EPF & MP Act, 1952 and Criminal Breach of Trust under BNS s. 316. Deposit all arrears with interest immediately, or I am filing on EPFiGMS and lodging a police FIR.",
+        "do_not": "Do not wait until you leave the job to check your EPFO passbook—check passbook.epfindia.gov.in monthly and download payslips showing PF deductions as documentary proof.",
+        "officer_penalty": "1 to 3 years imprisonment + fine under EPF Act s. 14 + up to 3–5 years jail for Criminal Breach of Trust under BNS s. 316 + 12% p.a. interest (s. 7Q) + penal damages (s. 14B) + EPFO attachment of employer's bank accounts.",
+        "rti_authority": "Central Public Information Officer (CPIO), Regional Provident Fund Commissioner (RPFC), EPFO",
+        "rti_questions": [
+            "Please provide the month-wise ECR deposit history recorded by EPFO for my UAN / Establishment ID for the specified period.",
+            "Please provide the current status and Enforcement Officer inspection report on my EPFiGMS grievance regarding non-deposit of deducted PF contributions.",
+            "Please provide a certified copy of any s. 7A assessment order, s. 14B damages notice, or s. 8F recovery notice issued to the defaulting establishment.",
+            "Please provide the name and designation of the Regional Provident Fund Commissioner / Enforcement Officer handling recovery against this establishment.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "EPFiGMS (EPFO Official Grievance Portal) / CPGRAMS",
+        "escalation_portal_url": "https://epfigms.gov.in/",
         "bribe_relevant": False,
     },
 
@@ -1455,11 +1567,11 @@ CHECKS: list[dict[str, Any]] = [
         "secondary_refs": [C(PC_1988, "7A")],
         "rti_ref": RTI_S6,
         "law_citation": "Prevention of Corruption Act, 1988 s. 8(1) First Proviso (inserted by 2018 Amendment)",
-        "statutory_rule": "YES, YOU ARE PROTECTED! While s. 8(1) of the Prevention of Corruption Act makes voluntary bribe-giving an offence, the FIRST PROVISO to s. 8(1) grants COMPLETE STATUTORY IMMUNITY to any person who is COMPELLED/COERCED to give an undue advantage—PROVIDED you report the matter to a law enforcement authority (Police/ACB/CBI) or investigating agency WITHIN 7 DAYS from the date of giving the bribe!",
+        "statutory_rule": "YES, YOU ARE PROTECTED! While s. 8(1) of the Prevention of Corruption Act makes voluntary bribe-giving an offence, the FIRST PROVISO to s. 8(1) grants statutory immunity from prosecution to any person who is COMPELLED/COERCED to give an undue advantage—PROVIDED you report the matter to a law enforcement authority (Police/ACB/CBI) or investigating agency WITHIN 7 DAYS from the date of giving the bribe (note: if contested, factual proof of compulsion—rather than voluntary payment for an illegal favour—is required).",
         "sc_or_regulator_mandate": "Parliament specifically enacted the 7-day immunity proviso in 2018 so harassed citizens forced to pay speed money for urgent services (hospital, passport, land, police) can expose corrupt officials without fear of being prosecuted themselves.",
         "what_to_say": "I am reporting a coerced bribe under the First Proviso to s. 8(1) of the Prevention of Corruption Act, 1988 within 7 days of the incident. I claim statutory immunity as a compelled victim and request registration of a case against the demanding official.",
         "do_not": "Do NOT miss the 7-day statutory window—file your written complaint with ACB/CBI/Police (or email/registered post with timestamp) within 7 calendar days of paying the coerced bribe, preserving any UPI/ATM/call/message evidence.",
-        "officer_penalty": "The corrupt public servant faces 3 to 7 years jail under PC Act s. 7 / s. 7A, while YOU receive full statutory immunity under s. 8(1) proviso!",
+        "officer_penalty": "The corrupt public servant faces 3 to 7 years jail under PC Act s. 7 / s. 7A, while YOU receive statutory immunity under s. 8(1) proviso!",
         "rti_authority": "Public Information Officer, State Anti-Corruption Bureau (ACB) / CBI / Office of SP",
         "rti_questions": [
             "Please provide the diary/FIR number and current investigation status of my coerced-bribe complaint filed within 7 days under the First Proviso to s. 8(1) of the Prevention of Corruption Act, 1988.",
@@ -1479,7 +1591,7 @@ CHECKS: list[dict[str, Any]] = [
         "claim": "PIO refuses to accept your RTI application, asks 'why do you want this info?', or demands fees above ₹10",
         "keywords": ["rti", "pio", "refuse rti", "reason", "why", "fee", "10 rupees", "rti s.6", "bpl"],
         "primary_ref": C(RTI_2005, "6", "2"),
-        "secondary_refs": [C(RTI_2005, "6", "1"), C(RTI_2005, "20")],
+        "secondary_refs": [C(RTI_2005, "20")],
         "rti_ref": RTI_S6,
         "law_citation": "Right to Information Act, 2005 s. 6(1), s. 6(2) & s. 20(1)",
         "statutory_rule": "Under s. 6(2) of the RTI Act, 2005, an applicant making a request for information SHALL NOT BE REQUIRED TO GIVE ANY REASON for requesting the information or any personal details except contact information! Application fee is only ₹10 (₹0 for BPL cardholders). Refusing to receive an RTI application is a directly penalizable offence under s. 20(1)!",
@@ -1516,7 +1628,7 @@ CHECKS: list[dict[str, Any]] = [
         "officer_penalty": "Personal salary deduction of ₹250/day up to ₹25,000 under s. 20(1) + departmental disciplinary action under s. 20(2) + compensation to applicant under s. 19(8)(b).",
         "rti_authority": "First Appellate Authority (FAA) under s. 19(1) / Central or State Information Commission under s. 19(3) & s. 20",
         "rti_questions": [
-            "Please provide the exact date of receipt of my original RTI application number and the reason for non-furnishing of reply within 30 days under s. 7(1).",
+            "Please provide the exact date of receipt of my original RTI application number and a certified copy of any recorded reasons on file for non-furnishing of reply within 30 days under s. 7(1).",
             "Please supply the complete requested information FREE OF CHARGE as mandated by s. 7(6) of the RTI Act, 2005.",
             "Please provide the name and designation of the PIO responsible for the delay so that penalty proceedings under s. 20(1) may be initiated.",
             "Please provide the First Appellate Authority's speaking order within 30 days as mandated by s. 19(6) RTI Act.",
@@ -1543,7 +1655,7 @@ CHECKS: list[dict[str, Any]] = [
         "officer_penalty": "Up to 1 year imprisonment + fine under BNS s. 198 + departmental disciplinary proceedings + adverse entry in Annual Confidential Report (ACR).",
         "rti_authority": "Public Information Officer, Head of Department / Vigilance Wing",
         "rti_questions": [
-            "Please provide a certified copy of the written order and file notings explaining why the binding statutory rule/circular was not followed in my case.",
+            "Please provide a certified copy of the written order and file notings recorded on file regarding the non-application of the cited statutory rule/circular in my case.",
             "Please provide the name, designation, and appointing authority of the public servant who passed the impugned order/action.",
             "Please provide the status of my formal complaint against the officer submitted to the Head of Department / Vigilance Wing.",
             "Please provide a copy of the relevant Conduct Rules governing accountability for dereliction of statutory duty.",
@@ -1625,14 +1737,14 @@ REPEALED_ENTRIES: list[dict[str, Any]] = [
 
     # Supreme Court Struck-Down Provisions (6 landmarks)
     {"old_law": "IT Act, 2000 s. 66A", "topic": "Punishment for sending 'offensive' online messages", "status": "struck_down", "effective_date": "2015-03-24", "successor": "NONE — Struck down wholly unconstitutional (Shreya Singhal v. UOI 2015)", "old_sid": None, "new_sid": None, "note": "Wholly void under Art. 19(1)(a). Police invoking s. 66A commit Contempt of Supreme Court (PUCL v. UOI 2022)."},
-    {"old_law": "Aadhaar Act, 2016 s. 57", "topic": "Private companies / body corporates demanding Aadhaar", "status": "struck_down", "effective_date": "2018-09-26", "successor": "NONE — Struck down (K.S. Puttaswamy v. UOI 2018) & omitted by 2019 Amendment", "old_sid": None, "new_sid": f"{AADHAAR_2016}/s7", "note": "Private hotels, schools, gyms, and employers CANNOT force Aadhaar."},
+    {"old_law": "Aadhaar Act, 2016 s. 57", "topic": "Private companies / body corporates demanding Aadhaar", "status": "struck_down", "effective_date": "2018-09-26", "successor": "NONE — Struck down (K.S. Puttaswamy v. UOI 2018) & omitted by 2019 Amendment", "old_sid": None, "new_sid": f"{AADHAAR_2016}/s7", "note": "Private hotels, schools, gyms, and employers CANNOT force Aadhaar. Note: Aadhaar Amendment Act, 2019 s. 4(3) allows voluntary Aadhaar authentication by banks (PMLA s. 11A), telecom licensees, and UIDAI-authorized entities only when voluntarily chosen by the citizen."},
     {"old_law": "Electoral Bonds Scheme (RPA s. 29C / Companies Act s. 182 amendments)", "topic": "Anonymous corporate political funding via Electoral Bonds", "status": "struck_down", "effective_date": "2024-02-15", "successor": "NONE — Struck down wholly unconstitutional (ADR v. UOI 2024 5-Judge Bench)", "old_sid": None, "new_sid": None, "note": "Unanimously struck down as violating citizens' Right to Information under Art. 19(1)(a)."},
     {"old_law": "Aadhaar Act, 2016 s. 33(2) (unamended)", "topic": "Disclosure of Aadhaar data by Joint Secretary on national security", "status": "struck_down", "effective_date": "2018-09-26", "successor": "Amended to require Secretary-rank approval + Oversight Committee (Puttaswamy 2018)", "old_sid": None, "new_sid": f"{AADHAAR_2016}/s33", "note": "Struck down in Puttaswamy (2018) and replaced with higher-level safeguard."},
     {"old_law": "Constitution Art. 31 & Art. 19(1)(f)", "topic": "Fundamental Right to Property", "status": "omitted", "effective_date": "1979-06-20", "successor": "Constitution Art. 300A (Constitutional & Human Right to Property)", "old_sid": None, "new_sid": None, "note": "Omitted by 44th Amendment; property protection now lives in Art. 300A (and Art. 21 shelter right)."},
     {"old_law": "IPC 1860 s. 303", "topic": "Mandatory death sentence for life-convict committing murder", "status": "struck_down_and_repealed", "effective_date": "1983-04-07", "successor": "Struck down in Mithu v. State of Punjab (1983) & omitted from BNS 2023", "old_sid": "/in/central/IND_REP_659_1860/s303", "new_sid": f"{BNS_2023}/s103", "note": "Mandatory death penalty held unconstitutional under Art. 14 & Art. 21."},
 
     # Major Repealed Central Statutes Still Cited By Officials (9 Acts)
-    {"old_law": "Indian Telegraph Act, 1885", "topic": "Telecom licensing, interception & right of way", "status": "repealed", "effective_date": "2024-06-26", "successor": "Telecommunications Act, 2023", "old_sid": "/in/central/EXT_REP_ITA_1885/act", "new_sid": f"{TELECOM_2023}/s1", "note": "Repealed and replaced by the Telecommunications Act, 2023."},
+    {"old_law": "Indian Telegraph Act, 1885", "topic": "Telecom licensing, interception & right of way", "status": "phased_repeal", "effective_date": "2024-06-26", "successor": "Telecommunications Act, 2023 (phased commencement)", "old_sid": "/in/central/EXT_REP_ITA_1885/act", "new_sid": f"{TELECOM_2023}/s1", "note": "Being replaced in phases by the Telecommunications Act, 2023 (partial commencement began 2024-06-26; s. 62 full repeal is notified in phases, and existing Telegraph Act rules/licences continue until superseded)."},
     {"old_law": "Companies Act, 1956", "topic": "Incorporation, governance & winding up of companies", "status": "repealed", "effective_date": "2013-08-30", "successor": "Companies Act, 2013", "old_sid": None, "new_sid": f"{COMP_2013}/s1", "note": "Replaced by the Companies Act, 2013 (s. 465 repeal)."},
     {"old_law": "FERA 1973 (Foreign Exchange Regulation Act)", "topic": "Foreign exchange offences (draconian criminalized regime)", "status": "repealed", "effective_date": "2000-06-01", "successor": "FEMA 1999 (Foreign Exchange Management Act — civil compoundable regime)", "old_sid": "/in/central/EXT_REP_FERA_1973/act", "new_sid": f"{FEMA_1999}/s1", "note": "Repealed in 2000; FEMA decriminalized most forex violations into civil penalties."},
     {"old_law": "MRTP Act, 1969", "topic": "Monopolies and Restrictive Trade Practices", "status": "repealed", "effective_date": "2009-09-01", "successor": "Competition Act, 2002 (CCI)", "old_sid": "/in/central/EXT_REP_MRTP_1969/act", "new_sid": f"{CCI_2002}/s1", "note": "Repealed and replaced by the Competition Act, 2002."},
@@ -1711,7 +1823,7 @@ def main() -> None:
     ci = json.loads(CENTRAL_INDEX_PATH.read_text(encoding="utf-8"))
     coi = json.loads(CONST_INDEX_PATH.read_text(encoding="utf-8"))
 
-    assert len(CHECKS) == 54, f"Expected 54 checks, got {len(CHECKS)}"
+    assert len(CHECKS) == 58, f"Expected 58 checks, got {len(CHECKS)}"
 
     imports: set[str] = {"IndianLaw.Kernel.Basic"}
     resolved_checks: list[dict[str, Any]] = []
@@ -1742,7 +1854,7 @@ def main() -> None:
     lines.append("/-!")
     lines.append("# Kernel-Verified Citizen Rights & Authority-Check Rules")
     lines.append("")
-    lines.append("Auto-generated by `tools/gen_citizen_rights.py`. Every single one of the 54")
+    lines.append("Auto-generated by `tools/gen_citizen_rights.py`. Every single one of the 58")
     lines.append("real-world Indian citizen authority checks across 9 government & private")
     lines.append("departments resolves to real compiled `Sec` declarations in `IndianLaw.Central.*`")
     lines.append("and `IndianLaw.Const.*`, and `all_checks_live` proves in Lean 4's kernel that")
@@ -1798,13 +1910,14 @@ def main() -> None:
     lines.append("  | x :: xs => !(xs.contains x) && hasUniqueIds xs")
     lines.append("")
 
+
     verdict_map = {
         "illegal": ".illegal",
         "conditional": ".conditional",
         "citizen_right": ".citizenRight",
     }
 
-    lines.append("/-- All 54 kernel-verified Indian Citizen Rights & Authority Checks. -/")
+    lines.append("/-- All 58 kernel-verified Indian Citizen Rights & Authority Checks. -/")
     lines.append("noncomputable def allChecks : List AuthorityCheck := [")
     for idx_c, item in enumerate(resolved_checks):
         chk = item["raw"]
@@ -1825,10 +1938,10 @@ def main() -> None:
         lines.append(f"  }}{comma}")
     lines.append("]")
     lines.append("")
-    lines.append("/-- Exact count of verified citizen authority checks: 54. -/")
-    lines.append("theorem count_checks : allChecks.length = 54 := rfl")
+    lines.append("/-- Exact count of verified citizen authority checks: 58. -/")
+    lines.append("theorem count_checks : allChecks.length = 58 := rfl")
     lines.append("")
-    lines.append("/-- Kernel proof that every primary, secondary, and RTI citation in all 54 checks is `.inForce`. -/")
+    lines.append("/-- Kernel proof that every primary, secondary, and RTI citation in all 58 checks is `.inForce`. -/")
     lines.append("theorem all_checks_live : allChecks.all AuthorityCheck.ok = true := by decide +kernel")
     lines.append("")
     lines.append("/-- Soundness corollary: every check in `allChecks` points to live statutory/constitutional provisions. -/")
@@ -1843,7 +1956,7 @@ def main() -> None:
     lines.append("theorem all_depts_covered :")
     lines.append("    Dept.all.all (fun d => allChecks.any (fun c => c.dept == d)) = true := by decide +kernel")
     lines.append("")
-    lines.append("/-- Kernel proof that all 54 check IDs are unique. -/")
+    lines.append("/-- Kernel proof that all 58 check IDs are unique. -/")
     lines.append("theorem all_ids_unique :")
     lines.append("    hasUniqueIds (allChecks.map AuthorityCheck.id) = true := by decide +kernel")
     lines.append("")
@@ -1859,7 +1972,7 @@ def main() -> None:
         "/-!",
         "# Citizen Rights & Authority-Check Engine (`IndianLaw.CitizenRights`)",
         "",
-        "Root module re-exporting the 54 kernel-verified Indian Citizen Authority Checks",
+        "Root module re-exporting the 58 kernel-verified Indian Citizen Authority Checks",
         "covering 9 departments (`rto`, `passport`, `police`, `land`, `tax`, `banking`,",
         "`consumer`, `institutions`, `corruption`) plus summary count theorems.",
         "-/",

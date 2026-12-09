@@ -2,7 +2,7 @@
 """Build the self-contained citizen-facing Indian Authority Checker & Automated RTI Generator.
 
 Reads:
-  - build/citizen/rules_verified.json  (54 Lean 4 kernel-verified citizen authority checks)
+  - build/citizen/rules_verified.json  (58 Lean 4 kernel-verified citizen authority checks)
   - build/citizen/repealed_lookup.json (45 repealed/struck-down Indian laws & successors)
 
 Writes:
@@ -859,7 +859,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <span class="brand-sub">lean-indian-law</span>
     </a>
     <div class="topbar-links">
-      <span class="verified-chip" title="All 54 statutory references verified live in Lean 4.35.0 kernel">✓ Lean 4 Kernel-Verified</span>
+      <span class="verified-chip" title="All 58 statutory references verified live in Lean 4 kernel">✓ Lean 4 Kernel-Verified</span>
       <a href="https://github.com/saientropy/lean-indian-law" target="_blank" rel="noopener">GitHub Repo</a>
       <a href="https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/CitizenRights/Rules.lean" target="_blank" rel="noopener">Lean Proofs</a>
     </div>
@@ -870,11 +870,11 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="hero-inner">
     <h1>Check if what an Indian authority just told you is actually legal.</h1>
     <p class="lead">
-      Every rule below is formally verified against live Indian statutes in <strong>Lean 4</strong> (323,672 sections across the Constitution, all 1,568 Central Acts, all 36 States &amp; UTs, and 12 Regulators). Spot illegal demands across RTO, Passport, Police, Municipal, Tax/GST, Banks, Hospitals &amp; Colleges — then generate a non-rejectable <strong>RTI Act, 2005</strong> application or <strong>Anti-Corruption complaint</strong> in one click.
+      Every rule below is formally verified against live Indian statutes in <strong>Lean 4</strong> (323,672 sections across the Constitution, all 1,568 Central Acts, all 36 States &amp; UTs, and 12 Regulators). Spot illegal demands across RTO, Passport, Police, Municipal, Tax/GST, Banks, Hospitals, Landlords, Employers &amp; Colleges — then generate a non-rejectable <strong>RTI Act, 2005</strong> application or <strong>Anti-Corruption complaint</strong> in one click.
     </p>
     <nav class="mode-tabs" role="tablist">
       <button class="mode-tab active" id="tab-checker" onclick="switchMode('checker')" role="tab">
-        1. Authority Legality Check <span class="tab-count" id="cnt-rules">54</span>
+        1. Authority Legality Check <span class="tab-count" id="cnt-rules">58</span>
       </button>
       <button class="mode-tab" id="tab-rti" onclick="switchMode('rti')" role="tab">
         2. Automated RTI Generator <span class="tab-count">RTI 2005</span>
@@ -896,7 +896,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="search-box-wrap">
       <div class="search-row">
         <input id="search-input" class="search-input" type="search"
-               placeholder="Type what the official told you… e.g. 'refused DigiLocker', 'passport bribe', 'refused FIR', 'no DIN', 'demolition', 'hospital holding body'"
+               placeholder="Type what the official told you… e.g. 'police took my bike key', 'refused DigiLocker', 'passport bribe', 'employer not paying salary', 'landlord deposit'"
                oninput="renderRules()" />
         <button class="clear-btn" onclick="clearSearch()">Reset</button>
       </div>
@@ -918,7 +918,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     <div class="dept-bar" id="dept-bar"></div>
 
     <div class="results-meta">
-      <div id="results-count">Showing 54 verified rules</div>
+      <div id="results-count">Showing 58 verified rules</div>
       <div>Click any rule to see exact legal script, officer penalty, Lean 4 proof &amp; 1-click RTI</div>
     </div>
 
@@ -1286,19 +1286,185 @@ function verdictLabel(v) {
   return "CONDITIONAL — STRICT LIMITS";
 }
 
+const SEARCH_STOPWORDS = new Set([
+  "a", "an", "the", "is", "are", "am", "was", "were", "be", "been",
+  "not", "no", "dont", "don't", "won't", "wont", "my", "me", "i",
+  "you", "your", "they", "them", "he", "she", "guy", "man", "person",
+  "officer", "official", "to", "for", "of", "in", "on", "at", "by",
+  "from", "with", "without", "than", "more", "asked", "asking", "told",
+  "telling", "want", "wants", "taking", "took", "giving", "give",
+  "getting", "refused", "refusing", "won", "cant", "can't", "cannot",
+  "do", "does", "did", "has", "have", "had", "and", "or", "it", "this", "that"
+]);
+
+const SEARCH_SYNONYMS = {
+  cop: ["police", "traffic", "constable"],
+  constable: ["constable", "police", "traffic"],
+  thana: ["police", "station", "fir"],
+  sho: ["police", "sho", "fir"],
+  bike: ["vehicle", "rto", "traffic"],
+  car: ["vehicle", "rto"],
+  scooter: ["vehicle", "rto"],
+  auto: ["vehicle", "rto"],
+  key: ["keys", "snatch"],
+  keys: ["keys", "snatch"],
+  money: ["bribe", "cash"],
+  "500": ["bribe", "cash", "spot fine"],
+  "1000": ["bribe", "cash"],
+  "2000": ["bribe", "cash"],
+  chai: ["bribe", "chai pani"],
+  pani: ["bribe", "chai pani"],
+  light: ["electricity", "power"],
+  power: ["electricity", "power"],
+  current: ["electricity", "power"],
+  bijli: ["electricity", "power"],
+  cut: ["disconnection", "disconnects", "power cut"],
+  papers: ["property papers", "title deeds", "documents"],
+  deeds: ["title deeds", "property papers"],
+  registry: ["registry", "sub-registrar", "sale deed"],
+  marksheet: ["marksheet", "certificates", "original"],
+  marksheets: ["marksheet", "certificates", "original"],
+  tc: ["marksheet", "certificates", "original"],
+  degree: ["certificates", "college", "university"],
+  original: ["original", "certificates"],
+  jio: ["telecom", "mnp", "jio"],
+  airtel: ["telecom", "mnp", "airtel"],
+  vi: ["telecom", "mnp"],
+  bsnl: ["telecom", "mnp"],
+  sim: ["telecom", "sim", "mnp"],
+  port: ["mnp", "porting"],
+  porting: ["mnp", "porting"],
+  ration: ["ration", "aadhaar", "biometric"],
+  fingerprint: ["biometric", "aadhaar"],
+  biometric: ["biometric", "aadhaar"],
+  raid: ["search", "inspection", "gst raid"],
+  drc: ["drc-03"],
+  "03": ["drc-03"],
+  upi: ["upi", "unauthorized"],
+  fraud: ["fraud", "unauthorized"],
+  scam: ["fraud", "unauthorized"],
+  cibil: ["cibil", "credit"],
+  credit: ["credit", "cibil"],
+  night: ["sunset", "night"],
+  evening: ["sunset", "night"],
+  sunset: ["sunset", "night"],
+  women: ["woman", "female"],
+  woman: ["woman", "female"],
+  "24": ["24", "24 hours"],
+  hours: ["hours", "24 hours"],
+  lawyer: ["lawyer", "advocate"],
+  advocate: ["advocate", "lawyer"],
+  dead: ["dead body", "deceased"],
+  body: ["dead body", "deceased"],
+  deceased: ["deceased", "dead body"],
+  advance: ["advance", "emergency"],
+  deposit: ["deposit", "security deposit", "advance"],
+  salary: ["salary", "wages"],
+  wages: ["wages", "salary"],
+  paying: ["salary", "wages"],
+  pf: ["pf", "epf", "provident"],
+  epf: ["epf", "pf", "provident"],
+  provident: ["provident", "pf", "epf"],
+  deposited: ["deposited", "pf", "epf"],
+  landlord: ["landlord", "rent", "eviction"],
+  rent: ["rent", "landlord", "security deposit"],
+  eviction: ["eviction", "landlord"],
+  cantonment: ["cantonment", "cantt"],
+  filing: ["fir", "register"],
+  stuck: ["stalled", "delay", "pending"],
+  "21": ["21 days"],
+  "30": ["30 days"],
+  reply: ["reply", "rti"],
+  received: ["rti", "delay"],
+  calling: ["calls", "recovery", "harassment"],
+  accepted: ["digilocker", "accept"],
+  warrant: ["authorization", "warrant", "ins-01"],
+  forcing: ["forces", "forced", "coercion"],
+  blocking: ["blocks", "mnp"],
+  allowing: ["lawyer", "access"],
+  returning: ["return", "original"],
+  refunding: ["refund", "reverse"],
+  fixing: ["fix", "wrong", "credit"]
+};
+
+function stemToken(t) {
+  if (t.length >= 6 && t.endsWith("ing")) return t.slice(0, -3);
+  if (t.length >= 5 && t.endsWith("ed")) return t.slice(0, -2);
+  if (t.length >= 5 && t.endsWith("es")) return t.slice(0, -2);
+  if (t.length >= 4 && t.endsWith("s") && !t.endsWith("ss")) return t.slice(0, -1);
+  return t;
+}
+
+function searchRulesList(query, deptFilter = "all") {
+  const q = (query || "").trim().toLowerCase();
+  const pool = deptFilter === "all" ? RULES : RULES.filter(r => r.dept === deptFilter);
+  if (!q) return pool;
+
+  const rawTokens = q.split(/[^a-z0-9.\-\/]+/).filter(Boolean);
+  let tokens = rawTokens.filter(t => !SEARCH_STOPWORDS.has(t));
+  if (!tokens.length) tokens = rawTokens;
+
+  const qNoHyphen = q.replace(/-/g, " ");
+  const scored = [];
+
+  for (const r of pool) {
+    const claim = (r.claim || "").toLowerCase();
+    const kws = (r.keywords || []).join(" ").toLowerCase();
+    const dept = (r.dept_label || "").toLowerCase();
+    const cite = (r.law_citation || "").toLowerCase();
+    const body = ((r.statutory_rule || "") + " " + (r.sc_or_regulator_mandate || "")).toLowerCase();
+    const full = `${claim} ${kws} ${dept} ${cite} ${body}`;
+    const fullNoHyphen = full.replace(/-/g, " ");
+
+    let score = 0;
+    let matchedTokens = 0;
+
+    if (claim.includes(q) || claim.replace(/-/g, " ").includes(qNoHyphen)) score += 100;
+    else if (kws.includes(q) || kws.replace(/-/g, " ").includes(qNoHyphen)) score += 80;
+    else if (full.includes(q) || fullNoHyphen.includes(qNoHyphen)) score += 50;
+
+    for (const tok of tokens) {
+      const cands = new Set([tok]);
+      const st = stemToken(tok);
+      if (st.length >= 3) cands.add(st);
+      if (SEARCH_SYNONYMS[tok]) {
+        for (const s of SEARCH_SYNONYMS[tok]) cands.add(s);
+      }
+
+      let bestTokScore = 0;
+      for (const c of cands) {
+        const cNoHyphen = c.replace(/-/g, " ");
+        let ts = 0;
+        if (kws.includes(c) || kws.replace(/-/g, " ").includes(cNoHyphen)) ts = 25;
+        else if (claim.includes(c) || claim.replace(/-/g, " ").includes(cNoHyphen)) ts = 20;
+        else if (dept.includes(c) || cite.includes(c)) ts = 12;
+        else if (body.includes(c) || body.replace(/-/g, " ").includes(cNoHyphen)) ts = 8;
+        if (ts > 0) {
+          if (c === tok) ts += 4;
+          if (ts > bestTokScore) bestTokScore = ts;
+        }
+      }
+
+      if (bestTokScore > 0) {
+        matchedTokens += 1;
+        score += bestTokScore;
+      }
+    }
+
+    if (matchedTokens > 0) {
+      if (matchedTokens === tokens.length) score += 60;
+      else score += Math.round((matchedTokens / tokens.length) * 30);
+      scored.push({ rule: r, score, matchedTokens });
+    }
+  }
+
+  scored.sort((a, b) => (b.matchedTokens - a.matchedTokens) || (b.score - a.score));
+  return scored.map(x => x.rule);
+}
+
 function renderRules(autoExpandFirst = false) {
   const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
-  const terms = q ? q.split(/\s+/).filter(Boolean) : [];
-
-  const filtered = RULES.filter(r => {
-    if (activeDept !== "all" && r.dept !== activeDept) return false;
-    if (!terms.length) return true;
-    const hay = [
-      r.claim, r.dept_label, r.law_citation, r.statutory_rule,
-      r.sc_or_regulator_mandate, (r.keywords || []).join(" ")
-    ].join(" ").toLowerCase();
-    return terms.every(t => hay.includes(t));
-  });
+  const filtered = searchRulesList(q, activeDept);
 
   if (autoExpandFirst && filtered.length > 0) {
     openCards.add(filtered[0].id);
@@ -1349,7 +1515,7 @@ function renderRules(autoExpandFirst = false) {
         <div class="script-block">
           <div class="script-head">
             <h4>What to Say on the Spot (Polite Legal Script)</h4>
-            <button class="btn-secondary" style="padding:4px 9px;font-size:0.76rem;" onclick="copyRaw(${JSON.stringify(r.what_to_say)}, 'Script copied')">Copy Script</button>
+            <button class="btn-secondary" style="padding:4px 9px;font-size:0.76rem;" onclick="copyScriptById('${r.id}')">Copy Script</button>
           </div>
           <p class="script-quote">“${esc(r.what_to_say)}”</p>
         </div>
@@ -1569,19 +1735,23 @@ function updateCorruptionDoc() {
   const bDate = document.getElementById("bribe-date").value;
   const selRule = RULES.find(x => x.id === document.getElementById("cor-rule").value);
 
-  // 7-day PC Act s. 8(1) proviso deadline calculation
+  // 7-day PC Act s. 8(1) proviso deadline calculation (UTC calendar math, timezone-safe in IST & UTC)
   const pill = document.getElementById("bribe-deadline-pill");
   let deadlineStr = "";
-  if (bDate) {
-    const d0 = new Date(bDate + "T00:00:00");
-    const d7 = new Date(d0.getTime() + 7 * 86400000);
+  if (bDate && /^\d{4}-\d{2}-\d{2}$/.test(bDate)) {
+    const [y, m, d] = bDate.split("-").map(Number);
+    const d7 = new Date(Date.UTC(y, m - 1, d + 7));
     deadlineStr = d7.toISOString().slice(0, 10);
-    const daysLeft = Math.ceil((d7.getTime() - new Date().setHours(0,0,0,0)) / 86400000);
+    const now = new Date();
+    const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+    const daysLeft = Math.round((d7.getTime() - todayUtc) / 86400000);
     if (daysLeft >= 0) {
       pill.textContent = `7-Day Statutory Immunity Deadline: ${deadlineStr} (${daysLeft} day${daysLeft === 1 ? '' : 's'} remaining under PC Act s. 8(1) proviso)`;
     } else {
       pill.textContent = `7-Day s. 8(1) window ended on ${deadlineStr} — still report to ACB/Vigilance & consult an Advocate`;
     }
+  } else {
+    pill.textContent = "Select date to calculate your 7-day statutory immunity deadline";
   }
 
   const FORUM_MAP = {
@@ -1626,7 +1796,7 @@ Sir / Madam,
 4. STATUTORY VIOLATIONS ATTRACTED:
    - ${selRule ? selRule.law_citation : "Applicable Central / State statutory duties & Citizen Charter."}
    - Prevention of Corruption Act, 1988 Section 7 (Public servant taking / attempting to obtain undue advantage — punishable with 3 to 7 years imprisonment & fine).
-   - Bharatiya Nyaya Sanhita, 2023 Section 199 (Public servant disobeying direction of law with intent to cause injury — punishable with imprisonment up to 1 year).
+   - Bharatiya Nyaya Sanhita, 2023 Section 198 (Public servant disobeying direction of law with intent to cause injury — punishable with imprisonment up to 1 year).
 ${coerced ? `   - STATUTORY IMMUNITY INVOCATION (Section 8(1) Proviso, Prevention of Corruption Act, 1988): The undersigned was compelled/coerced into making the aforesaid undue payment on ${bDate || todayStr} and is voluntarily reporting this offence within the mandatory 7-day statutory window (deadline: ${deadlineStr || "within 7 days"}) to claim full protection under Section 8(1) proviso.\n` : ""}
 5. EVIDENCE & PRESERVATION REQUEST:
    Available Evidence: ${ev}
@@ -1659,11 +1829,16 @@ function renderRepealed() {
   document.getElementById("rep-tbody").innerHTML = rows.map(e => `
     <tr>
       <td><strong>${esc(e.old_law)}</strong><span class="mono-sm">${esc(e.topic)}</span></td>
-      <td><span class="status-dead">${esc(e.status.replace('_', ' '))}</span><span class="mono-sm">Since ${esc(e.effective_date)}</span></td>
+      <td><span class="status-dead">${esc(e.status.replace(/_/g, ' '))}</span><span class="mono-sm">Since ${esc(e.effective_date)}</span></td>
       <td><strong>${esc(e.successor)}</strong>${e.lean_new_decl ? `<span class="mono-sm">${esc(e.lean_new_decl)}</span>` : ''}</td>
-      <td>${esc(e.note)}<span class="mono-sm">Lean: ${esc(e.lean_old_decl)} (${esc(e.lean_old_status)})</span></td>
+      <td>${esc(e.note)}${e.lean_old_decl ? `<span class="mono-sm">Lean: ${esc(e.lean_old_decl)} (${esc(e.lean_old_status)})</span>` : ''}</td>
     </tr>
   `).join("");
+}
+
+function copyScriptById(id) {
+  const r = RULES.find(x => x.id === id);
+  if (r && r.what_to_say) copyRaw(r.what_to_say, "Script copied");
 }
 
 function copyText(elId, msg) {
