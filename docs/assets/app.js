@@ -16,7 +16,8 @@
   "use strict";
 
   const REMOTE_BASE_URL = "https://saientropy.github.io/lean-indian-law/";
-  const WORKER_SCRIPT = "assets/search-worker.js?v=52871566";
+  const WORKER_SCRIPT = "assets/search-worker.js?v=3b799ddb";
+  const AI_WORKER_SCRIPT = "assets/ai-worker.js?v=3b799ddb";
   const LEAN_RULES_PROOF_URL = "https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/CitizenRights/Rules.lean";
   const LEAN_MILLION_PROOF_URL = "https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/Rules/MillionChecks.lean";
 
@@ -79,6 +80,78 @@
     other: "Other Legal Rules"
   };
 
+  const JURIS_SHORT_LABELS = {
+    constitution: "Constitution of India",
+    central: "Central Acts",
+    "state-andaman-nicobar": "Andaman & Nicobar",
+    "state-dadra-nagar-haveli": "DNH & DD",
+    "state-delhi": "Delhi",
+    "state-jammu-kashmir": "Jammu & Kashmir",
+    "reg-rbi": "RBI",
+    "reg-sebi": "SEBI",
+    "reg-cbic": "CBIC",
+    "reg-state-gst": "State GST",
+    "reg-mca": "MCA",
+    "reg-irdai": "IRDAI",
+    "reg-trai": "TRAI",
+    "reg-dgft": "DGFT",
+    "reg-cpcb": "CPCB",
+    "reg-dfs": "DFS",
+    "reg-moefcc": "MoEFCC",
+    "reg-law-commission": "Law Commission"
+  };
+
+  const REGULATOR_ORDER = [
+    "reg-rbi", "reg-sebi", "reg-cbic", "reg-state-gst", "reg-mca", "reg-irdai",
+    "reg-trai", "reg-dgft", "reg-cpcb", "reg-dfs", "reg-moefcc", "reg-law-commission"
+  ];
+
+  const US_TO_UK_SPELLING = {
+    defense: "defence",
+    defenses: "defences",
+    offense: "offence",
+    offenses: "offences",
+    license: "licence",
+    licenses: "licences",
+    labor: "labour",
+    check: "cheque",
+    checks: "cheques",
+    breathalyzer: "breathalyser",
+    breathalyzers: "breathalysers",
+    unauthorized: "unauthorised",
+    judgment: "judgement",
+    judgments: "judgements",
+    aadhar: "aadhaar",
+    favor: "favour",
+    favors: "favours",
+    behavior: "behaviour",
+    behaviors: "behaviours",
+    center: "centre",
+    color: "colour",
+    organization: "organisation",
+    penalize: "penalise"
+  };
+
+  const UK_TO_US_SPELLING = Object.keys(US_TO_UK_SPELLING).reduce(function (acc, us) {
+    acc[US_TO_UK_SPELLING[us]] = us;
+    return acc;
+  }, {});
+
+  const TRAP_PHRASE_MAP = [
+    { phrases: ["self defence", "self defense", "private defence", "private defense", "fight back", "defend myself", "protect myself"], ruleIds: ["pol_15"] },
+    { phrases: ["free speech", "freedom of speech", "online criticism", "social media criticism", "article 19", "19(1)(a)"], ruleIds: ["pol_16"] },
+    { phrases: ["right to privacy", "privacy", "phone search", "phone unlock", "browse phone", "check phone", "whatsapp check", "puttaswamy"], ruleIds: ["pol_17"] },
+    { phrases: ["anticipatory bail", "pre arrest bail", "automatic arrest", "arnesh kumar", "bnss 482", "crpc 438"], ruleIds: ["pol_18"] },
+    { phrases: ["drunk driving", "drink and drive", "drinking and driving", "dui", "dwi", "breathalyser", "breathalyzer"], ruleIds: ["rto_12"] },
+    { phrases: ["hit and run", "good samaritan", "road accident", "accident victim", "help accident"], ruleIds: ["rto_13"] },
+    { phrases: ["stalking", "cyber stalking", "cyberstalking", "voyeurism", "online harassment", "eve teasing"], ruleIds: ["pol_19"] },
+    { phrases: ["blackmail", "sextortion", "extortion", "deepfake", "morphed photos", "loan app blackmail"], ruleIds: ["pol_20"] },
+    { phrases: ["defamation", "honest review", "google review", "truthful review", "customer review", "bad review", "review"], ruleIds: ["cons_17"] },
+    { phrases: ["domestic violence", "stridhan", "streedhan", "shared household", "marital home", "pwdva"], ruleIds: ["pol_21"] }
+  ];
+
+  const CONSTITUTIONAL_QUERY_RE = /\b(?:free\s+speech|freedom\s+of\s+speech|right\s+to\s+privacy|right\s+to\s+equality|right\s+to\s+life|personal\s+liberty|fundamental\s+rights?|constitution(?:al)?|preamble|writ\s+petition|habeas\s+corpus|mandamus|article\s*\d+|art\.?\s*\d+)\b/i;
+
   // Exact 100%-recall stopwords & synonym dictionary for Common Traps
   const SEARCH_STOPWORDS = new Set([
     "a", "an", "the", "is", "are", "am", "was", "were", "be", "been",
@@ -134,9 +207,9 @@
     raid: ["search", "inspection", "gst raid"],
     drc: ["drc-03"],
     "03": ["drc-03"],
-    upi: ["upi", "unauthorized"],
-    fraud: ["fraud", "unauthorized"],
-    scam: ["fraud", "unauthorized"],
+    upi: ["upi", "unauthorized", "unauthorised"],
+    fraud: ["fraud", "unauthorized", "unauthorised"],
+    scam: ["fraud", "unauthorized", "unauthorised"],
     cibil: ["cibil", "credit"],
     credit: ["credit", "cibil"],
     night: ["sunset", "night"],
@@ -178,7 +251,26 @@
     allowing: ["lawyer", "access"],
     returning: ["return", "original"],
     refunding: ["refund", "reverse"],
-    fixing: ["fix", "wrong", "credit"]
+    fixing: ["fix", "wrong", "credit"],
+    defence: ["defence", "defense", "private defence", "self defence"],
+    defense: ["defence", "defense", "private defence", "self defence"],
+    fight: ["fight back", "self defence", "private defence"],
+    speech: ["free speech", "article 19", "criticism"],
+    privacy: ["privacy", "phone unlock", "puttaswamy"],
+    bail: ["anticipatory bail", "bail", "bnss 482"],
+    dui: ["drunk driving", "breathalyser", "alcohol"],
+    dwi: ["drunk driving", "breathalyser", "alcohol"],
+    drunk: ["drunk driving", "breathalyser", "alcohol"],
+    samaritan: ["good samaritan", "hit and run", "accident"],
+    stalking: ["stalking", "cyber stalking", "voyeurism"],
+    cyberstalking: ["cyber stalking", "stalking", "harassment"],
+    blackmail: ["blackmail", "sextortion", "extortion"],
+    sextortion: ["sextortion", "blackmail", "extortion"],
+    deepfake: ["deepfake", "morphed photos", "sextortion"],
+    defamation: ["defamation", "honest review", "truthful review"],
+    review: ["google review", "honest review", "defamation"],
+    stridhan: ["stridhan", "streedhan", "domestic violence"],
+    streedhan: ["stridhan", "streedhan", "domestic violence"]
   };
 
   // ==========================================================================
@@ -220,11 +312,20 @@
     pendingCardCallbacks: new Map(),
     swReady: false,
     toastTimer: null,
-    suppressHashSync: false
+    suppressHashSync: false,
+    aiClient: null,
+    aiCaps: null,
+    aiSelectedModel: "instant",
+    aiBusyPanel: null,
+    aiHasCachedWeights: false,
+    aiSemanticRuleIds: null,
+    aiSemanticQuery: "",
+    lastCheckerMatches: [],
+    lastMilItems: []
   };
 
   // ==========================================================================
-  // PURE UTILITIES, UPI MODULE BRIDGE & SECURITY HELPERS
+  // PURE UTILITIES, UPI / LOCAL AI BRIDGES & SECURITY HELPERS
   // ==========================================================================
   function $(id) {
     return typeof document !== "undefined" ? document.getElementById(id) : null;
@@ -240,6 +341,23 @@
     if (typeof require === "function") {
       try {
         return require("./upi-rti.js");
+      } catch (_) {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  function getLocalAiApi() {
+    if (typeof window !== "undefined" && window.IndianLawLocalAI) {
+      return window.IndianLawLocalAI;
+    }
+    if (typeof globalThis !== "undefined" && globalThis.IndianLawLocalAI) {
+      return globalThis.IndianLawLocalAI;
+    }
+    if (typeof require === "function") {
+      try {
+        return require("./local-ai.js");
       } catch (_) {
         return null;
       }
@@ -624,8 +742,22 @@
   }
 
   // ==========================================================================
-  // PANEL 1: COMMON TRAPS — 100%-RECALL SYNONYM SEARCH
+  // PANEL 1: COMMON TRAPS — US<->UK SPELLING + SYNONYM + SEMANTIC SEARCH
   // ==========================================================================
+  function normalizeTrapSpelling(str) {
+    return String(str || "")
+      .toLowerCase()
+      .replace(/[a-z]+/g, function (word) {
+        return US_TO_UK_SPELLING[word] || word;
+      });
+  }
+
+  function pickBestMillionShard(query) {
+    const q = String(query || "").trim();
+    if (!q) return "central";
+    return CONSTITUTIONAL_QUERY_RE.test(q) ? "constitution" : "central";
+  }
+
   function stemToken(t) {
     if (t.length >= 6 && t.endsWith("ing")) return t.slice(0, -3);
     if (t.length >= 5 && t.endsWith("ed")) return t.slice(0, -2);
@@ -641,11 +773,37 @@
     const pool = dept === "all" ? source : source.filter(function (r) { return r.dept === dept; });
     if (!q) return pool;
 
+    const qNorm = normalizeTrapSpelling(q);
+    const qNoHyphen = q.replace(/-/g, " ").replace(/\s+/g, " ");
+    const qNormNoHyphen = qNorm.replace(/-/g, " ").replace(/\s+/g, " ");
+
     const rawTokens = q.split(/[^a-z0-9.\-\/]+/).filter(Boolean);
     let tokens = rawTokens.filter(function (t) { return !SEARCH_STOPWORDS.has(t); });
     if (!tokens.length) tokens = rawTokens;
 
-    const qNoHyphen = q.replace(/-/g, " ");
+    const boostedRuleIds = new Set();
+    for (let pi = 0; pi < TRAP_PHRASE_MAP.length; pi++) {
+      const entry = TRAP_PHRASE_MAP[pi];
+      let matchedPhrase = false;
+      for (let pj = 0; pj < entry.phrases.length; pj++) {
+        const ph = entry.phrases[pj];
+        if (
+          qNoHyphen === ph ||
+          qNormNoHyphen === ph ||
+          qNoHyphen.includes(ph) ||
+          qNormNoHyphen.includes(ph)
+        ) {
+          matchedPhrase = true;
+          break;
+        }
+      }
+      if (matchedPhrase) {
+        for (let ri = 0; ri < entry.ruleIds.length; ri++) {
+          boostedRuleIds.add(entry.ruleIds[ri]);
+        }
+      }
+    }
+
     const scored = [];
 
     for (let i = 0; i < pool.length; i++) {
@@ -658,34 +816,69 @@
       const body = ((r.statutory_rule || "") + " " + (r.sc_or_regulator_mandate || "")).toLowerCase();
       const full = `${claim} ${kws} ${deptLbl} ${cite} ${body}`;
       const fullNoHyphen = full.replace(/-/g, " ");
+      const claimNoHyphen = claim.replace(/-/g, " ");
+      const kwsNoHyphen = kws.replace(/-/g, " ");
 
       let score = 0;
       let matchedTokens = 0;
+      const isPhraseBoosted = boostedRuleIds.has(r.id);
 
-      if (claim.includes(q) || claim.replace(/-/g, " ").includes(qNoHyphen)) score += 100;
-      else if (kws.includes(q) || kws.replace(/-/g, " ").includes(qNoHyphen)) score += 80;
-      else if (full.includes(q) || fullNoHyphen.includes(qNoHyphen)) score += 50;
+      if (isPhraseBoosted) {
+        score += 220;
+      }
+
+      if (
+        claim.includes(q) || claimNoHyphen.includes(qNoHyphen) ||
+        claim.includes(qNorm) || claimNoHyphen.includes(qNormNoHyphen)
+      ) {
+        score += 100;
+      } else if (
+        kws.includes(q) || kwsNoHyphen.includes(qNoHyphen) ||
+        kws.includes(qNorm) || kwsNoHyphen.includes(qNormNoHyphen)
+      ) {
+        score += 80;
+      } else if (
+        full.includes(q) || fullNoHyphen.includes(qNoHyphen) ||
+        full.includes(qNorm) || fullNoHyphen.includes(qNormNoHyphen)
+      ) {
+        score += 50;
+      }
 
       for (let ti = 0; ti < tokens.length; ti++) {
         const tok = tokens[ti];
         const cands = new Set([tok]);
+        const uk = US_TO_UK_SPELLING[tok];
+        const us = UK_TO_US_SPELLING[tok];
+        if (uk) cands.add(uk);
+        if (us) cands.add(us);
+
         const st = stemToken(tok);
-        if (st.length >= 3) cands.add(st);
-        if (SEARCH_SYNONYMS[tok]) {
-          const syns = SEARCH_SYNONYMS[tok];
-          for (let si = 0; si < syns.length; si++) cands.add(syns[si]);
+        if (st.length >= 3) {
+          cands.add(st);
+          if (US_TO_UK_SPELLING[st]) cands.add(US_TO_UK_SPELLING[st]);
+          if (UK_TO_US_SPELLING[st]) cands.add(UK_TO_US_SPELLING[st]);
+        }
+
+        const synSources = [tok];
+        if (uk) synSources.push(uk);
+        if (us) synSources.push(us);
+        for (let ss = 0; ss < synSources.length; ss++) {
+          const syns = SEARCH_SYNONYMS[synSources[ss]];
+          if (syns) {
+            for (let si = 0; si < syns.length; si++) cands.add(syns[si]);
+          }
         }
 
         let bestTokScore = 0;
         cands.forEach(function (c) {
           const cNoHyphen = c.replace(/-/g, " ");
           let ts = 0;
-          if (kws.includes(c) || kws.replace(/-/g, " ").includes(cNoHyphen)) ts = 25;
-          else if (claim.includes(c) || claim.replace(/-/g, " ").includes(cNoHyphen)) ts = 20;
+          if (kws.includes(c) || kwsNoHyphen.includes(cNoHyphen)) ts = 25;
+          else if (claim.includes(c) || claimNoHyphen.includes(cNoHyphen)) ts = 20;
           else if (deptLbl.includes(c) || cite.includes(c)) ts = 12;
           else if (body.includes(c) || body.replace(/-/g, " ").includes(cNoHyphen)) ts = 8;
           if (ts > 0) {
-            if (c === tok) ts += 4;
+            if (c === tok || c === uk) ts += 4;
             if (ts > bestTokScore) bestTokScore = ts;
           }
         });
@@ -694,6 +887,10 @@
           matchedTokens += 1;
           score += bestTokScore;
         }
+      }
+
+      if (isPhraseBoosted && matchedTokens < tokens.length) {
+        matchedTokens = tokens.length;
       }
 
       if (matchedTokens > 0) {
@@ -708,6 +905,8 @@
     });
     return scored.map(function (x) { return x.rule; });
   }
+
+  const filterRules = searchRulesList;
 
   function buildDeptBar() {
     const bar = $("dept-bar");
@@ -740,24 +939,63 @@
   function setDept(dept, opts) {
     const valid = DEPT_ORDER.some(function (entry) { return entry[0] === dept; });
     STATE.activeDept = valid ? dept : "all";
+    STATE.aiSemanticRuleIds = null;
     updateDeptButtons();
     renderRules(false);
     if (!opts || !opts.skipHash) syncUrlHash();
   }
 
+  function updateCheckerCrossPromoLink(qRaw, totalBinding) {
+    const promoLink = $("cross-promo-link");
+    if (!promoLink) return;
+    const q = String(qRaw || "").trim();
+    if (q) {
+      const bestShard = pickBestMillionShard(q);
+      promoLink.textContent = `Also search all ${totalBinding.toLocaleString()} statutes for '${q}'`;
+      promoLink.setAttribute("href", "#" + buildHashString({ view: "million", place: bestShard, q: q }));
+    } else {
+      promoLink.textContent = "Search every Central, State & Regulator law";
+      promoLink.setAttribute("href", "#view=million");
+    }
+  }
+
   function renderRules(autoExpandFirst) {
     const searchEl = $("search-input");
     const qRaw = searchEl ? searchEl.value.trim() : "";
-    const filtered = searchRulesList(qRaw, STATE.activeDept, STATE.rules);
+    const totalBinding = (STATE.manifest && STATE.manifest.total_binding) || 1162516;
+
+    let filtered = searchRulesList(qRaw, STATE.activeDept, STATE.rules);
+    let usedSemantic = false;
+
+    if (
+      Array.isArray(STATE.aiSemanticRuleIds) &&
+      STATE.aiSemanticRuleIds.length > 0 &&
+      qRaw &&
+      STATE.aiSemanticQuery === qRaw
+    ) {
+      const semRules = [];
+      for (let i = 0; i < STATE.aiSemanticRuleIds.length; i++) {
+        const rule = STATE.rulesById.get(STATE.aiSemanticRuleIds[i]);
+        if (rule) semRules.push(rule);
+      }
+      if (semRules.length > 0) {
+        filtered = semRules;
+        usedSemantic = true;
+      }
+    }
+
+    STATE.lastCheckerMatches = filtered.slice();
+    updateCheckerCrossPromoLink(qRaw, totalBinding);
 
     if (autoExpandFirst && filtered.length > 0) {
       STATE.openCards.add(filtered[0].id);
     }
 
-    const totalBinding = (STATE.manifest && STATE.manifest.total_binding) || 1162516;
     const countEl = $("results-count");
     if (countEl) {
-      countEl.textContent = `${filtered.length} of ${STATE.rules.length} checks · ${totalBinding.toLocaleString()} total laws`;
+      countEl.textContent = usedSemantic
+        ? `Semantic Local AI matched ${filtered.length} closest of ${STATE.rules.length} checks`
+        : `${filtered.length} of ${STATE.rules.length} checks · ${totalBinding.toLocaleString()} total laws`;
     }
 
     const list = $("rules-list");
@@ -767,9 +1005,10 @@
       list.innerHTML =
         `<div class="empty-state">` +
           `<h3>No common trap guide matched &ldquo;${esc(qRaw)}&rdquo;.</h3>` +
-          `<p>Search across all <strong>${totalBinding.toLocaleString()} active Indian laws</strong> (Central, Constitution, 36 States &amp; UTs, and Regulators), or draft a custom ₹10 RTI.</p>` +
+          `<p>Search across all <strong>${totalBinding.toLocaleString()} active Indian laws</strong> (Central, Constitution, 36 States &amp; UTs, and Regulators), run On-Device Semantic AI, or draft a custom ₹10 RTI.</p>` +
           `<div class="row-actions">` +
             `<button type="button" class="btn-primary" data-action="jump-million">Search All ${totalBinding.toLocaleString()} Laws${svgIcon("ic-arrow-r", "arrow-right")}</button>` +
+            `<button type="button" class="btn-secondary" data-action="try-semantic-ai">Try Semantic Local AI</button>` +
             `<button type="button" class="btn-secondary" data-action="switch-rti">Write a Custom ₹10 RTI</button>` +
           `</div>` +
         `</div>`;
@@ -802,6 +1041,7 @@
     if (!ruleId) return;
     if ($("search-input")) $("search-input").value = "";
     STATE.activeDept = "all";
+    STATE.aiSemanticRuleIds = null;
     updateDeptButtons();
     STATE.openCards.add(ruleId);
     if (STATE.dataLoaded) renderRules(false);
@@ -819,10 +1059,11 @@
     const q = searchEl ? searchEl.value.trim() : "";
     const milSearch = $("mil-search");
     if (milSearch && q) milSearch.value = q;
-    if (q && STATE.activeMilSlug === "constitution") {
-      STATE.activeMilSlug = "central";
+    if (q) {
+      const bestShard = pickBestMillionShard(q);
+      STATE.activeMilSlug = bestShard;
       const sel = $("mil-shard");
-      if (sel) sel.value = "central";
+      if (sel) sel.value = bestShard;
       updateMilQuickButtons();
     }
     STATE.milPage = 1;
@@ -830,6 +1071,577 @@
     STATE.milInitialized = true;
     switchMode("million", { skipQuery: true });
     dispatchMilQuery();
+  }
+
+  // ==========================================================================
+  // ON-DEVICE LOCAL AI ASSISTANT (PANELS 1 & 2, ZERO STARTUP COST, AS-10 HONEST)
+  // ==========================================================================
+  function hasPromptApi(caps) {
+    if (!caps || typeof caps !== "object") return false;
+    if (caps.hasPromptAPI) return true;
+    return Boolean(caps.chromeBuiltIn && (caps.chromeBuiltIn.available || caps.chromeBuiltIn.downloadable));
+  }
+
+  function buildAiModelOptionsHtml(caps, selectedModel) {
+    const sel = selectedModel || "instant";
+    const opts = [
+      ["instant", "Instant Brief (0 MB, Offline)"]
+    ];
+    if (hasPromptApi(caps)) {
+      opts.push(["chrome-builtin", "Chrome Built-in AI (0 MB)"]);
+    }
+    opts.push(
+      ["semantic", "MiniLM Semantic Search (~21 MB, CPU)"],
+      ["smollm2-135m", "SmolLM2 135M Local AI (~112 MB)"],
+      ["smollm2-360m", "SmolLM2 360M Local AI (~259 MB)"]
+    );
+    return opts.map(function (item) {
+      const val = item[0];
+      const lbl = item[1];
+      return `<option value="${esc(val)}"${val === sel ? " selected" : ""}>${esc(lbl)}</option>`;
+    }).join("");
+  }
+
+  function buildAiBarHtml(panel, caps) {
+    const p = panel === "million" ? "million" : "checker";
+    const statusTxt = STATE.aiSelectedModel === "instant"
+      ? "0 MB Instant"
+      : (caps && caps.hasWebGPU ? "WebGPU" : "WASM");
+    return (
+      `<div class="ai-bar" data-ai-panel="${esc(p)}">` +
+        `<div class="ai-bar-head">` +
+          `<div class="ai-title-grp">` +
+            `<span class="t-meta ai-label">On-Device AI</span>` +
+            `<span class="ai-meta">Local · Free · Private</span>` +
+            `<span class="ai-meta" id="ai-status-${esc(p)}" role="status">${esc(statusTxt)}</span>` +
+          `</div>` +
+          `<div class="ai-controls">` +
+            `<label class="sr-only" for="ai-model-${esc(p)}">On-device AI mode</label>` +
+            `<select class="ai-select" id="ai-model-${esc(p)}" data-ai-action="select-model">` +
+              buildAiModelOptionsHtml(caps, STATE.aiSelectedModel) +
+            `</select>` +
+            `<button type="button" class="btn-secondary ai-run-btn" id="ai-run-${esc(p)}" data-ai-action="run">Explain with Local AI</button>` +
+            `<button type="button" class="btn-ghost" id="ai-clear-${esc(p)}" data-ai-action="clear-cache"${STATE.aiHasCachedWeights ? "" : " hidden"}>Clear AI Cache</button>` +
+          `</div>` +
+        `</div>` +
+        `<div id="ai-progress-wrap-${esc(p)}" hidden>` +
+          `<div class="ai-progress"><div class="ai-progress-fill" id="ai-progress-fill-${esc(p)}"></div></div>` +
+          `<p class="ai-meta" id="ai-progress-note-${esc(p)}">Cached locally in your browser — never downloads twice</p>` +
+        `</div>` +
+        `<div class="ai-drawer" id="ai-drawer-${esc(p)}" hidden>` +
+          `<div class="ai-output" id="ai-output-${esc(p)}" aria-live="polite"></div>` +
+          `<div class="ai-sources" id="ai-sources-${esc(p)}"></div>` +
+          `<p class="ai-meta ai-foot">On-device summary grounded in verified sections below · Not a Lean proof · Privacy: query never leaves your browser</p>` +
+        `</div>` +
+      `</div>`
+    );
+  }
+
+  function setAiStatus(panel, text) {
+    const el = $("ai-status-" + panel);
+    if (el) el.textContent = String(text || "");
+  }
+
+  function syncAiClearButtons() {
+    ["checker", "million"].forEach(function (p) {
+      const btn = $("ai-clear-" + p);
+      if (btn) btn.hidden = !STATE.aiHasCachedWeights;
+    });
+  }
+
+  function syncAiModelSelects(modelKey) {
+    STATE.aiSelectedModel = modelKey || "instant";
+    ["checker", "million"].forEach(function (p) {
+      const sel = $("ai-model-" + p);
+      if (sel && sel.value !== STATE.aiSelectedModel) {
+        sel.value = STATE.aiSelectedModel;
+      }
+      if (STATE.aiBusyPanel !== p) {
+        if (STATE.aiSelectedModel === "instant") {
+          setAiStatus(p, "0 MB Instant");
+        } else if (STATE.aiSelectedModel === "chrome-builtin") {
+          setAiStatus(p, "Ready");
+        } else if (STATE.aiSelectedModel === "semantic") {
+          setAiStatus(p, "WASM");
+        } else {
+          setAiStatus(p, STATE.aiCaps && STATE.aiCaps.hasWebGPU ? "WebGPU" : "WASM");
+        }
+      }
+    });
+  }
+
+  function setAiBusyState(panel, busy) {
+    STATE.aiBusyPanel = busy ? panel : null;
+    const btn = $("ai-run-" + panel);
+    if (btn) {
+      btn.textContent = busy ? "Stop" : "Explain with Local AI";
+      btn.setAttribute("data-running", busy ? "true" : "false");
+    }
+  }
+
+  function hideAiProgress(panel) {
+    const wrap = $("ai-progress-wrap-" + panel);
+    const fill = $("ai-progress-fill-" + panel);
+    if (wrap) wrap.hidden = true;
+    if (fill) fill.style.width = "0%";
+  }
+
+  function updateAiProgress(panel, evt) {
+    if (!evt) return;
+    const wrap = $("ai-progress-wrap-" + panel);
+    const fill = $("ai-progress-fill-" + panel);
+    const note = $("ai-progress-note-" + panel);
+    const pctRaw = typeof evt.overallProgress === "number"
+      ? evt.overallProgress
+      : (typeof evt.progress === "number" ? evt.progress : null);
+    const pct = pctRaw !== null ? Math.max(0, Math.min(100, Math.round(pctRaw))) : null;
+
+    STATE.aiHasCachedWeights = true;
+    syncAiClearButtons();
+
+    if (wrap) wrap.hidden = false;
+    if (fill && pct !== null) fill.style.width = pct + "%";
+
+    let mbPart = "";
+    if (typeof evt.loaded === "number" && typeof evt.total === "number" && evt.total > 0) {
+      const loadedMb = (evt.loaded / (1024 * 1024)).toFixed(1);
+      const totalMb = (evt.total / (1024 * 1024)).toFixed(1);
+      mbPart = ` (${loadedMb} / ${totalMb} MB)`;
+    }
+    if (pct !== null) {
+      setAiStatus(panel, `Downloading ${pct}%${mbPart}`);
+    } else {
+      setAiStatus(panel, "Loading local model…");
+    }
+    if (note) {
+      note.textContent = pct !== null
+        ? `Downloading ${pct}%${mbPart} · Cached locally in your browser — never downloads twice`
+        : "Cached locally in your browser — never downloads twice";
+    }
+  }
+
+  function collapseAiDrawer(panel) {
+    const drawer = $("ai-drawer-" + panel);
+    if (drawer) drawer.hidden = true;
+    hideAiProgress(panel);
+  }
+
+  function renderAiSources(panel, matches) {
+    const box = $("ai-sources-" + panel);
+    if (!box) return;
+    if (!Array.isArray(matches) || matches.length === 0) {
+      box.innerHTML = "";
+      return;
+    }
+    box.innerHTML = matches.map(function (m) {
+      const labelPrefix = m.isBinding === false ? "Inspect Advisory Item" : "Inspect Verified Rule";
+      const citeShort = String(m.citation || m.headline || "Rule").slice(0, 64);
+      return (
+        `<button type="button" class="ai-src-link" ` +
+          `data-ai-action="inspect-source" ` +
+          `data-ai-ref-type="${esc(m.refType || panel)}" ` +
+          `data-ai-ref-id="${esc(m.refId || "")}" ` +
+          `data-ai-ref-slug="${esc(m.slug || "")}">` +
+          `${esc(labelPrefix)}: ${esc(citeShort)}` +
+        `</button>`
+      );
+    }).join("");
+  }
+
+  function mapRuleToAiMatch(r) {
+    return {
+      refType: "checker",
+      refId: r.id,
+      slug: "citizen-rights",
+      citation: r.law_citation || "",
+      verdict: r.verdict || "",
+      headline: r.claim || "",
+      summary: r.statutory_rule || "",
+      mandate: r.sc_or_regulator_mandate || "",
+      whatToSay: r.what_to_say || "",
+      doNot: r.do_not || "",
+      officerPenalty: r.officer_penalty || "",
+      leanDecl: r.lean_decl || "",
+      isBinding: true
+    };
+  }
+
+  function mapMilCardToAiMatch(c, slug) {
+    const isBinding = c.isBinding !== false && slug !== "reg-law-commission";
+    return {
+      refType: "million",
+      refId: String(c.rowIdx),
+      slug: slug,
+      citation: c.citation || "",
+      verdict: isBinding ? (c.verdictBadge || c.kind || "statute") : "advisory",
+      headline: c.headline || "",
+      summary: c.plainBody || c.exactQuote || "",
+      whatToSay: c.whatToSay || "",
+      doNot: c.doNot || "",
+      officerPenalty: c.whatToDo || "",
+      leanDecl: isBinding ? (c.leanDecl || "") : "",
+      isBinding: isBinding
+    };
+  }
+
+  function collectGroundedMatches(panel) {
+    if (panel === "checker") {
+      const q = $("search-input") ? $("search-input").value.trim() : "";
+      const list = STATE.lastCheckerMatches.length
+        ? STATE.lastCheckerMatches
+        : searchRulesList(q, STATE.activeDept, STATE.rules);
+      return list.slice(0, 3).map(mapRuleToAiMatch);
+    }
+    const slug = STATE.activeMilSlug;
+    const pool = [];
+    if (STATE.milPinnedCard) pool.push(STATE.milPinnedCard);
+    for (let i = 0; i < STATE.lastMilItems.length && pool.length < 3; i++) {
+      const item = STATE.lastMilItems[i];
+      if (!pool.some(function (p) { return p.rowIdx === item.rowIdx; })) {
+        pool.push(item);
+      }
+    }
+    return pool.slice(0, 3).map(function (c) {
+      return mapMilCardToAiMatch(c, slug);
+    });
+  }
+
+  function ensureLocalAiClient() {
+    if (STATE.aiClient) return STATE.aiClient;
+    const aiApi = getLocalAiApi();
+    if (!aiApi || typeof aiApi.createLocalAiClient !== "function") return null;
+    STATE.aiClient = aiApi.createLocalAiClient({
+      workerUrl: AI_WORKER_SCRIPT,
+      onProgress: function (evt) {
+        if (STATE.aiBusyPanel) {
+          updateAiProgress(STATE.aiBusyPanel, evt);
+        }
+      },
+      onStatus: function (evt) {
+        if (!evt || !STATE.aiBusyPanel) return;
+        if (evt.status === "ready") {
+          hideAiProgress(STATE.aiBusyPanel);
+          const bk = evt.backend === "webgpu" ? "WebGPU" : (evt.backend === "wasm" ? "WASM" : "Ready");
+          setAiStatus(STATE.aiBusyPanel, bk);
+        }
+      }
+    });
+    return STATE.aiClient;
+  }
+
+  function formatBackendLabel(backend, modelKey) {
+    if (modelKey === "instant" || backend === "local-js") return "0 MB Instant";
+    if (backend === "webgpu") return "WebGPU";
+    if (backend === "wasm") return "WASM";
+    if (backend === "chrome-prompt-api") return "Chrome AI";
+    return "Ready";
+  }
+
+  async function runLocalAi(panel, forcedModelKey) {
+    const p = panel === "million" ? "million" : "checker";
+    const aiApi = getLocalAiApi();
+    if (!aiApi) {
+      showToast("Local AI module unavailable");
+      return;
+    }
+
+    if (STATE.aiBusyPanel === p) {
+      if (STATE.aiClient) STATE.aiClient.abort();
+      setAiBusyState(p, false);
+      hideAiProgress(p);
+      setAiStatus(p, "Stopped");
+      return;
+    }
+
+    if (STATE.aiBusyPanel && STATE.aiClient) {
+      STATE.aiClient.abort();
+      setAiBusyState(STATE.aiBusyPanel, false);
+    }
+
+    const selEl = $("ai-model-" + p);
+    const modelKey = forcedModelKey || (selEl ? selEl.value : STATE.aiSelectedModel) || "instant";
+    if (forcedModelKey) {
+      syncAiModelSelects(forcedModelKey);
+    }
+
+    const q = p === "checker"
+      ? ($("search-input") ? $("search-input").value.trim() : "")
+      : ($("mil-search") ? $("mil-search").value.trim() : "");
+
+    const drawer = $("ai-drawer-" + p);
+    const outputEl = $("ai-output-" + p);
+    if (drawer) drawer.hidden = false;
+    if (outputEl) outputEl.textContent = modelKey === "instant" ? "" : "Preparing on-device explanation…";
+
+    setAiBusyState(p, true);
+    hideAiProgress(p);
+
+    try {
+      const client = ensureLocalAiClient();
+      if (!client) throw new Error("On-device AI client unavailable");
+
+      let matches = collectGroundedMatches(p);
+
+      // Semantic Mode: rank rules/cards locally via MiniLM-L6-v2 (~21 MB WASM) and surface hits!
+      if (modelKey === "semantic") {
+        setAiStatus(p, "Semantic WASM…");
+        const queryForSem = q || (p === "checker" ? "citizen legal rights police traffic rti" : "indian citizen legal rights");
+        if (p === "checker" && STATE.rules.length > 0) {
+          const ruleDocs = STATE.rules.map(function (r) {
+            return {
+              id: r.id,
+              text: [
+                r.claim || "",
+                r.law_citation || "",
+                (r.keywords || []).join(" "),
+                r.statutory_rule || ""
+              ].join(" ")
+            };
+          });
+          const semRes = await client.semanticRank(queryForSem, ruleDocs, {
+            topK: 5,
+            onProgress: function (evt) { updateAiProgress(p, evt); }
+          });
+          hideAiProgress(p);
+          STATE.aiHasCachedWeights = true;
+          syncAiClearButtons();
+
+          const rankedIds = (semRes && Array.isArray(semRes.matches) ? semRes.matches : [])
+            .filter(function (m) { return m.score > 0.12; })
+            .map(function (m) { return m.id; });
+          const topIds = rankedIds.length
+            ? rankedIds
+            : (semRes && Array.isArray(semRes.matches) ? semRes.matches.slice(0, 3).map(function (m) { return m.id; }) : []);
+
+          if (topIds.length > 0) {
+            STATE.aiSemanticRuleIds = topIds;
+            STATE.aiSemanticQuery = q;
+            STATE.openCards.add(topIds[0]);
+            renderRules(false);
+            matches = topIds.slice(0, 3)
+              .map(function (id) { return STATE.rulesById.get(id); })
+              .filter(Boolean)
+              .map(mapRuleToAiMatch);
+          }
+        } else if (p === "million" && STATE.lastMilItems.length > 0) {
+          const slug = STATE.activeMilSlug;
+          const milDocs = STATE.lastMilItems.map(function (c) {
+            return {
+              id: String(c.rowIdx),
+              text: [c.headline || "", c.citation || "", c.plainBody || c.exactQuote || ""].join(" ")
+            };
+          });
+          const semMil = await client.semanticRank(queryForSem, milDocs, {
+            topK: 3,
+            onProgress: function (evt) { updateAiProgress(p, evt); }
+          });
+          hideAiProgress(p);
+          STATE.aiHasCachedWeights = true;
+          syncAiClearButtons();
+
+          const milRanked = (semMil && Array.isArray(semMil.matches) ? semMil.matches : [])
+            .map(function (m) {
+              const idx = parseInt(m.id, 10);
+              return STATE.milCurrentItems.get(idx);
+            })
+            .filter(Boolean)
+            .slice(0, 3);
+          if (milRanked.length > 0) {
+            matches = milRanked.map(function (c) { return mapMilCardToAiMatch(c, slug); });
+          }
+        }
+
+        const semBrief = aiApi.buildDeterministicBrief(q, matches);
+        if (outputEl) outputEl.textContent = semBrief.text;
+        renderAiSources(p, matches);
+        setAiStatus(p, "WASM");
+        return;
+      }
+
+      // Deterministic 0 MB Instant / Chrome Built-in / SmolLM2 135M / SmolLM2 360M
+      const res = await client.explain(q, matches, {
+        modelKey: modelKey,
+        onProgress: function (evt) {
+          updateAiProgress(p, evt);
+        },
+        onToken: function (tokEvt) {
+          if (STATE.aiBusyPanel !== p) return;
+          hideAiProgress(p);
+          if (outputEl && tokEvt && typeof tokEvt.fullText === "string") {
+            outputEl.textContent = tokEvt.fullText;
+          }
+        }
+      });
+
+      hideAiProgress(p);
+      if (modelKey === "smollm2-135m" || modelKey === "smollm2-360m") {
+        STATE.aiHasCachedWeights = true;
+        syncAiClearButtons();
+      }
+
+      let finalText = (res && res.text) || "";
+      let usedFallback = Boolean(res && res.fallbackUsed);
+
+      if (modelKey !== "instant" && matches.length > 0 && !usedFallback) {
+        const check = aiApi.validateGroundedOutput(finalText, matches);
+        if (!check || !check.valid) {
+          finalText = aiApi.buildDeterministicBrief(q, matches).text;
+          usedFallback = true;
+        } else if (check.cleanedText) {
+          finalText = check.cleanedText;
+        }
+      }
+
+      if (outputEl) outputEl.textContent = finalText;
+      renderAiSources(p, matches);
+
+      if (res && res.aborted) {
+        setAiStatus(p, "Stopped · Verified summary shown");
+      } else if (usedFallback && modelKey !== "instant") {
+        setAiStatus(p, "Verified fallback shown to keep citations exact");
+      } else {
+        setAiStatus(p, formatBackendLabel(res && res.backend, modelKey));
+      }
+    } catch (_) {
+      hideAiProgress(p);
+      const fallbackMatches = collectGroundedMatches(p);
+      const fallbackBrief = aiApi.buildDeterministicBrief(q, fallbackMatches);
+      if (outputEl) outputEl.textContent = fallbackBrief.text;
+      renderAiSources(p, fallbackMatches);
+      setAiStatus(p, "Verified fallback shown to keep citations exact");
+    } finally {
+      setAiBusyState(p, false);
+    }
+  }
+
+  async function handleClearAiCache() {
+    const aiApi = getLocalAiApi();
+    try {
+      if (STATE.aiClient && typeof STATE.aiClient.clearCache === "function") {
+        await STATE.aiClient.clearCache();
+      } else if (typeof caches !== "undefined" && typeof caches.keys === "function") {
+        const names = await caches.keys();
+        for (let i = 0; i < names.length; i++) {
+          if (names[i] === "transformers-cache" || /transformers|huggingface|onnx/i.test(names[i])) {
+            await caches.delete(names[i]);
+          }
+        }
+      }
+    } catch (_) {}
+    STATE.aiHasCachedWeights = false;
+    syncAiClearButtons();
+    ["checker", "million"].forEach(function (p) {
+      setAiStatus(p, STATE.aiSelectedModel === "instant" ? "0 MB Instant" : "Ready");
+    });
+    if (aiApi) showToast("Local AI model cache cleared");
+  }
+
+  function inspectAiSource(refType, refId, refSlug) {
+    if (!refId) return;
+    if (refType === "checker") {
+      STATE.openCards.add(refId);
+      const cardEl = $("card-" + refId);
+      if (cardEl) {
+        cardEl.classList.add("open");
+        const headBtn = cardEl.querySelector(".row-head");
+        if (headBtn) headBtn.setAttribute("aria-expanded", "true");
+        const plusEl = cardEl.querySelector(".row-plus");
+        if (plusEl) plusEl.textContent = "\u2212";
+        const bodyEl = $("card-body-" + refId);
+        if (bodyEl) bodyEl.hidden = false;
+        scrollToElementId("card-" + refId);
+      } else {
+        openRuleById(refId);
+      }
+      return;
+    }
+    const rowIdx = parseInt(refId, 10);
+    if (!Number.isInteger(rowIdx)) return;
+    const slug = refSlug || STATE.activeMilSlug;
+    STATE.milOpenCards.add(slug + ":" + rowIdx);
+    const milCardEl = $("mil-card-" + rowIdx);
+    if (milCardEl) {
+      milCardEl.classList.add("open");
+      const headBtn = milCardEl.querySelector(".row-head");
+      if (headBtn) headBtn.setAttribute("aria-expanded", "true");
+      const plusEl = milCardEl.querySelector(".row-plus");
+      if (plusEl) plusEl.textContent = "\u2212";
+      const bodyEl = $("mil-card-body-" + rowIdx);
+      if (bodyEl) bodyEl.hidden = false;
+      scrollToElementId("mil-card-" + rowIdx);
+    }
+  }
+
+  function bindAiMountEvents(panel) {
+    const mount = $("ai-mount-" + panel);
+    if (!mount || mount.getAttribute("data-ai-bound") === "1") return;
+    mount.setAttribute("data-ai-bound", "1");
+
+    mount.addEventListener("change", function (e) {
+      const sel = e.target && e.target.closest ? e.target.closest('[data-ai-action="select-model"]') : null;
+      if (!sel) return;
+      syncAiModelSelects(sel.value);
+    });
+
+    mount.addEventListener("click", function (e) {
+      const actEl = e.target && e.target.closest ? e.target.closest("[data-ai-action]") : null;
+      if (!actEl) return;
+      const action = actEl.getAttribute("data-ai-action");
+      if (action === "run") {
+        runLocalAi(panel);
+      } else if (action === "clear-cache") {
+        handleClearAiCache();
+      } else if (action === "inspect-source") {
+        inspectAiSource(
+          actEl.getAttribute("data-ai-ref-type"),
+          actEl.getAttribute("data-ai-ref-id"),
+          actEl.getAttribute("data-ai-ref-slug")
+        );
+      }
+    });
+  }
+
+  function initLocalAiMounts() {
+    if (typeof document === "undefined") return;
+    const aiApi = getLocalAiApi();
+    if (!aiApi) return;
+
+    ["checker", "million"].forEach(function (panel) {
+      const mount = $("ai-mount-" + panel);
+      if (!mount) return;
+      mount.innerHTML = buildAiBarHtml(panel, STATE.aiCaps);
+      bindAiMountEvents(panel);
+    });
+
+    // Purely local capability & Cache API detection (ZERO network calls, ZERO worker spawns)
+    if (typeof aiApi.detectCapabilities === "function") {
+      Promise.resolve(aiApi.detectCapabilities()).then(function (caps) {
+        STATE.aiCaps = caps;
+        if (hasPromptApi(caps)) {
+          ["checker", "million"].forEach(function (panel) {
+            const sel = $("ai-model-" + panel);
+            if (sel && !sel.querySelector('option[value="chrome-builtin"]')) {
+              const opt = document.createElement("option");
+              opt.value = "chrome-builtin";
+              opt.textContent = "Chrome Built-in AI (0 MB)";
+              sel.insertBefore(opt, sel.options[1] || null);
+            }
+          });
+        }
+      }).catch(function () {});
+    }
+
+    if (typeof caches !== "undefined" && typeof caches.keys === "function") {
+      caches.keys().then(function (names) {
+        const hasCached = Array.isArray(names) && names.some(function (n) {
+          return n === "transformers-cache" || /transformers|huggingface|onnx/i.test(n);
+        });
+        if (hasCached) {
+          STATE.aiHasCachedWeights = true;
+          syncAiClearButtons();
+        }
+      }).catch(function () {});
+    }
   }
 
   // ==========================================================================
@@ -843,7 +1655,110 @@
     if (proofMark) proofMark.hidden = isAdvisory;
   }
 
-  function initMillionControls() {
+  function getJurisShortLabel(shard) {
+    if (!shard) return "";
+    return JURIS_SHORT_LABELS[shard.slug] || shard.label || shard.slug;
+  }
+
+  function renderJurisdictionDirectory() {
+    const grid = $("mil-juris-grid");
+    if (!grid || !STATE.manifest) return;
+    const shards = Array.isArray(STATE.manifest.shards) ? STATE.manifest.shards : [];
+    if (!shards.length) {
+      grid.innerHTML = "";
+      return;
+    }
+
+    const unionShards = shards
+      .filter(function (s) { return s.tier === "constitution" || s.tier === "central"; })
+      .sort(function (a, b) {
+        return (a.slug === "constitution" ? 0 : 1) - (b.slug === "constitution" ? 0 : 1);
+      });
+
+    const stateShards = shards
+      .filter(function (s) { return s.tier === "state"; })
+      .sort(function (a, b) {
+        return String(a.label || a.slug).localeCompare(String(b.label || b.slug));
+      });
+
+    const utShards = shards
+      .filter(function (s) { return s.tier === "ut"; })
+      .sort(function (a, b) {
+        return String(a.slug || "").localeCompare(String(b.slug || ""));
+      });
+
+    const regShards = shards
+      .filter(function (s) { return s.tier === "regulator"; })
+      .sort(function (a, b) {
+        const ia = REGULATOR_ORDER.indexOf(a.slug);
+        const ib = REGULATOR_ORDER.indexOf(b.slug);
+        if (ia !== -1 && ib !== -1) return ia - ib;
+        if (ia !== -1) return -1;
+        if (ib !== -1) return 1;
+        return String(a.label || a.slug).localeCompare(String(b.label || b.slug));
+      });
+
+    const regBindCnt = regShards.filter(function (s) {
+      return s.binding !== false && s.slug !== "reg-law-commission";
+    }).length;
+    const regAdvCnt = regShards.length - regBindCnt;
+    const regTitle = regAdvCnt > 0
+      ? `${regShards.length} Regulators (${regBindCnt} Binding · ${regAdvCnt} Advisory)`
+      : `${regShards.length} Regulators`;
+
+    const sections = [
+      { key: "union", title: `Union & Constitution (${unionShards.length})`, items: unionShards },
+      { key: "states", title: `${stateShards.length} States`, items: stateShards },
+      { key: "uts", title: `${utShards.length} Union Territories`, items: utShards },
+      { key: "regulators", title: regTitle, items: regShards }
+    ];
+
+    grid.innerHTML = sections.map(function (sec) {
+      if (!sec.items.length) return "";
+      let bindingSum = 0;
+      let advisorySum = 0;
+      for (let i = 0; i < sec.items.length; i++) {
+        const n = sec.items[i].norms || 0;
+        if (sec.items[i].binding === false || sec.items[i].slug === "reg-law-commission") {
+          advisorySum += n;
+        } else {
+          bindingSum += n;
+        }
+      }
+      const metaSummary = advisorySum > 0
+        ? `${bindingSum.toLocaleString()} active · ${advisorySum.toLocaleString()} advisory`
+        : `${bindingSum.toLocaleString()} rules`;
+
+      const itemsHtml = sec.items.map(function (s) {
+        const isActive = s.slug === STATE.activeMilSlug;
+        const isAdvisory = s.binding === false || s.slug === "reg-law-commission";
+        const shortName = getJurisShortLabel(s);
+        const titleAttr = isAdvisory
+          ? `${s.label || shortName} — Advisory only (not active binding law)`
+          : (s.label || shortName);
+        const advTag = isAdvisory ? ` <em class="juris-adv">Advisory</em>` : "";
+        return (
+          `<a class="juris-item${isActive ? " active" : ""}${isAdvisory ? " juris-item--adv" : ""}" ` +
+            `href="#view=million&amp;place=${esc(s.slug)}" ` +
+            `data-shard="${esc(s.slug)}" ` +
+            `title="${esc(titleAttr)}"` +
+            `${isActive ? ' aria-current="true"' : ""}>` +
+            `<span class="juris-name">${esc(shortName)}${advTag}</span>` +
+            `<span class="juris-cnt tnum">${(s.norms || 0).toLocaleString()}</span>` +
+          `</a>`
+        );
+      }).join("");
+
+      return (
+        `<div class="juris-group" data-juris-group="${esc(sec.key)}">` +
+          `<div class="juris-group-hd"><span>${esc(sec.title)}</span><span class="tnum">${esc(metaSummary)}</span></div>` +
+          `<div class="juris-list">${itemsHtml}</div>` +
+        `</div>`
+      );
+    }).join("");
+  }
+
+  function initMillionExplorer() {
     if (!STATE.manifest) return;
     const shards = STATE.manifest.shards || [];
     const totalSections = shards.reduce(function (acc, s) {
@@ -909,20 +1824,27 @@
       kindSel.value = prevVal;
     }
 
+    renderJurisdictionDirectory();
     updateMilQuickButtons();
     updateMilAdvisoryVisibility(STATE.activeMilSlug, getShardMeta(STATE.activeMilSlug));
   }
 
+  function initMillionControls() {
+    initMillionExplorer();
+  }
+
   function updateMilQuickButtons() {
-    const qbar = $("mil-quick-bar");
-    if (!qbar) return;
-    const links = qbar.querySelectorAll("[data-shard]");
-    for (let i = 0; i < links.length; i++) {
-      const isActive = links[i].getAttribute("data-shard") === STATE.activeMilSlug;
-      links[i].classList.toggle("active", isActive);
-      if (isActive) links[i].setAttribute("aria-current", "true");
-      else links[i].removeAttribute("aria-current");
-    }
+    ["mil-quick-bar", "mil-juris-grid"].forEach(function (id) {
+      const box = $(id);
+      if (!box) return;
+      const links = box.querySelectorAll("[data-shard]");
+      for (let i = 0; i < links.length; i++) {
+        const isActive = links[i].getAttribute("data-shard") === STATE.activeMilSlug;
+        links[i].classList.toggle("active", isActive);
+        if (isActive) links[i].setAttribute("aria-current", "true");
+        else links[i].removeAttribute("aria-current");
+      }
+    });
   }
 
   function setMilStatus(text, stateClass) {
@@ -1173,6 +2095,7 @@
     STATE.milCurrentItems.clear();
 
     const items = Array.isArray(msg.items) ? msg.items : [];
+    STATE.lastMilItems = items.slice();
     for (let i = 0; i < items.length; i++) {
       STATE.milCurrentItems.set(items[i].rowIdx, items[i]);
     }
@@ -1281,7 +2204,9 @@
     STATE.milOpenCards.clear();
     STATE.milPinnedCard = null;
     STATE.milCurrentItems.clear();
+    STATE.lastMilItems = [];
     STATE.milPage = 1;
+    collapseAiDrawer("million");
     const sel = $("mil-shard");
     if (sel) sel.value = slug;
     updateMilQuickButtons();
@@ -1301,6 +2226,7 @@
     if (nonObsEl) nonObsEl.checked = false;
     STATE.milPage = 1;
     STATE.milPinnedCard = null;
+    collapseAiDrawer("million");
     syncUrlHash();
     dispatchMilQuery();
   }
@@ -2458,7 +3384,7 @@ ${contact}`
     if (view === "laws") view = "million";
 
     if (PANELS.indexOf(view) === -1) {
-      if (params.get("place") || params.get("shard")) {
+      if (params.get("place") || params.get("shard") || params.get("dir")) {
         view = "million";
       } else if (params.get("id") || params.get("q") || params.get("dept")) {
         view = "checker";
@@ -2477,6 +3403,7 @@ ${contact}`
       dept: params.get("dept") || "all",
       id: params.get("id") || "",
       place: params.get("place") || params.get("shard") || "",
+      dir: params.get("dir") === "1" || params.get("dir") === "true",
       kind: params.get("kind") || "all",
       proviso: params.get("proviso") === "1" || params.get("proviso") === "true",
       override: params.get("override") === "1" || params.get("override") === "true",
@@ -2721,6 +3648,10 @@ ${contact}`
           scrollToElementId("card-" + parsed.id);
         }
       } else if (parsed.view === "million") {
+        if (parsed.dir) {
+          const dirEl = $("mil-all-juris");
+          if (dirEl) dirEl.open = true;
+        }
         if (parsed.place && (!STATE.dataLoaded || getShardMeta(parsed.place))) {
           STATE.activeMilSlug = parsed.place;
           if ($("mil-shard")) $("mil-shard").value = parsed.place;
@@ -2757,6 +3688,8 @@ ${contact}`
     const heroInput = $("hero-search-input");
     const q = heroInput ? heroInput.value.trim() : "";
 
+    STATE.aiSemanticRuleIds = null;
+
     if (!q) {
       switchMode("checker");
       const searchEl = $("search-input");
@@ -2770,15 +3703,16 @@ ${contact}`
       updateDeptButtons();
       if ($("search-input")) $("search-input").value = q;
       STATE.openCards.add(hits[0].id);
+      collapseAiDrawer("checker");
       renderRules(false);
-      switchMode("checker", { skipScroll: true });
-      scrollToElementId("card-" + hits[0].id);
+      switchMode("checker", { skipScroll: false });
       return;
     }
 
-    // Zero common-trap matches -> route straight to All-India Central Laws search
-    STATE.activeMilSlug = "central";
-    if ($("mil-shard")) $("mil-shard").value = "central";
+    // Zero common-trap matches -> route to smart shard (constitution for FR/Article queries, central otherwise)
+    const bestShard = pickBestMillionShard(q);
+    STATE.activeMilSlug = bestShard;
+    if ($("mil-shard")) $("mil-shard").value = bestShard;
     if ($("mil-search")) $("mil-search").value = q;
     if ($("mil-kind")) $("mil-kind").value = "all";
     if ($("mil-proviso")) $("mil-proviso").checked = false;
@@ -2786,6 +3720,7 @@ ${contact}`
     STATE.milPage = 1;
     STATE.milPinnedCard = null;
     STATE.milInitialized = true;
+    collapseAiDrawer("million");
     updateMilQuickButtons();
     switchMode("million", { skipQuery: true });
     dispatchMilQuery();
@@ -2994,6 +3929,8 @@ ${contact}`
         if (target === $("search-input")) {
           if (target.value) {
             target.value = "";
+            STATE.aiSemanticRuleIds = null;
+            collapseAiDrawer("checker");
             renderRules(false);
             syncUrlHash();
           } else {
@@ -3049,6 +3986,7 @@ ${contact}`
     const searchInput = $("search-input");
     if (searchInput) {
       searchInput.addEventListener("input", function () {
+        STATE.aiSemanticRuleIds = null;
         renderRules(false);
         syncUrlHash();
       });
@@ -3064,6 +4002,8 @@ ${contact}`
     if (clearSearchBtn) {
       clearSearchBtn.addEventListener("click", function () {
         if (searchInput) searchInput.value = "";
+        STATE.aiSemanticRuleIds = null;
+        collapseAiDrawer("checker");
         setDept("all");
       });
     }
@@ -3094,6 +4034,10 @@ ${contact}`
 
         if (action === "jump-million") {
           jumpToMillionFromChecker();
+          return;
+        }
+        if (action === "try-semantic-ai") {
+          runLocalAi("checker", "semantic");
           return;
         }
         if (action === "switch-rti") {
@@ -3181,6 +4125,22 @@ ${contact}`
         if (!btn) return;
         e.preventDefault();
         selectMilShard(btn.getAttribute("data-shard"));
+      });
+    }
+
+    const milJurisGrid = $("mil-juris-grid");
+    if (milJurisGrid) {
+      milJurisGrid.addEventListener("click", function (e) {
+        const link = e.target && e.target.closest ? e.target.closest("[data-shard]") : null;
+        if (!link) return;
+        e.preventDefault();
+        const slug = link.getAttribute("data-shard");
+        if (!slug) return;
+        selectMilShard(slug);
+        if (typeof window !== "undefined" && typeof window.innerWidth === "number" && window.innerWidth <= 767) {
+          const dirEl = $("mil-all-juris");
+          if (dirEl) dirEl.open = false;
+        }
       });
     }
 
@@ -3557,7 +4517,7 @@ ${contact}`
     }
 
     buildDeptBar();
-    initMillionControls();
+    initMillionExplorer();
     populateFormDropdowns();
     restoreRtiDraft();
     restoreCorDraft();
@@ -3604,6 +4564,7 @@ ${contact}`
     if (STATE.booted) return;
     STATE.booted = true;
     bindEvents();
+    initLocalAiMounts();
     if (typeof window !== "undefined" && window.location && window.location.hash) {
       applyHashFromLocation();
     } else {
@@ -3626,12 +4587,17 @@ ${contact}`
     const upiExport = getUpiApi() || {};
     module.exports = {
       WORKER_SCRIPT: WORKER_SCRIPT,
+      AI_WORKER_SCRIPT: AI_WORKER_SCRIPT,
       MIL_PAGE_SIZE: MIL_PAGE_SIZE,
       PANELS: PANELS,
       TOOL_TITLES: TOOL_TITLES,
       DEPT_ORDER: DEPT_ORDER,
       MIL_KIND_ORDER: MIL_KIND_ORDER,
       MIL_KIND_LABELS: MIL_KIND_LABELS,
+      JURIS_SHORT_LABELS: JURIS_SHORT_LABELS,
+      REGULATOR_ORDER: REGULATOR_ORDER,
+      US_TO_UK_SPELLING: US_TO_UK_SPELLING,
+      TRAP_PHRASE_MAP: TRAP_PHRASE_MAP,
       SEARCH_STOPWORDS: SEARCH_STOPWORDS,
       SEARCH_SYNONYMS: SEARCH_SYNONYMS,
       STATE: STATE,
@@ -3645,17 +4611,31 @@ ${contact}`
       formatRepealedStatus: formatRepealedStatus,
       verdictInfo: verdictInfo,
       normalizeMilVerdict: normalizeMilVerdict,
+      normalizeTrapSpelling: normalizeTrapSpelling,
+      pickBestMillionShard: pickBestMillionShard,
       stemToken: stemToken,
       searchRulesList: searchRulesList,
+      filterRules: filterRules,
+      buildAiBarHtml: buildAiBarHtml,
+      collectGroundedMatches: collectGroundedMatches,
+      initLocalAiMounts: initLocalAiMounts,
+      runLocalAi: runLocalAi,
+      handleHeroSearchSubmit: handleHeroSearchSubmit,
       calcPcActDeadline: calcPcActDeadline,
       buildRtiLetterText: buildRtiLetterText,
       buildCorruptionLetterText: buildCorruptionLetterText,
       parseHashState: parseHashState,
       buildHashString: buildHashString,
+      applyHashFromLocation: applyHashFromLocation,
       renderRuleRow: renderRuleRow,
       renderLedgerCard: renderRuleRow,
       renderRuleCardHtml: renderRuleCardHtml,
       renderMilCardHtml: renderMilCardHtml,
+      renderJurisdictionDirectory: renderJurisdictionDirectory,
+      initMillionExplorer: initMillionExplorer,
+      initMillionControls: initMillionControls,
+      selectMilShard: selectMilShard,
+      updateMilQuickButtons: updateMilQuickButtons,
       hydrateData: hydrateData,
       onWorkerMessage: onWorkerMessage,
       showLanding: showLanding,

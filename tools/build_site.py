@@ -38,8 +38,10 @@ INDEX_HTML = DOCS_DIR / "index.html"
 ERR_404_HTML = DOCS_DIR / "404.html"
 STYLES_CSS = ASSETS_DIR / "styles.css"
 UPI_JS = ASSETS_DIR / "upi-rti.js"
+LOCAL_AI_JS = ASSETS_DIR / "local-ai.js"
 APP_JS = ASSETS_DIR / "app.js"
 WORKER_JS = ASSETS_DIR / "search-worker.js"
+AI_WORKER_JS = ASSETS_DIR / "ai-worker.js"
 SW_JS = DOCS_DIR / "sw.js"
 MANIFEST_WEB = DOCS_DIR / "manifest.webmanifest"
 
@@ -139,8 +141,10 @@ SUB_12PX_RE = re.compile(
 )
 
 WORKER_VER_RE = re.compile(r"(assets/search-worker\.js)(?:\?v=[0-9a-zA-Z_-]+)?")
+AI_WORKER_VER_RE = re.compile(r"(assets/ai-worker\.js)(?:\?v=[0-9a-zA-Z_-]+)?")
 STYLES_VER_RE = re.compile(r"(assets/styles\.css)(?:\?v=[0-9a-zA-Z_-]+)?")
 UPI_VER_RE = re.compile(r"(assets/upi-rti\.js)(?:\?v=[0-9a-zA-Z_-]+)?")
+LOCAL_AI_VER_RE = re.compile(r"(assets/local-ai\.js)(?:\?v=[0-9a-zA-Z_-]+)?")
 APP_VER_RE = re.compile(r"(assets/app\.js)(?:\?v=[0-9a-zA-Z_-]+)?")
 
 
@@ -242,21 +246,28 @@ def strip_css_comments(css_text: str) -> str:
 
 
 def compute_asset_hash() -> str:
-    """Deterministic 8-char SHA-256 over styles.css, upi-rti.js, search-worker.js, and normalized app.js."""
+    """Deterministic 8-char SHA-256 over styles.css, upi-rti.js, local-ai.js, search-worker.js, ai-worker.js, and normalized app.js."""
     hasher = hashlib.sha256()
     styles_bytes = STYLES_CSS.read_bytes()
     upi_bytes = UPI_JS.read_bytes()
+    local_ai_bytes = LOCAL_AI_JS.read_bytes()
     worker_bytes = WORKER_JS.read_bytes()
+    ai_worker_bytes = AI_WORKER_JS.read_bytes()
     app_text = APP_JS.read_text(encoding="utf-8")
     # Strip ?v=<hash> inside app.js before hashing so repeated runs are 100% idempotent
-    app_norm = WORKER_VER_RE.sub(r"\1", app_text).encode("utf-8")
+    app_norm = WORKER_VER_RE.sub(r"\1", app_text)
+    app_norm = AI_WORKER_VER_RE.sub(r"\1", app_norm).encode("utf-8")
 
     hasher.update(b"styles.css\0")
     hasher.update(styles_bytes)
     hasher.update(b"\0upi-rti.js\0")
     hasher.update(upi_bytes)
+    hasher.update(b"\0local-ai.js\0")
+    hasher.update(local_ai_bytes)
     hasher.update(b"\0search-worker.js\0")
     hasher.update(worker_bytes)
+    hasher.update(b"\0ai-worker.js\0")
+    hasher.update(ai_worker_bytes)
     hasher.update(b"\0app.js\0")
     hasher.update(app_norm)
     return hasher.hexdigest()[:8]
@@ -269,6 +280,7 @@ def stamp_cache_bust_hash(asset_hash: str) -> list[str]:
     html_orig = INDEX_HTML.read_text(encoding="utf-8")
     html_new = STYLES_VER_RE.sub(rf"\1?v={asset_hash}", html_orig)
     html_new = UPI_VER_RE.sub(rf"\1?v={asset_hash}", html_new)
+    html_new = LOCAL_AI_VER_RE.sub(rf"\1?v={asset_hash}", html_new)
     html_new = APP_VER_RE.sub(rf"\1?v={asset_hash}", html_new)
     if html_new != html_orig:
         INDEX_HTML.write_text(html_new, encoding="utf-8")
@@ -276,6 +288,7 @@ def stamp_cache_bust_hash(asset_hash: str) -> list[str]:
 
     app_orig = APP_JS.read_text(encoding="utf-8")
     app_new = WORKER_VER_RE.sub(rf"\1?v={asset_hash}", app_orig)
+    app_new = AI_WORKER_VER_RE.sub(rf"\1?v={asset_hash}", app_new)
     if app_new != app_orig:
         APP_JS.write_text(app_new, encoding="utf-8")
         updated.append("docs/assets/app.js")
@@ -284,7 +297,7 @@ def stamp_cache_bust_hash(asset_hash: str) -> list[str]:
 
 
 def check_js_syntax(failures: list[str]) -> str:
-    js_files = [APP_JS, UPI_JS, WORKER_JS, SW_JS]
+    js_files = [APP_JS, UPI_JS, LOCAL_AI_JS, WORKER_JS, AI_WORKER_JS, SW_JS]
     for path in js_files:
         if not path.exists():
             failures.append(f"[AS-15] Missing JS file: {path.relative_to(ROOT)}")
@@ -426,6 +439,8 @@ def check_html_and_structure_gate(failures: list[str]) -> str:
     # AS-14: UPI script & rail wired in HTML, zero dummy VPAs
     if "assets/upi-rti.js" not in html_text or 'id="rti-pay-rail"' not in html_text:
         failures.append("[AS-14] docs/index.html missing assets/upi-rti.js or #rti-pay-rail")
+    if "assets/local-ai.js" not in html_text or 'id="ai-mount-checker"' not in html_text or 'id="ai-mount-million"' not in html_text:
+        failures.append("[AS-15] docs/index.html missing assets/local-ai.js or #ai-mount-checker/#ai-mount-million")
     dummy_vpas_html = DUMMY_VPA_RE.findall(html_text)
     if dummy_vpas_html:
         failures.append(f"[AS-14] Dummy hardcoded VPA(s) found in docs/index.html: {dummy_vpas_html}")
@@ -586,22 +601,28 @@ def check_css_anti_slop_gate(failures: list[str]) -> str:
 
 
 def check_app_and_upi_runtime_gate(failures: list[str]) -> str:
-    """Enforces JS anti-slop, Lean honesty (AS-10), and UPI engine checks (AS-14)."""
+    """Enforces JS anti-slop, Lean honesty (AS-10), UPI engine (AS-14), Search & Local AI checks."""
     app_text = APP_JS.read_text(encoding="utf-8")
     upi_text = UPI_JS.read_text(encoding="utf-8")
+    local_ai_text = LOCAL_AI_JS.read_text(encoding="utf-8")
+    ai_worker_text = AI_WORKER_JS.read_text(encoding="utf-8")
 
     if '"use strict"' not in app_text:
         failures.append('[AS-15] docs/assets/app.js missing "use strict"')
 
-    for required in ("assets/lean-logo.svg", "Verified by", "reg-law-commission", "IndianRtiUpi"):
+    for required in ("assets/lean-logo.svg", "Verified by", "reg-law-commission", "IndianRtiUpi", "IndianLawLocalAI", "assets/ai-worker.js"):
         if required not in app_text:
-            failures.append(f"[AS-10/AS-14] docs/assets/app.js missing required token: {required!r}")
+            failures.append(f"[AS-10/AS-14/AS-15] docs/assets/app.js missing required token: {required!r}")
 
-    inline_hits = INLINE_HANDLER_RE.findall(app_text)
-    if inline_hits:
-        failures.append(f"[AS-15] docs/assets/app.js contains inline event handlers: {inline_hits}")
-
-    for label, text in (("docs/assets/app.js", app_text), ("docs/assets/upi-rti.js", upi_text)):
+    for label, text in (
+        ("docs/assets/app.js", app_text),
+        ("docs/assets/upi-rti.js", upi_text),
+        ("docs/assets/local-ai.js", local_ai_text),
+        ("docs/assets/ai-worker.js", ai_worker_text),
+    ):
+        inline_hits = INLINE_HANDLER_RE.findall(text)
+        if inline_hits:
+            failures.append(f"[AS-15] {label} contains inline event handlers: {inline_hits}")
         bad_glyphs = sorted(set(FORBIDDEN_GLYPH_RE.findall(text)))
         if bad_glyphs:
             failures.append(f"[AS-15] {label} contains forbidden raw emojis/arrows: {bad_glyphs}")
@@ -628,12 +649,18 @@ def check_app_and_upi_runtime_gate(failures: list[str]) -> str:
         if not (wm and hm) or not lean_ratio_ok(int(wm.group(1)), int(hm.group(1))):
             failures.append(f"[AS-10] Invalid Lean logo aspect ratio in app.js: {tag}")
 
-    # Runtime Node verification for AS-10 (Law Commission honesty) & AS-14 (UPI + QR + Sanitizer)
+    # Runtime Node verification for AS-10 (Lean honesty), AS-14 (UPI/QR), Search Ranking & Local AI
     node_probe = r"""
 const fs = require("fs");
+const zlib = require("zlib");
 const app = require("./docs/assets/app.js");
 const upi = require("./docs/assets/upi-rti.js");
+const sw = require("./docs/assets/search-worker.js");
+const localAi = require("./docs/assets/local-ai.js");
 const juris = JSON.parse(fs.readFileSync("./docs/data/jurisdictions.json", "utf8"));
+const rulesDoc = JSON.parse(fs.readFileSync("./docs/data/rules.json", "utf8"));
+const rules = rulesDoc.rules;
+const manifest = JSON.parse(fs.readFileSync("./docs/data/manifest.json", "utf8"));
 
 // 1. AS-10: Law Commission advisory row MUST emit 0 Lean marks / Verified by / decl / Inspect Proof
 const advHtml = app.renderMilCardHtml({
@@ -657,12 +684,50 @@ if (!bindHtml.includes("assets/lean-logo.svg") || !bindHtml.includes('width="48"
   throw new Error("AS-10 FAIL: Binding trap row missing exact 48x18 Lean mark or decl");
 }
 
+// 2b. AS-10: Local AI bar MUST NEVER emit lean-logo / Verified by Lean, and MUST include Not a Lean proof
+const aiHtmlNoPrompt = app.buildAiBarHtml("checker", { hasPromptAPI: false, chromeBuiltIn: { available: false } });
+if (/lean-logo|Verified by Lean/i.test(aiHtmlNoPrompt)) {
+  throw new Error("AS-10 FAIL: Local AI bar leaked Lean verification logo/claim");
+}
+if (!aiHtmlNoPrompt.includes("Not a Lean proof") || aiHtmlNoPrompt.includes('value="chrome-builtin"')) {
+  throw new Error("AS-10/AI FAIL: Local AI bar missing disclaimer or showed chrome-builtin when unavailable");
+}
+const aiHtmlPrompt = app.buildAiBarHtml("million", { hasPromptAPI: true });
+if (!aiHtmlPrompt.includes('value="chrome-builtin"')) {
+  throw new Error("AI FAIL: Local AI bar omitted chrome-builtin when Prompt API is available");
+}
+
 // 3. Dual-view hash router check
 if (app.parseHashState("").view !== "landing" || app.parseHashState("#home").view !== "landing") {
   throw new Error("Router FAIL: default/home hash must route to landing");
 }
 if (app.parseHashState("#view=checker&id=rto_01").id !== "rto_01" || app.parseHashState("#laws").view !== "million") {
   throw new Error("Router FAIL: tool hash parsing broken");
+}
+
+// 3b. Common Traps US<->UK normalizer + everyday synonym matching + smart shard selector
+const trapChecks = [
+  ["self defence", "pol_15"],
+  ["self defense", "pol_15"],
+  ["fight back", "pol_15"],
+  ["free speech", "pol_16"],
+  ["phone search", "pol_17"],
+  ["anticipatory bail", "pol_18"],
+  ["drunk driving", "rto_12"],
+  ["hit and run", "rto_13"],
+  ["stalking", "pol_19"],
+  ["sextortion", "pol_20"],
+  ["defamation", "cons_17"],
+  ["stridhan", "pol_21"]
+];
+for (const [q, expectedId] of trapChecks) {
+  const hits = app.searchRulesList(q, "all", rules);
+  if (!hits.length || hits[0].id !== expectedId) {
+    throw new Error(`Common Traps FAIL: "${q}" expected #1=${expectedId}, got ${hits[0] ? hits[0].id : "none"}`);
+  }
+}
+if (app.pickBestMillionShard("free speech") !== "constitution" || app.pickBestMillionShard("article 21") !== "constitution" || app.pickBestMillionShard("passport") !== "central") {
+  throw new Error("Smart shard FAIL: pickBestMillionShard returned wrong shard");
 }
 
 // 4. AS-14: 37-jurisdiction UPI engine, Rs. 0 guard, XSS guard, sanitizer & SVG QR
@@ -692,6 +757,65 @@ if (!svg.startsWith("<svg") || !svg.includes('shape-rendering="crispEdges"') || 
 }
 const letterGj = app.buildRtiLetterText({ jurisCode: "GJ", jurisdiction: { code: "GJ", name: "Gujarat" }, docMode: "s6", questions: ["Record 1"] });
 if (!letterGj.includes("Rs. 20/-")) throw new Error("AS-14 FAIL: RTI letter did not reflect dynamic GJ Rs. 20 fee");
+
+// 5. search-worker.js: "self defence" & "self defense" -> BNS 2023 s. 34 (YOUR LEGAL RIGHT) #1; "free speech" on constitution -> Art. 19(1)(a) #1
+sw.setState({ manifest });
+const centralShard = JSON.parse(zlib.gunzipSync(fs.readFileSync("./docs/data/shards/central.json.gz")));
+const constShard = JSON.parse(zlib.gunzipSync(fs.readFileSync("./docs/data/shards/constitution.json.gz")));
+sw.precomputeShardOrder(centralShard);
+sw.precomputeShardOrder(constShard);
+const cMeta = manifest.shards.find((s) => s.slug === "central");
+const kMeta = manifest.shards.find((s) => s.slug === "constitution");
+for (const q of ["self defence", "self defense"]) {
+  const res = sw.filterMillionWithFacets(centralShard, q, "all", false, false);
+  if (!res.matched.length) throw new Error(`Search FAIL: "${q}" returned 0 hits on central`);
+  const top = sw.buildPlainCardData(centralShard, res.matched[0], cMeta, "central");
+  if (!/Bharatiya Nyaya Sanhita, 2023/i.test(top.citation) || !/Section 34\b/i.test(top.citation) || top.verdictBadge !== "YOUR LEGAL RIGHT") {
+    throw new Error(`Search FAIL: "${q}" expected #1 BNS 2023 s. 34 YOUR LEGAL RIGHT, got ${top.citation} [${top.verdictBadge}]`);
+  }
+}
+const freeRes = sw.filterMillionWithFacets(constShard, "free speech", "all", false, false);
+if (!freeRes.matched.length) throw new Error('Search FAIL: "free speech" returned 0 hits on constitution');
+const freeTop = sw.buildPlainCardData(constShard, freeRes.matched[0], kMeta, "constitution");
+if (!/Art\.?\s*19\b/i.test(freeTop.citation) || !/\(1\)\(a\)|1\/a/i.test(freeTop.citation)) {
+  throw new Error(`Search FAIL: "free speech" on constitution expected #1 Art. 19(1)(a), got ${freeTop.citation}`);
+}
+
+// 6. local-ai.js: buildDeterministicBrief + validateGroundedOutput (accept grounded BNS s. 34, reject s. 999 & loops)
+const bns34Match = {
+  citation: "Bharatiya Nyaya Sanhita, 2023 Section 34",
+  verdict: "citizen_right",
+  headline: "Right of private defence of body and property",
+  summary: "Nothing is an offence which is done in the exercise of the right of private defence under Section 34 of the Bharatiya Nyaya Sanhita, 2023.",
+  whatToSay: "I acted strictly in lawful private defence under BNS 2023 Section 34.",
+  doNot: "Do not exceed proportional force once the threat ends.",
+  officerPenalty: "False cross-FIR can be challenged before a Magistrate.",
+  leanDecl: "IndianLaw.Central.Idx.Bns2023.S1.s34",
+  isBinding: true
+};
+const detBrief = localAi.buildDeterministicBrief("self defence", [bns34Match]);
+if (!detBrief || !detBrief.grounded || !detBrief.text.includes("Section 34")) {
+  throw new Error("Local AI FAIL: buildDeterministicBrief did not ground on BNS s. 34");
+}
+const goodVal = localAi.validateGroundedOutput(
+  "1) Direct Answer: You have a legal right of private defence.\n2) What the Law Says: Under Bharatiya Nyaya Sanhita, 2023 Section 34, nothing is an offence when done in lawful exercise of private defence.\n3) Practical Next Step: State calmly that you acted in lawful private defence under Section 34 and avoid exceeding proportional force.",
+  [bns34Match]
+);
+if (!goodVal.valid || !goodVal.grounded) {
+  throw new Error("Local AI FAIL: validateGroundedOutput rejected valid BNS s. 34 brief: " + JSON.stringify(goodVal.issues));
+}
+const badSecVal = localAi.validateGroundedOutput(
+  "1) Direct Answer: Allowed under Section 999 of BNS 2023.\n2) What the Law Says: Section 999 imposes a fine.\n3) Practical Next Step: Cite Section 999.",
+  [bns34Match]
+);
+if (badSecVal.valid) {
+  throw new Error("Local AI FAIL: validateGroundedOutput accepted hallucinated Section 999");
+}
+const loopChunk = "nothing is an offence under bns section thirty four ";
+const badLoopVal = localAi.validateGroundedOutput(loopChunk.repeat(5), [bns34Match]);
+if (badLoopVal.valid || !badLoopVal.repetitionLoop) {
+  throw new Error("Local AI FAIL: validateGroundedOutput failed to reject repetition loop");
+}
 console.log("OK");
 """
     res = subprocess.run(
@@ -706,7 +830,8 @@ console.log("OK");
 
     return (
         f"app.js={len(app_text.encode('utf-8')):,} B, upi-rti.js={len(upi_text.encode('utf-8')):,} B, "
-        f"0 inline handlers, 0 emojis, 0 dummy VPAs, Lean honesty & UPI/QR runtime PASS"
+        f"local-ai.js={len(local_ai_text.encode('utf-8')):,} B, ai-worker.js={len(ai_worker_text.encode('utf-8')):,} B, "
+        f"0 inline handlers/emojis/dummy VPAs, Lean honesty, UPI/QR, Search & Local AI runtime PASS"
     )
 
 
@@ -721,8 +846,9 @@ def check_sw_and_web_assets(failures: list[str]) -> str:
     for block in arrays:
         precache_paths.extend(re.findall(r'["\']([^"\']+)["\']', block))
 
-    if "./assets/upi-rti.js" not in precache_paths:
-        failures.append("[AS-14/AS-15] docs/sw.js SHELL_ASSETS missing './assets/upi-rti.js'")
+    for req_asset in ("./assets/upi-rti.js", "./assets/local-ai.js", "./assets/ai-worker.js"):
+        if req_asset not in precache_paths:
+            failures.append(f"[AS-14/AS-15] docs/sw.js SHELL_ASSETS missing {req_asset!r}")
 
     missing: list[str] = []
     for rel in precache_paths:
@@ -753,16 +879,16 @@ def check_sw_and_web_assets(failures: list[str]) -> str:
         if not (DOCS_DIR / hygiene).exists():
             failures.append(f"[AS-15] Missing web hygiene file: docs/{hygiene}")
 
-    return f"{len(precache_paths)} SW precache paths (incl. upi-rti.js) + webmanifest + hygiene files verified"
+    return f"{len(precache_paths)} SW precache paths (incl. upi-rti.js, local-ai.js, ai-worker.js) + webmanifest + hygiene files verified"
 
 
 def check_data_corpus_gate(failures: list[str]) -> str:
-    # 1. rules.json (100 Lean-verified traps)
+    # 1. rules.json (110 Lean-verified traps)
     try:
         rules_obj: dict[str, Any] = json.loads(RULES_JSON.read_text(encoding="utf-8"))
         rules_list = rules_obj.get("rules", [])
-        if len(rules_list) != 100:
-            failures.append(f"[AS-15] docs/data/rules.json expected 100 rules, got {len(rules_list)}")
+        if len(rules_list) != 110:
+            failures.append(f"[AS-15] docs/data/rules.json expected 110 rules, got {len(rules_list)}")
         tc = rules_obj.get("total_checks")
         if tc is not None and tc != len(rules_list):
             failures.append(f"[AS-15] docs/data/rules.json total_checks={tc} != len(rules)={len(rules_list)}")
@@ -882,10 +1008,10 @@ def main() -> int:
 
     failures: list[str] = []
     gates = [
-        ("JS Syntax Gate (4 files)", check_js_syntax),
+        ("JS Syntax Gate (6 files)", check_js_syntax),
         ("HTML & Structure Gate (AS-05..07,10,12..15)", check_html_and_structure_gate),
         ("CSS Anti-Slop Gate (AS-01..13,15)", check_css_anti_slop_gate),
-        ("App JS, Lean Honesty & UPI Runtime Gate (AS-08,10,14,15)", check_app_and_upi_runtime_gate),
+        ("App JS, Lean Honesty, UPI, Search & Local AI Runtime Gate (AS-08,10,14,15)", check_app_and_upi_runtime_gate),
         ("SW & Web Asset Gate (AS-14,15)", check_sw_and_web_assets),
         ("Data Corpus & 50-Shard Gate (AS-15)", check_data_corpus_gate),
     ]

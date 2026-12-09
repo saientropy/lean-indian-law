@@ -1,7 +1,7 @@
 /* ============================================================================
  * Is It Legal? India — Offline-First PWA Service Worker (docs/sw.js)
  *
- * Pre-caches the entire app shell, 100 curated citizen traps, 45 repealed laws,
+ * Pre-caches the entire app shell, 110 curated citizen traps, 45 repealed laws,
  * 37 jurisdictions, global cross-India index, and the Constitution of India
  * (129 KB) on first visit. Permanently caches every visited State, Central,
  * and Regulator shard for offline street-level access.
@@ -9,9 +9,9 @@
 
 "use strict";
 
-const CACHE_SHELL = "lil-shell-v3";
-const CACHE_SHARDS = "lil-shards-v3";
-const CACHE_FONTS = "lil-fonts-v3";
+const CACHE_SHELL = "lil-shell-v4";
+const CACHE_SHARDS = "lil-shards-v4";
+const CACHE_FONTS = "lil-fonts-v4";
 const ACTIVE_CACHES = new Set([CACHE_SHELL, CACHE_SHARDS, CACHE_FONTS]);
 
 const SHELL_ASSETS = [
@@ -19,8 +19,10 @@ const SHELL_ASSETS = [
   "./index.html",
   "./assets/styles.css",
   "./assets/upi-rti.js",
+  "./assets/local-ai.js",
   "./assets/app.js",
   "./assets/search-worker.js",
+  "./assets/ai-worker.js",
   "./assets/favicon.svg",
   "./assets/lean-logo.svg",
   "./assets/lean-logo-white.svg",
@@ -83,7 +85,7 @@ self.addEventListener("activate", (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => !ACTIVE_CACHES.has(key))
+          .filter((key) => key.startsWith("lil-") && !ACTIVE_CACHES.has(key))
           .map((key) => caches.delete(key))
       )
     ).then(() => self.clients.claim())
