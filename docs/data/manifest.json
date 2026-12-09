@@ -1,0 +1,524 @@
+{
+  "total_binding": 1162516,
+  "total_advisory": 28857,
+  "total_all": 1191373,
+  "total_jurisdictions": 50,
+  "kinds": [
+    "duty",
+    "prohibition",
+    "permission",
+    "power",
+    "right",
+    "exemption",
+    "definition",
+    "penalty",
+    "effect",
+    "establishment",
+    "appropriation",
+    "procedure",
+    "purpose",
+    "other"
+  ],
+  "shards": [
+    {
+      "slug": "constitution",
+      "label": "Constitution of India",
+      "tier": "constitution",
+      "binding": true,
+      "sections": 486,
+      "norms": 2298,
+      "file": "data/shards/constitution.json.gz",
+      "bytes_gz": 129473
+    },
+    {
+      "slug": "central",
+      "label": "Central Acts of Parliament (1,568 Acts)",
+      "tier": "central",
+      "binding": true,
+      "sections": 31825,
+      "norms": 137517,
+      "file": "data/shards/central.json.gz",
+      "bytes_gz": 8069730
+    },
+    {
+      "slug": "state-andaman-nicobar",
+      "label": "Andaman and Nicobar Islands",
+      "tier": "ut",
+      "binding": true,
+      "sections": 1886,
+      "norms": 8546,
+      "file": "data/shards/state-andaman-nicobar.json.gz",
+      "bytes_gz": 527103
+    },
+    {
+      "slug": "state-andhra-pradesh",
+      "label": "Andhra Pradesh",
+      "tier": "state",
+      "binding": true,
+      "sections": 4973,
+      "norms": 21685,
+      "file": "data/shards/state-andhra-pradesh.json.gz",
+      "bytes_gz": 1271528
+    },
+    {
+      "slug": "state-arunachal-pradesh",
+      "label": "Arunachal Pradesh",
+      "tier": "state",
+      "binding": true,
+      "sections": 3086,
+      "norms": 13409,
+      "file": "data/shards/state-arunachal-pradesh.json.gz",
+      "bytes_gz": 801707
+    },
+    {
+      "slug": "state-assam",
+      "label": "Assam",
+      "tier": "state",
+      "binding": true,
+      "sections": 3876,
+      "norms": 16661,
+      "file": "data/shards/state-assam.json.gz",
+      "bytes_gz": 1043775
+    },
+    {
+      "slug": "state-bihar",
+      "label": "Bihar",
+      "tier": "state",
+      "binding": true,
+      "sections": 4100,
+      "norms": 17013,
+      "file": "data/shards/state-bihar.json.gz",
+      "bytes_gz": 1021687
+    },
+    {
+      "slug": "state-chandigarh",
+      "label": "Chandigarh",
+      "tier": "ut",
+      "binding": true,
+      "sections": 5831,
+      "norms": 26700,
+      "file": "data/shards/state-chandigarh.json.gz",
+      "bytes_gz": 1574095
+    },
+    {
+      "slug": "state-chhattisgarh",
+      "label": "Chhattisgarh",
+      "tier": "state",
+      "binding": true,
+      "sections": 5118,
+      "norms": 21310,
+      "file": "data/shards/state-chhattisgarh.json.gz",
+      "bytes_gz": 1431093
+    },
+    {
+      "slug": "state-dadra-nagar-haveli",
+      "label": "Dadra and Nagar Haveli and Daman and Diu",
+      "tier": "ut",
+      "binding": true,
+      "sections": 4939,
+      "norms": 20486,
+      "file": "data/shards/state-dadra-nagar-haveli.json.gz",
+      "bytes_gz": 1274926
+    },
+    {
+      "slug": "state-delhi",
+      "label": "National Capital Territory of Delhi",
+      "tier": "ut",
+      "binding": true,
+      "sections": 2434,
+      "norms": 11238,
+      "file": "data/shards/state-delhi.json.gz",
+      "bytes_gz": 692626
+    },
+    {
+      "slug": "state-goa",
+      "label": "Goa",
+      "tier": "state",
+      "binding": true,
+      "sections": 5559,
+      "norms": 19763,
+      "file": "data/shards/state-goa.json.gz",
+      "bytes_gz": 1207801
+    },
+    {
+      "slug": "state-gujarat",
+      "label": "Gujarat",
+      "tier": "state",
+      "binding": true,
+      "sections": 3109,
+      "norms": 14547,
+      "file": "data/shards/state-gujarat.json.gz",
+      "bytes_gz": 867764
+    },
+    {
+      "slug": "state-haryana",
+      "label": "Haryana",
+      "tier": "state",
+      "binding": true,
+      "sections": 3232,
+      "norms": 15662,
+      "file": "data/shards/state-haryana.json.gz",
+      "bytes_gz": 964320
+    },
+    {
+      "slug": "state-himachal-pradesh",
+      "label": "Himachal Pradesh",
+      "tier": "state",
+      "binding": true,
+      "sections": 5410,
+      "norms": 20937,
+      "file": "data/shards/state-himachal-pradesh.json.gz",
+      "bytes_gz": 1239430
+    },
+    {
+      "slug": "state-jammu-kashmir",
+      "label": "Jammu and Kashmir",
+      "tier": "ut",
+      "binding": true,
+      "sections": 4534,
+      "norms": 16973,
+      "file": "data/shards/state-jammu-kashmir.json.gz",
+      "bytes_gz": 955442
+    },
+    {
+      "slug": "state-jharkhand",
+      "label": "Jharkhand",
+      "tier": "state",
+      "binding": true,
+      "sections": 3570,
+      "norms": 17641,
+      "file": "data/shards/state-jharkhand.json.gz",
+      "bytes_gz": 1068990
+    },
+    {
+      "slug": "state-karnataka",
+      "label": "Karnataka",
+      "tier": "state",
+      "binding": true,
+      "sections": 12951,
+      "norms": 55964,
+      "file": "data/shards/state-karnataka.json.gz",
+      "bytes_gz": 3259829
+    },
+    {
+      "slug": "state-kerala",
+      "label": "Kerala",
+      "tier": "state",
+      "binding": true,
+      "sections": 6941,
+      "norms": 28883,
+      "file": "data/shards/state-kerala.json.gz",
+      "bytes_gz": 1801484
+    },
+    {
+      "slug": "state-ladakh",
+      "label": "Ladakh",
+      "tier": "ut",
+      "binding": true,
+      "sections": 1732,
+      "norms": 5647,
+      "file": "data/shards/state-ladakh.json.gz",
+      "bytes_gz": 320155
+    },
+    {
+      "slug": "state-lakshadweep",
+      "label": "Lakshadweep",
+      "tier": "ut",
+      "binding": true,
+      "sections": 81,
+      "norms": 536,
+      "file": "data/shards/state-lakshadweep.json.gz",
+      "bytes_gz": 32575
+    },
+    {
+      "slug": "state-madhya-pradesh",
+      "label": "Madhya Pradesh",
+      "tier": "state",
+      "binding": true,
+      "sections": 5206,
+      "norms": 16687,
+      "file": "data/shards/state-madhya-pradesh.json.gz",
+      "bytes_gz": 1134720
+    },
+    {
+      "slug": "state-maharashtra",
+      "label": "Maharashtra",
+      "tier": "state",
+      "binding": true,
+      "sections": 12375,
+      "norms": 57630,
+      "file": "data/shards/state-maharashtra.json.gz",
+      "bytes_gz": 3348710
+    },
+    {
+      "slug": "state-manipur",
+      "label": "Manipur",
+      "tier": "state",
+      "binding": true,
+      "sections": 1485,
+      "norms": 6369,
+      "file": "data/shards/state-manipur.json.gz",
+      "bytes_gz": 411693
+    },
+    {
+      "slug": "state-meghalaya",
+      "label": "Meghalaya",
+      "tier": "state",
+      "binding": true,
+      "sections": 2528,
+      "norms": 11522,
+      "file": "data/shards/state-meghalaya.json.gz",
+      "bytes_gz": 602974
+    },
+    {
+      "slug": "state-mizoram",
+      "label": "Mizoram",
+      "tier": "state",
+      "binding": true,
+      "sections": 936,
+      "norms": 3928,
+      "file": "data/shards/state-mizoram.json.gz",
+      "bytes_gz": 228954
+    },
+    {
+      "slug": "state-nagaland",
+      "label": "Nagaland",
+      "tier": "state",
+      "binding": true,
+      "sections": 1434,
+      "norms": 6482,
+      "file": "data/shards/state-nagaland.json.gz",
+      "bytes_gz": 390720
+    },
+    {
+      "slug": "state-odisha",
+      "label": "Odisha",
+      "tier": "state",
+      "binding": true,
+      "sections": 3875,
+      "norms": 17101,
+      "file": "data/shards/state-odisha.json.gz",
+      "bytes_gz": 1073749
+    },
+    {
+      "slug": "state-puducherry",
+      "label": "Puducherry",
+      "tier": "ut",
+      "binding": true,
+      "sections": 2636,
+      "norms": 12168,
+      "file": "data/shards/state-puducherry.json.gz",
+      "bytes_gz": 698792
+    },
+    {
+      "slug": "state-punjab",
+      "label": "Punjab",
+      "tier": "state",
+      "binding": true,
+      "sections": 5721,
+      "norms": 23936,
+      "file": "data/shards/state-punjab.json.gz",
+      "bytes_gz": 1439212
+    },
+    {
+      "slug": "state-rajasthan",
+      "label": "Rajasthan",
+      "tier": "state",
+      "binding": true,
+      "sections": 10695,
+      "norms": 50686,
+      "file": "data/shards/state-rajasthan.json.gz",
+      "bytes_gz": 2853693
+    },
+    {
+      "slug": "state-sikkim",
+      "label": "Sikkim",
+      "tier": "state",
+      "binding": true,
+      "sections": 1160,
+      "norms": 7248,
+      "file": "data/shards/state-sikkim.json.gz",
+      "bytes_gz": 476205
+    },
+    {
+      "slug": "state-tamil-nadu",
+      "label": "Tamil Nadu",
+      "tier": "state",
+      "binding": true,
+      "sections": 4984,
+      "norms": 23154,
+      "file": "data/shards/state-tamil-nadu.json.gz",
+      "bytes_gz": 1391026
+    },
+    {
+      "slug": "state-telangana",
+      "label": "Telangana",
+      "tier": "state",
+      "binding": true,
+      "sections": 7707,
+      "norms": 29475,
+      "file": "data/shards/state-telangana.json.gz",
+      "bytes_gz": 1700890
+    },
+    {
+      "slug": "state-tripura",
+      "label": "Tripura",
+      "tier": "state",
+      "binding": true,
+      "sections": 2454,
+      "norms": 11529,
+      "file": "data/shards/state-tripura.json.gz",
+      "bytes_gz": 683261
+    },
+    {
+      "slug": "state-uttar-pradesh",
+      "label": "Uttar Pradesh",
+      "tier": "state",
+      "binding": true,
+      "sections": 3648,
+      "norms": 18127,
+      "file": "data/shards/state-uttar-pradesh.json.gz",
+      "bytes_gz": 1050549
+    },
+    {
+      "slug": "state-uttarakhand",
+      "label": "Uttarakhand",
+      "tier": "state",
+      "binding": true,
+      "sections": 1661,
+      "norms": 13449,
+      "file": "data/shards/state-uttarakhand.json.gz",
+      "bytes_gz": 762431
+    },
+    {
+      "slug": "state-west-bengal",
+      "label": "West Bengal",
+      "tier": "state",
+      "binding": true,
+      "sections": 10214,
+      "norms": 43833,
+      "file": "data/shards/state-west-bengal.json.gz",
+      "bytes_gz": 2446391
+    },
+    {
+      "slug": "reg-cbic",
+      "label": "Central Board of Indirect Taxes and Customs",
+      "tier": "regulator",
+      "binding": true,
+      "sections": 1163,
+      "norms": 4811,
+      "file": "data/shards/reg-cbic.json.gz",
+      "bytes_gz": 290518
+    },
+    {
+      "slug": "reg-cpcb",
+      "label": "Central Pollution Control Board",
+      "tier": "regulator",
+      "binding": true,
+      "sections": 2959,
+      "norms": 6009,
+      "file": "data/shards/reg-cpcb.json.gz",
+      "bytes_gz": 411758
+    },
+    {
+      "slug": "reg-dfs",
+      "label": "Department of Financial Services",
+      "tier": "regulator",
+      "binding": true,
+      "sections": 4025,
+      "norms": 17447,
+      "file": "data/shards/reg-dfs.json.gz",
+      "bytes_gz": 1166890
+    },
+    {
+      "slug": "reg-dgft",
+      "label": "Directorate General of Foreign Trade",
+      "tier": "regulator",
+      "binding": true,
+      "sections": 2215,
+      "norms": 3510,
+      "file": "data/shards/reg-dgft.json.gz",
+      "bytes_gz": 249194
+    },
+    {
+      "slug": "reg-irdai",
+      "label": "Insurance Regulatory and Development Authority of India",
+      "tier": "regulator",
+      "binding": true,
+      "sections": 2947,
+      "norms": 10524,
+      "file": "data/shards/reg-irdai.json.gz",
+      "bytes_gz": 748403
+    },
+    {
+      "slug": "reg-law-commission",
+      "label": "Law Commission of India",
+      "tier": "regulator",
+      "binding": false,
+      "sections": 11600,
+      "norms": 28857,
+      "file": "data/shards/reg-law-commission.json.gz",
+      "bytes_gz": 2220536
+    },
+    {
+      "slug": "reg-mca",
+      "label": "Ministry of Corporate Affairs",
+      "tier": "regulator",
+      "binding": true,
+      "sections": 10017,
+      "norms": 30099,
+      "file": "data/shards/reg-mca.json.gz",
+      "bytes_gz": 1839494
+    },
+    {
+      "slug": "reg-moefcc",
+      "label": "Ministry of Environment, Forest and Climate Change",
+      "tier": "regulator",
+      "binding": true,
+      "sections": 13742,
+      "norms": 61976,
+      "file": "data/shards/reg-moefcc.json.gz",
+      "bytes_gz": 3567826
+    },
+    {
+      "slug": "reg-rbi",
+      "label": "Reserve Bank of India",
+      "tier": "regulator",
+      "binding": true,
+      "sections": 30481,
+      "norms": 91808,
+      "file": "data/shards/reg-rbi.json.gz",
+      "bytes_gz": 5804872
+    },
+    {
+      "slug": "reg-sebi",
+      "label": "Securities and Exchange Board of India",
+      "tier": "regulator",
+      "binding": true,
+      "sections": 5705,
+      "norms": 25145,
+      "file": "data/shards/reg-sebi.json.gz",
+      "bytes_gz": 1465924
+    },
+    {
+      "slug": "reg-state-gst",
+      "label": "State GST Authorities & Notifications",
+      "tier": "regulator",
+      "binding": true,
+      "sections": 8559,
+      "norms": 45260,
+      "file": "data/shards/reg-state-gst.json.gz",
+      "bytes_gz": 2800927
+    },
+    {
+      "slug": "reg-trai",
+      "label": "Telecom Regulatory Authority of India",
+      "tier": "regulator",
+      "binding": true,
+      "sections": 10170,
+      "norms": 19187,
+      "file": "data/shards/reg-trai.json.gz",
+      "bytes_gz": 1250417
+    }
+  ]
+}

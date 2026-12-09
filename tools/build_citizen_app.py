@@ -4,6 +4,7 @@
 Reads:
   - build/citizen/rules_verified.json  (58 Lean 4 kernel-verified citizen authority checks)
   - build/citizen/repealed_lookup.json (45 repealed/struck-down Indian laws & successors)
+  - docs/data/manifest.json            (50-jurisdiction 1.16M+ Lean-verified legal checks manifest)
 
 Writes:
   - docs/index.html                    (GitHub Pages & offline-ready self-contained web app)
@@ -15,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RULES_PATH = ROOT / "build" / "citizen" / "rules_verified.json"
 REPEALED_PATH = ROOT / "build" / "citizen" / "repealed_lookup.json"
+MANIFEST_PATH = ROOT / "docs" / "data" / "manifest.json"
 OUT_PATH = ROOT / "docs" / "index.html"
 
 # Complete 37-jurisdiction directory (Central + 28 States + 8 UTs) with official RTI portals,
@@ -829,10 +831,341 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   }
   .footer a { color: var(--navy); }
 
+  /* Panel 5: 1.16M+ All-India Legal Checks Explorer */
+  .mil-summary-strip {
+    background: var(--navy);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 18px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    align-items: center;
+    box-shadow: var(--shadow-sm);
+  }
+  .mil-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .mil-stat-val {
+    font-family: var(--font-serif);
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: #fff;
+    line-height: 1.15;
+  }
+  .mil-stat-lbl {
+    font-size: 0.78rem;
+    color: #cbd5e1;
+  }
+  .mil-proof-badge {
+    grid-column: 1 / -1;
+    border-top: 1px solid rgba(255,255,255,0.14);
+    padding-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: #a7f3d0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mil-proof-badge code {
+    color: #e2e8f0;
+    background: rgba(255,255,255,0.1);
+    padding: 2px 7px;
+    border-radius: 4px;
+    word-break: break-all;
+  }
+
+  .mil-controls-card {
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 16px;
+  }
+  .mil-picker-row {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .mil-picker-wrap {
+    flex: 1;
+    min-width: 260px;
+  }
+  .mil-picker-wrap label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .mil-select {
+    width: 100%;
+    font-family: var(--font-sans);
+    font-size: 0.94rem;
+    padding: 10px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+  }
+  .mil-shard-status {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--ink-muted);
+    padding: 10px 12px;
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+  .mil-quick-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    margin-bottom: 14px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mil-qbtn {
+    background: var(--surface-subtle);
+    border: 1px solid var(--border);
+    color: var(--ink-muted);
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .mil-qbtn:hover, .mil-qbtn.active {
+    background: var(--navy);
+    color: #fff;
+    border-color: var(--navy);
+  }
+  .mil-filter-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+  .mil-filter-row .search-input {
+    min-width: 240px;
+  }
+  .mil-kind-select {
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    padding: 11px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--ink);
+    min-width: 170px;
+  }
+  .mil-checks {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 10px;
+    font-size: 0.85rem;
+    color: var(--ink-muted);
+  }
+  .mil-checks label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .mil-advisory-banner {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    color: #92400e;
+    border-radius: 8px;
+    padding: 11px 15px;
+    font-size: 0.86rem;
+    margin-bottom: 14px;
+  }
+  .mil-error-box {
+    background: var(--illegal-bg);
+    border: 1px solid var(--illegal-border);
+    color: #7f1d1d;
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    font-size: 0.9rem;
+  }
+  .mil-error-box code {
+    background: rgba(185, 28, 28, 0.08);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+  }
+
+  .mil-pager {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+  }
+  .mil-pager-btns {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mil-pager-btns button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .mil-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .mil-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+  }
+  .mil-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+  .kind-badge {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 3px 8px;
+    border-radius: 4px;
+    border: 1px solid transparent;
+  }
+  .kind-duty { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+  .kind-prohibition { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+  .kind-right { background: #ecfdf5; color: #047857; border-color: #a7f3d0; }
+  .kind-penalty { background: #fff1f2; color: #9f1239; border-color: #fecdd3; }
+  .kind-power { background: #eef2ff; color: #4338ca; border-color: #c7d2fe; }
+  .kind-permission { background: #f0fdfa; color: #0f766e; border-color: #99f6e4; }
+  .kind-exemption { background: #fffbeb; color: #b45309; border-color: #fde68a; }
+  .kind-procedure { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
+  .kind-definition, .kind-effect, .kind-establishment, .kind-appropriation, .kind-purpose, .kind-other {
+    background: #f8fafc; color: #334155; border-color: #cbd5e1;
+  }
+  .mil-flag-advisory {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fcd34d;
+  }
+  .mil-flag-proviso {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #f3e8ff;
+    color: #6b21a8;
+    border: 1px solid #d8b4fe;
+  }
+  .mil-flag-nonobstante {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 600;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: #ffedd5;
+    color: #9a3412;
+    border: 1px solid #fdba74;
+  }
+  .mil-act-title {
+    font-family: var(--font-serif);
+    font-size: 1.06rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin: 0 0 8px;
+    line-height: 1.32;
+  }
+  .mil-sec-pill {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink);
+    background: var(--surface-subtle);
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .mil-whowhat {
+    font-size: 0.89rem;
+    color: var(--ink);
+    margin: 0 0 8px;
+  }
+  .mil-whowhat strong {
+    color: var(--navy);
+    font-weight: 600;
+  }
+  .mil-quote {
+    margin: 0 0 11px;
+    padding: 9px 13px;
+    background: var(--surface-subtle);
+    border-left: 3px solid var(--navy);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.86rem;
+    color: var(--ink-muted);
+    line-height: 1.5;
+  }
+  .mil-card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .mil-lean-badge {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: #065f46;
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    padding: 4px 9px;
+    border-radius: 5px;
+    word-break: break-all;
+  }
+
   /* Print Styles: Print ONLY the active formal RTI or Complaint letter cleanly */
   @media print {
     body { background: #fff; }
-    .topbar, .hero, .form-card, .doc-toolbar, .portal-banner, .shield-box, .footer, .toast, #panel-checker, #panel-repealed { display: none !important; }
+    .topbar, .hero, .form-card, .doc-toolbar, .portal-banner, .shield-box, .footer, .toast, #panel-checker, #panel-repealed, #panel-million { display: none !important; }
     .main { padding: 0; max-width: 100%; }
     .split-layout { display: block; }
     .doc-card { border: none; box-shadow: none; padding: 0; }
@@ -859,7 +1192,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       <span class="brand-sub">lean-indian-law</span>
     </a>
     <div class="topbar-links">
-      <span class="verified-chip" title="All 58 statutory references verified live in Lean 4 kernel">✓ Lean 4 Kernel-Verified</span>
+      <span class="verified-chip" title="58 citizen playbooks + 1,162,516 binding statutory checks verified in Lean 4 kernel">✓ Lean 4 Kernel-Verified</span>
       <a href="https://github.com/saientropy/lean-indian-law" target="_blank" rel="noopener">GitHub Repo</a>
       <a href="https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/CitizenRights/Rules.lean" target="_blank" rel="noopener">Lean Proofs</a>
     </div>
@@ -870,7 +1203,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
   <div class="hero-inner">
     <h1>Check if what an Indian authority just told you is actually legal.</h1>
     <p class="lead">
-      Every rule below is formally verified against live Indian statutes in <strong>Lean 4</strong> (323,672 sections across the Constitution, all 1,568 Central Acts, all 36 States &amp; UTs, and 12 Regulators). Spot illegal demands across RTO, Passport, Police, Municipal, Tax/GST, Banks, Hospitals, Landlords, Employers &amp; Colleges — then generate a non-rejectable <strong>RTI Act, 2005</strong> application or <strong>Anti-Corruption complaint</strong> in one click.
+      Explore <strong>58 curated instant-action citizen playbooks</strong> (RTO, Passport, Police, Municipal, Tax/GST, Banks, Hospitals, Landlords, Employers &amp; Colleges) <strong>AND 1,162,516+ Lean-verified statutory duties, prohibitions, rights, powers &amp; penalties across all 50 Indian jurisdictions</strong> — then generate a non-rejectable <strong>RTI Act, 2005</strong> application or <strong>Anti-Corruption complaint</strong> in one click.
     </p>
     <nav class="mode-tabs" role="tablist">
       <button class="mode-tab active" id="tab-checker" onclick="switchMode('checker')" role="tab">
@@ -884,6 +1217,9 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
       </button>
       <button class="mode-tab" id="tab-repealed" onclick="switchMode('repealed')" role="tab">
         4. Fake / Repealed Law Check <span class="tab-count" id="cnt-rep">45</span>
+      </button>
+      <button class="mode-tab" id="tab-million" onclick="switchMode('million')" role="tab">
+        5. All 1.16M+ Law Checks <span class="tab-count" id="cnt-million">1.16M</span>
       </button>
     </nav>
   </div>
@@ -1144,6 +1480,81 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
     </div>
   </section>
 
+  <!-- PANEL 5: 1.16M+ ALL-INDIA LEGAL CHECKS EXPLORER -->
+  <section id="panel-million" class="panel">
+    <div class="mil-summary-strip" id="mil-summary-strip">
+      <div class="mil-stat">
+        <span class="mil-stat-val" id="mil-stat-binding">1,162,516</span>
+        <span class="mil-stat-lbl">Binding Legal Checks (+28,857 Advisory)</span>
+      </div>
+      <div class="mil-stat">
+        <span class="mil-stat-val" id="mil-stat-juris">50</span>
+        <span class="mil-stat-lbl">Jurisdictions (Constitution + Central + 28 States + 8 UTs + 11 Binding Regulators)</span>
+      </div>
+      <div class="mil-stat">
+        <span class="mil-stat-val" id="mil-stat-sections">297,975</span>
+        <span class="mil-stat-lbl">Live Sections Verified</span>
+      </div>
+      <div class="mil-proof-badge">
+        <span>✓ Lean 4 Kernel-Proved: <code>IndianLaw.Rules.MillionChecks.total_binding_checks_over_one_million</code></span>
+        <a href="https://github.com/saientropy/lean-indian-law" target="_blank" rel="noopener" style="color:#a7f3d0;text-decoration:none;">Inspect Proof ↗</a>
+      </div>
+    </div>
+
+    <div class="mil-controls-card">
+      <div class="mil-picker-row">
+        <div class="mil-picker-wrap">
+          <label for="mil-shard">Select Jurisdiction (50 Shards · On-Demand Gzipped Load)</label>
+          <select id="mil-shard" class="mil-select" onchange="onMilShardChange()"></select>
+        </div>
+        <div class="mil-shard-status" id="mil-shard-status">Ready</div>
+      </div>
+
+      <div class="mil-quick-bar" id="mil-quick-bar">
+        <span class="quick-label">Quick switch:</span>
+      </div>
+
+      <div class="mil-filter-row">
+        <input id="mil-search" class="search-input" type="search"
+               placeholder="Search act title, section number, who, what, or statutory text… e.g. 'passport', 'Section 41', 'penalty', 'shall not'"
+               oninput="onMilFilterInput()" />
+        <select id="mil-kind" class="mil-kind-select" onchange="onMilFilterNow()">
+          <option value="all">All Deontic Kinds</option>
+        </select>
+        <button class="clear-btn" type="button" onclick="resetMilFilters()">Reset</button>
+      </div>
+
+      <div class="mil-checks">
+        <label><input type="checkbox" id="mil-proviso" onchange="onMilFilterNow()" /> Proviso only</label>
+        <label><input type="checkbox" id="mil-nonobstante" onchange="onMilFilterNow()" /> Non-obstante only</label>
+      </div>
+    </div>
+
+    <div id="mil-advisory-banner" class="mil-advisory-banner" style="display:none;">
+      <strong>Advisory / Non-Binding Corpus:</strong> The Law Commission of India reports contain 28,857 advisory recommendations and are <em>not</em> binding legislation. They are excluded from the 1,162,516 binding legal checks count.
+    </div>
+
+    <div class="mil-pager" id="mil-pager-top" style="display:none;">
+      <div id="mil-results-meta"></div>
+      <div class="mil-pager-btns">
+        <button class="btn-secondary" type="button" id="mil-prev-top" onclick="milStepPage(-1)">← Prev</button>
+        <span id="mil-page-top" style="font-family:var(--font-mono);font-size:0.8rem;"></span>
+        <button class="btn-secondary" type="button" id="mil-next-top" onclick="milStepPage(1)">Next →</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="mil-results"></div>
+
+    <div class="mil-pager" id="mil-pager-bot" style="display:none;">
+      <div id="mil-results-meta-bot"></div>
+      <div class="mil-pager-btns">
+        <button class="btn-secondary" type="button" id="mil-prev-bot" onclick="milStepPage(-1)">← Prev</button>
+        <span id="mil-page-bot" style="font-family:var(--font-mono);font-size:0.8rem;"></span>
+        <button class="btn-secondary" type="button" id="mil-next-bot" onclick="milStepPage(1)">Next →</button>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer">
@@ -1163,6 +1574,7 @@ HTML_TEMPLATE = r"""<!DOCTYPE html>
 const RULES_DATA = __RULES_JSON__;
 const REPEALED_DATA = __REPEALED_JSON__;
 const JURISDICTIONS = __JURISDICTIONS_JSON__;
+const MILLION_MANIFEST = __MANIFEST_JSON__;
 
 const RULES = RULES_DATA.rules || [];
 const REPEALED = REPEALED_DATA.entries || [];
@@ -1197,16 +1609,20 @@ function showToast(msg) {
 }
 
 function switchMode(mode) {
-  ["checker", "rti", "corruption", "repealed"].forEach(m => {
+  ["checker", "rti", "corruption", "repealed", "million"].forEach(m => {
     document.getElementById("panel-" + m).classList.toggle("active", m === mode);
     document.getElementById("tab-" + m).classList.toggle("active", m === mode);
   });
+  if (mode === "million" && !SHARD_CACHE[activeMilSlug] && !milLoadingSlug) {
+    loadShard(activeMilSlug);
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 function init() {
   document.getElementById("cnt-rules").textContent = RULES.length;
   document.getElementById("cnt-rep").textContent = REPEALED.length;
+  initMillionExplorer();
 
   // Build dept bar
   const counts = {};
@@ -1866,6 +2282,465 @@ function downloadText(elId, filename) {
   showToast("Downloaded " + filename);
 }
 
+// ============================================================================
+// PANEL 5: 1.16M+ ALL-INDIA LEGAL CHECKS EXPLORER
+// ============================================================================
+const SHARD_CACHE = {};
+const MIL_PAGE_SIZE = 50;
+let activeMilSlug = "constitution";
+let milLoadingSlug = null;
+let milLoadToken = 0;
+let milFiltered = [];
+let milPage = 1;
+let milDebounceTimer = null;
+
+const SHARD_TO_JURIS = {
+  "constitution": "CENTRAL",
+  "central": "CENTRAL",
+  "state-andaman-nicobar": "AN",
+  "state-andhra-pradesh": "AP",
+  "state-arunachal-pradesh": "AR",
+  "state-assam": "AS",
+  "state-bihar": "BR",
+  "state-chandigarh": "CH",
+  "state-chhattisgarh": "CG",
+  "state-dadra-nagar-haveli": "DN",
+  "state-delhi": "DL",
+  "state-goa": "GA",
+  "state-gujarat": "GJ",
+  "state-haryana": "HR",
+  "state-himachal-pradesh": "HP",
+  "state-jammu-kashmir": "JK",
+  "state-jharkhand": "JH",
+  "state-karnataka": "KA",
+  "state-kerala": "KL",
+  "state-ladakh": "LA",
+  "state-lakshadweep": "LD",
+  "state-madhya-pradesh": "MP",
+  "state-maharashtra": "MH",
+  "state-manipur": "MN",
+  "state-meghalaya": "ML",
+  "state-mizoram": "MZ",
+  "state-nagaland": "NL",
+  "state-odisha": "OR",
+  "state-puducherry": "PY",
+  "state-punjab": "PB",
+  "state-rajasthan": "RJ",
+  "state-sikkim": "SK",
+  "state-tamil-nadu": "TN",
+  "state-telangana": "TG",
+  "state-tripura": "TR",
+  "state-uttar-pradesh": "UP",
+  "state-uttarakhand": "UK",
+  "state-west-bengal": "WB"
+};
+
+const MIL_QUICK_SHARDS = [
+  ["constitution", "Constitution"],
+  ["central", "Central Acts"],
+  ["state-maharashtra", "Maharashtra"],
+  ["state-karnataka", "Karnataka"],
+  ["state-delhi", "Delhi"],
+  ["reg-rbi", "RBI"],
+  ["reg-sebi", "SEBI"]
+];
+
+const MIL_KIND_ORDER = [
+  "duty", "prohibition", "right", "penalty", "power", "permission",
+  "exemption", "procedure", "definition", "effect", "establishment",
+  "appropriation", "purpose", "other"
+];
+
+function fmtCompact(n) {
+  if (n >= 1000000) return (n / 1000000).toFixed(2) + "M";
+  if (n >= 1000) return (n / 1000).toFixed(1) + "k";
+  return String(n);
+}
+
+function getShardMeta(slug) {
+  return (MILLION_MANIFEST.shards || []).find(s => s.slug === slug) || null;
+}
+
+function initMillionExplorer() {
+  const shards = MILLION_MANIFEST.shards || [];
+  const totalSections = shards.reduce((acc, s) => acc + (s.sections || 0), 0);
+
+  const elBinding = document.getElementById("mil-stat-binding");
+  const elJuris = document.getElementById("mil-stat-juris");
+  const elSections = document.getElementById("mil-stat-sections");
+  const elCnt = document.getElementById("cnt-million");
+  if (elBinding) elBinding.textContent = (MILLION_MANIFEST.total_binding || 0).toLocaleString();
+  if (elJuris) elJuris.textContent = String(MILLION_MANIFEST.total_jurisdictions || shards.length);
+  if (elSections) elSections.textContent = totalSections.toLocaleString();
+  if (elCnt) elCnt.textContent = ((MILLION_MANIFEST.total_binding || 1162516) / 1000000).toFixed(2) + "M";
+
+  // Build grouped jurisdiction <select>
+  const sel = document.getElementById("mil-shard");
+  const groups = [
+    ["Constitution of India", shards.filter(s => s.tier === "constitution")],
+    ["Central Acts of Parliament", shards.filter(s => s.tier === "central")],
+    ["28 States", shards.filter(s => s.tier === "state")],
+    ["8 Union Territories", shards.filter(s => s.tier === "ut")],
+    ["Central Regulators (11 Binding + 1 Advisory)", shards.filter(s => s.tier === "regulator")]
+  ];
+  groups.forEach(([label, list]) => {
+    if (!list.length) return;
+    const og = document.createElement("optgroup");
+    og.label = label;
+    list.forEach(s => {
+      const opt = document.createElement("option");
+      opt.value = s.slug;
+      const suffix = s.binding === false ? " — Advisory / Non-Binding" : "";
+      opt.textContent = `${s.label}${suffix} (${(s.norms || 0).toLocaleString()} checks)`;
+      og.appendChild(opt);
+    });
+    sel.appendChild(og);
+  });
+  sel.value = activeMilSlug;
+
+  // Build 1-click quick-switch buttons
+  const qbar = document.getElementById("mil-quick-bar");
+  const qHtml = ['<span class="quick-label">Quick switch:</span>'].concat(
+    MIL_QUICK_SHARDS.map(([slug, label]) => {
+      const meta = getShardMeta(slug);
+      const cnt = meta ? ` (${fmtCompact(meta.norms)})` : "";
+      const activeCls = slug === activeMilSlug ? " active" : "";
+      return `<button type="button" class="mil-qbtn${activeCls}" data-slug="${esc(slug)}" onclick="selectMilShard('${esc(slug)}')">${esc(label)}${esc(cnt)}</button>`;
+    })
+  ).join("");
+  qbar.innerHTML = qHtml;
+
+  // Build deontic kind <select>
+  const kindSel = document.getElementById("mil-kind");
+  const manifestKinds = MILLION_MANIFEST.kinds || MIL_KIND_ORDER;
+  MIL_KIND_ORDER.forEach(k => {
+    if (manifestKinds.includes(k)) {
+      const opt = document.createElement("option");
+      opt.value = k;
+      opt.textContent = k.charAt(0).toUpperCase() + k.slice(1);
+      kindSel.appendChild(opt);
+    }
+  });
+}
+
+function updateMilQuickButtons() {
+  const btns = document.querySelectorAll(".mil-qbtn");
+  if (btns && btns.forEach) {
+    btns.forEach(b => {
+      const slug = b.getAttribute ? b.getAttribute("data-slug") : "";
+      b.classList.toggle("active", slug === activeMilSlug);
+    });
+  }
+}
+
+function selectMilShard(slug) {
+  activeMilSlug = slug;
+  const sel = document.getElementById("mil-shard");
+  if (sel) sel.value = slug;
+  updateMilQuickButtons();
+  loadShard(slug);
+}
+
+function onMilShardChange() {
+  const sel = document.getElementById("mil-shard");
+  if (!sel || !sel.value) return;
+  activeMilSlug = sel.value;
+  updateMilQuickButtons();
+  loadShard(activeMilSlug);
+}
+
+function onMilFilterInput() {
+  clearTimeout(milDebounceTimer);
+  milDebounceTimer = setTimeout(() => {
+    milPage = 1;
+    applyMillionFilters();
+  }, 120);
+}
+
+function onMilFilterNow() {
+  clearTimeout(milDebounceTimer);
+  milPage = 1;
+  applyMillionFilters();
+}
+
+function resetMilFilters() {
+  document.getElementById("mil-search").value = "";
+  document.getElementById("mil-kind").value = "all";
+  document.getElementById("mil-proviso").checked = false;
+  document.getElementById("mil-nonobstante").checked = false;
+  milPage = 1;
+  applyMillionFilters();
+}
+
+async function loadShard(slug) {
+  const meta = getShardMeta(slug);
+  const statusEl = document.getElementById("mil-shard-status");
+  const resultsEl = document.getElementById("mil-results");
+  const advBanner = document.getElementById("mil-advisory-banner");
+  if (advBanner) advBanner.style.display = (meta && meta.binding === false) ? "block" : "none";
+
+  if (SHARD_CACHE[slug]) {
+    if (statusEl && meta) {
+      statusEl.textContent = `Loaded ${meta.norms.toLocaleString()} checks (cached)`;
+    }
+    milPage = 1;
+    applyMillionFilters();
+    return;
+  }
+
+  if (typeof window !== "undefined" && window.location && window.location.protocol === "file:") {
+    if (statusEl) statusEl.textContent = "HTTP server required";
+    document.getElementById("mil-pager-top").style.display = "none";
+    document.getElementById("mil-pager-bot").style.display = "none";
+    resultsEl.innerHTML = `<div class="mil-error-box">
+      <strong>Local <code>file://</code> mode detected:</strong> Browsers block <code>fetch()</code> of gzipped shard files when opened directly from disk.<br><br>
+      To explore all 1,162,516+ checks locally, run:<br>
+      <code>python3 -m http.server -d docs 8080</code> and open <code>http://localhost:8080/</code> — or use the live site at
+      <a href="https://saientropy.github.io/lean-indian-law/" target="_blank" rel="noopener">saientropy.github.io/lean-indian-law</a>.
+    </div>`;
+    return;
+  }
+
+  const token = ++milLoadToken;
+  milLoadingSlug = slug;
+  const kb = meta ? Math.max(1, Math.round((meta.bytes_gz || 0) / 1024)) : 0;
+  const sizeLabel = kb >= 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB";
+  if (statusEl) statusEl.textContent = `Loading ${sizeLabel} gzip…`;
+  document.getElementById("mil-pager-top").style.display = "none";
+  document.getElementById("mil-pager-bot").style.display = "none";
+  resultsEl.innerHTML = `<div class="check-card" style="text-align:center;padding:28px;color:var(--ink-muted);">
+    Loading <strong>${esc(meta ? meta.label : slug)}</strong> (${esc(sizeLabel)} gzipped, ${meta ? meta.norms.toLocaleString() : ""} Lean-verified checks)…
+  </div>`;
+
+  try {
+    const url = meta && meta.file ? meta.file : `data/shards/${slug}.json.gz`;
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} while fetching ${url}`);
+
+    const buf = await resp.arrayBuffer();
+    const bytes = new Uint8Array(buf);
+    let data;
+    // Detect raw gzip stream via magic bytes (0x1f 0x8b); fallback to plain JSON if server auto-decompressed
+    if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
+      if (typeof DecompressionStream !== "function") {
+        throw new Error("Your browser does not support native DecompressionStream('gzip'). Please use a recent Chrome, Firefox, Edge, or Safari.");
+      }
+      const ds = new DecompressionStream("gzip");
+      const decompressed = new Response(new Blob([buf]).stream().pipeThrough(ds));
+      data = await decompressed.json();
+    } else {
+      data = JSON.parse(new TextDecoder("utf-8").decode(buf));
+    }
+
+    data._actsLower = (data.acts || []).map(a => String(a || "").toLowerCase());
+    SHARD_CACHE[slug] = data;
+
+    if (token !== milLoadToken || activeMilSlug !== slug) return;
+    milLoadingSlug = null;
+    if (statusEl) {
+      statusEl.textContent = `Loaded ${(data.rows || []).length.toLocaleString()} checks (${sizeLabel} gz)`;
+    }
+    milPage = 1;
+    applyMillionFilters();
+  } catch (err) {
+    if (token !== milLoadToken) return;
+    milLoadingSlug = null;
+    if (statusEl) statusEl.textContent = "Load failed";
+    resultsEl.innerHTML = `<div class="mil-error-box">
+      <strong>Could not load shard "${esc(slug)}":</strong> ${esc(err && err.message ? err.message : String(err))}
+    </div>`;
+  }
+}
+
+function filterMillion(shardData, query, kindName, provisoOnly, nonObstanteOnly) {
+  if (!shardData || !Array.isArray(shardData.rows)) return [];
+  const rows = shardData.rows;
+  const acts = shardData.acts || [];
+  const actsLower = shardData._actsLower || acts.map(a => String(a || "").toLowerCase());
+  const kinds = MILLION_MANIFEST.kinds || MIL_KIND_ORDER;
+  const kindIdx = (kindName && kindName !== "all") ? kinds.indexOf(kindName) : -1;
+  const q = String(query || "").trim().toLowerCase();
+  const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
+  const out = [];
+
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i];
+    if (kindIdx !== -1 && r[3] !== kindIdx) continue;
+    const flags = r[8] || 0;
+    if (provisoOnly && (flags & 2) === 0) continue;
+    if (nonObstanteOnly && (flags & 4) === 0) continue;
+
+    if (tokens.length) {
+      const actL = actsLower[r[0]] || "";
+      const secL = String(r[1] || "").toLowerCase();
+      const whoL = String(r[4] || "").toLowerCase();
+      const whatL = String(r[5] || "").toLowerCase();
+      const quoteL = String(r[6] || "").toLowerCase();
+      let allMatch = true;
+      for (let t = 0; t < tokens.length; t++) {
+        const tok = tokens[t];
+        if (
+          actL.indexOf(tok) === -1 &&
+          secL.indexOf(tok) === -1 &&
+          whoL.indexOf(tok) === -1 &&
+          whatL.indexOf(tok) === -1 &&
+          quoteL.indexOf(tok) === -1
+        ) {
+          allMatch = false;
+          break;
+        }
+      }
+      if (!allMatch) continue;
+    }
+    out.push(i);
+  }
+  return out;
+}
+
+function applyMillionFilters() {
+  const shard = SHARD_CACHE[activeMilSlug];
+  if (!shard) return;
+  const q = document.getElementById("mil-search").value || "";
+  const kindName = document.getElementById("mil-kind").value || "all";
+  const provisoOnly = !!document.getElementById("mil-proviso").checked;
+  const nonObstanteOnly = !!document.getElementById("mil-nonobstante").checked;
+
+  milFiltered = filterMillion(shard, q, kindName, provisoOnly, nonObstanteOnly);
+  const totalPages = Math.max(1, Math.ceil(milFiltered.length / MIL_PAGE_SIZE));
+  if (milPage > totalPages) milPage = totalPages;
+  if (milPage < 1) milPage = 1;
+  renderMillionPage();
+}
+
+function milStepPage(delta) {
+  const totalPages = Math.max(1, Math.ceil(milFiltered.length / MIL_PAGE_SIZE));
+  const next = Math.min(totalPages, Math.max(1, milPage + delta));
+  if (next === milPage) return;
+  milPage = next;
+  renderMillionPage();
+  const panel = document.getElementById("panel-million");
+  if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function renderMillionPage() {
+  const shard = SHARD_CACHE[activeMilSlug];
+  const resultsEl = document.getElementById("mil-results");
+  const pagerTop = document.getElementById("mil-pager-top");
+  const pagerBot = document.getElementById("mil-pager-bot");
+  if (!shard) return;
+
+  const total = milFiltered.length;
+  const totalShard = (shard.rows || []).length;
+  const totalPages = Math.max(1, Math.ceil(total / MIL_PAGE_SIZE));
+  const startIdx = (milPage - 1) * MIL_PAGE_SIZE;
+  const endIdx = Math.min(total, startIdx + MIL_PAGE_SIZE);
+
+  const metaText = total === 0
+    ? `0 matching checks in ${totalShard.toLocaleString()} loaded`
+    : `Showing ${(startIdx + 1).toLocaleString()}–${endIdx.toLocaleString()} of ${total.toLocaleString()} matching checks (${totalShard.toLocaleString()} in shard)`;
+  const pageText = `Page ${milPage.toLocaleString()} of ${totalPages.toLocaleString()}`;
+
+  document.getElementById("mil-results-meta").textContent = metaText;
+  document.getElementById("mil-results-meta-bot").textContent = metaText;
+  document.getElementById("mil-page-top").textContent = pageText;
+  document.getElementById("mil-page-bot").textContent = pageText;
+
+  const prevDisabled = milPage <= 1;
+  const nextDisabled = milPage >= totalPages;
+  document.getElementById("mil-prev-top").disabled = prevDisabled;
+  document.getElementById("mil-prev-bot").disabled = prevDisabled;
+  document.getElementById("mil-next-top").disabled = nextDisabled;
+  document.getElementById("mil-next-bot").disabled = nextDisabled;
+
+  pagerTop.style.display = "flex";
+  pagerBot.style.display = total > 0 ? "flex" : "none";
+
+  if (total === 0) {
+    const q = document.getElementById("mil-search").value || "";
+    resultsEl.innerHTML = `<div class="check-card" style="text-align:center;padding:30px;">
+      <p style="margin:0 0 8px;font-weight:600;">No statutory checks matched ${q ? '"' + esc(q) + '"' : "your current filters"} in this jurisdiction.</p>
+      <p style="margin:0 0 14px;color:var(--ink-muted);font-size:0.9rem;">Try clearing filters or switching to another State, Central Acts, or Regulator shard above.</p>
+      <button class="btn-secondary" type="button" onclick="resetMilFilters()">Reset Filters</button>
+    </div>`;
+    return;
+  }
+
+  const kinds = MILLION_MANIFEST.kinds || MIL_KIND_ORDER;
+  const acts = shard.acts || [];
+  const rows = shard.rows || [];
+  const htmlParts = [];
+
+  for (let i = startIdx; i < endIdx; i++) {
+    const rowIdx = milFiltered[i];
+    const r = rows[rowIdx];
+    const actTitle = acts[r[0]] || "Indian Statute";
+    const secNum = r[1] || "";
+    const pathStr = r[2] || "";
+    const kind = kinds[r[3]] || "other";
+    const who = r[4] || "person / authority";
+    const what = r[5] || "";
+    const quote = r[6] || "";
+    const leanDecl = r[7] || "";
+    const flags = r[8] || 0;
+
+    const isBinding = (flags & 1) !== 0;
+    const hasProviso = (flags & 2) !== 0;
+    const hasNonObstante = (flags & 4) !== 0;
+    const secLabel = secNum ? `Section ${secNum}${pathStr ? " (" + pathStr + ")" : ""}` : (pathStr ? `(${pathStr})` : "");
+
+    htmlParts.push(`<article class="mil-card">
+      <div class="mil-badges">
+        <span class="kind-badge kind-${esc(kind)}">${esc(kind.toUpperCase())}</span>
+        ${!isBinding ? '<span class="mil-flag-advisory">Advisory (Non-Binding)</span>' : ''}
+        ${hasProviso ? '<span class="mil-flag-proviso">Proviso</span>' : ''}
+        ${hasNonObstante ? '<span class="mil-flag-nonobstante">Non-Obstante</span>' : ''}
+      </div>
+      <h3 class="mil-act-title">${esc(actTitle)}${secLabel ? `<span class="mil-sec-pill">${esc(secLabel)}</span>` : ''}</h3>
+      <p class="mil-whowhat"><strong>Who:</strong> ${esc(who)} · <strong>What:</strong> ${esc(what)}</p>
+      ${quote ? `<blockquote class="mil-quote">${esc(quote)}</blockquote>` : ''}
+      <div class="mil-card-foot">
+        <span class="mil-lean-badge">✓ Lean 4: ${esc(leanDecl)}</span>
+        <button type="button" class="btn-primary" style="padding:7px 12px;font-size:0.82rem;" onclick="launchRtiFromNorm(${rowIdx})">Draft RTI for This Section</button>
+      </div>
+    </article>`);
+  }
+  resultsEl.innerHTML = htmlParts.join("");
+}
+
+function launchRtiFromNorm(rowIdx) {
+  const shard = SHARD_CACHE[activeMilSlug];
+  if (!shard || !shard.rows || !shard.rows[rowIdx]) return;
+  const r = shard.rows[rowIdx];
+  const actTitle = (shard.acts && shard.acts[r[0]]) || "Indian Statute";
+  const secNum = r[1] || "";
+  const pathStr = r[2] || "";
+  const secRef = secNum ? `${secNum}${pathStr ? " (" + pathStr + ")" : ""}` : (pathStr || "applicable provision");
+  const meta = getShardMeta(activeMilSlug);
+  const jurisCode = SHARD_TO_JURIS[activeMilSlug] || "CENTRAL";
+
+  let authority = `Concerned Ministry / Public Authority administering ${actTitle}`;
+  if (meta && meta.tier === "regulator") {
+    authority = `${meta.label} — CPIO / Administering Division (${actTitle})`;
+  } else if (meta && (meta.tier === "state" || meta.tier === "ut")) {
+    authority = `Administering Department / Designated Authority under ${actTitle} (${meta.label})`;
+  }
+
+  document.getElementById("rti-template").value = "";
+  document.getElementById("rti-jurisdiction").value = jurisCode;
+  document.getElementById("rti-authority").value = authority;
+  document.getElementById("rti-urgent").checked = false;
+  document.getElementById("rti-questions").value = [
+    `Certified copy of all rules, notifications, circulars, and standard operating procedures (SOPs) currently in force under Section ${secRef} of ${actTitle}.`,
+    `Certified copy of the Citizen Charter, statutory timelines, and designation of the competent authority/officers empowered to enforce Section ${secRef} of ${actTitle}.`,
+    `Certified copy of all file notings, inspection reports, compliance orders, and recorded reasons on file relating to my application/matter under Section ${secRef} of ${actTitle}.`,
+    `Certified copy of the official record stating the name, designation, and contact details of the Public Information Officer (PIO) and First Appellate Authority (FAA) for the office administering Section ${secRef} of ${actTitle}.`
+  ].join("\n");
+
+  updateRtiLetter();
+  switchMode("rti");
+  showToast(`RTI pre-filled for ${actTitle} (Section ${secRef})`);
+}
+
 init();
 </script>
 </body>
@@ -1876,24 +2751,33 @@ init();
 def main():
     rules_data = json.loads(RULES_PATH.read_text(encoding="utf-8"))
     repealed_data = json.loads(REPEALED_PATH.read_text(encoding="utf-8"))
+    manifest_data = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
 
     # Escape </script> defensively if ever present in JSON strings
     rules_json = json.dumps(rules_data, ensure_ascii=False).replace("</", "<\\/")
     repealed_json = json.dumps(repealed_data, ensure_ascii=False).replace("</", "<\\/")
     juris_json = json.dumps(JURISDICTIONS, ensure_ascii=False).replace("</", "<\\/")
+    manifest_json = json.dumps(manifest_data, ensure_ascii=False).replace("</", "<\\/")
 
     html = (
         HTML_TEMPLATE
         .replace("__RULES_JSON__", rules_json)
         .replace("__REPEALED_JSON__", repealed_json)
         .replace("__JURISDICTIONS_JSON__", juris_json)
+        .replace("__MANIFEST_JSON__", manifest_json)
     )
 
     OUT_PATH.parent.mkdir(parents=True, exist_ok=True)
     OUT_PATH.write_text(html, encoding="utf-8")
     # Also write .nojekyll so GitHub Pages serves docs/ cleanly
     (OUT_PATH.parent / ".nojekyll").write_text("", encoding="utf-8")
-    print(f"Built {OUT_PATH} ({OUT_PATH.stat().st_size:,} bytes) — {len(rules_data['rules'])} verified rules, {len(repealed_data['entries'])} repealed/struck-down laws, {len(JURISDICTIONS)} jurisdictions.")
+    print(
+        f"Built {OUT_PATH} ({OUT_PATH.stat().st_size:,} bytes) — "
+        f"{len(rules_data['rules'])} verified rules, "
+        f"{len(repealed_data['entries'])} repealed/struck-down laws, "
+        f"{len(JURISDICTIONS)} jurisdictions, "
+        f"{manifest_data['total_binding']:,} binding checks across {manifest_data['total_jurisdictions']} shards."
+    )
 
 
 if __name__ == "__main__":

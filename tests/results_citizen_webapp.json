@@ -1,367 +1,59 @@
 {
   "auditor": "pt-citizen-webapp",
   "summary": {
-    "legal_findings_total": 17,
+    "legal_findings_total": 1,
     "legal_severity_counts": {
-      "MEDIUM": 8,
-      "HIGH": 4,
-      "LOW": 4,
       "CRITICAL": 1
     },
-    "lean_json_sync_ok": true,
-    "rti_questions_total": 216,
-    "rti_s2f_violations": 17,
-    "rti_s2f_clean_pct": 92.13,
-    "rti_s8_1_j_risks": 7,
+    "lean_json_sync_ok": false,
+    "rti_questions_total": 232,
+    "rti_s2f_violations": 0,
+    "rti_s2f_clean_pct": 100.0,
+    "rti_s8_1_j_risks": 8,
     "rti_s8_1_h_risks": 6,
     "rti_s2h_private_entity_risks": 0,
-    "rti_life_liberty_overbroad": 7,
-    "search_50_overall_recall_pct": 38.0,
+    "rti_life_liberty_overbroad": 0,
+    "search_50_overall_recall_pct": 44.0,
     "search_in_scope_recall_pct": 41.3,
-    "search_zero_hit_count": 31,
+    "search_zero_hit_count": 28,
     "xss_injections_found": 0,
-    "broken_copy_script_buttons": 54,
-    "broken_underscore_status_rows": 3,
-    "blank_lean_old_decl_rows": 24,
-    "deadline_utc_failures": 1,
-    "deadline_ist_failures": 5,
+    "broken_copy_script_buttons": 0,
+    "broken_underscore_status_rows": 0,
+    "blank_lean_old_decl_rows": 0,
+    "deadline_utc_failures": 0,
+    "deadline_ist_failures": 0,
     "live_http_200": true,
-    "live_sha256_match": true,
+    "live_sha256_match": false,
     "invalid_jurisdiction_urls": 0,
     "generic_state_homepages": 4
   },
   "audit_1_legal_accuracy": {
-    "total_rules_audited": 54,
+    "total_rules_audited": 58,
     "total_repealed_audited": 45,
-    "lean_json_sync_ok": true,
-    "findings_count": 17,
+    "lean_json_sync_ok": false,
+    "findings_count": 1,
     "severity_counts": {
-      "MEDIUM": 8,
-      "HIGH": 4,
-      "LOW": 4,
       "CRITICAL": 1
     },
     "findings": [
       {
-        "id": "cons_02",
-        "severity": "MEDIUM",
-        "category": "missing_litigation_caveat",
-        "issue": "Cites Delhi HC Single Judge ruling (28 March 2025, NRAI v. UOI) upholding CCPA guidelines, but omits appellate/litigation nuance (NRAI/FHRAI Division Bench appeal LPA 286/2025 & prior 2022 interim stay context).",
-        "evidence": "In NRAI v. Union of India (Delhi High Court, 28 March 2025), the High Court UPHELD the Central Consumer Protection Authority (CCPA) Guidelines of 4 July 2022 and imposed ₹1 lakh costs, holding that mandatory collection of service charge (or GST on service charge) is contrary to law!"
-      },
-      {
-        "id": "pass_05",
-        "severity": "MEDIUM",
-        "category": "missing_statutory_nuance",
-        "issue": "Cites GSR 570(E) in law_citation but never explains its actual rule: once a criminal court takes cognizance / chargesheet is filed, s. 6(2)(f) DOES apply and the applicant must obtain prior Court permission/NOC under GSR 570(E) (1993) (typically for 1-year validity unless court specifies otherwise).",
-        "evidence": "law_citation=Passports Act, 1967 s. 6(2)(f) + Constitution Art. 21 + GSR 570(E)"
-      },
-      {
-        "id": "pol_03",
-        "severity": "MEDIUM",
-        "category": "incomplete_statutory_exceptions",
-        "issue": "States police 'must first issue a written Notice of Appearance under s. 35(3)' and lists only 3 of the 5 arrest-necessity grounds under BNSS s. 35(1)(b)(ii) (omits proper investigation & preventing witness inducement/threat) and omits s. 35(1)(a) (cognizable offence committed in police officer's presence).",
-        "evidence": "Under s. 35(1)(b) and s. 35(3) of BNSS, 2023, for any offence punishable with imprisonment up to 7 years, police CANNOT arrest mechanically—they must first issue a written Notice of Appearance under s. 35(3). Arrest is permitted ONLY if the officer records specific written reasons justifying necessity (preventing further offence, tampering with evidence, or absconding)."
-      },
-      {
-        "id": "land_01",
-        "severity": "HIGH",
-        "category": "critical_missing_exception",
-        "issue": "Omits explicit Supreme Court carve-outs in In Re: Demolition of Structures (13 Nov 2024): the 15-day pan-India guidelines DO NOT apply to unauthorized structures on public roads, streets, footpaths, railway lines, waterbodies/riverbeds, or demolitions pursuant to a Court order.",
-        "evidence": "In its landmark 13 Nov 2024 pan-India judgment (In Re: Demolition of Structures), the Supreme Court mandated: (1) minimum 15-day prior Show Cause Notice via Registered Post + affixation, (2) personal hearing, (3) reasoned final speaking order, (4) 15-day window to appeal/vacate, and (5) full videography of demolition—binding on ALL states under Art. 142."
-      },
-      {
-        "id": "corr_02",
-        "severity": "LOW",
-        "category": "minor_overstatement",
-        "issue": "Phrases PC Act s. 8(1) proviso as 'COMPLETE STATUTORY IMMUNITY' without noting that factual proof of compulsion (not voluntary payment for an illegal favour) is required if contested.",
-        "evidence": "YES, YOU ARE PROTECTED! While s. 8(1) of the Prevention of Corruption Act makes voluntary bribe-giving an offence, the FIRST PROVISO to s. 8(1) grants COMPLETE STATUTORY IMMUNITY to any person who is COMPELLED/COERCED to give an undue advantage—PROVIDED you report the matter to a law enforcement authority (Police/ACB/CBI) or investigating agency WITHIN 7 DAYS from the date of giving the bribe!"
-      },
-      {
-        "id": "bank_02",
-        "severity": "MEDIUM",
-        "category": "missing_statutory_nuance",
-        "issue": "Correctly states zero liability for bank negligence / third-party breach reported within 3 working days, but omits two key RBI 06.07.2017 slabs: (a) if loss is due to customer negligence (sharing OTP/PIN), customer bears full loss until reported; (b) reporting a third-party breach in 4–7 working days triggers capped limited liability (Rs 5,000–25,000).",
-        "evidence": "Under RBI's binding 6 July 2017 Customer Protection Circular, a customer has ZERO LIABILITY for any unauthorized electronic banking transaction due to bank negligence OR third-party breach (where neither bank nor customer is at fault) if reported within 3 WORKING DAYS. The bank MUST shadow-credit the disputed amount within 10 WORKING DAYS and resolve within 90 days. The burden of proving customer negligence lies ON THE BANK!"
-      },
-      {
-        "id": "inst_03",
-        "severity": "MEDIUM",
-        "category": "missing_statutory_nuance",
-        "issue": "Cites Puttaswamy (2018) striking down s. 57, but omits Aadhaar and Other Laws (Amendment) Act, 2019 s. 4(3)/(4) which allows voluntary Aadhaar authentication by banks (PMLA s. 11A), telecom licensees, and UIDAI-authorized entities when chosen voluntarily by the citizen.",
-        "evidence": "Section 57 of the Aadhaar Act, 2016—which previously allowed private companies to demand Aadhaar—was STRUCK DOWN AS UNCONSTITUTIONAL by the Supreme Court in 2018! No private hotel, school, gym, telecom shop, or private employer can force you to hand over your Aadhaar card when you offer another valid government photo ID (Voter ID, Passport, Driving Licence). Even where you voluntarily share Aadhaar, UIDAI permits Masked Aadhaar."
-      },
-      {
-        "id": "inst_02",
-        "severity": "HIGH",
-        "category": "federalism_overstatement",
-        "issue": "Cites Clinical Establishments Act, 2010 s. 12 as if universally applicable to every hospital across India; in reality CEA 2010 (Art. 252 statute) applies only in ~11-12 adopting States & most UTs—major states (MH, TN, KA, KL, GJ, WB, DL, MP) have separate State laws. (Art. 21 SC mandate is pan-India, but CEA 2010 is not.)",
-        "evidence": "law_citation=Constitution of India Art. 21 + Clinical Establishments Act, 2010 s. 12 + MoHFW / NHRC Charter of Patients' Rights | statutory_rule=A hospital has ZERO legal right to detain a live patient (wrongful confinement under BNS s. 127) OR withhold a deceased patient's body (violation of dignity of "
-      },
-      {
-        "id": "inst_05",
-        "severity": "HIGH",
-        "category": "federalism_overstatement",
-        "issue": "Cites Clinical Establishments Act, 2010 s. 12 as if universally applicable to every hospital across India; in reality CEA 2010 (Art. 252 statute) applies only in ~11-12 adopting States & most UTs—major states (MH, TN, KA, KL, GJ, WB, DL, MP) have separate State laws. (Art. 21 SC mandate is pan-India, but CEA 2010 is not.)",
-        "evidence": "law_citation=Clinical Establishments Act, 2010 s. 12(2) + Constitution of India Art. 21 (Pt. Parmanand Katara v. UOI 1989) | statutory_rule=Under s. 12(2) of the Clinical Establishments Act, 2010, EVERY hospital (government OR private) is legally bound to provide immediate emergency medical examinat"
-      },
-      {
-        "id": "inst_04",
-        "severity": "HIGH",
-        "category": "commencement_overstatement",
-        "issue": "Presents DPDP Act, 2023 s. 6, s. 12 & Data Protection Board Rs 250 cr penalties as immediately enforceable, without warning that substantive provisions & Board require Central Government commencement notification under s. 1(2) and notified DPDP Rules (contradicted by its own RTI Q1 asking for notification status!).",
-        "evidence": "Under s. 6 of the DPDP Act, 2023, consent to process personal data MUST be free, specific, informed, unconditional, and unambiguous—and you have the right to WITHDRAW consent as easily as you gave it. Under s. 12, you have the statutory right to correction, completion, updating, and ERASURE of your personal data."
-      },
-      {
-        "id": "rto_06",
-        "severity": "MEDIUM",
-        "category": "constitutional_misapplication",
-        "issue": "Cites Constitution Art. 20(2) (Double Jeopardy) for duplicate traffic challans. Settled SC law (Maqbool Hussain, S.A. Venkataraman) holds Art. 20(2) applies ONLY to prosecution & punishment before a court/judicial tribunal, NOT police/administrative compounding. The valid ground is MV Act s. 200(2) and state traffic circulars.",
-        "evidence": "Motor Vehicles Act, 1988 s. 129, s. 177 & s. 200 + Constitution Art. 20(2) (Double Jeopardy principle)"
-      },
-      {
-        "id": "tax_01",
-        "severity": "MEDIUM",
-        "category": "missing_federalism_caveat",
-        "issue": "Claims DIN is mandatory for GST notices without clarifying CBIC Circulars 122/2019 & 128/2019 bind Central GST (CBIC) officers, whereas State GST (SGST) applicability depends on individual State adoption (despite SC recommendation in Pradeep Goyal v. UOI 2022). Also omits the 5 narrow CBDT Circular 19/2019 exceptions in statutory_rule.",
-        "evidence": "Under binding CBDT Circular No. 19/2019 (Income Tax) and CBIC Circular No. 122/41/2019-GST & 128/47/2019-GST (issued under s. 168 CGST Act), EVERY communication, notice, summons, search authorization, or order issued by Income Tax or Central GST officers MUST bear a computer-generated DIN. Any communication without a valid DIN is treated as INVALID and 'non-est' (deemed NEVER to have been issued)!"
-      },
-      {
-        "id": "bank_01",
-        "severity": "LOW",
-        "category": "jurisdiction_gap",
-        "issue": "Department label includes 'Loan Apps' and rule addresses recovery agents under RBI 2022 circular, but does not distinguish illegal unregistered loan apps (outside RBI Ombudsman jurisdiction—requiring cybercrime.gov.in / Police FIR) from RBI-regulated Banks/NBFCs.",
-        "evidence": "RBI CMS (Integrated Ombudsman) / Cyber Crime (1930)"
-      },
-      {
-        "id": "webapp_cor_template",
+        "id": "lean_json_sync",
         "severity": "CRITICAL",
-        "category": "wrong_statutory_section",
-        "issue": "docs/index.html complaint generator (line ~1568) cites 'Bharatiya Nyaya Sanhita, 2023 Section 199 (Public servant disobeying direction of law with intent to cause injury — punishable with imprisonment up to 1 year)'. WRONG SECTION! That offence and 1-year penalty is BNS Section 198 (formerly IPC s. 166). BNS Section 199 (formerly IPC s. 166A) covers specific offences against women/failure to record FIR (6 months–2 years).",
-        "evidence": "Bharatiya Nyaya Sanhita, 2023 Section 199 (Public servant disobeying direction of law with intent to cause injury — punishable with imprisonment up to 1 year)"
-      },
-      {
-        "id": "lean_decls_duplication",
-        "severity": "LOW",
-        "category": "data_hygiene",
-        "issue": "9 rules repeat their primary lean_decl inside lean_secondary_decls (redundant citation proof).",
-        "evidence": [
-          {
-            "id": "pass_04",
-            "primary": "IndianLaw.Central.S17.«IND_central_1372__s5»",
-            "secondary": [
-              "IndianLaw.Central.S17.«IND_central_1372__s5»"
-            ]
-          },
-          {
-            "id": "pol_02",
-            "primary": "IndianLaw.Central.Idx.Bnss2023.S0.«s173»",
-            "secondary": [
-              "IndianLaw.Central.Idx.Bnss2023.S0.«s173»",
-              "IndianLaw.Central.Idx.Bns2023.S0.«s198»"
-            ]
-          },
-          {
-            "id": "pol_04",
-            "primary": "IndianLaw.Central.Idx.Bnss2023.S1.«s43»",
-            "secondary": [
-              "IndianLaw.Const.«a21»",
-              "IndianLaw.Central.Idx.Bnss2023.S1.«s43»"
-            ]
-          },
-          {
-            "id": "tax_02",
-            "primary": "IndianLaw.Central.Idx.Cgst2017.S0.«s67»",
-            "secondary": [
-              "IndianLaw.Central.Idx.Cgst2017.S0.«s67»"
-            ]
-          },
-          {
-            "id": "cons_01",
-            "primary": "IndianLaw.Central.Idx.Electricity2003.S0.«s56»",
-            "secondary": [
-              "IndianLaw.Central.Idx.Electricity2003.S0.«s56»",
-              "IndianLaw.Central.Idx.Act15256.S0.«s2»"
-            ]
-          },
-          {
-            "id": "cons_02",
-            "primary": "IndianLaw.Central.Idx.Act15256.S0.«s2»",
-            "secondary": [
-              "IndianLaw.Central.Idx.Act15256.S0.«s2»"
-            ]
-          },
-          {
-            "id": "cons_04",
-            "primary": "IndianLaw.Central.Idx.Act15256.S0.«s2»",
-            "secondary": [
-              "IndianLaw.Central.Idx.Act15256.S0.«s2»"
-            ]
-          },
-          {
-            "id": "cons_05",
-            "primary": "IndianLaw.Central.Idx.Act15256.S0.«s2»",
-            "secondary": [
-              "IndianLaw.Central.Idx.Act15256.S0.«s2»"
-            ]
-          },
-          {
-            "id": "corr_03",
-            "primary": "IndianLaw.Central.S51.«IND_central_2065__s6»",
-            "secondary": [
-              "IndianLaw.Central.S51.«IND_central_2065__s6»",
-              "IndianLaw.Central.S51.«IND_central_2065__s20»"
-            ]
-          }
-        ]
-      },
-      {
-        "id": "repealed_32",
-        "severity": "LOW",
-        "category": "missing_statutory_nuance",
-        "issue": "Omits Aadhaar Amendment Act 2019 s. 4(3) allowing voluntary Aadhaar authentication by banks/telecoms/authorized entities.",
+        "category": "sync_mismatch",
+        "issue": "Mismatch between Rules.lean (58 rules) and rules_verified.json (58 rules).",
         "evidence": {
-          "old_law": "Aadhaar Act, 2016 s. 57",
-          "topic": "Private companies / body corporates demanding Aadhaar",
-          "status": "struck_down",
-          "effective_date": "2018-09-26",
-          "successor": "NONE — Struck down (K.S. Puttaswamy v. UOI 2018) & omitted by 2019 Amendment",
-          "lean_old_decl": null,
-          "lean_old_status": "struck_down",
-          "lean_new_decl": "IndianLaw.Central.S56.«IND_central_2160__s7»",
-          "lean_new_status": "in-force",
-          "note": "Private hotels, schools, gyms, and employers CANNOT force Aadhaar."
-        }
-      },
-      {
-        "id": "repealed_37",
-        "severity": "MEDIUM",
-        "category": "repeal_commencement_nuance",
-        "issue": "Marks Indian Telegraph Act, 1885 as fully repealed on 2024-06-26. In reality, Telecommunications Act, 2023 is being notified in phases; s. 62 (full repeal) was not brought into force on 2024-06-26 and existing Telegraph Act rules/licences continue until superseded.",
-        "evidence": {
-          "old_law": "Indian Telegraph Act, 1885",
-          "topic": "Telecom licensing, interception & right of way",
-          "status": "repealed",
-          "effective_date": "2024-06-26",
-          "successor": "Telecommunications Act, 2023",
-          "lean_old_decl": null,
-          "lean_old_status": "repealed",
-          "lean_new_decl": "IndianLaw.Central.S48.«IND_central_20101__s1»",
-          "lean_new_status": "in-force",
-          "note": "Repealed and replaced by the Telecommunications Act, 2023."
+          "lean_count": 58,
+          "json_count": 58
         }
       }
     ]
   },
   "audit_2_rti_non_rejectability": {
-    "total_questions_audited": 216,
-    "s2f_violation_count": 17,
-    "s2f_clean_pct": 92.13,
-    "s2f_violations": [
-      {
-        "rule_id": "rto_04",
-        "q_num": 3,
-        "question": "Please clarify whether a Traffic Constable / Home Guard is authorized to collect spot fines or issue compounding challans independently.",
-        "trigger": "Asks PIO to 'clarify' (legal interpretation/clarification rejectable under s. 2(f))"
-      },
-      {
-        "rule_id": "rto_05",
-        "q_num": 4,
-        "question": "Please provide the official schedule of government fees applicable to my service and confirm whether any private agent or intermediary is legally required.",
-        "trigger": "Asks PIO for legal opinion/confirmation rather than certified copy of a circular/order (s. 2(f) risk)"
-      },
-      {
-        "rule_id": "rto_07",
-        "q_num": 3,
-        "question": "Since 30 days have elapsed since application, please confirm whether deemed grant under s. 48(4) MV Act has taken effect.",
-        "trigger": "Asks PIO for legal opinion/confirmation rather than certified copy of a circular/order (s. 2(f) risk)"
-      },
-      {
-        "rule_id": "pass_03",
-        "q_num": 2,
-        "question": "Please confirm whether MEA's December 2016 Passport Rules notification abolishing mandatory marriage certificates remains in force.",
-        "trigger": "Asks PIO for legal opinion/confirmation rather than certified copy of a circular/order (s. 2(f) risk)"
-      },
-      {
-        "rule_id": "pass_03",
-        "q_num": 4,
-        "question": "Please confirm the date by which my application will be processed without requiring unauthorized spousal documents.",
-        "trigger": "Asks for future commitment/prediction (non-existent future info rejectable under s. 2(f))"
-      },
-      {
-        "rule_id": "pass_05",
-        "q_num": 4,
-        "question": "Please state the timeline for clearing my file upon verification that no proceedings are pending before a criminal court.",
-        "trigger": "Asks for future commitment/prediction (non-existent future info rejectable under s. 2(f))"
-      },
-      {
-        "rule_id": "pass_06",
-        "q_num": 2,
-        "question": "Please state the exact reason why my passport has not been dispatched despite crossing the MEA Citizen Charter timeline.",
-        "trigger": "Asks 'why' (PIO not obliged to provide explanations/justifications under s. 2(f))"
-      },
-      {
-        "rule_id": "land_04",
-        "q_num": 2,
-        "question": "Please provide the entry from the Exception Register showing why my benefit/ration/service was withheld on the specified date.",
-        "trigger": "Asks 'why' (PIO not obliged to provide explanations/justifications under s. 2(f))"
-      },
-      {
-        "rule_id": "land_04",
-        "q_num": 4,
-        "question": "Please state the exact date by which my withheld benefit/service will be released.",
-        "trigger": "Asks for future commitment/prediction (non-existent future info rejectable under s. 2(f))"
-      },
-      {
-        "rule_id": "tax_05",
-        "q_num": 3,
-        "question": "Please state the specific reason and legal section under which my verified refund remains unpaid after processing under s. 143(1).",
-        "trigger": "Asks PIO to state 'reason(s)' rather than copy of recorded reasons on file (s. 2(f) risk)"
-      },
-      {
-        "rule_id": "bank_02",
-        "q_num": 1,
-        "question": "Please provide the exact date and time my unauthorized transaction report was logged and explain why shadow reversal within 10 working days under RBI Circular dated 06.07.2017 was not done.",
-        "trigger": "Asks 'why' (PIO not obliged to provide explanations/justifications under s. 2(f))"
-      },
-      {
-        "rule_id": "bank_04",
-        "q_num": 2,
-        "question": "Please state the reason why my original property documents have not been returned within 30 days as mandated by RBI Circular DOR.MCS.REC.38 dated 13.09.2023.",
-        "trigger": "Asks 'why' (PIO not obliged to provide explanations/justifications under s. 2(f))"
-      },
-      {
-        "rule_id": "bank_04",
-        "q_num": 4,
-        "question": "Please confirm the date by which the bank will remove its hypothecation/mortgage charge from CERSAI and the Sub-Registrar office.",
-        "trigger": "Asks for future commitment/prediction (non-existent future info rejectable under s. 2(f))"
-      },
-      {
-        "rule_id": "bank_05",
-        "q_num": 2,
-        "question": "Please explain why the erroneous default/overdue entry remained uncorrected beyond the 21/30-day deadline under RBI Circular dated 26.10.2023.",
-        "trigger": "Asks 'why' (PIO not obliged to provide explanations/justifications under s. 2(f))"
-      },
-      {
-        "rule_id": "inst_01",
-        "q_num": 2,
-        "question": "Please confirm whether the specified college/university is bound by UGC's Notification on Non-Retention of Original Certificates and the latest UGC Fee Refund Policy.",
-        "trigger": "Asks PIO for legal opinion/confirmation rather than certified copy of a circular/order (s. 2(f) risk)"
-      },
-      {
-        "rule_id": "corr_04",
-        "q_num": 1,
-        "question": "Please provide the exact date of receipt of my original RTI application number and the reason for non-furnishing of reply within 30 days under s. 7(1).",
-        "trigger": "Asks PIO to state 'reason(s)' rather than copy of recorded reasons on file (s. 2(f) risk)"
-      },
-      {
-        "rule_id": "corr_05",
-        "q_num": 1,
-        "question": "Please provide a certified copy of the written order and file notings explaining why the binding statutory rule/circular was not followed in my case.",
-        "trigger": "Asks 'why' (PIO not obliged to provide explanations/justifications under s. 2(f))"
-      }
-    ],
-    "s8_1_j_risk_count": 7,
+    "total_questions_audited": 232,
+    "s2f_violation_count": 0,
+    "s2f_clean_pct": 100.0,
+    "s2f_violations": [],
+    "s8_1_j_risk_count": 8,
     "s8_1_j_risks": [
       {
         "rule_id": "cons_02",
@@ -396,13 +88,19 @@
       {
         "rule_id": "inst_05",
         "q_num": 1,
-        "question": "Please provide the inquiry and action taken report against the specified hospital for refusing emergency stabilizing treatment under s. 12(2) of the Clinical Establishments Act, 2010.",
+        "question": "Please provide the inquiry and action taken report against the specified hospital for refusing emergency stabilizing treatment under s. 12(2) of the Clinical Establishments Act, 2010 / applicable State Act.",
         "trigger": "Seeks disciplinary/punitive action details against named officer/third-party — PIOs invoke s. 8(1)(j) (Girish Ramchandra Deshpande) unless larger public interest is explicitly invoked"
       },
       {
         "rule_id": "inst_05",
         "q_num": 3,
         "question": "Please confirm the registration/licence number of the hospital and whether show-cause notice for suspension has been issued.",
+        "trigger": "Seeks disciplinary/punitive action details against named officer/third-party — PIOs invoke s. 8(1)(j) (Girish Ramchandra Deshpande) unless larger public interest is explicitly invoked"
+      },
+      {
+        "rule_id": "inst_07",
+        "q_num": 1,
+        "question": "Please provide the current status, diary number, and inspection/action taken report on my SAMADHAN / Labour Commissioner wage-recovery complaint against the specified employer.",
         "trigger": "Seeks disciplinary/punitive action details against named officer/third-party — PIOs invoke s. 8(1)(j) (Girish Ramchandra Deshpande) unless larger public interest is explicitly invoked"
       }
     ],
@@ -417,7 +115,7 @@
       {
         "rule_id": "inst_05",
         "q_num": 1,
-        "question": "Please provide the inquiry and action taken report against the specified hospital for refusing emergency stabilizing treatment under s. 12(2) of the Clinical Establishments Act, 2010.",
+        "question": "Please provide the inquiry and action taken report against the specified hospital for refusing emergency stabilizing treatment under s. 12(2) of the Clinical Establishments Act, 2010 / applicable State Act.",
         "trigger": "Seeks details of active criminal/vigilance investigation — hostile PIOs routinely invoke s. 8(1)(h) ('impede investigation')"
       },
       {
@@ -447,33 +145,9 @@
     ],
     "s2h_private_authority_risk_count": 0,
     "s2h_private_authority_risks": [],
-    "life_liberty_flagged_total": 15,
-    "life_liberty_overbroad_count": 7,
+    "life_liberty_flagged_total": 7,
+    "life_liberty_overbroad_count": 0,
     "life_liberty_audit": [
-      {
-        "rule_id": "pass_02",
-        "claim": "RPO / PSK refuses or impounds passport without recording written reasons or giving a hearing",
-        "status": "OVERBROAD_RISK",
-        "note": "Passport refusal/impounding: MEA CPIOs routinely reject 48-hr s. 7(1) proviso unless imminent life-saving medical/humanitarian travel is shown (ordinary travel is not imminent threat to life/liberty under CIC rulings)."
-      },
-      {
-        "rule_id": "pass_05",
-        "claim": "RPO denies passport solely because of a pending FIR where no court has taken cognizance / no criminal case is pending in court",
-        "status": "OVERBROAD_RISK",
-        "note": "Passport denied over pending FIR: Not an imminent threat to physical liberty/life under strict CIC s. 7(1) proviso precedent; hostile CPIO will reject 48-hr claim."
-      },
-      {
-        "rule_id": "pol_01",
-        "claim": "Police refuses to register an FIR saying the crime happened in another police station's jurisdiction ('Zero FIR')",
-        "status": "OVERBROAD_RISK",
-        "note": "Zero FIR refusal: Only qualifies for 48-hr proviso if ongoing imminent threat to life/physical safety; routine property/theft Zero FIR refusal will be rejected for 48-hr timeline."
-      },
-      {
-        "rule_id": "pol_02",
-        "claim": "Police refuses to register an FIR for a cognizable offence or refuses to give a free copy of the FIR",
-        "status": "OVERBROAD_RISK",
-        "note": "Directly implicates physical detention, survival welfare, emergency healthcare, or imminent shelter destruction."
-      },
       {
         "rule_id": "pol_03",
         "claim": "Police arrests you without a warrant for an offence punishable up to 7 years without a BNSS s. 35(3) notice & written reasons",
@@ -499,34 +173,10 @@
         "note": "Directly implicates physical detention, survival welfare, emergency healthcare, or imminent shelter destruction."
       },
       {
-        "rule_id": "pol_07",
-        "claim": "Police threatens you with repealed IPC / CrPC sections or struck-down IT Act s. 66A for a post-July 2024 incident",
-        "status": "OVERBROAD_RISK",
-        "note": "Threatened with repealed IPC/CrPC/66A: Unless currently arrested/detained, mere threat/notice does not automatically qualify for 48-hr proviso under CIC standards."
-      },
-      {
         "rule_id": "land_01",
         "claim": "Municipal or district authorities threaten to demolish your house/shop without 15-day prior show-cause notice & reasoned order",
         "status": "JUSTIFIED",
         "note": "Directly implicates physical detention, survival welfare, emergency healthcare, or imminent shelter destruction."
-      },
-      {
-        "rule_id": "land_04",
-        "claim": "Government office denies a welfare benefit due to Aadhaar biometric mismatch or forces physical Aadhaar copy when alternate IDs apply",
-        "status": "JUSTIFIED",
-        "note": "Directly implicates physical detention, survival welfare, emergency healthcare, or imminent shelter destruction."
-      },
-      {
-        "rule_id": "tax_04",
-        "claim": "GST officer threatens arrest for a minor GST mismatch below the ₹2 crore statutory threshold or without Commissioner's written authorization",
-        "status": "OVERBROAD_RISK",
-        "note": "GST arrest threat: Only qualifies for 48-hr proviso if person is actually detained/arrested; mere verbal threat during audit is typically rejected under s. 7(1) proviso."
-      },
-      {
-        "rule_id": "cons_01",
-        "claim": "Electricity DISCOM disconnects your power supply without 15 clear days' prior written notice",
-        "status": "OVERBROAD_RISK",
-        "note": "Electricity disconnection: Borderline—CIC/SICs routinely reject 48-hr Life & Liberty claims for utility disconnections unless medical life-support dependency or extreme vulnerability is documented."
       },
       {
         "rule_id": "inst_02",
@@ -544,12 +194,12 @@
   },
   "audit_3_search_recall_50": {
     "total_queries": 50,
-    "any_hit_count": 19,
-    "overall_nonzero_recall_pct": 38.0,
+    "any_hit_count": 22,
+    "overall_nonzero_recall_pct": 44.0,
     "in_scope_queries": 46,
     "in_scope_expected_matched": 19,
     "in_scope_recall_pct": 41.3,
-    "zero_hit_count": 31,
+    "zero_hit_count": 28,
     "zero_hit_queries": [
       "police took my bike key",
       "rto asking bribe",
@@ -562,11 +212,8 @@
       "bank not giving property papers",
       "light cut without notice",
       "hotel asking aadhaar",
-      "landlord deposit",
       "employer not paying salary",
-      "pf not deposited",
       "panchayat bribe",
-      "cantonment",
       "women arrest night",
       "digilocker not accepted",
       "constable taking fine",
@@ -752,10 +399,7 @@
       }
     ],
     "domain_coverage_gap_queries": [
-      "landlord deposit",
-      "employer not paying salary",
-      "pf not deposited",
-      "cantonment"
+      "employer not paying salary"
     ],
     "detailed_results": [
       {
@@ -936,8 +580,12 @@
         "query": "landlord deposit",
         "panel": "rules",
         "expected": [],
-        "hits": [],
-        "hit_count": 0,
+        "hits": [
+          "inst_05",
+          "inst_06",
+          "inst_08"
+        ],
+        "hit_count": 3,
         "expected_found": null
       },
       {
@@ -952,8 +600,10 @@
         "query": "pf not deposited",
         "panel": "rules",
         "expected": [],
-        "hits": [],
-        "hit_count": 0,
+        "hits": [
+          "inst_08"
+        ],
+        "hit_count": 1,
         "expected_found": null
       },
       {
@@ -995,8 +645,16 @@
         "query": "cantonment",
         "panel": "rules",
         "expected": [],
-        "hits": [],
-        "hit_count": 0,
+        "hits": [
+          "land_01",
+          "land_02",
+          "land_03",
+          "land_04",
+          "land_05",
+          "land_06",
+          "land_07"
+        ],
+        "hit_count": 7,
         "expected_found": null
       },
       {
@@ -1301,9 +959,9 @@
     "xss_injections_found": 0,
     "xss_findings": [],
     "runtime_ui_bugs": {
-      "broken_copy_script_buttons_count": 54,
-      "broken_underscore_status_count": 3,
-      "blank_lean_old_decl_count": 24
+      "broken_copy_script_buttons_count": 0,
+      "broken_underscore_status_count": 0,
+      "blank_lean_old_decl_count": 0
     },
     "deadline_calculator_utc": [
       {
@@ -1347,9 +1005,9 @@
         "label": "empty_after_valid",
         "input": "",
         "expected_deadline": null,
-        "actual_deadline": "2026-12-16",
-        "pill_text": "7-Day Statutory Immunity Deadline: 2026-12-16 (7 days remaining under PC Act s. 8(1) proviso)",
-        "passed": false
+        "actual_deadline": null,
+        "pill_text": "Select date to calculate your 7-day statutory immunity deadline",
+        "passed": true
       }
     ],
     "deadline_calculator_ist": [
@@ -1358,56 +1016,56 @@
         "label": "leap_year",
         "input": "2024-02-25",
         "expected_deadline": "2024-03-03",
-        "actual_deadline": "2024-03-02",
-        "pill_text": "7-Day s. 8(1) window ended on 2024-03-02 — still report to ACB/Vigilance & consult an Advocate",
-        "passed": false
+        "actual_deadline": "2024-03-03",
+        "pill_text": "7-Day s. 8(1) window ended on 2024-03-03 — still report to ACB/Vigilance & consult an Advocate",
+        "passed": true
       },
       {
         "tz": "Asia/Kolkata",
         "label": "year_boundary",
         "input": "2026-12-28",
         "expected_deadline": "2027-01-04",
-        "actual_deadline": "2027-01-03",
-        "pill_text": "7-Day Statutory Immunity Deadline: 2027-01-03 (26 days remaining under PC Act s. 8(1) proviso)",
-        "passed": false
+        "actual_deadline": "2027-01-04",
+        "pill_text": "7-Day Statutory Immunity Deadline: 2027-01-04 (26 days remaining under PC Act s. 8(1) proviso)",
+        "passed": true
       },
       {
         "tz": "Asia/Kolkata",
         "label": "past_date",
         "input": "2020-01-01",
         "expected_deadline": "2020-01-08",
-        "actual_deadline": "2020-01-07",
-        "pill_text": "7-Day s. 8(1) window ended on 2020-01-07 — still report to ACB/Vigilance & consult an Advocate",
-        "passed": false
+        "actual_deadline": "2020-01-08",
+        "pill_text": "7-Day s. 8(1) window ended on 2020-01-08 — still report to ACB/Vigilance & consult an Advocate",
+        "passed": true
       },
       {
         "tz": "Asia/Kolkata",
         "label": "today",
         "input": "2026-12-09",
         "expected_deadline": "2026-12-16",
-        "actual_deadline": "2026-12-15",
-        "pill_text": "7-Day Statutory Immunity Deadline: 2026-12-15 (7 days remaining under PC Act s. 8(1) proviso)",
-        "passed": false
+        "actual_deadline": "2026-12-16",
+        "pill_text": "7-Day Statutory Immunity Deadline: 2026-12-16 (7 days remaining under PC Act s. 8(1) proviso)",
+        "passed": true
       },
       {
         "tz": "Asia/Kolkata",
         "label": "empty_after_valid",
         "input": "",
         "expected_deadline": null,
-        "actual_deadline": "2026-12-15",
-        "pill_text": "7-Day Statutory Immunity Deadline: 2026-12-15 (7 days remaining under PC Act s. 8(1) proviso)",
-        "passed": false
+        "actual_deadline": null,
+        "pill_text": "Select date to calculate your 7-day statutory immunity deadline",
+        "passed": true
       }
     ]
   },
   "audit_5_live_deployment": {
     "url": "https://saientropy.github.io/lean-indian-law/",
     "http_status": 200,
-    "local_sha256": "d63edebf78f60ed3bcc5946e5ac96d751924fb8f65df2587b25f85d75d8a98a3",
-    "live_sha256": "d63edebf78f60ed3bcc5946e5ac96d751924fb8f65df2587b25f85d75d8a98a3",
-    "byte_for_byte_match": true,
-    "local_bytes": 243264,
-    "live_bytes": 243264
+    "local_sha256": "54887a6531866fb523c1f7d0e82c001dac427a87a9959cfe6f349f524bedd697",
+    "live_sha256": "1110e2d31c18665e86caef523fec3b3c520978d61c1265a61a77d7f192f3b29f",
+    "byte_for_byte_match": false,
+    "local_bytes": 311486,
+    "live_bytes": 270334
   },
   "audit_6_portal_urls": {
     "total_jurisdictions": 37,
@@ -1435,7 +1093,7 @@
         "url": "https://sikkim.gov.in/"
       }
     ],
-    "total_rule_escalation_urls": 54,
+    "total_rule_escalation_urls": 58,
     "invalid_rule_escalation_urls": 0,
     "rule_portal_issues": []
   }
