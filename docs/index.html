@@ -343,6 +343,8 @@
   .verdict-illegal { background: var(--illegal-bg); color: var(--illegal); border-color: var(--illegal-border); }
   .verdict-citizen_right { background: var(--right-bg); color: var(--right); border-color: var(--right-border); }
   .verdict-conditional { background: var(--cond-bg); color: var(--cond); border-color: var(--cond-border); }
+  .verdict-duty { background: #eff6ff; color: #1d4ed8; border-color: #bfdbfe; }
+  .verdict-neutral { background: #f1f5f9; color: #334155; border-color: #cbd5e1; }
 
   .dept-tag {
     font-size: 0.76rem;
@@ -1129,34 +1131,34 @@
       <span class="brand-sub">lean-indian-law</span>
     </a>
     <div class="topbar-links">
-      <span class="verified-chip" title="58 citizen playbooks + 1,162,516 binding statutory checks verified in Lean 4 kernel">✓ Lean 4 Kernel-Verified</span>
-      <a href="https://github.com/saientropy/lean-indian-law" target="_blank" rel="noopener">GitHub Repo</a>
-      <a href="https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/CitizenRights/Rules.lean" target="_blank" rel="noopener">Lean Proofs</a>
+      <span class="verified-chip" title="58 common trap guides + 1,162,516 active Indian law rules verified in Lean 4">✓ Verified Against Live Indian Laws</span>
+      <a href="https://github.com/saientropy/lean-indian-law" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/CitizenRights/Rules.lean" target="_blank" rel="noopener">Proofs</a>
     </div>
   </div>
 </header>
 
 <section class="hero">
   <div class="hero-inner">
-    <h1>Check if what an Indian authority just told you is actually legal.</h1>
+    <h1>Check if what an Indian official told you is actually legal.</h1>
     <p class="lead">
-      Explore <strong>58 curated instant-action citizen playbooks</strong> (RTO, Passport, Police, Municipal, Tax/GST, Banks, Hospitals, Landlords, Employers &amp; Colleges) <strong>AND 1,162,516+ Lean-verified statutory duties, prohibitions, rights, powers &amp; penalties across all 50 Indian jurisdictions</strong> — then generate a non-rejectable <strong>RTI Act, 2005</strong> application or <strong>Anti-Corruption complaint</strong> in one click.
+      Get instant <strong>simple-English answers</strong> for <strong>58 common everyday traps</strong> (traffic cops, passport, police, banks, hospitals, rent, colleges) — PLUS search <strong>all 1,162,516 active rules across every State, UT, Central law &amp; Regulator in India</strong>. Write a ₹10 <strong>RTI</strong> or <strong>anti-corruption complaint</strong> in one click.
     </p>
     <nav class="mode-tabs" role="tablist">
       <button class="mode-tab active" id="tab-checker" onclick="switchMode('checker')" role="tab">
-        1. Street Playbooks <span class="tab-count" id="cnt-rules">58</span>
+        1. Common Traps <span class="tab-count" id="cnt-rules">58</span>
       </button>
       <button class="mode-tab" id="tab-million" onclick="switchMode('million')" role="tab">
-        2. All 1.16M+ Law Checks <span class="tab-count" id="cnt-million">1,162,516</span>
+        2. Every Law in India <span class="tab-count" id="cnt-million">1,162,516</span>
       </button>
       <button class="mode-tab" id="tab-rti" onclick="switchMode('rti')" role="tab">
-        3. Automated RTI <span class="tab-count">RTI 2005</span>
+        3. Auto-Write RTI <span class="tab-count">₹10 RTI</span>
       </button>
       <button class="mode-tab" id="tab-corruption" onclick="switchMode('corruption')" role="tab">
-        4. Corruption &amp; Bribe Shield <span class="tab-count">PC Act s.8</span>
+        4. Bribe &amp; Corruption Help <span class="tab-count">Bribe Shield</span>
       </button>
       <button class="mode-tab" id="tab-repealed" onclick="switchMode('repealed')" role="tab">
-        5. Fake / Repealed Laws <span class="tab-count" id="cnt-rep">45</span>
+        5. Fake / Old Laws <span class="tab-count" id="cnt-rep">45</span>
       </button>
     </nav>
   </div>
@@ -1168,9 +1170,9 @@
   <section id="panel-checker" class="panel active">
     <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;background:#eef5ff;border:1px solid #bfd7ff;border-radius:10px;padding:12px 16px;margin-bottom:16px;">
       <div style="font-size:0.9rem;color:#0f294a;">
-        <strong>1,162,516 binding Lean-verified checks</strong> across all 50 Indian jurisdictions (Constitution, Central, 28 States, 8 UTs, 11 Regulators) are live in Tab 2 — below are <strong>58 curated street-level playbooks</strong> with instant verbal scripts.
+        Need a rule outside these <strong>58 common everyday traps</strong>? Search <strong>all 1,162,516 active rules across India</strong> in simple English — same easy cards, polite scripts, and 1-click RTI &amp; complaint buttons.
       </div>
-      <button class="btn-primary" style="white-space:nowrap;padding:8px 14px;font-size:0.86rem;" onclick="jumpToMillionFromChecker()">Browse All 1,162,516+ Checks &rarr;</button>
+      <button class="btn-primary" style="white-space:nowrap;padding:8px 14px;font-size:0.86rem;" onclick="jumpToMillionFromChecker()">Search All 1,162,516 Laws &rarr;</button>
     </div>
 
     <div class="search-box-wrap">
@@ -1198,8 +1200,8 @@
     <div class="dept-bar" id="dept-bar"></div>
 
     <div class="results-meta">
-      <div id="results-count">Showing 58 of 58 curated street playbooks</div>
-      <div><a href="#million" onclick="jumpToMillionFromChecker();return false;" style="color:var(--accent);font-weight:600;text-decoration:none;">Need another statute? Search all 1,162,516+ Lean-verified checks &rarr;</a></div>
+      <div id="results-count">Showing 58 of 58 common trap guides</div>
+      <div><a href="#million" onclick="jumpToMillionFromChecker();return false;" style="color:var(--accent);font-weight:600;text-decoration:none;">Looking for another rule? Search all 1,162,516 active Indian laws &rarr;</a></div>
     </div>
 
     <div class="cards-grid" id="rules-list"></div>
@@ -1424,58 +1426,73 @@
     </div>
   </section>
 
-  <!-- PANEL 5: 1.16M+ ALL-INDIA LEGAL CHECKS EXPLORER -->
+  <!-- PANEL 5: EVERY LAW IN INDIA (1.16M+ SIMPLE-ENGLISH CARDS) -->
   <section id="panel-million" class="panel">
     <div class="mil-summary-strip" id="mil-summary-strip">
       <div class="mil-stat">
         <span class="mil-stat-val" id="mil-stat-binding">1,162,516</span>
-        <span class="mil-stat-lbl">Binding Legal Checks (+28,857 Advisory)</span>
+        <span class="mil-stat-lbl">Active Legal Rules Across India (+28,857 Suggestions)</span>
       </div>
       <div class="mil-stat">
         <span class="mil-stat-val" id="mil-stat-juris">50</span>
-        <span class="mil-stat-lbl">Jurisdictions (Constitution + Central + 28 States + 8 UTs + 11 Binding Regulators)</span>
+        <span class="mil-stat-lbl">Constitution, Central Laws, All 28 States, 8 UTs &amp; Regulators</span>
       </div>
       <div class="mil-stat">
         <span class="mil-stat-val" id="mil-stat-sections">297,975</span>
-        <span class="mil-stat-lbl">Live Sections Verified</span>
+        <span class="mil-stat-lbl">Official Law Sections Checked</span>
       </div>
       <div class="mil-proof-badge">
-        <span>✓ Lean 4 Kernel-Proved: <code>IndianLaw.Rules.MillionChecks.total_binding_checks_over_one_million</code></span>
-        <a href="https://github.com/saientropy/lean-indian-law" target="_blank" rel="noopener" style="color:#a7f3d0;text-decoration:none;">Inspect Proof ↗</a>
+        <span>✓ Every rule checked against live Indian law (Lean 4)</span>
+        <a href="https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/Rules/MillionChecks.lean" target="_blank" rel="noopener" style="color:#a7f3d0;text-decoration:none;">See Proof ↗</a>
       </div>
     </div>
 
     <div class="mil-controls-card">
       <div class="mil-picker-row">
         <div class="mil-picker-wrap">
-          <label for="mil-shard">Select Jurisdiction (50 Shards · On-Demand Gzipped Load)</label>
+          <label for="mil-shard">Pick Where You Are (or Which Regulator)</label>
           <select id="mil-shard" class="mil-select" onchange="onMilShardChange()"></select>
         </div>
         <div class="mil-shard-status" id="mil-shard-status">Ready</div>
       </div>
 
       <div class="mil-quick-bar" id="mil-quick-bar">
-        <span class="quick-label">Quick switch:</span>
+        <span class="quick-label">Jump to:</span>
       </div>
 
       <div class="mil-filter-row">
         <input id="mil-search" class="search-input" type="search"
-               placeholder="Search act title, section number, who, what, or statutory text… e.g. 'passport', 'Section 41', 'penalty', 'shall not'"
+               placeholder="Search in plain words… e.g. 'arrest', 'passport', 'bail', 'bribe', 'fine', 'loan', 'property', 'Article 21'"
                oninput="onMilFilterInput()" />
         <select id="mil-kind" class="mil-kind-select" onchange="onMilFilterNow()">
-          <option value="all">All Deontic Kinds</option>
+          <option value="all">All Rule Types</option>
         </select>
         <button class="clear-btn" type="button" onclick="resetMilFilters()">Reset</button>
       </div>
 
+      <div class="quick-prompts" style="margin-top:10px;">
+        <span class="quick-label">Everyday topics:</span>
+        <button class="qchip" type="button" onclick="milQuickTopic('', 'constitution')">Your Basic Rights</button>
+        <button class="qchip" type="button" onclick="milQuickTopic('arrest', 'central')">Police &amp; Arrest</button>
+        <button class="qchip" type="button" onclick="milQuickTopic('bail', 'central')">Bail</button>
+        <button class="qchip" type="button" onclick="milQuickTopic('passport', 'central')">Passport</button>
+        <button class="qchip" type="button" onclick="milQuickTopic('corruption', 'central')">Bribe / Corruption</button>
+        <button class="qchip" type="button" onclick="milQuickTopic('driving', 'central')">Traffic / Driving</button>
+        <button class="qchip" type="button" onclick="milQuickTopic('loan', 'reg-rbi')">Banks &amp; Loans (RBI)</button>
+        <button class="qchip" type="button" onclick="milQuickTopic('wages', 'central')">Salary &amp; Wages</button>
+        <button class="qchip" type="button" onclick="milQuickTopic('consumer', 'central')">Consumer / Refund</button>
+        <button class="qchip" type="button" onclick="milQuickTopic('property', 'central')">Land &amp; Property</button>
+        <button class="qchip" type="button" onclick="milQuickTopic('medical', 'central')">Hospital &amp; Health</button>
+      </div>
+
       <div class="mil-checks">
-        <label><input type="checkbox" id="mil-proviso" onchange="onMilFilterNow()" /> Proviso only</label>
-        <label><input type="checkbox" id="mil-nonobstante" onchange="onMilFilterNow()" /> Non-obstante only</label>
+        <label><input type="checkbox" id="mil-proviso" onchange="onMilFilterNow()" /> Only rules with an exception ("Provided that…")</label>
+        <label><input type="checkbox" id="mil-nonobstante" onchange="onMilFilterNow()" /> Only rules that override other laws</label>
       </div>
     </div>
 
     <div id="mil-advisory-banner" class="mil-advisory-banner" style="display:none;">
-      <strong>Advisory / Non-Binding Corpus:</strong> The Law Commission of India reports contain 28,857 advisory recommendations and are <em>not</em> binding legislation. They are excluded from the 1,162,516 binding legal checks count.
+      <strong>Heads up — Suggestions Only (Not Binding Law Yet):</strong> These 28,857 entries are Law Commission recommendations, not laws passed by Parliament. Do not quote them as active law in front of an official. They are kept separate from the 1,162,516 active rules.
     </div>
 
     <div class="mil-pager" id="mil-pager-top" style="display:none;">
@@ -1504,10 +1521,10 @@
 <footer class="footer">
   <div class="footer-inner">
     <div>
-      <strong>Disclaimer:</strong> Public legal-information &amp; civic-empowerment tool grounded in Lean 4 formal verification of Indian statutes (<code>saientropy/lean-indian-law</code>). Not individualized legal advice; consult a licensed Advocate for court representation.
+      <strong>Disclaimer:</strong> Free public legal-information tool built from active Indian laws verified in Lean 4 (<code>saientropy/lean-indian-law</code>). Not personal legal advice — talk to a licensed lawyer for court cases.
     </div>
     <div>
-      <a href="https://github.com/saientropy/lean-indian-law" target="_blank" rel="noopener">Source Code &amp; 2,143 Lean 4 Files</a> · Apache-2.0 / CC BY 4.0
+      <a href="https://github.com/saientropy/lean-indian-law" target="_blank" rel="noopener">Source Code &amp; 2,145 Lean 4 Files</a> · Apache-2.0 / CC BY 4.0
     </div>
   </div>
 </footer>
@@ -1831,16 +1848,16 @@ function renderRules(autoExpandFirst = false) {
   }
 
   document.getElementById("results-count").textContent =
-    `Showing ${filtered.length} of ${RULES.length} curated street playbooks (+ 1,162,516+ statutory checks in Tab 2)`;
+    `Showing ${filtered.length} of ${RULES.length} common trap guides (+ 1,162,516 active rules in Tab 2)`;
 
   const list = document.getElementById("rules-list");
   if (!filtered.length) {
     list.innerHTML = `<div class="check-card" style="text-align:center;padding:32px;">
-      <p style="margin:0 0 12px;font-weight:600;">No street playbook matched "${esc(q)}".</p>
-      <p style="margin:0 0 16px;color:var(--ink-muted);font-size:0.9rem;">Search across all <strong>1,162,516+ Lean-verified Indian statutory checks</strong> (Central, Constitution, 28 States, 8 UTs &amp; 11 Regulators), or draft a custom RTI Section 6(1) application.</p>
+      <p style="margin:0 0 12px;font-weight:600;">No common trap guide matched "${esc(q)}".</p>
+      <p style="margin:0 0 16px;color:var(--ink-muted);font-size:0.9rem;">Search across <strong>all 1,162,516 active Indian laws in simple English</strong> (Central, Constitution, all 28 States, 8 UTs &amp; Regulators), or write a custom ₹10 RTI.</p>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
-        <button class="btn-primary" onclick="jumpToMillionFromChecker()">Search 1,162,516+ Checks for "${esc(q)}" &rarr;</button>
-        <button class="btn-secondary" onclick="switchMode('rti')">Draft Custom RTI Application</button>
+        <button class="btn-primary" onclick="jumpToMillionFromChecker()">Search All 1,162,516 Laws for "${esc(q)}" &rarr;</button>
+        <button class="btn-secondary" onclick="switchMode('rti')">Write a Custom RTI</button>
       </div>
     </div>`;
     return;
@@ -2070,6 +2087,7 @@ ${phone}`;
 }
 
 function applyCorTemplate() {
+  customCorCitation = "";
   const id = document.getElementById("cor-rule").value;
   const r = RULES.find(x => x.id === id);
   if (!r) return;
@@ -2157,7 +2175,7 @@ Sir / Madam,
    ${facts}
 
 4. STATUTORY VIOLATIONS ATTRACTED:
-   - ${selRule ? selRule.law_citation : "Applicable Central / State statutory duties & Citizen Charter."}
+   - ${selRule ? selRule.law_citation : (customCorCitation || "Applicable Central / State statutory duties & Citizen Charter.")}
    - Prevention of Corruption Act, 1988 Section 7 (Public servant taking / attempting to obtain undue advantage — punishable with 3 to 7 years imprisonment & fine).
    - Bharatiya Nyaya Sanhita, 2023 Section 198 (Public servant disobeying direction of law with intent to cause injury — punishable with imprisonment up to 1 year).
 ${coerced ? `   - STATUTORY IMMUNITY INVOCATION (Section 8(1) Proviso, Prevention of Corruption Act, 1988): The undersigned was compelled/coerced into making the aforesaid undue payment on ${bDate || todayStr} and is voluntarily reporting this offence within the mandatory 7-day statutory window (deadline: ${deadlineStr || "within 7 days"}) to claim full protection under Section 8(1) proviso.\n` : ""}
@@ -2230,7 +2248,7 @@ function downloadText(elId, filename) {
 }
 
 // ============================================================================
-// PANEL 5: 1.16M+ ALL-INDIA LEGAL CHECKS EXPLORER
+// PANEL 5: EVERY LAW IN INDIA (1.16M+ SIMPLE-ENGLISH CARDS)
 // ============================================================================
 const SHARD_CACHE = {};
 const MIL_PAGE_SIZE = 50;
@@ -2240,6 +2258,8 @@ let milLoadToken = 0;
 let milFiltered = [];
 let milPage = 1;
 let milDebounceTimer = null;
+let milOpenCards = new Set();
+let customCorCitation = "";
 
 const SHARD_TO_JURIS = {
   "constitution": "CENTRAL",
@@ -2282,21 +2302,401 @@ const SHARD_TO_JURIS = {
   "state-west-bengal": "WB"
 };
 
+const REGULATOR_PORTALS = {
+  "reg-rbi": { name: "RBI Ombudsman (CMS)", url: "https://cms.rbi.org.in/", forum: "RBI" },
+  "reg-sebi": { name: "SEBI SCORES Portal", url: "https://scores.sebi.gov.in/", forum: "CPGRAMS" },
+  "reg-irdai": { name: "IRDAI Bima Bharosa", url: "https://bimabharosa.irdai.gov.in/", forum: "CPGRAMS" },
+  "reg-trai": { name: "TRAI / Telecom Grievance", url: "https://pgportal.gov.in/", forum: "CPGRAMS" },
+  "reg-cbic": { name: "CBIC GST / Customs Portal", url: "https://selfservice.gstsystem.in/", forum: "CVC" },
+  "reg-state-gst": { name: "GST Grievance Portal", url: "https://selfservice.gstsystem.in/", forum: "ACB" },
+  "reg-mca": { name: "MCA Corporate Portal", url: "https://www.mca.gov.in/", forum: "CPGRAMS" },
+  "reg-dgft": { name: "DGFT Helpdesk", url: "https://www.dgft.gov.in/", forum: "CPGRAMS" },
+  "reg-dfs": { name: "Dept. of Financial Services", url: "https://pgportal.gov.in/", forum: "RBI" },
+  "reg-cpcb": { name: "CPCB Pollution Control", url: "https://cpcb.nic.in/", forum: "CPGRAMS" },
+  "reg-moefcc": { name: "MoEFCC Environment Portal", url: "https://pgportal.gov.in/", forum: "CPGRAMS" },
+  "reg-law-commission": { name: "Law Commission of India", url: "https://lawcommissionofindia.nic.in/", forum: "CPGRAMS" }
+};
+
 const MIL_QUICK_SHARDS = [
-  ["constitution", "Constitution"],
-  ["central", "Central Acts"],
+  ["constitution", "Constitution (Basic Rights)"],
+  ["central", "Central Laws (All India)"],
   ["state-maharashtra", "Maharashtra"],
   ["state-karnataka", "Karnataka"],
   ["state-delhi", "Delhi"],
-  ["reg-rbi", "RBI"],
-  ["reg-sebi", "SEBI"]
+  ["state-tamil-nadu", "Tamil Nadu"],
+  ["state-uttar-pradesh", "Uttar Pradesh"],
+  ["reg-rbi", "RBI (Banks)"],
+  ["reg-sebi", "SEBI (Stocks)"]
 ];
 
 const MIL_KIND_ORDER = [
-  "duty", "prohibition", "right", "penalty", "power", "permission",
-  "exemption", "procedure", "definition", "effect", "establishment",
+  "prohibition", "right", "penalty", "duty", "power", "exemption",
+  "permission", "procedure", "definition", "effect", "establishment",
   "appropriation", "purpose", "other"
 ];
+
+const KIND_PLAIN = {
+  prohibition: {
+    dropdown: "Not Allowed / Banned",
+    badge: "NOT ALLOWED / BANNED",
+    vClass: "verdict-illegal",
+    rank: 0,
+    takeaway: "This is a strict legal ban. Neither an official nor any person is allowed to do this.",
+    prefix: "Not allowed: "
+  },
+  right: {
+    dropdown: "Your Legal Right",
+    badge: "YOUR LEGAL RIGHT",
+    vClass: "verdict-citizen_right",
+    rank: 1,
+    takeaway: "This gives you (or the named person) a protected legal right that authorities must respect.",
+    prefix: "Your legal right: "
+  },
+  penalty: {
+    dropdown: "Fine or Jail Punishment",
+    badge: "FINE OR JAIL PUNISHMENT",
+    vClass: "verdict-illegal",
+    rank: 2,
+    takeaway: "Breaking this rule carries an official fine or jail punishment under Indian law.",
+    prefix: "Punishment rule: "
+  },
+  duty: {
+    dropdown: "Must Do (Mandatory Rule)",
+    badge: "MUST DO (MANDATORY)",
+    vClass: "verdict-duty",
+    rank: 3,
+    takeaway: "This is a mandatory legal duty — it is NOT optional.",
+    prefix: "Mandatory rule: "
+  },
+  exemption: {
+    dropdown: "Exception / Not Required",
+    badge: "EXCEPTION / EXEMPT",
+    vClass: "verdict-citizen_right",
+    rank: 4,
+    takeaway: "This sets out an official exception where a general rule or requirement does NOT apply.",
+    prefix: "Exception: "
+  },
+  power: {
+    dropdown: "What Authorities Can Do",
+    badge: "AUTHORITY'S POWER",
+    vClass: "verdict-conditional",
+    rank: 5,
+    takeaway: "This explains what an authority is legally allowed to do — and sets the exact limit of that power.",
+    prefix: "Authority power: "
+  },
+  permission: {
+    dropdown: "Allowed by Law",
+    badge: "ALLOWED BY LAW",
+    vClass: "verdict-duty",
+    rank: 6,
+    takeaway: "This explicitly permits the action described here, subject to the conditions written in the rule.",
+    prefix: "Allowed by law: "
+  },
+  procedure: {
+    dropdown: "Official Steps / Process",
+    badge: "OFFICIAL PROCESS",
+    vClass: "verdict-conditional",
+    rank: 7,
+    takeaway: "This lays down the required step-by-step official process. Skipping these steps can make an official action invalid.",
+    prefix: "Official process: "
+  },
+  appropriation: {
+    dropdown: "Govt Money / Budget Rule",
+    badge: "GOVT MONEY RULE",
+    vClass: "verdict-conditional",
+    rank: 8,
+    takeaway: "This governs how public money, funds, or taxes may be collected or spent.",
+    prefix: "Public money rule: "
+  },
+  definition: {
+    dropdown: "What a Word Means",
+    badge: "WORD MEANING",
+    vClass: "verdict-neutral",
+    rank: 9,
+    takeaway: "This gives the exact official legal meaning of a term used in this law.",
+    prefix: ""
+  },
+  effect: {
+    dropdown: "How This Law Applies",
+    badge: "HOW THIS RULE APPLIES",
+    vClass: "verdict-neutral",
+    rank: 10,
+    takeaway: "This explains when this rule takes effect or how it interacts with other rules.",
+    prefix: ""
+  },
+  establishment: {
+    dropdown: "Govt Body Created",
+    badge: "GOVT BODY CREATED",
+    vClass: "verdict-neutral",
+    rank: 11,
+    takeaway: "This officially creates a government board, court, authority, or public body.",
+    prefix: ""
+  },
+  purpose: {
+    dropdown: "About This Law",
+    badge: "ABOUT THIS LAW",
+    vClass: "verdict-neutral",
+    rank: 12,
+    takeaway: "This states the title, start date, or overall goal of this law.",
+    prefix: ""
+  },
+  other: {
+    dropdown: "Other Legal Rules",
+    badge: "LEGAL RULE",
+    vClass: "verdict-neutral",
+    rank: 13,
+    takeaway: "Part of the active statutory text verified in Indian law.",
+    prefix: ""
+  }
+};
+
+const LEGALESE_MAP = [
+  [/\bnotwithstanding anything contained in any other law for the time being in force\b/gi, "even if another active law says something different"],
+  [/\bnotwithstanding anything contained in this act\b/gi, "even if another part of this law says something different"],
+  [/\bnotwithstanding anything contained in\b/gi, "even if it conflicts with"],
+  [/\bnotwithstanding anything to the contrary\b/gi, "even if another rule says the opposite"],
+  [/\bfor the time being in force\b/gi, "currently active"],
+  [/\bwithout prejudice to the generality of the foregoing\b/gi, "without limiting the general rule above"],
+  [/\bwithout prejudice to\b/gi, "without taking away"],
+  [/\bsubject to the provisions of\b/gi, "following the rules of"],
+  [/\bsave as otherwise provided\b/gi, "unless stated otherwise"],
+  [/\bsave as expressly provided\b/gi, "unless clearly stated otherwise"],
+  [/\bprovided further that\b/gi, "Extra condition:"],
+  [/\bprovided also that\b/gi, "Extra condition:"],
+  [/\bprovided always that\b/gi, "Important condition:"],
+  [/\bprovided that\b/gi, "Exception / condition:"],
+  [/\bshall be punishable with imprisonment for a term which may extend to\b/gi, "can be punished with jail up to"],
+  [/\bimprisonment for a term which may extend to\b/gi, "jail up to"],
+  [/\bimprisonment for a term which shall not be less than\b/gi, "mandatory jail of at least"],
+  [/\bwith fine which may extend to\b/gi, "with a fine up to"],
+  [/\bfine which may extend to\b/gi, "a fine up to"],
+  [/\bshall be punishable with\b/gi, "can be punished with"],
+  [/\bshall be liable to\b/gi, "can face"],
+  [/\bshall be entitled to\b/gi, "has the legal right to"],
+  [/\bno person shall\b/gi, "nobody is allowed to"],
+  [/\bno citizen shall\b/gi, "no citizen can"],
+  [/\bno ([a-zA-Z\-]{2,25}(?:\s+[a-zA-Z\-]{2,20}){0,2})\s+shall\b/gi, "no $1 can"],
+  [/\bshall not\b/gi, "must NOT"],
+  [/\bshall\b/gi, "must"],
+  [/\bmay,\s*by notification in the official gazette,\s*/gi, "can officially announce and "],
+  [/\bby notification in the official gazette\b/gi, "by official government notice"],
+  [/\bas may be prescribed\b/gi, "as set out in the official rules"],
+  [/\bhereinafter referred to as\b/gi, "called"],
+  [/\bin contravention of\b/gi, "breaking"],
+  [/\bcontravention\b/gi, "breaking the rule"],
+  [/\bcontravenes\b/gi, "breaks"],
+  [/\bthereunder\b/gi, "under it"],
+  [/\bthereof\b/gi, "of it"],
+  [/\btherein\b/gi, "in it"],
+  [/\bthereto\b/gi, "to it"],
+  [/\btherefor\b/gi, "for it"],
+  [/\bhereinbefore\b/gi, "earlier in this law"],
+  [/\bhereinafter\b/gi, "later in this law"],
+  [/\bherein\b/gi, "here"],
+  [/\baforesaid\b/gi, "mentioned above"],
+  [/\bsuo motu\b/gi, "on its own without a complaint"],
+  [/\bprima facie\b/gi, "at first look"],
+  [/\binter alia\b/gi, "among other things"],
+  [/\bmutatis mutandis\b/gi, "with the needed small changes"],
+  [/\bex parte\b/gi, "without the other side present"],
+  [/\bbona fide\b/gi, "in good faith"],
+  [/\bmutually\b/gi, "together"]
+];
+
+function cleanRawLegalText(text) {
+  let s = String(text || "").replace(/\s+/g, " ").trim();
+  // Strip Indian statutory amendment footnote markers like [1][ or 1[ or ]
+  s = s.replace(/\[\d+\]\[/g, "").replace(/\b\d+\[(?=[A-Za-z])/g, "").replace(/\[\d+\]/g, "");
+  // Remove leading bullet / clause markers like "(1)", "(a)", "- (i)", "14."
+  s = s.replace(/^[-–—•\s]+/, "");
+  s = s.replace(/^\(\s*[0-9A-Za-zivxIVX]+\s*\)\s*/, "");
+  s = s.replace(/^\d+[A-Za-z]?\.\s*/, "");
+  return s.trim();
+}
+
+function simplifyLegalese(text) {
+  let s = cleanRawLegalText(text);
+  if (!s) return "";
+  for (let i = 0; i < LEGALESE_MAP.length; i++) {
+    s = s.replace(LEGALESE_MAP[i][0], LEGALESE_MAP[i][1]);
+  }
+  s = s.replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
+  if (s.length > 0) {
+    s = s.charAt(0).toUpperCase() + s.slice(1);
+  }
+  return s;
+}
+
+function truncateWords(str, maxLen) {
+  if (!str || str.length <= maxLen) return str;
+  const cut = str.slice(0, maxLen);
+  const sp = cut.lastIndexOf(" ");
+  return (sp > maxLen * 0.55 ? cut.slice(0, sp) : cut).replace(/[,;:\-—\s]+$/, "") + "…";
+}
+
+function formatLawCitation(actTitle, secNum, pathStr, slug) {
+  const cleanAct = String(actTitle || "Indian Law").trim();
+  const sec = String(secNum || "").trim();
+  const path = String(pathStr || "").trim();
+  if (slug === "constitution") {
+    if (sec === "preamble") return "Constitution of India — Preamble";
+    const clause = path ? ` · Clause (${path.replace(/\//g, ")(")})` : "";
+    if (/Art\.\s*\d+/i.test(cleanAct)) return `${cleanAct}${clause}`;
+    return `${cleanAct}${sec ? ` — Article ${sec}` : ""}${clause}`;
+  }
+  const sub = path ? `(${path.replace(/\//g, ")(")})` : "";
+  if (sec) return `${cleanAct} — Section ${sec}${sub}`;
+  return sub ? `${cleanAct} — Clause ${sub}` : cleanAct;
+}
+
+function isGoodWho(who) {
+  const w = String(who || "").trim();
+  if (!w || w.length < 3 || w.length > 55) return false;
+  const low = w.toLowerCase();
+  if (low === "person / authority" || low === "any other" || low === "any non" || low === "interest" || low === "such") return false;
+  if (/^[\d\W]+$/.test(w)) return false;
+  return true;
+}
+
+function getJurisAndPortal(slug, meta) {
+  const jurisCode = SHARD_TO_JURIS[slug] || "CENTRAL";
+  const j = JURISDICTIONS.find(x => x.code === jurisCode) || JURISDICTIONS[0];
+  const reg = REGULATOR_PORTALS[slug];
+  if (reg) {
+    return {
+      jurisCode,
+      jurisObj: j,
+      portalName: reg.name,
+      portalUrl: reg.url,
+      defaultForum: reg.forum,
+      placeTag: meta ? meta.label : "Regulator"
+    };
+  }
+  const placeTag = slug === "constitution"
+    ? "Constitution of India"
+    : slug === "central"
+      ? "Central Law (All India)"
+      : (meta ? meta.label : j.name);
+  return {
+    jurisCode,
+    jurisObj: j,
+    portalName: `${j.name} RTI Portal`,
+    portalUrl: j.rti_portal,
+    defaultForum: jurisCode === "CENTRAL" ? "CPGRAMS" : "ACB",
+    placeTag
+  };
+}
+
+function buildPlainCardData(shard, rowIdx, meta) {
+  const r = shard.rows[rowIdx];
+  const kinds = MILLION_MANIFEST.kinds || MIL_KIND_ORDER;
+  const actTitle = (shard.acts && shard.acts[r[0]]) || "Indian Law";
+  const secNum = r[1] || "";
+  const pathStr = r[2] || "";
+  const kind = kinds[r[3]] || "other";
+  const who = r[4] || "";
+  const what = r[5] || "";
+  const quote = r[6] || "";
+  const leanDecl = r[7] || "";
+  const flags = r[8] || 0;
+
+  const isBinding = (flags & 1) !== 0;
+  const hasProviso = (flags & 2) !== 0;
+  const hasNonObstante = (flags & 4) !== 0;
+
+  const kp = KIND_PLAIN[kind] || KIND_PLAIN.other;
+  const citation = formatLawCitation(actTitle, secNum, pathStr, activeMilSlug);
+  const jp = getJurisAndPortal(activeMilSlug, meta);
+
+  // Pick the richest raw text (avoiding duplicate printing)
+  const rawWhat = String(what || "").trim();
+  const rawQuote = String(quote || "").trim();
+  const bestRaw = (rawQuote.length >= rawWhat.length && rawQuote.length > 15) ? rawQuote : (rawWhat || rawQuote || actTitle);
+  const exactQuote = rawQuote || rawWhat || actTitle;
+
+  const plainBody = simplifyLegalese(bestRaw);
+
+  // Crisp 1-line plain-English headline (badge above already states the rule category clearly)
+  let headline = "";
+  if (kind === "definition" && isGoodWho(who)) {
+    headline = `What "${who}" legally means in ${truncateWords(actTitle, 62)}`;
+  } else {
+    headline = truncateWords(plainBody, 148);
+  }
+  if (!headline || headline.length < 10) {
+    headline = `${actTitle}${secNum ? ` (Section ${secNum})` : ""}`;
+  }
+
+  // Plain-English explanation box
+  const extraNotes = [];
+  if (!isBinding) {
+    extraNotes.push("Note: This is a Law Commission suggestion, not yet passed into binding law.");
+  } else {
+    extraNotes.push(kp.takeaway);
+  }
+  if (isGoodWho(who) && kind !== "definition") {
+    extraNotes.push(`Applies to: ${who}.`);
+  }
+  if (hasProviso) {
+    extraNotes.push('Watch for the exception: this rule includes a "Provided that…" condition.');
+  }
+  if (hasNonObstante) {
+    extraNotes.push("Strong rule: this overrides conflicting rules in other laws.");
+  }
+
+  // Polite, legally accurate spoken script tailored to rule type
+  let whatToSay = "";
+  if (!isBinding) {
+    whatToSay = `Note: ${citation} is a Law Commission recommendation for reference/research — check active binding rules before citing it to an officer.`;
+  } else if (kind === "prohibition") {
+    whatToSay = `Sir/Ma'am, under ${citation}, this is not allowed by active Indian law. If you believe an exception applies, please show me the written rule or give me your order in writing with your name and designation.`;
+  } else if (kind === "right") {
+    whatToSay = `Sir/Ma'am, ${citation} gives me a clear legal right here. Please process this as per law, or give me a written refusal stating the exact legal reason so I can review it.`;
+  } else if (kind === "duty" || kind === "procedure") {
+    whatToSay = `Sir/Ma'am, ${citation} sets a mandatory legal rule/procedure that must be followed. Could you please give me an acknowledgement receipt or put any objection in writing?`;
+  } else if (kind === "penalty") {
+    whatToSay = `Sir/Ma'am, ${citation} sets a specific legal penalty — please issue an official written notice or receipt citing the exact section and your name/ID. I will not pay anything without an official receipt.`;
+  } else if (kind === "power") {
+    whatToSay = `Sir/Ma'am, I respect your authority under ${citation}, which defines the exact limits of this power. Please provide the written order or official record showing how this rule applies to my case.`;
+  } else if (kind === "exemption") {
+    whatToSay = `Sir/Ma'am, ${citation} provides a clear legal exception here. Please check this provision and give me any refusal in writing so I can seek official clarification.`;
+  } else {
+    whatToSay = `Sir/Ma'am, could you please confirm in writing how ${citation} applies to my case, along with a copy of the relevant rule or circular?`;
+  }
+
+  const doNot = !isBinding
+    ? "Do not tell an official this Law Commission suggestion is an active binding law — use it for research, petitions, or policy arguments instead."
+    : "Do not shout, get physical, pay cash without an official receipt, or sign blank papers. Stay calm, note the date/time/officer name, and ask for any demand or refusal in writing.";
+
+  const whatToDo = !isBinding
+    ? "Switch to Central Laws, Constitution, your State, or a Regulator (RBI/SEBI/etc.) above to find the active binding law on this topic."
+    : "1) Click 'Auto-Generate RTI for This' below to file a ₹10 RTI demanding the written rule & file notings (30-day deadline; officer faces ₹250/day personal fine up to ₹25,000 under RTI Act s. 20). 2) If someone demands a bribe, click 'File Bribe / Complaint' — reporting within 7 days protects you under Prevention of Corruption Act s. 8.";
+
+  return {
+    verdictBadge: !isBinding ? "SUGGESTION ONLY (NOT LAW)" : kp.badge,
+    verdictClass: !isBinding ? "verdict-conditional" : kp.vClass,
+    placeTag: jp.placeTag,
+    isBinding,
+    hasProviso,
+    hasNonObstante,
+    headline,
+    citation,
+    plainBody,
+    extraNotes: extraNotes.join(" "),
+    exactQuote,
+    whatToSay,
+    doNot,
+    whatToDo,
+    leanDecl,
+    portalName: jp.portalName,
+    portalUrl: jp.portalUrl,
+    jurisCode: jp.jurisCode,
+    defaultForum: jp.defaultForum,
+    actTitle,
+    secNum,
+    pathStr
+  };
+}
 
 function fmtCompact(n) {
   if (n >= 1000000) return (n / 1000000).toFixed(2) + "M";
@@ -2319,16 +2719,16 @@ function initMillionExplorer() {
   if (elBinding) elBinding.textContent = (MILLION_MANIFEST.total_binding || 0).toLocaleString();
   if (elJuris) elJuris.textContent = String(MILLION_MANIFEST.total_jurisdictions || shards.length);
   if (elSections) elSections.textContent = totalSections.toLocaleString();
-  if (elCnt) elCnt.textContent = ((MILLION_MANIFEST.total_binding || 1162516) / 1000000).toFixed(2) + "M";
+  if (elCnt) elCnt.textContent = (MILLION_MANIFEST.total_binding || 1162516).toLocaleString();
 
   // Build grouped jurisdiction <select>
   const sel = document.getElementById("mil-shard");
   const groups = [
-    ["Constitution of India", shards.filter(s => s.tier === "constitution")],
-    ["Central Acts of Parliament", shards.filter(s => s.tier === "central")],
+    ["Constitution of India (Your Basic Rights)", shards.filter(s => s.tier === "constitution")],
+    ["All-India Central Laws (Parliament)", shards.filter(s => s.tier === "central")],
     ["28 States", shards.filter(s => s.tier === "state")],
     ["8 Union Territories", shards.filter(s => s.tier === "ut")],
-    ["Central Regulators (11 Binding + 1 Advisory)", shards.filter(s => s.tier === "regulator")]
+    ["Regulators (Banks, Stocks, Tax, Insurance, Telecom & More)", shards.filter(s => s.tier === "regulator")]
   ];
   groups.forEach(([label, list]) => {
     if (!list.length) return;
@@ -2337,8 +2737,8 @@ function initMillionExplorer() {
     list.forEach(s => {
       const opt = document.createElement("option");
       opt.value = s.slug;
-      const suffix = s.binding === false ? " — Advisory / Non-Binding" : "";
-      opt.textContent = `${s.label}${suffix} (${(s.norms || 0).toLocaleString()} checks)`;
+      const suffix = s.binding === false ? " — Suggestions Only (Not Law Yet)" : "";
+      opt.textContent = `${s.label}${suffix} (${(s.norms || 0).toLocaleString()} rules)`;
       og.appendChild(opt);
     });
     sel.appendChild(og);
@@ -2347,7 +2747,7 @@ function initMillionExplorer() {
 
   // Build 1-click quick-switch buttons
   const qbar = document.getElementById("mil-quick-bar");
-  const qHtml = ['<span class="quick-label">Quick switch:</span>'].concat(
+  const qHtml = ['<span class="quick-label">Jump to:</span>'].concat(
     MIL_QUICK_SHARDS.map(([slug, label]) => {
       const meta = getShardMeta(slug);
       const cnt = meta ? ` (${fmtCompact(meta.norms)})` : "";
@@ -2357,14 +2757,14 @@ function initMillionExplorer() {
   ).join("");
   qbar.innerHTML = qHtml;
 
-  // Build deontic kind <select>
+  // Build plain-English rule-type <select>
   const kindSel = document.getElementById("mil-kind");
   const manifestKinds = MILLION_MANIFEST.kinds || MIL_KIND_ORDER;
   MIL_KIND_ORDER.forEach(k => {
     if (manifestKinds.includes(k)) {
       const opt = document.createElement("option");
       opt.value = k;
-      opt.textContent = k.charAt(0).toUpperCase() + k.slice(1);
+      opt.textContent = (KIND_PLAIN[k] && KIND_PLAIN[k].dropdown) ? KIND_PLAIN[k].dropdown : k;
       kindSel.appendChild(opt);
     }
   });
@@ -2382,6 +2782,7 @@ function updateMilQuickButtons() {
 
 function selectMilShard(slug) {
   activeMilSlug = slug;
+  milOpenCards.clear();
   const sel = document.getElementById("mil-shard");
   if (sel) sel.value = slug;
   updateMilQuickButtons();
@@ -2392,8 +2793,25 @@ function onMilShardChange() {
   const sel = document.getElementById("mil-shard");
   if (!sel || !sel.value) return;
   activeMilSlug = sel.value;
+  milOpenCards.clear();
   updateMilQuickButtons();
   loadShard(activeMilSlug);
+}
+
+function milQuickTopic(query, preferredSlug) {
+  const searchEl = document.getElementById("mil-search");
+  if (searchEl) searchEl.value = query || "";
+  document.getElementById("mil-kind").value = "all";
+  document.getElementById("mil-proviso").checked = false;
+  document.getElementById("mil-nonobstante").checked = false;
+  milPage = 1;
+  if (preferredSlug && activeMilSlug !== preferredSlug) {
+    selectMilShard(preferredSlug);
+  } else if (SHARD_CACHE[activeMilSlug]) {
+    applyMillionFilters();
+  } else {
+    loadShard(activeMilSlug);
+  }
 }
 
 function onMilFilterInput() {
@@ -2427,8 +2845,56 @@ function jumpToMillionFromChecker() {
     activeMilSlug = "central";
     const sel = document.getElementById("mil-shard");
     if (sel) sel.value = "central";
+    updateMilQuickButtons();
   }
   switchMode("million");
+  if (SHARD_CACHE[activeMilSlug]) {
+    milPage = 1;
+    applyMillionFilters();
+  }
+}
+
+const FLAGSHIP_CITIZEN_ACT_RE = /(bharatiya nagarik suraksha|bharatiya nyaya sanhita|bharatiya sakshya|right to information|motor vehicles act|passports act|consumer protection act|prevention of corruption|aadhaar|domestic violence|digital personal data|income-tax|goods and services tax|electricity act|code on wages|minimum wages|maternity benefit|free and compulsory education|real estate \(regulation)/i;
+
+function precomputeShardOrder(data, slug) {
+  const rows = data.rows || [];
+  const acts = data.acts || [];
+  const kinds = MILLION_MANIFEST.kinds || MIL_KIND_ORDER;
+  const actBoost = new Int32Array(acts.length);
+  if (slug === "central") {
+    for (let a = 0; a < acts.length; a++) {
+      if (FLAGSHIP_CITIZEN_ACT_RE.test(acts[a] || "")) actBoost[a] = -1500;
+    }
+  }
+  const n = rows.length;
+  const scores = new Int32Array(n);
+  for (let i = 0; i < n; i++) {
+    const r = rows[i];
+    const k = kinds[r[3]] || "other";
+    const kp = KIND_PLAIN[k] || KIND_PLAIN.other;
+    let score = kp.rank * 100 + (actBoost[r[0]] || 0);
+    const text = String(r[6] || r[5] || "");
+    if (text.length < 40) score += 800;
+    if (/^(1\.\s*Short title|Short title|2\.\s*Definitions|In this Act, unless|Amendment of)/i.test(text)) {
+      score += 1200;
+    }
+    // On Constitution, surface Fundamental Rights (Articles 12-35) right at the top!
+    if (slug === "constitution") {
+      const m = String(r[1] || "").match(/^(\d+)/);
+      const art = m ? parseInt(m[1], 10) : 999;
+      if (art >= 14 && art <= 32) {
+        score -= 2000;
+        score += art * 2;
+      } else if (art >= 12 && art <= 51) {
+        score -= 1000;
+      }
+    }
+    scores[i] = score;
+  }
+  const order = new Int32Array(n);
+  for (let i = 0; i < n; i++) order[i] = i;
+  order.sort((a, b) => scores[a] - scores[b] || a - b);
+  data._order = order;
 }
 
 async function loadShard(slug) {
@@ -2440,7 +2906,7 @@ async function loadShard(slug) {
 
   if (SHARD_CACHE[slug]) {
     if (statusEl && meta) {
-      statusEl.textContent = `Loaded ${meta.norms.toLocaleString()} checks (cached)`;
+      statusEl.textContent = `${meta.norms.toLocaleString()} rules ready`;
     }
     milPage = 1;
     applyMillionFilters();
@@ -2449,13 +2915,11 @@ async function loadShard(slug) {
 
   const token = ++milLoadToken;
   milLoadingSlug = slug;
-  const kb = meta ? Math.max(1, Math.round((meta.bytes_gz || 0) / 1024)) : 0;
-  const sizeLabel = kb >= 1024 ? (kb / 1024).toFixed(1) + " MB" : kb + " KB";
-  if (statusEl) statusEl.textContent = `Loading ${sizeLabel} gzip…`;
+  if (statusEl) statusEl.textContent = "Loading rules…";
   document.getElementById("mil-pager-top").style.display = "none";
   document.getElementById("mil-pager-bot").style.display = "none";
   resultsEl.innerHTML = `<div class="check-card" style="text-align:center;padding:28px;color:var(--ink-muted);">
-    Loading <strong>${esc(meta ? meta.label : slug)}</strong> (${esc(sizeLabel)} gzipped, ${meta ? meta.norms.toLocaleString() : ""} Lean-verified checks)…
+    Loading <strong>${meta ? meta.norms.toLocaleString() : ""} simple-English rules</strong> for <strong>${esc(meta ? meta.label : slug)}</strong>…
   </div>`;
 
   try {
@@ -2469,15 +2933,15 @@ async function loadShard(slug) {
     } else {
       resp = await fetch(remoteUrl);
     }
-    if (!resp.ok) throw new Error(`HTTP ${resp.status} while fetching ${relPath}`);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status} while loading rules`);
 
     const buf = await resp.arrayBuffer();
     const bytes = new Uint8Array(buf);
     let data;
-    // Detect raw gzip stream via magic bytes (0x1f 0x8b); fallback to plain JSON if server auto-decompressed
+    // Detect raw gzip stream via magic bytes (0x1f 0x8b); fallback to plain JSON if auto-decompressed
     if (bytes.length >= 2 && bytes[0] === 0x1f && bytes[1] === 0x8b) {
       if (typeof DecompressionStream !== "function") {
-        throw new Error("Your browser does not support native DecompressionStream('gzip'). Please use a recent Chrome, Firefox, Edge, or Safari.");
+        throw new Error("Please use a modern Chrome, Safari, Edge, or Firefox browser.");
       }
       const ds = new DecompressionStream("gzip");
       const decompressed = new Response(new Blob([buf]).stream().pipeThrough(ds));
@@ -2487,21 +2951,22 @@ async function loadShard(slug) {
     }
 
     data._actsLower = (data.acts || []).map(a => String(a || "").toLowerCase());
+    precomputeShardOrder(data, slug);
     SHARD_CACHE[slug] = data;
 
     if (token !== milLoadToken || activeMilSlug !== slug) return;
     milLoadingSlug = null;
     if (statusEl) {
-      statusEl.textContent = `Loaded ${(data.rows || []).length.toLocaleString()} checks (${sizeLabel} gz)`;
+      statusEl.textContent = `${(data.rows || []).length.toLocaleString()} rules ready`;
     }
     milPage = 1;
     applyMillionFilters();
   } catch (err) {
     if (token !== milLoadToken) return;
     milLoadingSlug = null;
-    if (statusEl) statusEl.textContent = "Load failed";
+    if (statusEl) statusEl.textContent = "Could not load";
     resultsEl.innerHTML = `<div class="mil-error-box">
-      <strong>Could not load shard "${esc(slug)}":</strong> ${esc(err && err.message ? err.message : String(err))}
+      <strong>Could not load rules for "${esc(meta ? meta.label : slug)}":</strong> ${esc(err && err.message ? err.message : String(err))}
     </div>`;
   }
 }
@@ -2509,6 +2974,7 @@ async function loadShard(slug) {
 function filterMillion(shardData, query, kindName, provisoOnly, nonObstanteOnly) {
   if (!shardData || !Array.isArray(shardData.rows)) return [];
   const rows = shardData.rows;
+  const order = shardData._order;
   const acts = shardData.acts || [];
   const actsLower = shardData._actsLower || acts.map(a => String(a || "").toLowerCase());
   const kinds = MILLION_MANIFEST.kinds || MIL_KIND_ORDER;
@@ -2517,7 +2983,8 @@ function filterMillion(shardData, query, kindName, provisoOnly, nonObstanteOnly)
   const tokens = q ? q.split(/\s+/).filter(Boolean) : [];
   const out = [];
 
-  for (let i = 0; i < rows.length; i++) {
+  for (let pos = 0; pos < rows.length; pos++) {
+    const i = order ? order[pos] : pos;
     const r = rows[i];
     if (kindIdx !== -1 && r[3] !== kindIdx) continue;
     const flags = r[8] || 0;
@@ -2576,8 +3043,30 @@ function milStepPage(delta) {
   if (panel && panel.scrollIntoView) panel.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
+function toggleMilCard(rowIdx) {
+  const key = activeMilSlug + ":" + rowIdx;
+  if (milOpenCards.has(key)) milOpenCards.delete(key);
+  else milOpenCards.add(key);
+  const el = document.getElementById("mil-card-" + rowIdx);
+  if (el) {
+    const isOpen = milOpenCards.has(key);
+    el.classList.toggle("open", isOpen);
+    const btn = el.querySelector(".expand-btn");
+    if (btn) btn.textContent = isOpen ? "Hide" : "See Law & RTI";
+  }
+}
+
+function copyMilScript(rowIdx) {
+  const shard = SHARD_CACHE[activeMilSlug];
+  if (!shard || !shard.rows || !shard.rows[rowIdx]) return;
+  const meta = getShardMeta(activeMilSlug);
+  const card = buildPlainCardData(shard, rowIdx, meta);
+  copyRaw(card.whatToSay, "Polite legal script copied");
+}
+
 function renderMillionPage() {
   const shard = SHARD_CACHE[activeMilSlug];
+  const meta = getShardMeta(activeMilSlug);
   const resultsEl = document.getElementById("mil-results");
   const pagerTop = document.getElementById("mil-pager-top");
   const pagerBot = document.getElementById("mil-pager-bot");
@@ -2589,9 +3078,10 @@ function renderMillionPage() {
   const startIdx = (milPage - 1) * MIL_PAGE_SIZE;
   const endIdx = Math.min(total, startIdx + MIL_PAGE_SIZE);
 
+  const placeName = meta ? meta.label : activeMilSlug;
   const metaText = total === 0
-    ? `0 matching checks in ${totalShard.toLocaleString()} loaded`
-    : `Showing ${(startIdx + 1).toLocaleString()}–${endIdx.toLocaleString()} of ${total.toLocaleString()} matching checks (${totalShard.toLocaleString()} in shard)`;
+    ? `0 matching rules in ${placeName} (${totalShard.toLocaleString()} total)`
+    : `Showing ${(startIdx + 1).toLocaleString()}–${endIdx.toLocaleString()} of ${total.toLocaleString()} rules in ${placeName} · Click any card for simple English, script & 1-click RTI`;
   const pageText = `Page ${milPage.toLocaleString()} of ${totalPages.toLocaleString()}`;
 
   document.getElementById("mil-results-meta").textContent = metaText;
@@ -2612,49 +3102,83 @@ function renderMillionPage() {
   if (total === 0) {
     const q = document.getElementById("mil-search").value || "";
     resultsEl.innerHTML = `<div class="check-card" style="text-align:center;padding:30px;">
-      <p style="margin:0 0 8px;font-weight:600;">No statutory checks matched ${q ? '"' + esc(q) + '"' : "your current filters"} in this jurisdiction.</p>
-      <p style="margin:0 0 14px;color:var(--ink-muted);font-size:0.9rem;">Try clearing filters or switching to another State, Central Acts, or Regulator shard above.</p>
-      <button class="btn-secondary" type="button" onclick="resetMilFilters()">Reset Filters</button>
+      <p style="margin:0 0 8px;font-weight:600;">No rules matched ${q ? '"' + esc(q) + '"' : "these filters"} in ${esc(placeName)}.</p>
+      <p style="margin:0 0 14px;color:var(--ink-muted);font-size:0.9rem;">Try switching to <strong>Central Laws (All India)</strong>, <strong>RBI (Banks)</strong>, or your State above — or reset filters.</p>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+        ${activeMilSlug !== "central" ? `<button class="btn-primary" type="button" onclick="selectMilShard('central')">Search Central Laws (137,517 rules)</button>` : ""}
+        <button class="btn-secondary" type="button" onclick="resetMilFilters()">Reset Filters</button>
+      </div>
     </div>`;
     return;
   }
 
-  const kinds = MILLION_MANIFEST.kinds || MIL_KIND_ORDER;
-  const acts = shard.acts || [];
-  const rows = shard.rows || [];
   const htmlParts = [];
-
   for (let i = startIdx; i < endIdx; i++) {
     const rowIdx = milFiltered[i];
-    const r = rows[rowIdx];
-    const actTitle = acts[r[0]] || "Indian Statute";
-    const secNum = r[1] || "";
-    const pathStr = r[2] || "";
-    const kind = kinds[r[3]] || "other";
-    const who = r[4] || "person / authority";
-    const what = r[5] || "";
-    const quote = r[6] || "";
-    const leanDecl = r[7] || "";
-    const flags = r[8] || 0;
+    const c = buildPlainCardData(shard, rowIdx, meta);
+    const isOpen = milOpenCards.has(activeMilSlug + ":" + rowIdx);
 
-    const isBinding = (flags & 1) !== 0;
-    const hasProviso = (flags & 2) !== 0;
-    const hasNonObstante = (flags & 4) !== 0;
-    const secLabel = secNum ? `Section ${secNum}${pathStr ? " (" + pathStr + ")" : ""}` : (pathStr ? `(${pathStr})` : "");
-
-    htmlParts.push(`<article class="mil-card">
-      <div class="mil-badges">
-        <span class="kind-badge kind-${esc(kind)}">${esc(kind.toUpperCase())}</span>
-        ${!isBinding ? '<span class="mil-flag-advisory">Advisory (Non-Binding)</span>' : ''}
-        ${hasProviso ? '<span class="mil-flag-proviso">Proviso</span>' : ''}
-        ${hasNonObstante ? '<span class="mil-flag-nonobstante">Non-Obstante</span>' : ''}
+    htmlParts.push(`<article class="check-card ${isOpen ? 'open' : ''}" id="mil-card-${rowIdx}">
+      <div class="card-head" onclick="toggleMilCard(${rowIdx})">
+        <div class="card-head-left">
+          <div class="card-meta-row">
+            <span class="verdict-badge ${c.verdictClass}">${esc(c.verdictBadge)}</span>
+            <span class="dept-tag">${esc(c.placeTag)}</span>
+            ${c.hasProviso ? '<span class="bribe-tag">Has an Exception</span>' : ''}
+            ${c.hasNonObstante ? '<span class="bribe-tag">Overrides Other Laws</span>' : ''}
+          </div>
+          <h3 class="claim-title">${esc(c.headline)}</h3>
+          <p class="law-line"><strong>Governing Law:</strong> ${esc(c.citation)}</p>
+        </div>
+        <button class="expand-btn" type="button">${isOpen ? 'Hide' : 'See Law &amp; RTI'}</button>
       </div>
-      <h3 class="mil-act-title">${esc(actTitle)}${secLabel ? `<span class="mil-sec-pill">${esc(secLabel)}</span>` : ''}</h3>
-      <p class="mil-whowhat"><strong>Who:</strong> ${esc(who)} · <strong>What:</strong> ${esc(what)}</p>
-      ${quote ? `<blockquote class="mil-quote">${esc(quote)}</blockquote>` : ''}
-      <div class="mil-card-foot">
-        <span class="mil-lean-badge">✓ Lean 4: ${esc(leanDecl)}</span>
-        <button type="button" class="btn-primary" style="padding:7px 12px;font-size:0.82rem;" onclick="launchRtiFromNorm(${rowIdx})">Draft RTI for This Section</button>
+      <div class="card-body">
+        <div class="detail-grid">
+          <div class="detail-block">
+            <h4>What This Means in Simple English</h4>
+            <p>${esc(c.plainBody)}</p>
+            <p style="margin-top:8px;color:var(--ink-muted);font-size:0.84rem;">${esc(c.extraNotes)}</p>
+          </div>
+          <div class="detail-block">
+            <h4>Exact Wording in the Official Law</h4>
+            <p>${esc(c.exactQuote)}</p>
+          </div>
+        </div>
+
+        <div class="script-block">
+          <div class="script-head">
+            <h4>What to Say on the Spot (Polite Legal Script)</h4>
+            <button class="btn-secondary" type="button" style="padding:4px 9px;font-size:0.76rem;" onclick="copyMilScript(${rowIdx})">Copy Script</button>
+          </div>
+          <p class="script-quote">“${esc(c.whatToSay)}”</p>
+        </div>
+
+        <div class="warn-row">
+          <div class="donot-box">
+            <strong>Do NOT Do This</strong>
+            ${esc(c.doNot)}
+          </div>
+          <div class="penalty-box">
+            <strong>What You Can Do If They Ignore This</strong>
+            ${esc(c.whatToDo)}
+          </div>
+        </div>
+
+        <div class="lean-proof-strip">
+          <div>
+            <span class="lean-ok">${c.isBinding ? '✓ Verified Active Indian Law (Lean 4)' : 'ℹ Advisory Recommendation (Not Binding Law)'}</span> ·
+            Ref: <code>${esc(c.leanDecl)}</code>
+          </div>
+          <a href="https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/Rules/MillionChecks.lean" target="_blank" rel="noopener">
+            Inspect Lean Proof ↗
+          </a>
+        </div>
+
+        <div class="card-actions">
+          <button type="button" class="btn-primary" onclick="launchRtiFromNorm(${rowIdx})">Auto-Generate RTI for This</button>
+          <button type="button" class="btn-danger" onclick="launchCorruptionFromNorm(${rowIdx})">File Corruption / Bribe Complaint</button>
+          <a class="btn-secondary" href="${esc(c.portalUrl)}" target="_blank" rel="noopener">Official Portal: ${esc(c.portalName)} ↗</a>
+        </div>
       </div>
     </article>`);
   }
@@ -2664,35 +3188,58 @@ function renderMillionPage() {
 function launchRtiFromNorm(rowIdx) {
   const shard = SHARD_CACHE[activeMilSlug];
   if (!shard || !shard.rows || !shard.rows[rowIdx]) return;
-  const r = shard.rows[rowIdx];
-  const actTitle = (shard.acts && shard.acts[r[0]]) || "Indian Statute";
-  const secNum = r[1] || "";
-  const pathStr = r[2] || "";
-  const secRef = secNum ? `${secNum}${pathStr ? " (" + pathStr + ")" : ""}` : (pathStr || "applicable provision");
   const meta = getShardMeta(activeMilSlug);
-  const jurisCode = SHARD_TO_JURIS[activeMilSlug] || "CENTRAL";
+  const c = buildPlainCardData(shard, rowIdx, meta);
+  const secLabel = activeMilSlug === "constitution"
+    ? (c.secNum === "preamble" ? "the Preamble" : `Article ${c.secNum}${c.pathStr ? " (" + c.pathStr + ")" : ""}`)
+    : `Section ${c.secNum || "applicable"}${c.pathStr ? " (" + c.pathStr + ")" : ""}`;
 
-  let authority = `Concerned Ministry / Public Authority administering ${actTitle}`;
+  let authority = `Concerned Ministry / Public Authority administering ${c.actTitle}`;
   if (meta && meta.tier === "regulator") {
-    authority = `${meta.label} — CPIO / Administering Division (${actTitle})`;
+    authority = `${meta.label} — CPIO / Administering Division (${c.actTitle})`;
   } else if (meta && (meta.tier === "state" || meta.tier === "ut")) {
-    authority = `Administering Department / Designated Authority under ${actTitle} (${meta.label})`;
+    authority = `Administering Department / Designated Authority under ${c.actTitle} (${meta.label})`;
   }
 
   document.getElementById("rti-template").value = "";
-  document.getElementById("rti-jurisdiction").value = jurisCode;
+  document.getElementById("rti-jurisdiction").value = c.jurisCode;
   document.getElementById("rti-authority").value = authority;
   document.getElementById("rti-urgent").checked = false;
   document.getElementById("rti-questions").value = [
-    `Certified copy of all rules, notifications, circulars, and standard operating procedures (SOPs) currently in force under Section ${secRef} of ${actTitle}.`,
-    `Certified copy of the Citizen Charter, statutory timelines, and designation of the competent authority/officers empowered to enforce Section ${secRef} of ${actTitle}.`,
-    `Certified copy of all file notings, inspection reports, compliance orders, and recorded reasons on file relating to my application/matter under Section ${secRef} of ${actTitle}.`,
-    `Certified copy of the official record stating the name, designation, and contact details of the Public Information Officer (PIO) and First Appellate Authority (FAA) for the office administering Section ${secRef} of ${actTitle}.`
+    `Certified copy of all rules, notifications, circulars, and standard operating procedures (SOPs) currently in force under ${secLabel} of ${c.actTitle}.`,
+    `Certified copy of the Citizen Charter, statutory timelines, and designation of the competent authority/officers empowered to enforce ${secLabel} of ${c.actTitle}.`,
+    `Certified copy of all file notings, inspection reports, compliance orders, and recorded reasons on file relating to my application/matter under ${secLabel} of ${c.actTitle}.`,
+    `Certified copy of the official record stating the name, designation, and contact details of the Public Information Officer (PIO) and First Appellate Authority (FAA) for the office administering ${secLabel} of ${c.actTitle}.`
   ].join("\n");
 
   updateRtiLetter();
   switchMode("rti");
-  showToast(`RTI pre-filled for ${actTitle} (Section ${secRef})`);
+  showToast(`RTI pre-filled for ${c.citation}`);
+}
+
+function launchCorruptionFromNorm(rowIdx) {
+  const shard = SHARD_CACHE[activeMilSlug];
+  if (!shard || !shard.rows || !shard.rows[rowIdx]) return;
+  const meta = getShardMeta(activeMilSlug);
+  const c = buildPlainCardData(shard, rowIdx, meta);
+
+  let office = `Concerned Office / Authority administering ${c.actTitle}`;
+  if (meta && meta.tier === "regulator") {
+    office = `${meta.label} — Concerned Officer / Division (${c.actTitle})`;
+  } else if (meta && (meta.tier === "state" || meta.tier === "ut")) {
+    office = `${meta.label} — Department administering ${c.actTitle}`;
+  }
+
+  customCorCitation = c.citation;
+  document.getElementById("cor-rule").value = "";
+  document.getElementById("cor-jurisdiction").value = c.jurisCode;
+  document.getElementById("cor-forum").value = c.defaultForum;
+  document.getElementById("cor-office").value = office;
+  document.getElementById("cor-facts").value =
+    `An official violated / refused to follow ${c.citation} (${c.headline}). Please inquire into this unlawful conduct and preserve all CCTV/digital records.`;
+  updateCorruptionDoc();
+  switchMode("corruption");
+  showToast(`Complaint pre-filled for ${c.citation}`);
 }
 
 init();
