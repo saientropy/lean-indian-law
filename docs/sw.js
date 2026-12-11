@@ -1,7 +1,7 @@
 /* ============================================================================
  * Is It Legal? India — Offline-First PWA Service Worker (docs/sw.js)
  *
- * Pre-caches the entire app shell, 110 curated citizen traps, 45 repealed laws,
+ * Pre-caches the entire app shell, 120 curated citizen traps, 45 repealed laws,
  * 37 jurisdictions, global cross-India index, and the Constitution of India
  * (129 KB) on first visit. Permanently caches every visited State, Central,
  * and Regulator shard for offline street-level access.
@@ -9,9 +9,9 @@
 
 "use strict";
 
-const CACHE_SHELL = "lil-shell-v4";
-const CACHE_SHARDS = "lil-shards-v4";
-const CACHE_FONTS = "lil-fonts-v4";
+const CACHE_SHELL = "lil-shell-v6";
+const CACHE_SHARDS = "lil-shards-v6";
+const CACHE_FONTS = "lil-fonts-v6";
 const ACTIVE_CACHES = new Set([CACHE_SHELL, CACHE_SHARDS, CACHE_FONTS]);
 
 const SHELL_ASSETS = [
@@ -19,6 +19,7 @@ const SHELL_ASSETS = [
   "./index.html",
   "./assets/styles.css",
   "./assets/upi-rti.js",
+  "./assets/context-advisor.js",
   "./assets/local-ai.js",
   "./assets/app.js",
   "./assets/search-worker.js",
@@ -60,8 +61,8 @@ async function precacheUrls(cacheName, urls) {
     urls.map(async (url) => {
       try {
         const resolved = resolveSwUrl(url);
-        const resp = await fetch(new Request(resolved, { credentials: "same-origin" }));
-        if (resp && resp.ok) {
+        const resp = await fetch(new Request(resolved, { credentials: "same-origin", cache: "reload" }));
+        if (resp && resp.status === 200) {
           await cache.put(resolved, resp);
         }
       } catch (_) {
@@ -92,35 +93,34 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-async function matchShell(cache, request) {
-  const exact = await cache.match(request);
-  if (exact) return exact;
-  return cache.match(request, { ignoreSearch: true });
-}
-
-async function cacheFirstShard(request) {
-  const cache = await caches.open(CACHE_SHARDS);
-  const cached = (await cache.match(request)) || (await cache.match(request, { ignoreSearch: true }));
+async function cacheFirstAsset(cacheName, request) {
+  const cache = await caches.open(cacheName);
+  const cached = await cache.match(request);
   if (cached) return cached;
 
-  const resp = await fetch(request);
-  if (resp && resp.ok) {
-    cache.put(request, resp.clone()).catch(() => {});
+  try {
+    const resp = await fetch(request);
+    if (resp && resp.status === 200) {
+      cache.put(request, resp.clone()).catch(() => {});
+    }
+    return resp;
+  } catch (_) {
+    return new Response("", { status: 503 });
   }
-  return resp;
 }
 
-async function networkFirstHtml(request) {
+async function networkFirstHtml(request, url) {
   const cache = await caches.open(CACHE_SHELL);
   try {
     const resp = await fetch(request);
-    if (resp && resp.ok) {
+    if (resp && resp.status === 200) {
       cache.put(request, resp.clone()).catch(() => {});
     }
     return resp;
   } catch (_) {
     const fallback =
-      (await matchShell(cache, request)) ||
+      (await cache.match(request)) ||
+      (url && url.search ? await cache.match(url.origin + url.pathname) : null) ||
       (await cache.match(resolveSwUrl("./index.html"))) ||
       (await cache.match(resolveSwUrl("./")));
     if (fallback) return fallback;
@@ -131,31 +131,36 @@ async function networkFirstHtml(request) {
   }
 }
 
-async function networkFirstData(request) {
+async function networkFirstShell(request, url, isJson) {
   const cache = await caches.open(CACHE_SHELL);
   try {
     const resp = await fetch(request);
-    if (resp && resp.ok) {
+    if (resp && resp.status === 200) {
       cache.put(request, resp.clone()).catch(() => {});
     }
     return resp;
   } catch (_) {
-    const cached = await matchShell(cache, request);
+    const cached =
+      (await cache.match(request)) ||
+      (url && url.search ? await cache.match(url.origin + url.pathname) : null);
     if (cached) return cached;
-    return new Response(JSON.stringify({ error: "offline" }), {
-      status: 503,
-      headers: { "Content-Type": "application/json; charset=utf-8" }
-    });
+    if (isJson) {
+      return new Response(JSON.stringify({ error: "offline" }), {
+        status: 503,
+        headers: { "Content-Type": "application/json; charset=utf-8" }
+      });
+    }
+    return new Response("", { status: 503 });
   }
 }
 
-async function staleWhileRevalidate(cacheName, request, allowOpaque, offlineFallback) {
-  const cache = await caches.open(cacheName);
-  const cached = (await cache.match(request)) || (await cache.match(request, { ignoreSearch: true }));
+async function staleWhileRevalidateFont(request, offlineFallback) {
+  const cache = await caches.open(CACHE_FONTS);
+  const cached = await cache.match(request);
 
   const networkPromise = fetch(request)
     .then((resp) => {
-      if (resp && (resp.ok || (allowOpaque && resp.type === "opaque"))) {
+      if (resp && (resp.ok || resp.type === "opaque")) {
         cache.put(request, resp.clone()).catch(() => {});
       }
       return resp;
@@ -169,8 +174,7 @@ async function staleWhileRevalidate(cacheName, request, allowOpaque, offlineFall
   const netResp = await networkPromise;
   if (netResp) return netResp;
 
-  if (offlineFallback) return offlineFallback();
-  return new Response("", { status: 504 });
+  return offlineFallback();
 }
 
 self.addEventListener("fetch", (event) => {
@@ -190,10 +194,8 @@ self.addEventListener("fetch", (event) => {
   if (FONT_ORIGINS.has(url.origin)) {
     const isStylesheet = url.origin === "https://fonts.googleapis.com";
     event.respondWith(
-      staleWhileRevalidate(
-        CACHE_FONTS,
+      staleWhileRevalidateFont(
         request,
-        true,
         () => new Response("", {
           status: 200,
           headers: { "Content-Type": isStylesheet ? "text/css; charset=utf-8" : "application/octet-stream" }
@@ -203,18 +205,28 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 2) Never intercept other cross-origin requests unexpectedly
+  // 2) Never intercept other cross-origin requests (e.g. HuggingFace / ONNX / CDNs)
   if (url.origin !== self.location.origin) return;
 
   const path = url.pathname;
 
-  // 3) Same-origin .json.gz law shards: Cache-First (stored permanently offline)
+  // 3) Immutable large .json.gz shards & global index: Cache-First (stored offline)
   if (path.endsWith(".json.gz") && path.includes("/data/shards/")) {
-    event.respondWith(cacheFirstShard(request));
+    event.respondWith(cacheFirstAsset(CACHE_SHARDS, request));
+    return;
+  }
+  if (path.endsWith("global-index.json.gz")) {
+    event.respondWith(cacheFirstAsset(CACHE_SHELL, request));
     return;
   }
 
-  // 4) Same-origin HTML navigations / documents: Network-First with offline fallback
+  // 4) Static images & SVGs: Cache-First
+  if (path.endsWith(".svg") || path.endsWith(".png")) {
+    event.respondWith(cacheFirstAsset(CACHE_SHELL, request));
+    return;
+  }
+
+  // 5) Same-origin HTML navigations / documents: Network-First (no ignoreSearch)
   const accept = request.headers ? (request.headers.get("accept") || "") : "";
   if (
     request.mode === "navigate" ||
@@ -222,25 +234,17 @@ self.addEventListener("fetch", (event) => {
     path.endsWith(".html") ||
     accept.includes("text/html")
   ) {
-    event.respondWith(networkFirstHtml(request));
+    event.respondWith(networkFirstHtml(request, url));
     return;
   }
 
-  // 5) Same-origin JSON data & global index: Network-First with fast cache fallback
-  if (path.endsWith(".json") || path.endsWith("global-index.json.gz")) {
-    event.respondWith(networkFirstData(request));
+  // 6) Same-origin JS, CSS, JSON, webmanifest: Network-First (no ignoreSearch)
+  if (path.endsWith(".json") || path.endsWith(".webmanifest")) {
+    event.respondWith(networkFirstShell(request, url, true));
     return;
   }
-
-  // 6) Same-origin static assets (CSS, JS, SVG, PNG, webmanifest): Stale-While-Revalidate
-  if (
-    path.endsWith(".css") ||
-    path.endsWith(".js") ||
-    path.endsWith(".svg") ||
-    path.endsWith(".png") ||
-    path.endsWith(".webmanifest")
-  ) {
-    event.respondWith(staleWhileRevalidate(CACHE_SHELL, request, false));
+  if (path.endsWith(".js") || path.endsWith(".css")) {
+    event.respondWith(networkFirstShell(request, url, false));
   }
 });
 

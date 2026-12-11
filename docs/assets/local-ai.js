@@ -46,36 +46,36 @@
   var MODELS = Object.freeze({
     instant: Object.freeze({
       key: "instant",
-      name: "Instant Grounded Brief",
-      shortName: "Instant (0 MB)",
+      name: "Quick Answer (Instant, 0 MB)",
+      shortName: "Quick Answer (0 MB)",
       kind: "deterministic",
       requiresDownload: false,
       requiresWorker: false,
       preferWebGPU: false,
       downloadMB: Object.freeze({ webgpu: 0, wasm: 0 }),
-      sizeLabel: "0 MB (Built-in)",
+      sizeLabel: "0 MB (Instant)",
       backend: "local-js",
       description:
-        "Instant offline plain-English summary built strictly from retrieved Lean-verified laws. Zero download; works on every phone and browser."
+        "Instant offline plain-English summary built strictly from verified Indian laws. Zero download; works on every phone and browser."
     }),
     "chrome-builtin": Object.freeze({
       key: "chrome-builtin",
-      name: "Browser Built-in AI",
-      shortName: "Browser AI (0 MB)",
+      name: "Browser Built-in AI (Free, 0 MB)",
+      shortName: "Browser Built-in AI (0 MB)",
       kind: "browser-llm",
       requiresDownload: false,
       requiresWorker: false,
       preferWebGPU: false,
       downloadMB: Object.freeze({ webgpu: 0, wasm: 0 }),
-      sizeLabel: "0 MB (Chrome Built-in)",
+      sizeLabel: "0 MB (Free, Built-in)",
       backend: "chrome-prompt-api",
       description:
-        "Uses Chrome's built-in on-device LanguageModel API when available in your browser, strictly grounded in retrieved verified facts."
+        "Uses your browser's built-in on-device AI when available, strictly grounded in retrieved verified Indian law."
     }),
     semantic: Object.freeze({
       key: "semantic",
-      name: "Semantic Matcher (MiniLM-L6-v2)",
-      shortName: "Semantic (~21 MB)",
+      name: "Smart Meaning Match (~21 MB, Free)",
+      shortName: "Smart Meaning Match (~21 MB)",
       kind: "embedding",
       hfModelId: "Xenova/all-MiniLM-L6-v2",
       task: "feature-extraction",
@@ -84,15 +84,15 @@
       preferWebGPU: false,
       dtype: Object.freeze({ webgpu: "q8", wasm: "q8" }),
       downloadMB: Object.freeze({ webgpu: 21, wasm: 21 }),
-      sizeLabel: "~21 MB (WASM, one-time)",
+      sizeLabel: "~21 MB (One-time, Free)",
       backend: "wasm",
       description:
-        "Embeds everyday citizen questions locally on CPU/WASM and ranks matching Indian laws by cosine similarity in under 100 ms."
+        "Understands everyday wording privately on your device to rank the most relevant Indian laws in under a second."
     }),
     "smollm2-135m": Object.freeze({
       key: "smollm2-135m",
-      name: "Small Legal Explainer (SmolLM2-135M)",
-      shortName: "Small AI (~112-131 MB)",
+      name: "Private On-Device AI - Fast (~112 MB)",
+      shortName: "Private AI - Fast (~112 MB)",
       kind: "llm",
       hfModelId: "onnx-community/SmolLM2-135M-Instruct-ONNX-MHA",
       task: "text-generation",
@@ -101,15 +101,15 @@
       preferWebGPU: true,
       dtype: Object.freeze({ webgpu: "q4f16", wasm: "q8" }),
       downloadMB: Object.freeze({ webgpu: 112, wasm: 131 }),
-      sizeLabel: "~112 MB WebGPU / ~131 MB WASM",
+      sizeLabel: "~112 MB (One-time, Private)",
       backend: "webgpu-or-wasm",
       description:
-        "Compact on-device model that streams 3-point plain-English answers strictly grounded in top retrieved Lean-verified rules."
+        "Fast private on-device explainer that writes plain-English answers strictly from the top retrieved Indian laws."
     }),
     "smollm2-360m": Object.freeze({
       key: "smollm2-360m",
-      name: "Smarter Legal Explainer (SmolLM2-360M)",
-      shortName: "Smarter AI (~259-346 MB)",
+      name: "Private On-Device AI - Detailed (~259 MB)",
+      shortName: "Private AI - Detailed (~259 MB)",
       kind: "llm",
       hfModelId: "onnx-community/SmolLM2-360M-Instruct-ONNX",
       task: "text-generation",
@@ -118,10 +118,10 @@
       preferWebGPU: true,
       dtype: Object.freeze({ webgpu: "q4f16", wasm: "q8" }),
       downloadMB: Object.freeze({ webgpu: 259, wasm: 346 }),
-      sizeLabel: "~259 MB WebGPU / ~346 MB WASM",
+      sizeLabel: "~259 MB (One-time, Private)",
       backend: "webgpu-or-wasm",
       description:
-        "Higher-fluency local explainer for laptops and modern devices, strictly grounded in top retrieved Lean-verified rules."
+        "Higher-detail private on-device explainer for laptops and modern phones, strictly grounded in verified Indian laws."
     })
   });
 
@@ -173,6 +173,34 @@
     return cut.replace(/[,;:\-]+$/, "").trim() + "...";
   }
 
+  function stripInternalIds(str) {
+    return cleanSpace(
+      String(str == null ? "" : str)
+        .replace(/\(?\s*Lean ref:[^)]*\)?/gi, "")
+        .replace(/\bIndianLaw\.[A-Za-z0-9_.\-\u00ab\u00bb]+/g, "")
+        .replace(/\u00ab[^\u00bb]+\u00bb/g, "")
+        .replace(/\bIND_[a-z0-9_]+/gi, "")
+    );
+  }
+
+  function ensureSentence(str) {
+    var s = cleanSpace(str);
+    if (!s) return "";
+    if (/[.!?]$/.test(s)) return s;
+    return s + ".";
+  }
+
+  function firstSentence(str, maxLen) {
+    var s = stripInternalIds(str);
+    if (!s) return "";
+    var limit = maxLen || 190;
+    var match = s.match(/^(.{25,}?[.!?])(?:\s|$)/);
+    if (match && match[1].length <= limit) {
+      return match[1].trim();
+    }
+    return ensureSentence(truncateAtWord(s, limit));
+  }
+
   function normalizeMatch(raw) {
     if (!raw || typeof raw !== "object") {
       return {
@@ -191,16 +219,16 @@
     var isBinding = raw.isBinding !== false;
     var verdictRaw = String(raw.verdict || raw.badge || (isBinding ? "" : "advisory")).trim();
     return {
-      citation: cleanSpace(raw.citation || raw.law_citation || raw.act || ""),
+      citation: stripInternalIds(raw.citation || raw.law_citation || raw.act || ""),
       verdict: verdictRaw,
-      headline: cleanSpace(raw.headline || raw.claim || raw.title || ""),
-      summary: cleanSpace(
+      headline: stripInternalIds(raw.headline || raw.claim || raw.title || ""),
+      summary: stripInternalIds(
         raw.summary || raw.statutory_rule || raw.plainBody || raw.exactQuote || ""
       ),
-      mandate: cleanSpace(raw.mandate || raw.sc_or_regulator_mandate || ""),
-      whatToSay: cleanSpace(raw.whatToSay || raw.what_to_say || ""),
-      doNot: cleanSpace(raw.doNot || raw.do_not || ""),
-      officerPenalty: cleanSpace(raw.officerPenalty || raw.officer_penalty || ""),
+      mandate: stripInternalIds(raw.mandate || raw.sc_or_regulator_mandate || ""),
+      whatToSay: stripInternalIds(raw.whatToSay || raw.what_to_say || ""),
+      doNot: stripInternalIds(raw.doNot || raw.do_not || ""),
+      officerPenalty: stripInternalIds(raw.officerPenalty || raw.officer_penalty || ""),
       leanDecl: isBinding ? cleanSpace(raw.leanDecl || raw.lean_decl || "") : "",
       isBinding: isBinding
     };
@@ -214,15 +242,20 @@
     return VERDICT_LABELS.statute;
   }
 
-  function buildGroundedPrompt(query, matches) {
+  function buildGroundedPrompt(query, matches, contextSummary) {
     var list = Array.isArray(matches)
       ? matches.slice(0, 3).map(normalizeMatch).filter(function (m) {
           return Boolean(m.citation || m.headline || m.summary);
         })
       : [];
 
-    var cleanQuery = truncateAtWord(query || "Explain my legal position under these rules.", 140);
-    var header = "QUESTION: " + cleanQuery + "\n\nVERIFIED INDIAN LAW FACTS:\n";
+    var cleanQuery = truncateAtWord(query || "Explain my legal position under these rules.", 130);
+    var cleanCtx = truncateAtWord(stripInternalIds(contextSummary || ""), 150);
+    var header = "QUESTION: " + cleanQuery + "\n";
+    if (cleanCtx) {
+      header += "USER CONTEXT: " + cleanCtx + "\n";
+    }
+    header += "\nVERIFIED INDIAN LAW FACTS:\n";
     var footer =
       "\nRespond using ONLY the facts above in 3 numbered points (Direct Answer, What the Law Says, Practical Next Step).";
 
@@ -231,7 +264,7 @@
     }
 
     var availableForFacts = MAX_PROMPT_CHARS - header.length - footer.length;
-    var perMatchBudget = Math.max(180, Math.floor(availableForFacts / list.length) - 4);
+    var perMatchBudget = Math.max(150, Math.floor(availableForFacts / list.length) - 4);
     var factBlocks = [];
 
     for (var i = 0; i < list.length; i++) {
@@ -239,25 +272,25 @@
       var parts = [];
       var label = formatVerdictLabel(m.verdict, m.isBinding);
       var headLine = "[" + (i + 1) + "] " + label;
-      if (m.citation) headLine += " | Citation: " + truncateAtWord(m.citation, 120);
+      if (m.citation) headLine += " | Citation: " + truncateAtWord(m.citation, 115);
       parts.push(headLine);
 
       if (m.headline) {
-        parts.push("Issue: " + truncateAtWord(m.headline, list.length === 1 ? 150 : 95));
+        parts.push("Issue: " + truncateAtWord(m.headline, list.length === 1 ? 140 : 90));
       }
       if (m.summary) {
-        parts.push("Law: " + truncateAtWord(m.summary, list.length === 1 ? 300 : (list.length === 2 ? 155 : 95)));
+        parts.push("Law: " + truncateAtWord(m.summary, list.length === 1 ? 240 : (list.length === 2 ? 135 : 85)));
       }
       if (m.whatToSay && list.length <= 2) {
-        parts.push("Say: " + truncateAtWord(m.whatToSay, list.length === 1 ? 170 : 85));
+        parts.push("Say: " + truncateAtWord(m.whatToSay, list.length === 1 ? 150 : 80));
       } else if (m.whatToSay && list.length === 3) {
-        parts.push("Step: " + truncateAtWord(m.whatToSay, 70));
+        parts.push("Step: " + truncateAtWord(m.whatToSay, 65));
       }
       if (m.doNot && list.length === 1) {
-        parts.push("Avoid: " + truncateAtWord(m.doNot, 110));
+        parts.push("Avoid: " + truncateAtWord(m.doNot, 100));
       }
       if (m.officerPenalty && list.length === 1) {
-        parts.push("Penalty: " + truncateAtWord(m.officerPenalty, 100));
+        parts.push("Penalty: " + truncateAtWord(m.officerPenalty, 95));
       }
 
       var block = parts.join("\n");
@@ -279,25 +312,26 @@
   }
 
   /**
-   * 0-MB instant (< 2 ms) grounded plain-English brief built strictly from
-   * the top 1-3 retrieved verified matches. Works 100% offline, on low-RAM
-   * phones, and as an automatic fallback if any small model fails or loops.
+   * 0-MB instant (< 2 ms) grounded plain-English 3-part TL;DR built strictly
+   * from the top 1-3 retrieved verified matches and optional user context.
+   * Works 100% offline and as an automatic fallback if any local model fails.
    */
-  function buildDeterministicBrief(query, matches) {
+  function buildDeterministicBrief(query, matches, contextSummary) {
     var list = Array.isArray(matches)
       ? matches.slice(0, 3).map(normalizeMatch).filter(function (m) {
           return Boolean(m.citation || m.headline || m.summary);
         })
       : [];
     var cleanQ = cleanSpace(query || "");
+    var cleanCtx = stripInternalIds(contextSummary || "");
 
     if (list.length === 0) {
       var noMatchAnswer = cleanQ
         ? 'No verified Indian statutory rule was retrieved for "' + truncateAtWord(cleanQ, 90) + '".'
         : "No verified Indian statutory rule was retrieved for this query.";
       var noMatchText =
-        "Direct Answer: " + noMatchAnswer + "\n\n" +
-        "What to Do: Try shorter statutory terms (for example, the Act name, topic, or section number) or browse All Laws by State / Central / Regulator.\n\n" +
+        "DIRECT ANSWER:\n" + noMatchAnswer + "\n\n" +
+        "WHAT TO DO NOW:\nTry shorter everyday words (for example: phone search, bike keys, security deposit, unpaid salary, or cheque bounce) or browse by State / Central law.\n\n" +
         "Note: " + DISCLAIMER_TEXT;
       return {
         text: noMatchText,
@@ -306,6 +340,7 @@
         whatToSay: "",
         doNot: "",
         officerPenalty: "",
+        contextSummary: cleanCtx,
         disclaimer: DISCLAIMER_TEXT,
         matchCount: 0,
         grounded: true,
@@ -319,57 +354,71 @@
 
     var primary = list[0];
     var primaryLabel = formatVerdictLabel(primary.verdict, primary.isBinding);
-    var directAnswer = primaryLabel;
+    var directParts = [];
     if (primary.headline) {
-      directAnswer += ": " + primary.headline;
+      directParts.push(ensureSentence(primaryLabel + " - " + truncateAtWord(primary.headline, 150)));
+    } else {
+      directParts.push(ensureSentence(primaryLabel));
+    }
+    if (cleanCtx) {
+      directParts.push("Based on your situation (" + truncateAtWord(cleanCtx, 140) + ").");
     }
     if (primary.isBinding === false) {
-      directAnswer += " (Advisory report only -- not binding statute).";
+      directParts.push("Advisory report only - not a binding statute.");
     } else if (primary.summary) {
-      directAnswer += " " + truncateAtWord(primary.summary, 280);
+      directParts.push(firstSentence(primary.summary, 185));
     }
+    var directAnswer = directParts.join(" ");
 
     var citationItems = [];
-    var citationLines = [];
+    var lawLines = [];
     for (var i = 0; i < list.length; i++) {
       var m = list[i];
       var vLabel = formatVerdictLabel(m.verdict, m.isBinding);
+      var cleanCit = m.citation || "Retrieved Indian statutory provision";
       citationItems.push({
-        citation: m.citation || "Retrieved statutory provision",
+        citation: cleanCit,
         verdict: m.verdict,
         verdictLabel: vLabel,
         headline: m.headline,
         leanDecl: m.isBinding ? m.leanDecl : "",
         isBinding: m.isBinding
       });
-      var cLine = (i + 1) + ". " + (m.citation || "Retrieved statutory provision") + " [" + vLabel + "]";
-      if (i > 0 && m.headline) {
-        cLine += " -- " + truncateAtWord(m.headline, 120);
+      var lawLine = "- " + cleanCit + " (" + vLabel + ")";
+      if (m.isBinding === false) {
+        lawLine += ": Non-binding advisory reference.";
+      } else if (i === 0 && m.mandate) {
+        lawLine += ": " + firstSentence(m.mandate, 140);
+      } else if (i > 0 && m.headline) {
+        lawLine += ": " + ensureSentence(truncateAtWord(m.headline, 115));
+      } else {
+        lawLine += ".";
       }
-      if (m.isBinding && m.leanDecl) {
-        cLine += " (Lean ref: " + m.leanDecl + ")";
-      } else if (m.isBinding === false) {
-        cLine += " (Non-binding advisory)";
-      }
-      citationLines.push(cLine);
+      lawLines.push(lawLine);
     }
 
     var whatToSay = primary.whatToSay || "";
     var doNot = primary.doNot || "";
     var officerPenalty = primary.officerPenalty || "";
 
-    var sections = [];
-    sections.push("Direct Answer: " + directAnswer);
-    sections.push("Exact Verified Citations:\n" + citationLines.join("\n"));
+    var actionBullets = [];
     if (whatToSay) {
-      sections.push("What to Say: " + whatToSay);
+      actionBullets.push('- Say calmly: "' + ensureSentence(truncateAtWord(whatToSay, 190)) + '"');
     }
     if (doNot) {
-      sections.push("Do Not: " + doNot);
+      actionBullets.push("- Avoid: " + ensureSentence(truncateAtWord(doNot, 160)));
     }
     if (officerPenalty) {
-      sections.push("Legal Consequence / Remedy: " + officerPenalty);
+      actionBullets.push("- Legal remedy: " + ensureSentence(truncateAtWord(officerPenalty, 160)));
     }
+    if (actionBullets.length === 0) {
+      actionBullets.push("- Ask for the exact written order or notice citing the statutory section above, and keep all receipts or screenshots.");
+    }
+
+    var sections = [];
+    sections.push("DIRECT ANSWER:\n" + directAnswer);
+    sections.push("WHY (EXACT LAW):\n" + lawLines.join("\n"));
+    sections.push("WHAT TO DO NOW:\n" + actionBullets.join("\n"));
     sections.push("Note: " + DISCLAIMER_TEXT);
 
     var fullText = sections.join("\n\n");
@@ -380,6 +429,7 @@
       whatToSay: whatToSay,
       doNot: doNot,
       officerPenalty: officerPenalty,
+      contextSummary: cleanCtx,
       disclaimer: DISCLAIMER_TEXT,
       matchCount: list.length,
       grounded: true,
@@ -878,7 +928,7 @@
     if (!found) {
       throw new Error("Chrome built-in LanguageModel API is not available in this browser.");
     }
-    var userPrompt = buildGroundedPrompt(query, matches);
+    var userPrompt = buildGroundedPrompt(query, matches, options && options.contextSummary ? options.contextSummary : "");
     var session = null;
     var streamed = "";
 
@@ -1298,6 +1348,7 @@
     async function explain(query, matches, options) {
       var opts = options || {};
       var modelKey = opts.modelKey || "instant";
+      var contextSummary = cleanSpace(opts.contextSummary || "");
       var fallbackOnError = opts.fallbackOnError !== false;
       var normalizedMatches = Array.isArray(matches)
         ? matches.slice(0, 3).map(normalizeMatch).filter(function (m) {
@@ -1308,7 +1359,7 @@
 
       // Always guard against empty matches or deterministic instant mode with ZERO network cost
       if (modelKey === "instant" || normalizedMatches.length === 0) {
-        var instantBrief = buildDeterministicBrief(query, normalizedMatches);
+        var instantBrief = buildDeterministicBrief(query, normalizedMatches, contextSummary);
         return {
           text: instantBrief.text,
           brief: instantBrief,
@@ -1347,6 +1398,7 @@
             query,
             normalizedMatches,
             {
+              contextSummary: contextSummary,
               onToken: function (tokEvt) {
                 emitToken(tokEvt, opts.onToken);
               }
@@ -1356,7 +1408,7 @@
           var wasAborted = Boolean(ac && ac.signal && ac.signal.aborted);
           var check = validateGroundedOutput(rawChromeText, normalizedMatches);
           if (wasAborted && !check.valid) {
-            var abortedBrief = buildDeterministicBrief(query, normalizedMatches);
+            var abortedBrief = buildDeterministicBrief(query, normalizedMatches, contextSummary);
             return {
               text: abortedBrief.text,
               brief: abortedBrief,
@@ -1373,7 +1425,7 @@
             };
           }
           if (!check.valid) {
-            var guardedBrief = buildDeterministicBrief(query, normalizedMatches);
+            var guardedBrief = buildDeterministicBrief(query, normalizedMatches, contextSummary);
             return {
               text: guardedBrief.text,
               brief: guardedBrief,
@@ -1403,7 +1455,7 @@
           };
         } catch (chromeErr) {
           if (!fallbackOnError) throw chromeErr;
-          var fallbackBrief = buildDeterministicBrief(query, normalizedMatches);
+          var fallbackBrief = buildDeterministicBrief(query, normalizedMatches, contextSummary);
           return {
             text: fallbackBrief.text,
             brief: fallbackBrief,
@@ -1435,6 +1487,7 @@
             type: "explain",
             modelKey: targetModel,
             query: cleanSpace(query || ""),
+            contextSummary: contextSummary,
             matches: normalizedMatches,
             maxNewTokens: typeof opts.maxNewTokens === "number" ? opts.maxNewTokens : 160
           },
@@ -1446,7 +1499,7 @@
         );
 
         if (res && res.aborted) {
-          var abortBrief = buildDeterministicBrief(query, normalizedMatches);
+          var abortBrief = buildDeterministicBrief(query, normalizedMatches, contextSummary);
           return {
             text: abortBrief.text,
             brief: abortBrief,
@@ -1464,7 +1517,7 @@
 
         // Strict post-generation anti-hallucination validation on the main controller too
         if (res && res.fallbackUsed) {
-          var workerBrief = buildDeterministicBrief(query, normalizedMatches);
+          var workerBrief = buildDeterministicBrief(query, normalizedMatches, contextSummary);
           return {
             text: workerBrief.text,
             brief: workerBrief,
@@ -1482,7 +1535,7 @@
 
         var validation = validateGroundedOutput(res ? res.text : "", normalizedMatches);
         if (!validation.valid) {
-          var safeBrief = buildDeterministicBrief(query, normalizedMatches);
+          var safeBrief = buildDeterministicBrief(query, normalizedMatches, contextSummary);
           return {
             text: safeBrief.text,
             brief: safeBrief,
@@ -1513,7 +1566,7 @@
         };
       } catch (workerErr) {
         if (!fallbackOnError) throw workerErr;
-        var errBrief = buildDeterministicBrief(query, normalizedMatches);
+        var errBrief = buildDeterministicBrief(query, normalizedMatches, contextSummary);
         return {
           text: errBrief.text,
           brief: errBrief,

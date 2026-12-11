@@ -16,8 +16,8 @@
   "use strict";
 
   const REMOTE_BASE_URL = "https://saientropy.github.io/lean-indian-law/";
-  const WORKER_SCRIPT = "assets/search-worker.js?v=3b799ddb";
-  const AI_WORKER_SCRIPT = "assets/ai-worker.js?v=3b799ddb";
+  const WORKER_SCRIPT = "assets/search-worker.js?v=02c0f33e";
+  const AI_WORKER_SCRIPT = "assets/ai-worker.js?v=02c0f33e";
   const LEAN_RULES_PROOF_URL = "https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/CitizenRights/Rules.lean";
   const LEAN_MILLION_PROOF_URL = "https://github.com/saientropy/lean-indian-law/blob/main/IndianLaw/Rules/MillionChecks.lean";
 
@@ -36,7 +36,9 @@
   const RTI_DRAFT_KEY = "lil_rti_draft_v2";
   const COR_DRAFT_KEY = "lil_cor_draft_v2";
 
-  const DEFAULT_RTI_AUTHORITY = "Regional Transport Office (RTO) / Concerned Public Authority";
+  const DEFAULT_CENTRAL_RTI_AUTHORITY = "Central Public Information Officer (CPIO), Ministry / Central Dept.";
+  const DEFAULT_STATE_RTI_AUTHORITY = "Regional Transport Office (RTO) / Municipal Corporation";
+  const DEFAULT_RTI_AUTHORITY = DEFAULT_CENTRAL_RTI_AUTHORITY;
   const DEFAULT_RTI_QUESTIONS = [
     "Certified copy of the Citizen Charter / statutory timeline governing this service or action.",
     "Certified copy of all file notings, inspection reports, and orders recorded on my application / matter from submission till date.",
@@ -114,8 +116,6 @@
     license: "licence",
     licenses: "licences",
     labor: "labour",
-    check: "cheque",
-    checks: "cheques",
     breathalyzer: "breathalyser",
     breathalyzers: "breathalysers",
     unauthorized: "unauthorised",
@@ -140,28 +140,46 @@
   const TRAP_PHRASE_MAP = [
     { phrases: ["self defence", "self defense", "private defence", "private defense", "fight back", "defend myself", "protect myself"], ruleIds: ["pol_15"] },
     { phrases: ["free speech", "freedom of speech", "online criticism", "social media criticism", "article 19", "19(1)(a)"], ruleIds: ["pol_16"] },
-    { phrases: ["right to privacy", "privacy", "phone search", "phone unlock", "browse phone", "check phone", "whatsapp check", "puttaswamy"], ruleIds: ["pol_17"] },
+    { phrases: ["record police", "film police", "video police", "filming police", "recording police", "record cops", "film cops"], ruleIds: ["pol_09"] },
+    { phrases: ["right to privacy", "privacy", "phone search", "phone unlock", "browse phone", "check phone", "check my phone", "checking my phone", "whatsapp check", "puttaswamy"], ruleIds: ["pol_17"] },
     { phrases: ["anticipatory bail", "pre arrest bail", "automatic arrest", "arnesh kumar", "bnss 482", "crpc 438"], ruleIds: ["pol_18"] },
     { phrases: ["drunk driving", "drink and drive", "drinking and driving", "dui", "dwi", "breathalyser", "breathalyzer"], ruleIds: ["rto_12"] },
     { phrases: ["hit and run", "good samaritan", "road accident", "accident victim", "help accident"], ruleIds: ["rto_13"] },
     { phrases: ["stalking", "cyber stalking", "cyberstalking", "voyeurism", "online harassment", "eve teasing"], ruleIds: ["pol_19"] },
     { phrases: ["blackmail", "sextortion", "extortion", "deepfake", "morphed photos", "loan app blackmail"], ruleIds: ["pol_20"] },
     { phrases: ["defamation", "honest review", "google review", "truthful review", "customer review", "bad review", "review"], ruleIds: ["cons_17"] },
-    { phrases: ["domestic violence", "stridhan", "streedhan", "shared household", "marital home", "pwdva"], ruleIds: ["pol_21"] }
+    { phrases: ["domestic violence", "stridhan", "streedhan", "shared household", "marital home", "pwdva"], ruleIds: ["pol_21"] },
+    { phrases: ["cheque bounce", "cheque bounced", "bounced cheque", "dishonoured cheque", "dishonored cheque", "section 138", "ni act 138"], ruleIds: ["bank_10"] },
+    { phrases: ["wrong upi", "upi wrong", "wrong account", "upi money sent to wrong", "sent to wrong account"], ruleIds: ["bank_11"] },
+    { phrases: ["minimum balance", "min balance", "mab penalty", "zero balance", "bsbd"], ruleIds: ["bank_12"] },
+    { phrases: ["school forcing", "buy books", "school books", "school uniform", "tied shop"], ruleIds: ["inst_22"] },
+    { phrases: ["marry without parents", "without parents permission", "adult marriage", "love marriage", "interfaith marriage", "inter caste marriage", "special marriage"], ruleIds: ["pol_22"] },
+    { phrases: ["landlord enter", "landlord entering", "enter my flat", "entered my flat", "without permission flat"], ruleIds: ["inst_23"] },
+    { phrases: ["false 498a", "498a", "bns 85", "false dowry"], ruleIds: ["pol_23"] },
+    { phrases: ["pepper spray", "chilli spray", "self defence spray"], ruleIds: ["pol_24"] },
+    { phrases: ["notice period", "employment bond", "service bond", "3 months notice", "3 month notice"], ruleIds: ["inst_24"] },
+    { phrases: ["stray dog", "dog feeding", "street dog", "abc rules"], ruleIds: ["inst_25"] },
+    { phrases: ["file rti", "how to rti", "rti against", "rti application", "rti municipality"], ruleIds: ["corr_03", "corr_04", "corr_08"] }
   ];
 
   const CONSTITUTIONAL_QUERY_RE = /\b(?:free\s+speech|freedom\s+of\s+speech|right\s+to\s+privacy|right\s+to\s+equality|right\s+to\s+life|personal\s+liberty|fundamental\s+rights?|constitution(?:al)?|preamble|writ\s+petition|habeas\s+corpus|mandamus|article\s*\d+|art\.?\s*\d+)\b/i;
 
-  // Exact 100%-recall stopwords & synonym dictionary for Common Traps
+  // Precision stopwords & synonym dictionary for Common Traps
   const SEARCH_STOPWORDS = new Set([
     "a", "an", "the", "is", "are", "am", "was", "were", "be", "been",
     "not", "no", "dont", "don't", "won't", "wont", "my", "me", "i",
-    "you", "your", "they", "them", "he", "she", "guy", "man", "person",
+    "you", "your", "they", "them", "their", "he", "she", "guy", "man", "person",
     "officer", "official", "to", "for", "of", "in", "on", "at", "by",
-    "from", "with", "without", "than", "more", "asked", "asking", "told",
-    "telling", "want", "wants", "taking", "took", "giving", "give",
-    "getting", "refused", "refusing", "won", "cant", "can't", "cannot",
-    "do", "does", "did", "has", "have", "had", "and", "or", "it", "this", "that"
+    "from", "with", "without", "against", "about", "into", "over", "under",
+    "after", "before", "during", "than", "more", "if", "when", "who", "why",
+    "where", "which", "what", "how", "can", "could", "should", "would", "will",
+    "may", "might", "must", "cant", "can't", "cannot", "won",
+    "do", "does", "did", "has", "have", "had", "and", "or", "it", "this", "that",
+    "legal", "illegal", "india", "indian", "law", "laws", "rule", "allowed",
+    "someone", "somebody", "anyone", "asked", "asking", "told", "telling",
+    "want", "wants", "taking", "took", "giving", "give", "given", "getting",
+    "refused", "refusing", "returning", "paying", "forcing", "file", "filed",
+    "wrong", "sent", "check", "now", "help", "please", "3"
   ]);
 
   const SEARCH_SYNONYMS = {
@@ -321,11 +339,14 @@
     aiSemanticRuleIds: null,
     aiSemanticQuery: "",
     lastCheckerMatches: [],
-    lastMilItems: []
+    lastMilItems: [],
+    advisorScenarioId: "",
+    advisorAnswers: {},
+    advisorLastResult: null
   };
 
   // ==========================================================================
-  // PURE UTILITIES, UPI / LOCAL AI BRIDGES & SECURITY HELPERS
+  // PURE UTILITIES, UPI / LOCAL AI / ADVISOR BRIDGES & SECURITY HELPERS
   // ==========================================================================
   function $(id) {
     return typeof document !== "undefined" ? document.getElementById(id) : null;
@@ -358,6 +379,23 @@
     if (typeof require === "function") {
       try {
         return require("./local-ai.js");
+      } catch (_) {
+        return null;
+      }
+    }
+    return null;
+  }
+
+  function getAdvisorApi() {
+    if (typeof window !== "undefined" && window.IndianLawAdvisor) {
+      return window.IndianLawAdvisor;
+    }
+    if (typeof globalThis !== "undefined" && globalThis.IndianLawAdvisor) {
+      return globalThis.IndianLawAdvisor;
+    }
+    if (typeof require === "function") {
+      try {
+        return require("./context-advisor.js");
       } catch (_) {
         return null;
       }
@@ -614,6 +652,7 @@
           `</div>` +
           `<div>` +
             `<h3 class="row-title">${esc(spec.title)}</h3>` +
+            (spec.plainAnswer ? `<p class="row-plain">${esc(spec.plainAnswer)}</p>` : "") +
             `<p class="row-citation">${esc(spec.citation)}</p>` +
           `</div>` +
           `<span class="row-plus" aria-hidden="true">${isOpen ? "\u2212" : "+"}</span>` +
@@ -681,6 +720,7 @@
       placeTag: r.dept_label || r.dept || "",
       alertFlagsHtml: alertFlags,
       title: r.claim || "",
+      plainAnswer: r.plain_answer || "",
       citation: r.law_citation || "",
       leftDetailLabel: "What the Law Actually Says",
       leftDetailBody: r.statutory_rule || "",
@@ -766,6 +806,30 @@
     return t;
   }
 
+  function tokenizeField(str) {
+    const clean = String(str || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    const parts = clean ? clean.split(" ") : [];
+    const words = new Set();
+    for (let i = 0; i < parts.length; i++) {
+      const w = parts[i];
+      words.add(w);
+      const st = stemToken(w);
+      if (st.length >= 3) words.add(st);
+    }
+    return { words: words, padded: " " + clean + " " };
+  }
+
+  function fieldMatchesCandidate(field, cand) {
+    const c = String(cand || "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (!c) return false;
+    if (c.indexOf(" ") !== -1) {
+      return field.padded.indexOf(" " + c + " ") !== -1;
+    }
+    if (field.words.has(c)) return true;
+    const st = stemToken(c);
+    return st.length >= 3 && field.words.has(st);
+  }
+
   function searchRulesList(query, deptFilter, rulesList) {
     const source = Array.isArray(rulesList) ? rulesList : STATE.rules;
     const dept = deptFilter || "all";
@@ -774,24 +838,26 @@
     if (!q) return pool;
 
     const qNorm = normalizeTrapSpelling(q);
-    const qNoHyphen = q.replace(/-/g, " ").replace(/\s+/g, " ");
-    const qNormNoHyphen = qNorm.replace(/-/g, " ").replace(/\s+/g, " ");
+    const qClean = q.replace(/[^a-z0-9]+/g, " ").trim();
+    const qNormClean = qNorm.replace(/[^a-z0-9]+/g, " ").trim();
+    const qPadded = " " + qClean + " ";
+    const qNormPadded = " " + qNormClean + " ";
 
-    const rawTokens = q.split(/[^a-z0-9.\-\/]+/).filter(Boolean);
-    let tokens = rawTokens.filter(function (t) { return !SEARCH_STOPWORDS.has(t); });
+    const rawTokens = qClean ? qClean.split(" ") : [];
+    let tokens = rawTokens.filter(function (t) { return t.length >= 2 && !SEARCH_STOPWORDS.has(t); });
     if (!tokens.length) tokens = rawTokens;
 
-    const boostedRuleIds = new Set();
+    const boostedRank = new Map();
     for (let pi = 0; pi < TRAP_PHRASE_MAP.length; pi++) {
       const entry = TRAP_PHRASE_MAP[pi];
       let matchedPhrase = false;
       for (let pj = 0; pj < entry.phrases.length; pj++) {
-        const ph = entry.phrases[pj];
+        const ph = entry.phrases[pj].replace(/[^a-z0-9]+/g, " ").trim();
         if (
-          qNoHyphen === ph ||
-          qNormNoHyphen === ph ||
-          qNoHyphen.includes(ph) ||
-          qNormNoHyphen.includes(ph)
+          qClean === ph ||
+          qNormClean === ph ||
+          qPadded.indexOf(" " + ph + " ") !== -1 ||
+          qNormPadded.indexOf(" " + ph + " ") !== -1
         ) {
           matchedPhrase = true;
           break;
@@ -799,49 +865,57 @@
       }
       if (matchedPhrase) {
         for (let ri = 0; ri < entry.ruleIds.length; ri++) {
-          boostedRuleIds.add(entry.ruleIds[ri]);
+          const rid = entry.ruleIds[ri];
+          const bScore = ri === 0 ? 260 : 190;
+          if ((boostedRank.get(rid) || 0) < bScore) boostedRank.set(rid, bScore);
         }
       }
+    }
+
+    const scenarioBoost = new Map();
+    const advisorApi = getAdvisorApi();
+    if (advisorApi && typeof advisorApi.detectScenario === "function") {
+      try {
+        const scen = advisorApi.detectScenario(q, []);
+        if (scen && !scen.isUniversal && Array.isArray(scen.linkedRuleIds)) {
+          for (let si = 0; si < scen.linkedRuleIds.length; si++) {
+            const rid = scen.linkedRuleIds[si];
+            const bScore = si === 0 ? 35 : 25;
+            if ((scenarioBoost.get(rid) || 0) < bScore) scenarioBoost.set(rid, bScore);
+          }
+        }
+      } catch (_) {}
     }
 
     const scored = [];
 
     for (let i = 0; i < pool.length; i++) {
       const r = pool[i];
-      const claim = (r.claim || "").toLowerCase();
-      const kwArr = (r.keywords || []).concat(r.search_tags || []);
-      const kws = kwArr.join(" ").toLowerCase();
-      const deptLbl = (r.dept_label || "").toLowerCase();
-      const cite = (r.law_citation || "").toLowerCase();
-      const body = ((r.statutory_rule || "") + " " + (r.sc_or_regulator_mandate || "")).toLowerCase();
-      const full = `${claim} ${kws} ${deptLbl} ${cite} ${body}`;
-      const fullNoHyphen = full.replace(/-/g, " ");
-      const claimNoHyphen = claim.replace(/-/g, " ");
-      const kwsNoHyphen = kws.replace(/-/g, " ");
+      const claimF = tokenizeField((r.claim || "") + " " + (r.plain_answer || ""));
+      const kwsF = tokenizeField((r.keywords || []).concat(r.search_tags || []).join(" "));
+      const metaF = tokenizeField((r.dept_label || "") + " " + (r.law_citation || ""));
+      const bodyF = tokenizeField((r.statutory_rule || "") + " " + (r.sc_or_regulator_mandate || ""));
 
       let score = 0;
       let matchedTokens = 0;
-      const isPhraseBoosted = boostedRuleIds.has(r.id);
+      const boostVal = boostedRank.get(r.id) || 0;
+      const scenVal = scenarioBoost.get(r.id) || 0;
+      const isBoosted = boostVal > 0;
 
-      if (isPhraseBoosted) {
-        score += 220;
+      if (isBoosted) {
+        score += boostVal;
+      } else if (scenVal > 0) {
+        score += scenVal;
       }
 
-      if (
-        claim.includes(q) || claimNoHyphen.includes(qNoHyphen) ||
-        claim.includes(qNorm) || claimNoHyphen.includes(qNormNoHyphen)
-      ) {
-        score += 100;
-      } else if (
-        kws.includes(q) || kwsNoHyphen.includes(qNoHyphen) ||
-        kws.includes(qNorm) || kwsNoHyphen.includes(qNormNoHyphen)
-      ) {
-        score += 80;
-      } else if (
-        full.includes(q) || fullNoHyphen.includes(qNoHyphen) ||
-        full.includes(qNorm) || fullNoHyphen.includes(qNormNoHyphen)
-      ) {
-        score += 50;
+      if (qClean.length >= 3) {
+        if (fieldMatchesCandidate(claimF, qClean) || fieldMatchesCandidate(claimF, qNormClean)) {
+          score += 100;
+        } else if (fieldMatchesCandidate(kwsF, qClean) || fieldMatchesCandidate(kwsF, qNormClean)) {
+          score += 80;
+        } else if (fieldMatchesCandidate(bodyF, qClean) || fieldMatchesCandidate(bodyF, qNormClean)) {
+          score += 45;
+        }
       }
 
       for (let ti = 0; ti < tokens.length; ti++) {
@@ -871,12 +945,11 @@
 
         let bestTokScore = 0;
         cands.forEach(function (c) {
-          const cNoHyphen = c.replace(/-/g, " ");
           let ts = 0;
-          if (kws.includes(c) || kwsNoHyphen.includes(cNoHyphen)) ts = 25;
-          else if (claim.includes(c) || claimNoHyphen.includes(cNoHyphen)) ts = 20;
-          else if (deptLbl.includes(c) || cite.includes(c)) ts = 12;
-          else if (body.includes(c) || body.replace(/-/g, " ").includes(cNoHyphen)) ts = 8;
+          if (fieldMatchesCandidate(kwsF, c)) ts = 26;
+          else if (fieldMatchesCandidate(claimF, c)) ts = 22;
+          else if (fieldMatchesCandidate(metaF, c)) ts = 14;
+          else if (fieldMatchesCandidate(bodyF, c)) ts = 8;
           if (ts > 0) {
             if (c === tok || c === uk) ts += 4;
             if (ts > bestTokScore) bestTokScore = ts;
@@ -889,20 +962,36 @@
         }
       }
 
-      if (isPhraseBoosted && matchedTokens < tokens.length) {
+      if (isBoosted && matchedTokens < tokens.length) {
         matchedTokens = tokens.length;
       }
 
-      if (matchedTokens > 0) {
+      if (matchedTokens > 0 || (scenVal > 0 && tokens.length <= 2)) {
         if (matchedTokens === tokens.length) score += 60;
-        else score += Math.round((matchedTokens / tokens.length) * 30);
-        scored.push({ rule: r, score: score, matchedTokens: matchedTokens });
+        else score += Math.round((matchedTokens / Math.max(1, tokens.length)) * 30);
+        scored.push({ rule: r, score: score, matchedTokens: matchedTokens, isBoosted: isBoosted });
       }
     }
 
     scored.sort(function (a, b) {
+      if (b.isBoosted !== a.isBoosted) return b.isBoosted ? 1 : -1;
       return (b.matchedTokens - a.matchedTokens) || (b.score - a.score);
     });
+
+    // Precision threshold: when multi-token query has strong matches, drop noisy 1-token tail
+    if (tokens.length >= 2 && scored.length > 0) {
+      const hasStrong = scored[0].isBoosted || scored[0].matchedTokens >= 2;
+      if (hasStrong) {
+        const minTok = Math.min(2, tokens.length);
+        const filtered = scored.filter(function (x) {
+          return x.isBoosted || x.matchedTokens >= minTok || x.score >= 45;
+        });
+        if (filtered.length > 0) {
+          return filtered.slice(0, 10).map(function (x) { return x.rule; });
+        }
+      }
+    }
+
     return scored.map(function (x) { return x.rule; });
   }
 
@@ -986,6 +1075,7 @@
 
     STATE.lastCheckerMatches = filtered.slice();
     updateCheckerCrossPromoLink(qRaw, totalBinding);
+    renderAdvisorForPanel("checker", qRaw, filtered, []);
 
     if (autoExpandFirst && filtered.length > 0) {
       STATE.openCards.add(filtered[0].id);
@@ -994,7 +1084,7 @@
     const countEl = $("results-count");
     if (countEl) {
       countEl.textContent = usedSemantic
-        ? `Semantic Local AI matched ${filtered.length} closest of ${STATE.rules.length} checks`
+        ? `Smart Meaning Match found ${filtered.length} closest of ${STATE.rules.length} checks`
         : `${filtered.length} of ${STATE.rules.length} checks · ${totalBinding.toLocaleString()} total laws`;
     }
 
@@ -1005,10 +1095,10 @@
       list.innerHTML =
         `<div class="empty-state">` +
           `<h3>No common trap guide matched &ldquo;${esc(qRaw)}&rdquo;.</h3>` +
-          `<p>Search across all <strong>${totalBinding.toLocaleString()} active Indian laws</strong> (Central, Constitution, 36 States &amp; UTs, and Regulators), run On-Device Semantic AI, or draft a custom ₹10 RTI.</p>` +
+          `<p>Search across all <strong>${totalBinding.toLocaleString()} active Indian laws</strong> (Central, Constitution, 36 States &amp; UTs, and Regulators), run Smart Meaning Match, or draft a custom ₹10 RTI.</p>` +
           `<div class="row-actions">` +
             `<button type="button" class="btn-primary" data-action="jump-million">Search All ${totalBinding.toLocaleString()} Laws${svgIcon("ic-arrow-r", "arrow-right")}</button>` +
-            `<button type="button" class="btn-secondary" data-action="try-semantic-ai">Try Semantic Local AI</button>` +
+            `<button type="button" class="btn-secondary" data-action="try-semantic-ai">Try Smart Meaning Match</button>` +
             `<button type="button" class="btn-secondary" data-action="switch-rti">Write a Custom ₹10 RTI</button>` +
           `</div>` +
         `</div>`;
@@ -1074,6 +1164,284 @@
   }
 
   // ==========================================================================
+  // INTERACTIVE "IS IT LEGAL?" CONTEXT-GATHERING ANSWER CARD
+  // ==========================================================================
+  function advisorVerdictClass(vType) {
+    if (vType === "illegal") return "verdict-ban";
+    if (vType === "legal") return "verdict-right";
+    return "verdict-cond";
+  }
+
+  function buildAdvisorCardHtml(scenario, res, answers, panel) {
+    if (!scenario || !res) return "";
+    const ans = answers && typeof answers === "object" ? answers : {};
+    const vClass = advisorVerdictClass(res.verdictType);
+    const qs = Array.isArray(scenario.questions) ? scenario.questions : [];
+    const qsHtml = qs.length
+      ? `<div class="adv-qs">` +
+          `<div class="section-kicker">Clarify your situation (tap to update answer)</div>` +
+          qs.map(function (q) {
+            const curVal = ans[q.id];
+            const optsHtml = (q.options || []).map(function (opt) {
+              const val = opt.value !== undefined ? opt.value : opt.val;
+              const isSel = curVal === val;
+              return (
+                `<button type="button" class="adv-opt${isSel ? " active" : ""}" ` +
+                  `data-adv-action="answer" data-adv-qid="${esc(q.id)}" data-adv-val="${esc(val)}" ` +
+                  `aria-pressed="${isSel ? "true" : "false"}">${esc(opt.label)}</button>`
+              );
+            }).join("");
+            return `<div class="adv-q"><span class="adv-ql">${esc(q.prompt || q.label || "")}</span><div class="adv-opts" role="group" aria-label="${esc(q.prompt || q.id)}">${optsHtml}</div></div>`;
+          }).join("") +
+        `</div>`
+      : "";
+
+    const steps = Array.isArray(res.actionSteps) ? res.actionSteps : [];
+    const stepsHtml = steps.length
+      ? `<div><div class="section-kicker">Action Steps</div><ol class="adv-steps">${steps.map(function (s) { return `<li>${esc(s)}</li>`; }).join("")}</ol></div>`
+      : "";
+
+    const helps = Array.isArray(res.helplines) ? res.helplines : [];
+    const helpsHtml = helps.length
+      ? `<div class="adv-helps"><span class="t-meta">Toll-Free Helplines</span>` +
+          helps.map(function (h) {
+            const numClean = String(h.number || "").replace(/[^0-9+]/g, "");
+            if (!numClean) return "";
+            return `<a class="adv-tel" href="tel:${esc(numClean)}">${esc(h.label)}: ${esc(h.number)}</a>`;
+          }).join("") +
+        `</div>`
+      : "";
+
+    const whatToSayHtml = res.whatToSay
+      ? `<div class="script-band">` +
+          `<div><div class="section-kicker">What to Say Right Now</div><p class="script-quote">&ldquo;${esc(res.whatToSay)}&rdquo;</p></div>` +
+          `<button type="button" class="btn-secondary" data-adv-action="copy-script">${svgIcon("ic-copy", "icon-svg-sm")}Copy Script</button>` +
+        `</div>`
+      : "";
+
+    const doNotHtml = res.doNot
+      ? `<div><div class="section-kicker guidance-warn">Do NOT Do This</div><p class="adv-exp">${esc(res.doNot)}</p></div>`
+      : "";
+
+    return (
+      `<article class="adv-card" data-adv-panel="${esc(panel || "checker")}" data-adv-scenario="${esc(res.scenarioId || scenario.id || "")}">` +
+        `<div class="adv-head">` +
+          `<span class="verdict-mark ${esc(vClass)}">${esc(res.verdictLabel || "IT DEPENDS - CHECK CONDITIONS")}</span>` +
+          `<span class="t-meta">${esc(res.scenarioTitle || scenario.title || "Legal Context Check")}</span>` +
+        `</div>` +
+        `<h3 class="adv-h">${esc(res.headline || "")}</h3>` +
+        qsHtml +
+        `<div>` +
+          `<p class="adv-exp">${esc(res.explanation || "")}</p>` +
+          (res.keyLaw ? `<p class="adv-law">Exact Law: ${esc(res.keyLaw)}</p>` : "") +
+        `</div>` +
+        whatToSayHtml +
+        stepsHtml +
+        doNotHtml +
+        helpsHtml +
+        `<div class="row-actions">` +
+          `<button type="button" class="btn-primary" data-adv-action="draft-rti">Draft ₹10 RTI</button>` +
+          `<button type="button" class="btn-danger" data-adv-action="bribe-shield">Bribe Shield</button>` +
+        `</div>` +
+      `</article>`
+    );
+  }
+
+  function renderAdvisorForPanel(panel, query, matchedRules, matchedStatutes) {
+    const p = panel === "million" ? "million" : "checker";
+    const mountId = p === "million" ? "advisor-mount-mil" : "advisor-mount";
+    const mount = $(mountId);
+    const q = String(query || "").trim();
+    if (!q) {
+      if (mount) mount.innerHTML = "";
+      if (STATE.advisorLastResult && STATE.advisorLastResult.panel === p) {
+        STATE.advisorLastResult = null;
+      }
+      return null;
+    }
+
+    const advisorApi = getAdvisorApi();
+    if (!advisorApi || typeof advisorApi.detectScenario !== "function" || typeof advisorApi.evaluateAdvisor !== "function") {
+      return null;
+    }
+
+    const rulesArr = Array.isArray(matchedRules) ? matchedRules : [];
+    const statArr = Array.isArray(matchedStatutes) ? matchedStatutes : [];
+    const scenario = advisorApi.detectScenario(q, rulesArr);
+    if (!scenario) return null;
+
+    if (scenario.id !== STATE.advisorScenarioId) {
+      STATE.advisorScenarioId = scenario.id;
+      STATE.advisorAnswers = {};
+    }
+
+    const res = advisorApi.evaluateAdvisor(q, STATE.advisorAnswers, rulesArr, statArr);
+    STATE.advisorLastResult = {
+      panel: p,
+      query: q,
+      scenario: scenario,
+      res: res,
+      matchedRules: rulesArr,
+      matchedStatutes: statArr
+    };
+
+    if (mount) {
+      mount.innerHTML = buildAdvisorCardHtml(scenario, res, STATE.advisorAnswers, p);
+      bindAdvisorMountEvents(p);
+    }
+    return res;
+  }
+
+  function getAdvisorContextSummary(panel) {
+    const cur = STATE.advisorLastResult;
+    const advisorApi = getAdvisorApi();
+    if (!cur || !cur.scenario || !advisorApi || typeof advisorApi.formatContextSummary !== "function") {
+      return "";
+    }
+    if (panel && cur.panel !== panel) return "";
+    return advisorApi.formatContextSummary(cur.scenario, STATE.advisorAnswers) || "";
+  }
+
+  function launchRtiFromAdvisor(res) {
+    if (!res) {
+      switchMode("rti");
+      return;
+    }
+    const firstRuleId = Array.isArray(res.linkedRuleIds)
+      ? res.linkedRuleIds.find(function (id) { return STATE.rulesById.has(id); })
+      : null;
+    const jCode = res.defaultJuris || "CENTRAL";
+
+    if (firstRuleId) {
+      const sel = $("rti-template");
+      if (sel) sel.value = firstRuleId;
+      applyRtiTemplate();
+      if ($("rti-jurisdiction")) {
+        $("rti-jurisdiction").value = jCode;
+        syncRtiAuthorityDefault(jCode);
+      }
+      updateRtiLetter();
+      saveRtiDraft();
+      switchMode("rti");
+      showToast("RTI pre-filled from your situation");
+      return;
+    }
+
+    if ($("rti-template")) $("rti-template").value = "";
+    if ($("rti-jurisdiction")) {
+      $("rti-jurisdiction").value = jCode;
+      syncRtiAuthorityDefault(jCode);
+    }
+    if ($("rti-questions")) {
+      $("rti-questions").value = [
+        `Certified copy of the rules, notifications, or SOPs governing: ${res.scenarioTitle || "this matter"} (${res.keyLaw || "applicable Indian law"}).`,
+        "Certified copy of all file notings, action-taken reports, and orders recorded on my complaint or application.",
+        "Name, designation, and official contact of the responsible officer and the First Appellate Authority."
+      ].join("\n");
+    }
+    updateRtiLetter();
+    saveRtiDraft();
+    switchMode("rti");
+    showToast("RTI pre-filled from your situation");
+  }
+
+  function launchCorruptionFromAdvisor(res) {
+    if (!res) {
+      switchMode("corruption");
+      return;
+    }
+    const firstRuleId = Array.isArray(res.linkedRuleIds)
+      ? res.linkedRuleIds.find(function (id) { return STATE.rulesById.has(id); })
+      : null;
+    const jCode = res.defaultJuris || "CENTRAL";
+
+    if (firstRuleId) {
+      const sel = $("cor-rule");
+      if (sel) sel.value = firstRuleId;
+      applyCorTemplate();
+    } else {
+      STATE.customCorCitation = res.keyLaw || "";
+      if ($("cor-rule")) $("cor-rule").value = "";
+      if ($("cor-facts")) {
+        $("cor-facts").value = `${res.headline || ""} Statutory basis: ${res.keyLaw || "Applicable Indian law"}.`;
+      }
+    }
+    if ($("cor-jurisdiction")) {
+      $("cor-jurisdiction").value = jCode;
+      syncCorForumDefault(jCode);
+    }
+    updateCorruptionDoc();
+    saveCorDraft();
+    switchMode("corruption");
+    showToast("Bribe Shield pre-filled from your situation");
+  }
+
+  function bindAdvisorMountEvents(panel) {
+    const p = panel === "million" ? "million" : "checker";
+    const mount = $(p === "million" ? "advisor-mount-mil" : "advisor-mount");
+    if (!mount || mount.getAttribute("data-adv-bound") === "1") return;
+    mount.setAttribute("data-adv-bound", "1");
+
+    mount.addEventListener("click", function (e) {
+      const actEl = e.target && e.target.closest ? e.target.closest("[data-adv-action]") : null;
+      if (!actEl) return;
+      const action = actEl.getAttribute("data-adv-action");
+      const cur = STATE.advisorLastResult;
+
+      if (action === "answer") {
+        const qId = actEl.getAttribute("data-adv-qid");
+        const val = actEl.getAttribute("data-adv-val");
+        if (!qId || !cur) return;
+        STATE.advisorAnswers[qId] = val;
+        renderAdvisorForPanel(cur.panel, cur.query, cur.matchedRules, cur.matchedStatutes);
+        return;
+      }
+      if (action === "copy-script" && cur && cur.res && cur.res.whatToSay) {
+        copyRaw(cur.res.whatToSay, "Polite legal script copied");
+        return;
+      }
+      if (action === "draft-rti") {
+        launchRtiFromAdvisor(cur ? cur.res : null);
+        return;
+      }
+      if (action === "bribe-shield") {
+        launchCorruptionFromAdvisor(cur ? cur.res : null);
+      }
+    });
+  }
+
+  function initHeroExamples() {
+    if (typeof document === "undefined") return;
+    const box = $("hero-examples");
+    if (!box) return;
+    const advisorApi = getAdvisorApi();
+    const examples = (advisorApi && Array.isArray(advisorApi.HERO_EXAMPLES) && advisorApi.HERO_EXAMPLES.length)
+      ? advisorApi.HERO_EXAMPLES
+      : [
+          "Police checking my phone",
+          "Traffic cop took bike keys",
+          "Landlord keeping deposit",
+          "Can I fight back in self-defence?",
+          "Employer not paying salary",
+          "Cheque bounced - what now?"
+        ];
+    box.innerHTML = examples.map(function (ex) {
+      return `<button type="button" class="hero-chip" data-hero-example="${esc(ex)}">${esc(ex)}</button>`;
+    }).join("");
+    if (box.getAttribute("data-examples-bound") !== "1") {
+      box.setAttribute("data-examples-bound", "1");
+      box.addEventListener("click", function (e) {
+        const chip = e.target && e.target.closest ? e.target.closest("[data-hero-example]") : null;
+        if (!chip) return;
+        const q = chip.getAttribute("data-hero-example") || "";
+        const heroIn = $("hero-search-input");
+        if (heroIn) heroIn.value = q;
+        handleHeroSearchSubmit();
+      });
+    }
+  }
+
+  // ==========================================================================
   // ON-DEVICE LOCAL AI ASSISTANT (PANELS 1 & 2, ZERO STARTUP COST, AS-10 HONEST)
   // ==========================================================================
   function hasPromptApi(caps) {
@@ -1082,18 +1450,26 @@
     return Boolean(caps.chromeBuiltIn && (caps.chromeBuiltIn.available || caps.chromeBuiltIn.downloadable));
   }
 
+  function getAiModelLabel(modelKey, fallback) {
+    const aiApi = getLocalAiApi();
+    if (aiApi && aiApi.MODELS && aiApi.MODELS[modelKey] && aiApi.MODELS[modelKey].name) {
+      return aiApi.MODELS[modelKey].name;
+    }
+    return fallback;
+  }
+
   function buildAiModelOptionsHtml(caps, selectedModel) {
     const sel = selectedModel || "instant";
     const opts = [
-      ["instant", "Instant Brief (0 MB, Offline)"]
+      ["instant", getAiModelLabel("instant", "Quick Answer (Instant, 0 MB)")]
     ];
     if (hasPromptApi(caps)) {
-      opts.push(["chrome-builtin", "Chrome Built-in AI (0 MB)"]);
+      opts.push(["chrome-builtin", getAiModelLabel("chrome-builtin", "Browser Built-in AI (Free, 0 MB)")]);
     }
     opts.push(
-      ["semantic", "MiniLM Semantic Search (~21 MB, CPU)"],
-      ["smollm2-135m", "SmolLM2 135M Local AI (~112 MB)"],
-      ["smollm2-360m", "SmolLM2 360M Local AI (~259 MB)"]
+      ["semantic", getAiModelLabel("semantic", "Smart Meaning Match (~21 MB, Free)")],
+      ["smollm2-135m", getAiModelLabel("smollm2-135m", "Private On-Device AI - Fast (~112 MB)")],
+      ["smollm2-360m", getAiModelLabel("smollm2-360m", "Private On-Device AI - Detailed (~259 MB)")]
     );
     return opts.map(function (item) {
       const val = item[0];
@@ -1106,7 +1482,7 @@
     const p = panel === "million" ? "million" : "checker";
     const statusTxt = STATE.aiSelectedModel === "instant"
       ? "0 MB Instant"
-      : (caps && caps.hasWebGPU ? "WebGPU" : "WASM");
+      : "Ready · Private";
     return (
       `<div class="ai-bar" data-ai-panel="${esc(p)}">` +
         `<div class="ai-bar-head">` +
@@ -1159,12 +1535,8 @@
       if (STATE.aiBusyPanel !== p) {
         if (STATE.aiSelectedModel === "instant") {
           setAiStatus(p, "0 MB Instant");
-        } else if (STATE.aiSelectedModel === "chrome-builtin") {
-          setAiStatus(p, "Ready");
-        } else if (STATE.aiSelectedModel === "semantic") {
-          setAiStatus(p, "WASM");
         } else {
-          setAiStatus(p, STATE.aiCaps && STATE.aiCaps.hasWebGPU ? "WebGPU" : "WASM");
+          setAiStatus(p, "Ready · Private");
         }
       }
     });
@@ -1321,8 +1693,7 @@
         if (!evt || !STATE.aiBusyPanel) return;
         if (evt.status === "ready") {
           hideAiProgress(STATE.aiBusyPanel);
-          const bk = evt.backend === "webgpu" ? "WebGPU" : (evt.backend === "wasm" ? "WASM" : "Ready");
-          setAiStatus(STATE.aiBusyPanel, bk);
+          setAiStatus(STATE.aiBusyPanel, "Ready · Private");
         }
       }
     });
@@ -1331,10 +1702,7 @@
 
   function formatBackendLabel(backend, modelKey) {
     if (modelKey === "instant" || backend === "local-js") return "0 MB Instant";
-    if (backend === "webgpu") return "WebGPU";
-    if (backend === "wasm") return "WASM";
-    if (backend === "chrome-prompt-api") return "Chrome AI";
-    return "Ready";
+    return "Ready · Private";
   }
 
   async function runLocalAi(panel, forcedModelKey) {
@@ -1370,11 +1738,26 @@
 
     const drawer = $("ai-drawer-" + p);
     const outputEl = $("ai-output-" + p);
+
+    if (!q) {
+      if (drawer) drawer.hidden = false;
+      if (outputEl) {
+        outputEl.textContent = "Type your question above first (e.g. 'can police check my phone') so the on-device assistant can answer it.";
+      }
+      renderAiSources(p, []);
+      setAiStatus(p, "Ready · Private");
+      const targetIn = p === "checker" ? $("search-input") : $("mil-search");
+      if (targetIn && typeof targetIn.focus === "function") targetIn.focus();
+      return;
+    }
+
     if (drawer) drawer.hidden = false;
     if (outputEl) outputEl.textContent = modelKey === "instant" ? "" : "Preparing on-device explanation…";
 
     setAiBusyState(p, true);
     hideAiProgress(p);
+
+    const contextSummary = getAdvisorContextSummary(p);
 
     try {
       const client = ensureLocalAiClient();
@@ -1382,10 +1765,10 @@
 
       let matches = collectGroundedMatches(p);
 
-      // Semantic Mode: rank rules/cards locally via MiniLM-L6-v2 (~21 MB WASM) and surface hits!
+      // Smart Meaning Match: rank rules/cards locally on device (~21 MB) and surface hits!
       if (modelKey === "semantic") {
-        setAiStatus(p, "Semantic WASM…");
-        const queryForSem = q || (p === "checker" ? "citizen legal rights police traffic rti" : "indian citizen legal rights");
+        setAiStatus(p, "Matching locally…");
+        const queryForSem = q;
         if (p === "checker" && STATE.rules.length > 0) {
           const ruleDocs = STATE.rules.map(function (r) {
             return {
@@ -1451,16 +1834,17 @@
           }
         }
 
-        const semBrief = aiApi.buildDeterministicBrief(q, matches);
+        const semBrief = aiApi.buildDeterministicBrief(q, matches, contextSummary);
         if (outputEl) outputEl.textContent = semBrief.text;
         renderAiSources(p, matches);
-        setAiStatus(p, "WASM");
+        setAiStatus(p, "Ready · Private");
         return;
       }
 
-      // Deterministic 0 MB Instant / Chrome Built-in / SmolLM2 135M / SmolLM2 360M
+      // Deterministic 0 MB Quick Answer / Browser Built-in / Private On-Device AI
       const res = await client.explain(q, matches, {
         modelKey: modelKey,
+        contextSummary: contextSummary,
         onProgress: function (evt) {
           updateAiProgress(p, evt);
         },
@@ -1485,7 +1869,7 @@
       if (modelKey !== "instant" && matches.length > 0 && !usedFallback) {
         const check = aiApi.validateGroundedOutput(finalText, matches);
         if (!check || !check.valid) {
-          finalText = aiApi.buildDeterministicBrief(q, matches).text;
+          finalText = aiApi.buildDeterministicBrief(q, matches, contextSummary).text;
           usedFallback = true;
         } else if (check.cleanedText) {
           finalText = check.cleanedText;
@@ -1505,7 +1889,7 @@
     } catch (_) {
       hideAiProgress(p);
       const fallbackMatches = collectGroundedMatches(p);
-      const fallbackBrief = aiApi.buildDeterministicBrief(q, fallbackMatches);
+      const fallbackBrief = aiApi.buildDeterministicBrief(q, fallbackMatches, contextSummary);
       if (outputEl) outputEl.textContent = fallbackBrief.text;
       renderAiSources(p, fallbackMatches);
       setAiStatus(p, "Verified fallback shown to keep citations exact");
@@ -1531,7 +1915,7 @@
     STATE.aiHasCachedWeights = false;
     syncAiClearButtons();
     ["checker", "million"].forEach(function (p) {
-      setAiStatus(p, STATE.aiSelectedModel === "instant" ? "0 MB Instant" : "Ready");
+      setAiStatus(p, STATE.aiSelectedModel === "instant" ? "0 MB Instant" : "Ready · Private");
     });
     if (aiApi) showToast("Local AI model cache cleared");
   }
@@ -1623,7 +2007,7 @@
             if (sel && !sel.querySelector('option[value="chrome-builtin"]')) {
               const opt = document.createElement("option");
               opt.value = "chrome-builtin";
-              opt.textContent = "Chrome Built-in AI (0 MB)";
+              opt.textContent = getAiModelLabel("chrome-builtin", "Browser Built-in AI (Free, 0 MB)");
               sel.insertBefore(opt, sel.options[1] || null);
             }
           });
@@ -2157,6 +2541,8 @@
     }
 
     renderMilCardsList(slug, items, placeName);
+    const milQ = $("mil-search") ? $("mil-search").value.trim() : "";
+    renderAdvisorForPanel("million", milQ, milQ ? searchRulesList(milQ, "all", STATE.rules) : [], items);
     if (scrollToRowIdx !== null) {
       scrollToElementId("mil-card-" + scrollToRowIdx);
     }
@@ -2701,7 +3087,7 @@ ${phone}`
       if (feeInfo.exempt) {
         portalBtn.innerHTML = `Copy RTI &amp; Open Official Portal (₹0)${svgIcon("ic-ext", "arrow-diag")}`;
       } else if (feeInfo.portalSupportsUpi) {
-        portalBtn.innerHTML = `Copy RTI &amp; Pay ${esc(feeInfo.displayAmount)} via Portal UPI${svgIcon("ic-ext", "arrow-diag")}`;
+        portalBtn.innerHTML = `Copy RTI &amp; Open Official Portal UPI (${esc(feeInfo.displayAmount)})${svgIcon("ic-ext", "arrow-diag")}`;
       } else {
         portalBtn.innerHTML = `Copy RTI &amp; Open Official Portal (${esc(feeInfo.displayAmount)})${svgIcon("ic-ext", "arrow-diag")}`;
       }
@@ -2711,7 +3097,7 @@ ${phone}`
       if (feeInfo.exempt) {
         mobilePayBtn.textContent = "Copy RTI & Open Portal (₹0)";
       } else if (feeInfo.portalSupportsUpi) {
-        mobilePayBtn.textContent = `Copy RTI & Pay ${feeInfo.displayAmount} UPI`;
+        mobilePayBtn.textContent = `Copy RTI & Open Portal UPI (${feeInfo.displayAmount})`;
       } else {
         mobilePayBtn.textContent = `Copy RTI & Open Portal (${feeInfo.displayAmount})`;
       }
@@ -3292,13 +3678,36 @@ ${contact}`
     if (typeof saved.customCorCitation === "string") STATE.customCorCitation = saved.customCorCitation;
   }
 
+  function syncRtiAuthorityDefault(jCode) {
+    const authEl = $("rti-authority");
+    if (!authEl) return;
+    const isCentral = !jCode || jCode === "CENTRAL";
+    const targetDef = isCentral ? DEFAULT_CENTRAL_RTI_AUTHORITY : DEFAULT_STATE_RTI_AUTHORITY;
+    authEl.placeholder = targetDef;
+    const cur = authEl.value.trim();
+    if (!cur || cur === DEFAULT_CENTRAL_RTI_AUTHORITY || cur === DEFAULT_STATE_RTI_AUTHORITY || cur === "RTO / Public Authority") {
+      authEl.value = targetDef;
+    }
+  }
+
+  function syncCorForumDefault(jCode) {
+    const forumEl = $("cor-forum");
+    if (!forumEl) return;
+    const isCentral = !jCode || jCode === "CENTRAL";
+    if (isCentral && forumEl.value === "ACB") {
+      forumEl.value = "CVC";
+    } else if (!isCentral && forumEl.value === "CVC") {
+      forumEl.value = "ACB";
+    }
+  }
+
   function clearCorDraft() {
     removeStorage(COR_DRAFT_KEY);
     const today = getTodayLocalISO();
     STATE.customCorCitation = "";
     if ($("cor-rule")) $("cor-rule").value = "";
     if ($("cor-jurisdiction")) $("cor-jurisdiction").value = "CENTRAL";
-    if ($("cor-forum")) $("cor-forum").value = "ACB";
+    if ($("cor-forum")) $("cor-forum").value = "CVC";
     if ($("cor-name")) $("cor-name").value = "";
     if ($("cor-contact")) $("cor-contact").value = "";
     if ($("cor-office")) $("cor-office").value = "";
@@ -3538,6 +3947,9 @@ ${contact}`
     const options = opts || {};
     STATE.view = "landing";
     closeMobileDrawer(false);
+
+    const heroIn = $("hero-search-input");
+    if (heroIn) heroIn.value = "";
 
     if (typeof document !== "undefined" && document.body) {
       document.body.dataset.view = "landing";
@@ -4245,6 +4657,7 @@ ${contact}`
       const el = $(id);
       if (el) {
         const handler = function () {
+          if (id === "rti-jurisdiction") syncRtiAuthorityDefault(el.value);
           updateRtiLetter();
           saveRtiDraft();
         };
@@ -4359,6 +4772,7 @@ ${contact}`
       const el = $(id);
       if (el) {
         const handler = function () {
+          if (id === "cor-jurisdiction") syncCorForumDefault(el.value);
           updateCorruptionDoc();
           saveCorDraft();
         };
@@ -4497,6 +4911,8 @@ ${contact}`
     if ($("rti-date")) $("rti-date").value = today;
     if ($("bribe-date")) $("bribe-date").value = today;
     if ($("rti-questions")) $("rti-questions").value = DEFAULT_RTI_QUESTIONS.join("\n");
+    syncRtiAuthorityDefault($("rti-jurisdiction") ? $("rti-jurisdiction").value : "CENTRAL");
+    syncCorForumDefault($("cor-jurisdiction") ? $("cor-jurisdiction").value : "CENTRAL");
   }
 
   function hydrateData(rulesData, repealedData, jurisdictionsData, manifestData) {
@@ -4564,6 +4980,7 @@ ${contact}`
     if (STATE.booted) return;
     STATE.booted = true;
     bindEvents();
+    initHeroExamples();
     initLocalAiMounts();
     if (typeof window !== "undefined" && window.location && window.location.hash) {
       applyHashFromLocation();
@@ -4616,6 +5033,8 @@ ${contact}`
       stemToken: stemToken,
       searchRulesList: searchRulesList,
       filterRules: filterRules,
+      buildAdvisorCardHtml: buildAdvisorCardHtml,
+      renderAdvisorForPanel: renderAdvisorForPanel,
       buildAiBarHtml: buildAiBarHtml,
       collectGroundedMatches: collectGroundedMatches,
       initLocalAiMounts: initLocalAiMounts,

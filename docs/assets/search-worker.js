@@ -214,17 +214,17 @@ const LEGALESE_MAP = [
   [/\bnotwithstanding anything in\b/gi, "even if it conflicts with"],
   [/\bnotwithstanding anything to the contrary\b/gi, "even if another rule says the opposite"],
   [/\bfor the time being in force\b/gi, "currently active"],
-  [/\bfor the avoidance of doubt,?\s*it is hereby declared that\b/gi, "to make it clear,"],
+  [/\bfor the avoidance of doubt,?\s*it is hereby declared that\b/gi, "To make it clear,"],
   [/\bwithout prejudice to the generality of the foregoing\b/gi, "without limiting the general rule above"],
   [/\bwithout prejudice to the provisions contained in\b/gi, "without taking away the rules in"],
   [/\bwithout prejudice to\b/gi, "without taking away"],
   [/\bsubject to the provisions of\b/gi, "following the rules of"],
   [/\bsave as otherwise provided\b/gi, "unless stated otherwise"],
   [/\bsave as expressly provided\b/gi, "unless clearly stated otherwise"],
-  [/\bprovided further that\b/gi, "Extra condition:"],
-  [/\bprovided also that\b/gi, "Extra condition:"],
-  [/\bprovided always that\b/gi, "Important condition:"],
-  [/\bprovided that\b/gi, "Exception / condition:"],
+  [/\bprovided further that[,:\s]*/gi, "Extra condition: "],
+  [/\bprovided also that[,:\s]*/gi, "Extra condition: "],
+  [/\bprovided always that[,:\s]*/gi, "Important condition: "],
+  [/\bprovided that[,:\s]*/gi, "Note (exception): "],
   [/\bshall be punishable with imprisonment for a term which may extend to\b/gi, "can be punished with jail up to"],
   [/\bimprisonment for a term which may extend to\b/gi, "jail up to"],
   [/\bimprisonment for a term which shall not be less than\b/gi, "mandatory jail of at least"],
@@ -234,6 +234,7 @@ const LEGALESE_MAP = [
   [/\bshall be liable to\b/gi, "can face"],
   [/\bshall not be deemed to be an offence\b/gi, "is NOT treated as a crime"],
   [/\bshall not be an offence\b/gi, "is NOT a crime (legally permitted)"],
+  [/\bshall be an offence\b/gi, "is a crime"],
   [/\bnothing is an offence which is done\b/gi, "it is NOT a crime if done"],
   [/\bnothing is an offence\b/gi, "it is NOT a crime"],
   [/\bshall not be punishable\b/gi, "cannot be punished"],
@@ -243,7 +244,20 @@ const LEGALESE_MAP = [
   [/\bshall be deemed to be\b/gi, "is legally treated as"],
   [/\bbe deemed to be\b/gi, "count as"],
   [/\bshall be entitled to\b/gi, "has the legal right to"],
+  [/\bshall not be entitled to\b/gi, "is not entitled to"],
   [/\bshall not be disqualified\b/gi, "cannot be disqualified"],
+  [/\bno suit(?:,?\s*prosecution)?(?:,?\s*or other legal proceedings?)?\s+shall lie\b/gi, "no court case can be filed"],
+  [/\bshall not subsist\b/gi, "does not apply"],
+  [/\bshall not carry (any )?interest\b/gi, "does not earn $1interest"],
+  [/\bshall not be eligible\b/gi, "is not eligible"],
+  [/\bshall not affect\b/gi, "does not affect"],
+  [/\bshall not apply\b/gi, "does not apply"],
+  [/\bshall not exceed\b/gi, "cannot exceed"],
+  [/\bshall not be called in question\b/gi, "cannot be challenged"],
+  [/\bshall not be valid\b/gi, "is not valid"],
+  [/\bshall not be construed\b/gi, "should not be read"],
+  [/\bshall not be required\b/gi, "is not required"],
+  [/\bshall not be less than\b/gi, "cannot be less than"],
   [/\bnothing in (this [a-zA-Z\-]{2,20}|any [a-zA-Z\-]{2,20}(?:\s+[a-zA-Z\-]{2,20}){0,2})\s+shall\b/gi, "nothing in $1 can"],
   [/\bno person shall\b/gi, "nobody is allowed to"],
   [/\bno citizen shall\b/gi, "no citizen can"],
@@ -252,6 +266,7 @@ const LEGALESE_MAP = [
   [/\bshall\b/gi, "must"],
   [/\bmay,\s*by notification in the official gazette,\s*/gi, "can officially announce and "],
   [/\bby notification in the official gazette\b/gi, "by official government notice"],
+  [/\bas may be prescribed by (?:the )?rules\b/gi, "as set out in the official rules"],
   [/\bas may be prescribed\b/gi, "as set out in the official rules"],
   [/\bhereinafter referred to as\b/gi, "called"],
   [/\bin contravention of\b/gi, "breaking"],
@@ -277,7 +292,7 @@ const LEGALESE_MAP = [
   [/\btherein\b/gi, "in it"],
   [/\bthereto\b/gi, "to it"],
   [/\btherefor\b/gi, "for it"],
-  [/\bthereby\b/gi, "by doing that"],
+  [/\bthereby\b/gi, "as a result"],
   [/\btherefrom\b/gi, "from it"],
   [/\bthereon\b/gi, "on it"],
   [/\bthereupon\b/gi, "after that"],
@@ -305,14 +320,23 @@ const LEGALESE_MAP = [
   [/\bde novo\b/gi, "from the beginning"],
   [/\bultra vires\b/gi, "beyond legal authority"],
   [/\bin camera\b/gi, "in private"],
+  [/\bex-officio(?=\s+[a-zA-Z])/gi, "official-post"],
   [/\bex-officio\b/gi, "by holding that official post"],
   [/\bpro rata\b/gi, "in proportion"],
   [/\bmutually\b/gi, "together"]
 ];
 
-const FLAGSHIP_CITIZEN_ACT_RE = /(constitution of india|bharatiya nagarik suraksha|bharatiya nyaya sanhita|bharatiya sakshya|right to information act|the motor vehicles act|passports act|consumer protection act|prevention of corruption act|information technology act, 2000|digital personal data protection|aadhaar|domestic violence act|dowry prohibition act|hindu marriage act|special marriage act|divorce act|code on wages|industrial disputes act, 1947|industrial relations code|minimum wages|maternity benefit|payment of gratuity|free and compulsory education|real estate \(regulation|negotiable instruments act|indian contract act|transfer of property act|delhi rent control act|public premises \(eviction|electricity act, 2003|environment \(protection\) act|air \(prevention and control of pollution\)|water \(prevention and control of pollution\)|maintenance and welfare of parents|sexual harassment of women at workplace|protection of children from sexual|prohibition of child marriage|prevention of cruelty to animals|copyright act|trade marks act|patents act|central goods and services tax act, 2017|income-tax act|food safety and standards|juvenile justice|mental healthcare act|transgender persons|rights of persons with disabilities|prevention of money-laundering|arbitration and conciliation|companies act, 2013|insolvency and bankruptcy code|banking regulation act|securities and exchange board|lokpal and lokayuktas|narcotic drugs and psychotropic|arms act, 1959|occupational safety, health)/i;
+const FLAGSHIP_CITIZEN_ACT_RE = /(constitution of india|bharatiya nagarik suraksha|bharatiya nyaya sanhita|bharatiya sakshya|right to information act|the motor vehicles act|passports act|consumer protection act|prevention of corruption act|information technology act, 2000|digital personal data protection|aadhaar|domestic violence act|dowry prohibition act|hindu marriage act|special marriage act|divorce act|code on wages|industrial disputes act, 1947|industrial relations code|minimum wages|maternity benefit|payment of gratuity|free and compulsory education|real estate \(regulation|negotiable instruments act|indian contract act|transfer of property act|delhi rent control act|public premises \(eviction|electricity act, 2003|environment \(protection\) act|air \(prevention and control of pollution\)|water \(prevention and control of pollution\)|maintenance and welfare of parents|sexual harassment of women at workplace|protection of children from sexual|prohibition of child marriage|prevention of cruelty to animals|copyright act|trade marks act|patents act|central goods and services tax act, 2017|income-tax act|food safety and standards|juvenile justice|mental healthcare act|transgender persons|rights of persons with disabilities|prevention of money-laundering|arbitration and conciliation|companies act, 2013|insolvency and bankruptcy code|banking regulation act|payment and settlement systems|clinical establishments|university grants commission|securities and exchange board|lokpal and lokayuktas|narcotic drugs and psychotropic|arms act, 1959|occupational safety, health|carriage by air|bharatiya vayuyan)/i;
 
 const FLAGSHIP_ACT_EXCLUDE_RE = /(institutes of information technology|motor vehicles taxation|extension to jammu|banking and insurance companies)/i;
+
+const STATE_EVERYDAY_ACT_RE = /\b(rent|tenancy|shops and establishments|shops & establishments|police|municipal|municipality|municipal corporation|electricity|housing|apartment|lokayukta|clinical establishments|land revenue|consumer|motor vehicles|registration|stamp|fire|co-?operative|education|capitation|public health|town planning|slum|water supply|labour|minimum wages|moneylenders?|debt relief)\b/i;
+
+const STATE_ACT_EXCLUDE_RE = /\b(prisons?|salaries|allowances|disqualification|devaswom|fishermen|university|school of economics|statue of unity|tourism|irrigation|kaginele|legislative assembly|opposition|forest act|telegraph act)\b/i;
+
+const RBI_EVERYDAY_ACT_RE = /\b(upi|digital payment|payment|recovery agent|kyc|know your customer|credit card|debit card|atm|ombudsman|savings|cheque|customer|fair practice|basic savings|grievance|unauthorised|unauthorized|fraud|housing finance|microfinance|prepaid|wallet|neft|rtgs|imps|bharat bill|banking regulation)\b/i;
+
+const RBI_ACT_EXCLUDE_RE = /\b(asset reconstruction|securitisation|chief executive|managing director|whole-time director|statutory central auditor|core investment|standalone primary dealer)\b/i;
 
 const NICHE_MILITARY_SCHEDULE_ACT_RE = /\b(cantonments?|navy act|army act|air force|armed forces|coast guard|border security force|assam rifles|sashastra seema bal|indo-tibetan border|special protection group|intelligence organisations|national security guard|territorial army|reserve and auxiliary|military|naval|reorganisation act|land revenue and land reforms|extension of laws|assimilation of laws|repealing and amending|appropriation act|finance act|antarctic act|export \(quality control|validation act)\b/i;
 
@@ -324,6 +348,94 @@ const BOILERPLATE_TEXT_RE = /^(?:CHAPTER\s+[IVXLC]+\s+[A-Z\s]{0,30})?(?:1\.\s*Sh
 const LEGAL_EXCEPTION_CLAUSE_RE = /\b(nothing is an offence|shall not be an offence|shall not be deemed to be an offence|shall not be punishable)\b/i;
 const PRIVATE_DEFENCE_RIGHT_RE = /\bright of private defence\b/i;
 const NO_PRIVATE_DEFENCE_RE = /\b(no right of private defence|acts against which there is no right of private defence)\b/i;
+
+const OCR_DIACRITIC_RE = /[\u00C0-\u024F]/;
+const OCR_BROKEN_BRACKET_RE = /\]\s*\[|[a-zA-Z]\[[a-zA-Z]|\]\s+_[a-zA-Z]/;
+const OCR_NOISE_CHARS_RE = /[~\\<>|^]|:\d+:/;
+const OCR_LEADING_JUNK_RE = /^\s*[&·•~|_\\<>]/;
+const OCR_DIGIT_IN_WORD_RE = /\b(?:[a-z]{2,}\d+[a-z]*|[a-z]+\d+[a-z]{2,})\b/i;
+const OCR_LEGAL_ALNUM_OK_RE = /^(?:498a|14a|194[a-z]|143a|25[a-z]|65b|66[a-z]|376[a-z]+|354[a-z]|153a|295a|124a|120b|304[ab]|s\d+[a-z]?|sec\d+|art\d+|u\d+)$/i;
+const OCR_DOT_IN_WORD_RE = /\b[a-z]{1,4}\.[a-z]{3,}\b/;
+const OCR_STRAY_STAR_OR_L_RE = /\s\*\s|\(\s*l\s*\)|\biJ\b|\b[A-Z],\s*[a-z]{4,}\b|(?:^|\s)_[A-Za-z]|!'|to"\s|\b(?:a11|0f|1n|th1s)\b/i;
+const OCR_MID_WORD_CAP_RE = /\b[a-z]{2,}[A-Z][a-z]+\b/;
+const OCR_CAMEL_OK_RE = /^(?:iPhone|iPad|WhatsApp|DigiLocker|eCourts|eChallan|eFiling|eSign|mParivahan|uIdai|McDonald)$/i;
+
+function computeOcrNoiseScore(text) {
+  const s = String(text || "");
+  if (!s) return 0;
+  let noise = 0;
+  if (OCR_BROKEN_BRACKET_RE.test(s)) noise += 3000;
+  if (OCR_NOISE_CHARS_RE.test(s)) noise += 2500;
+  if (OCR_LEADING_JUNK_RE.test(s)) noise += 2500;
+  if (OCR_DIACRITIC_RE.test(s)) noise += 2500;
+  if (OCR_DOT_IN_WORD_RE.test(s)) noise += 2500;
+  if (OCR_STRAY_STAR_OR_L_RE.test(s)) noise += 2500;
+  if (OCR_MID_WORD_CAP_RE.test(s)) {
+    const cm = s.match(/\b[a-z]{2,}[A-Z][a-z]+\b/g);
+    if (cm) {
+      for (let i = 0; i < cm.length; i++) {
+        if (!OCR_CAMEL_OK_RE.test(cm[i])) {
+          noise += 2500;
+          break;
+        }
+      }
+    }
+  }
+  if (OCR_DIGIT_IN_WORD_RE.test(s)) {
+    const matches = s.match(/\b(?:[a-z]{2,}\d+[a-z]*|[a-z]+\d+[a-z]{2,})\b/gi);
+    if (matches) {
+      for (let i = 0; i < matches.length; i++) {
+        if (!OCR_LEGAL_ALNUM_OK_RE.test(matches[i])) {
+          noise += 2500;
+          break;
+        }
+      }
+    }
+  }
+  // Detect unbalanced brackets left over after removing numeric footnote markers [1], [2]
+  const stripped = s.replace(/\[\d+\]/g, "");
+  let opens = 0, closes = 0;
+  for (let i = 0; i < stripped.length; i++) {
+    const ch = stripped.charCodeAt(i);
+    if (ch === 91) opens++;
+    else if (ch === 93) closes++;
+  }
+  if (opens >= 3 || closes >= 3 || Math.abs(opens - closes) >= 2) {
+    noise += 2000;
+  }
+  return noise >= 2000 ? 5000 : noise;
+}
+
+const NON_PROHIBITION_RIGHT_RE = /\b(shall be entitled to|has the (?:legal )?right to|right to (?:change|reside|receive|obtain|appeal|information|education|equality|freedom|self-perceived))\b/i;
+const NON_PROHIBITION_EFFECT_RE = /\b(copyright shall not subsist|shall not subsist|capital shall not carry|shall not carry (?:any )?interest|no suit(?:,?\s*prosecution)?(?:,?\s*or other legal proceedings?)?\s+shall lie|shall not affect|shall not apply|shall not be construed|shall not be called in question)\b/i;
+const NON_PROHIBITION_ADMIN_RE = /\b(shall be appointed|shall be nominated|shall be elected|shall be paid|salary and allowances|term of office|shall hold office|shall not be eligible|disqualified for being|quorum|meeting of the)\b/i;
+const TRUE_PROHIBITION_RE = /\b(no person shall|nobody is allowed|shall be punishable|imprisonment|with fine|offence|prohibit|unlawful|illegal)\b/i;
+
+function inferEffectiveKind(kind, rawCheck, isBinding) {
+  let effectiveKind = kind || "other";
+  if (!isBinding) return effectiveKind;
+  const s = String(rawCheck || "");
+  const isNoCrimeException = LEGAL_EXCEPTION_CLAUSE_RE.test(s);
+  const isPrivateDefenceRight = PRIVATE_DEFENCE_RIGHT_RE.test(s) && !NO_PRIVATE_DEFENCE_RE.test(s);
+  if (isPrivateDefenceRight && (effectiveKind === "prohibition" || effectiveKind === "other" || effectiveKind === "permission" || isNoCrimeException)) {
+    return "right";
+  }
+  if (isNoCrimeException) {
+    return "exemption";
+  }
+  if (effectiveKind === "prohibition") {
+    if (NON_PROHIBITION_RIGHT_RE.test(s) && !/\bno person shall\b/i.test(s)) {
+      return "right";
+    }
+    if (NON_PROHIBITION_EFFECT_RE.test(s) && !/\bshall be punishable\b/i.test(s)) {
+      return /\bno suit\b/i.test(s) ? "exemption" : "effect";
+    }
+    if (NON_PROHIBITION_ADMIN_RE.test(s) && !TRUE_PROHIBITION_RE.test(s)) {
+      return "procedure";
+    }
+  }
+  return effectiveKind;
+}
 
 // ============================================================================
 // UK <-> US SPELLING CANONICALIZER & EVERYDAY INDIAN LEGAL CONCEPT EXPANDER
@@ -453,10 +565,17 @@ const BANKING_CHEQUE_CONTEXT_RE = /\b(bounce|bounced|bouncing|dishonou?r|dishono
 const QUERY_STOPWORDS = new Set([
   "a", "an", "the", "of", "to", "in", "on", "at", "for", "by", "with", "from",
   "is", "are", "am", "was", "were", "be", "been", "being", "and", "or",
-  "i", "me", "my", "we", "our", "you", "your", "he", "she", "it", "its", "they", "them",
+  "i", "me", "my", "we", "our", "you", "your", "he", "she", "it", "its", "they", "them", "their",
   "can", "could", "may", "might", "should", "would", "will", "do", "does", "did",
+  "has", "have", "had",
   "what", "when", "where", "why", "how", "which", "who", "if", "that", "this", "these", "those",
-  "about", "into", "law", "laws", "legal", "india", "indian", "rule", "rules", "act"
+  "not", "no", "without", "against", "someone", "asking", "ask",
+  "took", "take", "taking", "giving", "given", "give", "returning", "return",
+  "paying", "pay", "paid", "forcing", "force", "file", "filed", "filing",
+  "wrong", "sent", "send", "check", "checking",
+  "about", "into", "over", "under", "after", "before", "now",
+  "please", "help", "tell", "want", "need", "get", "got", "make", "made",
+  "law", "laws", "legal", "illegal", "india", "indian", "rule", "rules", "act"
 ]);
 
 const CONSTITUTIONAL_QUERY_RE = /\b(free speech|freedom of speech|freedom of expression|censorship|online criticism|right to privacy|privacy|equality|equal rights|discrimination|untouchability|fundamental rights?|life and personal liberty|right to life|personal liberty|freedom of religion|religious freedom|secular|minority rights|habeas corpus|mandamus|writ|constitutional|preamble|directive principles|right to education|citizenship)\b/i;
@@ -490,6 +609,7 @@ const ENV_ACT_RE = /environment \(protection\) act/i;
 const AIR_ACT_RE = /air \(prevention and control of pollution\)/i;
 const WATER_ACT_RE = /water \(prevention and control of pollution\)/i;
 const DELHI_POLICE_ACT_RE = /delhi police act/i;
+const POLICE_ACT_RE = /\bpolice act\b/i;
 const POCSO_ACT_RE = /protection of children from sexual/i;
 const POSH_ACT_RE = /sexual harassment of women at workplace/i;
 const PCA_ANIMAL_ACT_RE = /prevention of cruelty to animals/i;
@@ -520,6 +640,12 @@ const FEMA_ACT_RE = /foreign exchange management/i;
 const ARB_ACT_RE = /arbitration and conciliation/i;
 const LOKPAL_ACT_RE = /lokpal and lokayuktas/i;
 const PRESS_ACT_RE = /press council act/i;
+const PSS_ACT_RE = /payment and settlement systems/i;
+const BANKING_REG_ACT_RE = /banking regulation act/i;
+const CLINICAL_EST_ACT_RE = /clinical establishments/i;
+const CARRIAGE_AIR_ACT_RE = /carriage by air/i;
+const VAYUYAN_ACT_RE = /bharatiya vayuyan|airports authority/i;
+const COOP_ACT_RE = /co-?operative societies/i;
 
 // 73 real everyday-English / Hinglish -> Indian statutory concept mappings
 const LEGAL_CONCEPT_EXPANSIONS = [
@@ -882,7 +1008,7 @@ const LEGAL_CONCEPT_EXPANSIONS = [
     id: "domestic_violence_dowry",
     triggers: [
       "domestic violence", "dowry", "dahej", "stridhan", "husband beating",
-      "in laws harassment", "498a", "dowry death", "wife beating",
+      "in laws harassment", "dowry death", "wife beating",
       "cruelty by husband", "marital abuse", "shared household"
     ],
     branches: [
@@ -910,7 +1036,7 @@ const LEGAL_CONCEPT_EXPANSIONS = [
     id: "job_termination",
     triggers: [
       "fired", "layoff", "lay off", "laid off", "wrongful termination",
-      "sacked", "terminated", "notice period", "severance", "retrenchment",
+      "sacked", "terminated", "severance", "retrenchment",
       "dismissal", "naukri se nikala"
     ],
     branches: [
@@ -934,11 +1060,13 @@ const LEGAL_CONCEPT_EXPANSIONS = [
   {
     id: "unpaid_salary_wages",
     triggers: [
-      "salary unpaid", "unpaid salary", "pending salary", "gratuity",
+      "salary", "wages", "salary unpaid", "unpaid salary", "not paying salary",
+      "pending salary", "salary delay", "gratuity",
       "pf not paid", "epf", "overtime pay", "minimum wage", "boss not paying", "tankhwah"
     ],
     branches: [
       ["wages", "payment"],
+      ["time", "limit", "wages"],
       ["gratuity"],
       ["minimum", "wages"]
     ],
@@ -949,7 +1077,7 @@ const LEGAL_CONCEPT_EXPANSIONS = [
       "payment of gratuity"
     ],
     anchors: [
-      { actRe: WAGES_ACT_RE, sections: new Set(["17", "5", "15", "16", "18"]), boost: 2800 }
+      { actRe: WAGES_ACT_RE, sections: new Set(["17", "5", "15", "16", "18"]), boost: 3000 }
     ],
     actBoostRe: WAGES_ACT_RE,
     globalKeywords: ["wages", "salary", "gratuity", "overtime", "pf", "epfo", "employee", "labour"]
@@ -1185,17 +1313,19 @@ const LEGAL_CONCEPT_EXPANSIONS = [
       "noise"
     ],
     anchors: [
-      { actRe: MV_ACT_RE, sections: new Set(["190", "110"]), boost: 2600 },
-      { actRe: ENV_ACT_RE, sections: new Set(["6", "15"]), boost: 2600 },
-      { actRe: AIR_ACT_RE, sections: new Set(["2", "19", "37"]), boost: 2500 },
-      { actRe: DELHI_POLICE_ACT_RE, sections: new Set(["32", "29"]), boost: 2200 }
+      { actRe: ENV_ACT_RE, sections: new Set(["6", "15"]), boost: 3000 },
+      { actRe: AIR_ACT_RE, sections: new Set(["2", "19", "37"]), boost: 2900 },
+      { actRe: DELHI_POLICE_ACT_RE, sections: new Set(["32", "29"]), boost: 2200 },
+      { actRe: MV_ACT_RE, sections: new Set(["190", "110"]), boost: 1800 }
     ],
+    actBoostRe: AIR_ACT_RE,
     globalKeywords: ["noise", "pollution", "environment", "nuisance", "municipal"]
   },
   {
     id: "cheque_bounce",
     triggers: [
-      "cheque bounce", "check bounce", "bounced cheque", "bounced check",
+      "cheque bounce", "cheque bounced", "check bounce", "check bounced",
+      "bounced cheque", "bounced check", "dishonour", "dishonoured", "dishonor", "dishonored",
       "dishonour of cheque", "dishonor of check", "cheque dishonoured",
       "138 ni act", "section 138", "insufficient funds"
     ],
@@ -1210,7 +1340,7 @@ const LEGAL_CONCEPT_EXPANSIONS = [
       "insufficiency, etc., of funds"
     ],
     anchors: [
-      { actRe: NI_ACT_RE, sections: new Set(["138"]), boost: 3000 },
+      { actRe: NI_ACT_RE, sections: new Set(["138"]), boost: 3200 },
       { actRe: NI_ACT_RE, sections: new Set(["139", "141", "142", "143A"]), boost: 2200 }
     ],
     actBoostRe: NI_ACT_RE,
@@ -1528,7 +1658,7 @@ const LEGAL_CONCEPT_EXPANSIONS = [
   {
     id: "traffic_challan_helmet",
     triggers: [
-      "traffic challan", "challan", "helmet", "seatbelt", "seat belt",
+      "helmet", "seatbelt", "seat belt",
       "overspeeding", "speeding", "red light", "driving licence", "driving license",
       "triple riding", "no parking", "towing", "rc book", "puc"
     ],
@@ -1536,18 +1666,16 @@ const LEGAL_CONCEPT_EXPANSIONS = [
       ["protective", "headgear"],
       ["driving", "licence"],
       ["183", "speed"],
-      ["184", "dangerous"],
       ["129", "motor"],
       ["177", "motor"]
     ],
     phrases: [
       "wearing of protective headgear",
       "necessity for driving licence",
-      "driving dangerously",
       "driving at excessive speed"
     ],
     anchors: [
-      { actRe: MV_ACT_RE, sections: new Set(["3", "129", "130", "177", "181", "183", "184", "194B", "194D", "196"]), boost: 2600 }
+      { actRe: MV_ACT_RE, sections: new Set(["3", "129", "130", "177", "181", "183", "194B", "194D", "196"]), boost: 2600 }
     ],
     actBoostRe: MV_ACT_RE,
     globalKeywords: ["traffic", "challan", "helmet", "driving", "motor", "vehicle", "licence", "rto"]
@@ -1660,7 +1788,7 @@ const LEGAL_CONCEPT_EXPANSIONS = [
   {
     id: "weapons_arms",
     triggers: [
-      "gun", "gun licence", "gun license", "pistol", "firearm", "arms act", "weapon", "pepper spray"
+      "gun", "gun licence", "gun license", "pistol", "firearm", "arms act", "weapon"
     ],
     branches: [["firearms", "ammunition"], ["arms", "licence"]],
     phrases: ["licence for acquisition and possession of firearms", "firearms or ammunition"],
@@ -1707,15 +1835,22 @@ const LEGAL_CONCEPT_EXPANSIONS = [
   {
     id: "property_rera",
     triggers: [
-      "builder delay", "flat delay", "rera", "builder fraud", "possession delay",
+      "builder", "builder delay", "builder delayed", "flat delay", "flat possession",
+      "rera", "builder fraud", "possession delay", "apartment",
       "carpet area", "home buyer", "real estate", "sale deed", "stamp duty", "property registration"
+    ],
+    coTriggers: [
+      ["builder", "flat"],
+      ["builder", "delay"],
+      ["builder", "possession"]
     ],
     branches: [["promoter", "allottee"], ["real", "estate"], ["18", "return", "amount"], ["transfer", "property"]],
     phrases: ["return of amount and compensation", "functions and duties of promoter", "rights and duties of allottees"],
     anchors: [
-      { actRe: RERA_ACT_RE, sections: new Set(["11", "14", "18", "19", "31"]), boost: 2600 },
+      { actRe: RERA_ACT_RE, sections: new Set(["11", "14", "18", "19", "31"]), boost: 3000 },
       { actRe: TPA_ACT_RE, sections: new Set(["54", "55"]), boost: 2200 }
     ],
+    actBoostRe: RERA_ACT_RE,
     globalKeywords: ["rera", "builder", "apartment", "housing", "property", "stamp", "registration"]
   },
   {
@@ -1731,16 +1866,23 @@ const LEGAL_CONCEPT_EXPANSIONS = [
   {
     id: "marriage_interfaith",
     triggers: [
+      "marry", "marriage", "parents permission", "without parents",
       "court marriage", "interfaith marriage", "love marriage", "special marriage",
       "marriage registration", "bigamy", "second marriage", "legal age of marriage"
     ],
-    branches: [["special", "marriage"], ["solemnization", "marriage"], ["bigamy"]],
+    coTriggers: [
+      ["marry", "parent"],
+      ["marry", "parents"],
+      ["marriage", "permission"]
+    ],
+    branches: [["special", "marriage"], ["solemnization", "marriage"], ["hindu", "marriage"], ["bigamy"]],
     phrases: ["conditions relating to solemnization of special marriages", "conditions for a hindu marriage", "marrying again during lifetime"],
     anchors: [
-      { actRe: SMA_ACT_RE, sections: new Set(["4", "5", "15"]), boost: 2400 },
-      { actRe: HMA_ACT_RE, sections: new Set(["5", "7", "8", "17"]), boost: 2400 },
+      { actRe: SMA_ACT_RE, sections: new Set(["4", "5", "15"]), boost: 2800 },
+      { actRe: HMA_ACT_RE, sections: new Set(["5", "7", "8", "17"]), boost: 2600 },
       { actRe: BNS_ACT_RE, sections: new Set(["82"]), boost: 2200 }
     ],
+    actBoostRe: SMA_ACT_RE,
     globalKeywords: ["marriage", "registration", "divorce"]
   },
   {
@@ -1759,7 +1901,7 @@ const LEGAL_CONCEPT_EXPANSIONS = [
   {
     id: "contract_bond",
     triggers: [
-      "contract", "breach of contract", "employment bond", "service bond",
+      "contract", "breach of contract",
       "non compete", "nda", "void agreement", "minor contract", "force majeure"
     ],
     branches: [["restraint", "trade"], ["void", "agreement"], ["breach", "contract"]],
@@ -1774,20 +1916,68 @@ const LEGAL_CONCEPT_EXPANSIONS = [
       "recovery agent", "loan harassment", "emi default", "bank harassment",
       "npa", "sarfaesi", "foreclosure", "cibil", "debt recovery", "loan shark", "moneylender"
     ],
-    branches: [["security", "interest"], ["borrower", "default"], ["recovery", "debt"], ["moneylender"]],
-    phrases: ["enforcement of security interest", "non-performing asset", "recovery of debts"],
+    branches: [["criminal", "intimidation"], ["enforcement", "security", "interest"], ["borrower", "default"], ["recovery", "debts"]],
+    phrases: ["criminal intimidation", "enforcement of security interest", "non-performing asset", "recovery of debts"],
+    anchors: [
+      { actRe: BNS_ACT_RE, sections: new Set(["351", "352"]), boost: 3000 },
+      { actRe: /securitisation and reconstruction/i, sections: new Set(["13", "14", "17"]), boost: 2800 },
+      { actRe: BANKING_REG_ACT_RE, sections: new Set(["35A", "21"]), boost: 2600 }
+    ],
+    actBoostRe: /securitisation and reconstruction|bharatiya nyaya sanhita/i,
     globalKeywords: ["loan", "borrower", "lender", "bank", "debt", "recovery", "npa", "foreclosure", "moneylender"]
   },
   {
-    id: "banking_upi_pmla",
+    id: "upi_digital_payment",
     triggers: [
-      "unauthorised transaction", "unauthorized transaction", "bank account freeze", "frozen account",
-      "atm failed", "chargeback", "kyc", "minimum balance", "rbi ombudsman", "money laundering", "pmla"
+      "upi", "wrong account", "upi transfer", "upi money", "upi fraud", "wrong upi",
+      "digital payment", "electronic funds transfer", "neft", "imps", "chargeback"
     ],
-    branches: [["payment", "settlement"], ["money", "laundering"], ["banking", "company"]],
-    phrases: ["offence of money-laundering", "payment system", "banking company"],
-    anchors: [{ actRe: PMLA_ACT_RE, sections: new Set(["3", "4", "5"]), boost: 2400 }],
-    globalKeywords: ["bank", "upi", "rbi", "kyc", "payment", "laundering", "ombudsman"]
+    coTriggers: [
+      ["upi", "account"],
+      ["upi", "wrong"],
+      ["upi", "money"],
+      ["wrong", "account"]
+    ],
+    branches: [["payment", "settlement"], ["electronic", "funds", "transfer"], ["payment", "system"], ["unfair", "trade", "practice"]],
+    phrases: ["payment and settlement systems", "electronic funds transfer", "payment system", "system participant"],
+    anchors: [
+      { actRe: PSS_ACT_RE, sections: new Set(["4", "18", "20", "23", "25", "26"]), boost: 3000 },
+      { actRe: CONSUMER_ACT_RE, sections: new Set(["2", "35"]), boost: 2200 }
+    ],
+    actBoostRe: PSS_ACT_RE,
+    globalKeywords: ["upi", "payment", "rbi", "bank", "transfer", "settlement", "ombudsman"]
+  },
+  {
+    id: "bank_min_balance",
+    triggers: [
+      "minimum balance", "min balance", "bank penalty", "bank charge", "savings account",
+      "unauthorised transaction", "unauthorized transaction", "bank account freeze", "frozen account",
+      "atm failed", "kyc", "rbi ombudsman"
+    ],
+    coTriggers: [
+      ["bank", "balance"],
+      ["bank", "penalty"],
+      ["bank", "charge"]
+    ],
+    branches: [["banking", "company"], ["banking", "regulation"], ["depositors"], ["deficiency", "service"]],
+    phrases: ["banking company", "power of reserve bank to give directions", "interest of depositors", "banking regulation"],
+    anchors: [
+      { actRe: BANKING_REG_ACT_RE, sections: new Set(["21", "35A", "36", "45ZA"]), boost: 3000 },
+      { actRe: CONSUMER_ACT_RE, sections: new Set(["2", "35"]), boost: 2200 }
+    ],
+    actBoostRe: BANKING_REG_ACT_RE,
+    globalKeywords: ["bank", "rbi", "kyc", "savings", "balance", "depositor", "ombudsman"]
+  },
+  {
+    id: "pmla_money_laundering",
+    triggers: [
+      "money laundering", "pmla", "hawala", "proceeds of crime"
+    ],
+    branches: [["money", "laundering"], ["proceeds", "crime"]],
+    phrases: ["offence of money-laundering", "punishment for money-laundering"],
+    anchors: [{ actRe: PMLA_ACT_RE, sections: new Set(["3", "4", "5"]), boost: 2600 }],
+    actBoostRe: PMLA_ACT_RE,
+    globalKeywords: ["laundering", "pmla", "crime", "attachment"]
   },
   {
     id: "insurance_claim",
@@ -1934,11 +2124,32 @@ const LEGAL_CONCEPT_EXPANSIONS = [
     id: "railway_airline_highway",
     triggers: [
       "train ticket", "railway", "without ticket", "chain pulling",
-      "flight cancelled", "flight delay", "baggage lost", "airline", "toll tax", "fastag"
+      "toll tax", "fastag"
     ],
-    branches: [["railway", "passenger"], ["alarm", "chain"], ["aircraft"], ["national", "highway"]],
+    branches: [["railway", "passenger"], ["alarm", "chain"], ["national", "highway"]],
     phrases: ["travelling without proper pass or ticket", "needlessly interfering with means of communication"],
-    globalKeywords: ["railway", "aviation", "airport", "highway", "toll", "transport"]
+    globalKeywords: ["railway", "highway", "toll", "transport"]
+  },
+  {
+    id: "flight_airline",
+    triggers: [
+      "flight", "airline", "airport", "flight cancelled", "flight cancel",
+      "flight delay", "baggage lost", "boarding denied", "air ticket"
+    ],
+    coTriggers: [
+      ["flight", "refund"],
+      ["flight", "cancel"],
+      ["airline", "refund"]
+    ],
+    branches: [["carriage", "air"], ["air", "carrier"], ["deficiency", "service"], ["unfair", "trade", "practice"], ["aircraft"]],
+    phrases: ["carriage by air", "deficiency in service", "unfair trade practice", "liability of carrier", "consumer protection"],
+    anchors: [
+      { actRe: CARRIAGE_AIR_ACT_RE, sections: new Set(["3", "4", "4A", "5"]), boost: 3000 },
+      { actRe: CONSUMER_ACT_RE, sections: new Set(["2", "35", "39"]), boost: 2800 },
+      { actRe: VAYUYAN_ACT_RE, sections: new Set(["3", "5", "10"]), boost: 2400 }
+    ],
+    actBoostRe: CARRIAGE_AIR_ACT_RE,
+    globalKeywords: ["flight", "airline", "airport", "aviation", "carriage", "refund", "consumer"]
   },
   {
     id: "evidence_recording",
@@ -1974,30 +2185,442 @@ const LEGAL_CONCEPT_EXPANSIONS = [
     phrases: ["public nuisance", "national food security", "gram sabha"],
     anchors: [{ actRe: BNS_ACT_RE, sections: new Set(["270"]), boost: 2200 }],
     globalKeywords: ["nuisance", "municipal", "municipality", "demolition", "panchayat", "ration", "sanitation"]
+  },
+  {
+    id: "phone_privacy",
+    triggers: [
+      "check phone", "check my phone", "phone check", "unlock phone", "whatsapp", "phone search"
+    ],
+    coTriggers: [
+      ["phone", "police"],
+      ["mobile", "police"],
+      ["whatsapp", "police"],
+      ["phone", "check"]
+    ],
+    branches: [
+      ["privacy", "violation"],
+      ["personal", "data"],
+      ["summons", "produce", "document"],
+      ["search", "seizure", "audio"],
+      ["personal", "liberty"]
+    ],
+    phrases: [
+      "punishment for violation of privacy",
+      "summons to produce document or other thing",
+      "recording of search and seizure",
+      "protection of life and personal liberty",
+      "personal data"
+    ],
+    anchors: [
+      { actRe: IT_ACT_RE, sections: new Set(["66E", "69", "72"]), boost: 3000 },
+      { actRe: BNSS_ACT_RE, sections: new Set(["94", "105", "185"]), boost: 2800 },
+      { actRe: DPDP_ACT_RE, sections: new Set(["4", "6", "7"]), boost: 2600 },
+      { actRe: CONSTI_ACT_RE, sections: new Set(["21"]), boost: 3000 }
+    ],
+    actBoostRe: IT_ACT_RE,
+    preferConstitution: true,
+    globalKeywords: ["privacy", "phone", "police", "search", "seizure", "data", "liberty"]
+  },
+  {
+    id: "traffic_keys_challan",
+    triggers: [
+      "bike keys", "vehicle keys", "car keys", "keys", "challan", "traffic challan", "traffic police"
+    ],
+    coTriggers: [
+      ["traffic", "police"],
+      ["bike", "key"],
+      ["bike", "keys"],
+      ["vehicle", "key"],
+      ["vehicle", "keys"],
+      ["challan", "proof"]
+    ],
+    branches: [
+      ["produce", "licence", "certificate"],
+      ["power", "detain", "vehicles"],
+      ["power", "impound", "document"],
+      ["composition", "certain", "offences"],
+      ["general", "provision", "punishment", "offences"]
+    ],
+    phrases: [
+      "duty to produce licence and certificate of registration",
+      "power to detain vehicles",
+      "power of police officer to impound document",
+      "composition of certain offences",
+      "general provision for punishment of offences"
+    ],
+    anchors: [
+      { actRe: MV_ACT_RE, sections: new Set(["130", "206", "207", "200", "177", "183"]), boost: 3200 }
+    ],
+    actBoostRe: MV_ACT_RE,
+    globalKeywords: ["traffic", "challan", "police", "vehicle", "licence", "impound", "detain"]
+  },
+  {
+    id: "college_marksheet",
+    triggers: [
+      "marksheet", "mark sheet", "original certificate", "original marksheet", "original documents"
+    ],
+    coTriggers: [
+      ["college", "original"],
+      ["college", "marksheet"],
+      ["college", "certificate"],
+      ["university", "certificate"]
+    ],
+    branches: [
+      ["university", "grants", "commission"],
+      ["unfair", "trade", "practice"],
+      ["deficiency", "service"],
+      ["higher", "education", "fees"]
+    ],
+    phrases: [
+      "university grants commission",
+      "unfair trade practice",
+      "deficiency in service",
+      "prohibition of capitation"
+    ],
+    anchors: [
+      { actRe: UGC_ACT_RE, sections: new Set(["12", "12A", "26"]), boost: 3000 },
+      { actRe: CONSUMER_ACT_RE, sections: new Set(["2", "35"]), boost: 2800 }
+    ],
+    actBoostRe: UGC_ACT_RE,
+    globalKeywords: ["college", "university", "ugc", "marksheet", "certificate", "student", "consumer"]
+  },
+  {
+    id: "hospital_body",
+    triggers: [
+      "dead body", "hospital bill", "detain body", "hospital detaining"
+    ],
+    coTriggers: [
+      ["hospital", "body"],
+      ["hospital", "dead"],
+      ["hospital", "bill"]
+    ],
+    branches: [
+      ["clinical", "establishment"],
+      ["deficiency", "service"],
+      ["wrongful", "restraint"],
+      ["hospital", "patient"]
+    ],
+    phrases: [
+      "clinical establishment",
+      "minimum standards",
+      "deficiency in service",
+      "wrongful restraint"
+    ],
+    anchors: [
+      { actRe: CLINICAL_EST_ACT_RE, sections: new Set(["12", "40", "41"]), boost: 3000 },
+      { actRe: CONSUMER_ACT_RE, sections: new Set(["2", "35"]), boost: 2800 }
+    ],
+    actBoostRe: CLINICAL_EST_ACT_RE,
+    globalKeywords: ["hospital", "clinical", "medical", "patient", "bill", "consumer"]
+  },
+  {
+    id: "record_police",
+    triggers: [
+      "record police", "film police", "video police", "filming police", "recording police"
+    ],
+    coTriggers: [
+      ["record", "police"],
+      ["film", "police"],
+      ["video", "police"]
+    ],
+    branches: [
+      ["right", "information"],
+      ["freedom", "speech", "expression"],
+      ["duties", "police", "officers"],
+      ["public", "authority", "records"]
+    ],
+    phrases: [
+      "right to information",
+      "freedom of speech and expression",
+      "duties of police officers",
+      "public authority"
+    ],
+    anchors: [
+      { actRe: RTI_ACT_RE, sections: new Set(["3", "4", "6"]), boost: 3000 },
+      { actRe: CONSTI_ACT_RE, sections: new Set(["19", "21"]), boost: 3000 },
+      { actRe: POLICE_ACT_RE, sections: new Set(["23", "29", "59", "60"]), boost: 2600 }
+    ],
+    actBoostRe: RTI_ACT_RE,
+    preferConstitution: true,
+    globalKeywords: ["police", "record", "video", "rti", "speech", "information", "public"]
+  },
+  {
+    id: "school_books",
+    triggers: [
+      "school books", "school uniform", "school fee", "school fees", "buy books"
+    ],
+    coTriggers: [
+      ["school", "book"],
+      ["school", "books"],
+      ["school", "uniform"],
+      ["school", "shop"]
+    ],
+    branches: [
+      ["capitation", "fee"],
+      ["unfair", "trade", "practice"],
+      ["elementary", "education"],
+      ["restrictive", "trade", "practice"]
+    ],
+    phrases: [
+      "no capitation fee",
+      "unfair trade practice",
+      "restrictive trade practice",
+      "free and compulsory education"
+    ],
+    anchors: [
+      { actRe: RTE_ACT_RE, sections: new Set(["13", "12", "3"]), boost: 3000 },
+      { actRe: CONSUMER_ACT_RE, sections: new Set(["2", "35"]), boost: 2800 }
+    ],
+    actBoostRe: RTE_ACT_RE,
+    globalKeywords: ["school", "books", "uniform", "fee", "education", "rte", "consumer"]
+  },
+  {
+    id: "landlord_entry",
+    triggers: [
+      "landlord enter", "landlord entering", "enter flat", "enter without permission"
+    ],
+    coTriggers: [
+      ["landlord", "enter"],
+      ["landlord", "permission"],
+      ["flat", "permission"],
+      ["owner", "enter"]
+    ],
+    branches: [
+      ["criminal", "trespass"],
+      ["house", "trespass"],
+      ["quiet", "enjoyment"],
+      ["landlord", "tenant"]
+    ],
+    phrases: [
+      "criminal trespass and house-trespass",
+      "criminal trespass",
+      "house-trespass",
+      "rights and liabilities of lessor and lessee"
+    ],
+    anchors: [
+      { actRe: BNS_ACT_RE, sections: new Set(["329", "330", "331"]), boost: 3400 },
+      { actRe: TPA_ACT_RE, sections: new Set(["108"]), boost: 2800 },
+      { actRe: DRC_ACT_RE, sections: new Set(["45", "14"]), boost: 2200 }
+    ],
+    actBoostRe: BNS_ACT_RE,
+    globalKeywords: ["landlord", "tenant", "trespass", "flat", "privacy", "rent"]
+  },
+  {
+    id: "false_498a",
+    triggers: [
+      "498a", "false 498a", "dowry harassment", "false dowry", "section 498a"
+    ],
+    branches: [
+      ["husband", "relative", "cruelty"],
+      ["when", "police", "may", "arrest", "without", "warrant"],
+      ["direction", "grant", "bail", "person", "apprehending", "arrest"],
+      ["85", "cruelty"]
+    ],
+    phrases: [
+      "husband or relative of husband of a woman subjecting her to cruelty",
+      "when police may arrest without warrant",
+      "direction for grant of bail to person apprehending arrest"
+    ],
+    anchors: [
+      { actRe: BNS_ACT_RE, sections: new Set(["85", "86"]), boost: 3400 },
+      { actRe: BNSS_ACT_RE, sections: new Set(["35", "482"]), boost: 3200 }
+    ],
+    actBoostRe: BNS_ACT_RE,
+    globalKeywords: ["498a", "cruelty", "dowry", "arrest", "bail", "anticipatory"]
+  },
+  {
+    id: "notice_period_bond",
+    triggers: [
+      "notice period", "employment bond", "service bond", "resign", "resignation", "3 months notice"
+    ],
+    coTriggers: [
+      ["notice", "period"],
+      ["employer", "notice"],
+      ["employer", "bond"],
+      ["resign", "bond"]
+    ],
+    branches: [
+      ["restraint", "trade", "void"],
+      ["compensation", "breach", "contract", "penalty"],
+      ["time", "limit", "payment", "wages"]
+    ],
+    phrases: [
+      "agreement in restraint of trade, void",
+      "compensation for breach of contract where penalty stipulated for",
+      "time limit for payment of wages"
+    ],
+    anchors: [
+      { actRe: CONTRACT_ACT_RE, sections: new Set(["27", "74", "73"]), boost: 3400 },
+      { actRe: WAGES_ACT_RE, sections: new Set(["17"]), boost: 2800 }
+    ],
+    actBoostRe: CONTRACT_ACT_RE,
+    globalKeywords: ["notice", "bond", "contract", "resign", "employer", "wages", "restraint"]
+  },
+  {
+    id: "pepper_spray",
+    triggers: [
+      "pepper spray", "self defence spray", "self defense spray"
+    ],
+    branches: [
+      ["arms", "ammunition", "licence"],
+      ["private", "defence", "body"],
+      ["licence", "acquisition", "possession", "firearms"]
+    ],
+    phrases: [
+      "licence for acquisition and possession of firearms",
+      "right of private defence",
+      "things done in private defence"
+    ],
+    anchors: [
+      { actRe: ARMS_ACT_RE, sections: new Set(["2", "3", "4"]), boost: 3400 },
+      { actRe: BNS_ACT_RE, sections: new Set(["34", "35", "36", "37", "38"]), boost: 3000 }
+    ],
+    actBoostRe: ARMS_ACT_RE,
+    globalKeywords: ["arms", "weapon", "licence", "defence", "self"]
+  },
+  {
+    id: "society_bachelor",
+    triggers: [
+      "bachelor", "bachelors", "society flat", "housing society", "rwa", "society ban"
+    ],
+    coTriggers: [
+      ["bachelor", "society"],
+      ["bachelor", "flat"],
+      ["society", "tenant"]
+    ],
+    branches: [
+      ["prohibition", "discrimination"],
+      ["freedom", "reside", "settle"],
+      ["transfer", "property", "lease"],
+      ["co-operative", "societies"]
+    ],
+    phrases: [
+      "prohibition of discrimination on grounds of religion",
+      "reside and settle in any part of the territory of india",
+      "rights and liabilities of lessor and lessee",
+      "co-operative societies"
+    ],
+    anchors: [
+      { actRe: CONSTI_ACT_RE, sections: new Set(["15", "19", "21"]), boost: 3200 },
+      { actRe: TPA_ACT_RE, sections: new Set(["10", "105", "108"]), boost: 2800 },
+      { actRe: COOP_ACT_RE, sections: new Set(["4", "25", "43"]), boost: 2600 }
+    ],
+    actBoostRe: TPA_ACT_RE,
+    preferConstitution: true,
+    globalKeywords: ["society", "bachelor", "tenant", "housing", "discrimination", "property", "cooperative"]
   }
 ];
 
-// Precompute O(1) n-gram trigger Map once at worker startup (zero per-query RegExp overhead!)
+const QUERY_STEM_OVERRIDES = {
+  bounced: "bounce", bouncing: "bounce",
+  delayed: "delay", delaying: "delay",
+  harassing: "harass", harassed: "harass",
+  refusing: "refuse", refused: "refuse",
+  charging: "charge", charged: "charge",
+  beating: "beat", beaten: "beat",
+  playing: "play", played: "play",
+  snatched: "snatch", snatching: "snatch",
+  cancelled: "cancel", canceled: "cancel", cancelling: "cancel", canceling: "cancel",
+  forcing: "force", forced: "force",
+  asking: "ask", asked: "ask",
+  taking: "take", took: "take", taken: "take",
+  giving: "give", given: "give", gave: "give",
+  returning: "return", returned: "return",
+  paying: "pay", paid: "pay",
+  filing: "file", filed: "file",
+  checking: "check", checked: "check",
+  blackmailing: "blackmail", blackmailed: "blackmail",
+  recording: "record", recorded: "record",
+  filming: "film", filmed: "film",
+  entering: "enter", entered: "enter",
+  marrying: "marry", married: "marry",
+  resigning: "resign", resigned: "resign",
+  stopping: "stop", stopped: "stop",
+  sending: "send", sent: "send",
+  feeding: "feed", fed: "feed",
+  biting: "bite", bitten: "bite",
+  buying: "buy", bought: "buy",
+  selling: "sell", sold: "sell",
+  dishonoured: "dishonour", dishonored: "dishonour",
+  books: "book", keys: "key", photos: "photo", parents: "parent",
+  bachelors: "bachelor", agents: "agent", officers: "officer",
+  neighbours: "neighbour", neighbors: "neighbour",
+  dogs: "dog", fees: "fee", wages: "wage", charges: "charge"
+};
+
+function stemQueryToken(tok) {
+  const w = String(tok || "").toLowerCase();
+  if (w.length < 3) return w;
+  if (Object.prototype.hasOwnProperty.call(QUERY_STEM_OVERRIDES, w)) {
+    return QUERY_STEM_OVERRIDES[w];
+  }
+  if (w.length >= 6 && w.endsWith("ing")) {
+    const base = w.slice(0, -3);
+    if (base.length >= 3 && base[base.length - 1] === base[base.length - 2] && !/[lsz]$/.test(base)) {
+      return base.slice(0, -1);
+    }
+    return base;
+  }
+  if (w.length >= 5 && w.endsWith("ied")) return w.slice(0, -3) + "y";
+  if (w.length >= 5 && w.endsWith("ies")) return w.slice(0, -3) + "y";
+  if (w.length >= 5 && w.endsWith("ed") && !w.endsWith("eed")) {
+    const base = w.slice(0, -2);
+    if (base.length >= 3 && base[base.length - 1] === base[base.length - 2] && !/[lsz]$/.test(base)) {
+      return base.slice(0, -1);
+    }
+    return base;
+  }
+  if (w.length >= 5 && w.endsWith("es") && /(?:shes|ches|xes|zes|sses)$/.test(w)) {
+    return w.slice(0, -2);
+  }
+  if (w.length >= 4 && w.endsWith("s") && !/(?:ss|us|is|ous)$/.test(w)) {
+    return w.slice(0, -1);
+  }
+  return w;
+}
+
+// Precompute O(1) n-gram trigger Map & co-occurrence triggers once at worker startup
 const CONCEPT_TRIGGER_MAP = new Map();
+const CONCEPT_COTRIGGERS = [];
 let MAX_CONCEPT_TRIGGER_WORDS = 1;
 for (let i = 0; i < LEGAL_CONCEPT_EXPANSIONS.length; i++) {
   const c = LEGAL_CONCEPT_EXPANSIONS[i];
-  for (let t = 0; t < c.triggers.length; t++) {
-    const cleanTr = String(c.triggers[t] || "")
+  const registerTrigger = (rawTr) => {
+    const cleanTr = String(rawTr || "")
       .toLowerCase()
       .replace(/[^\w\s]/g, " ")
       .replace(/_/g, " ")
       .replace(/\s+/g, " ")
       .trim();
-    if (!cleanTr) continue;
+    if (!cleanTr) return;
     const words = cleanTr.split(" ");
     if (words.length > MAX_CONCEPT_TRIGGER_WORDS) MAX_CONCEPT_TRIGGER_WORDS = words.length;
-    let list = CONCEPT_TRIGGER_MAP.get(cleanTr);
-    if (!list) {
-      list = [];
-      CONCEPT_TRIGGER_MAP.set(cleanTr, list);
+    const addKey = (key, wArr) => {
+      let list = CONCEPT_TRIGGER_MAP.get(key);
+      if (!list) {
+        list = [];
+        CONCEPT_TRIGGER_MAP.set(key, list);
+      }
+      for (let x = 0; x < list.length; x++) {
+        if (list[x].concept === c) return;
+      }
+      list.push({ concept: c, words: wArr });
+    };
+    addKey(cleanTr, words);
+    const stemmedWords = words.map(stemQueryToken);
+    const stemmedKey = stemmedWords.join(" ");
+    if (stemmedKey !== cleanTr) addKey(stemmedKey, stemmedWords);
+  };
+  for (let t = 0; t < c.triggers.length; t++) {
+    registerTrigger(c.triggers[t]);
+  }
+  if (Array.isArray(c.coTriggers)) {
+    for (let k = 0; k < c.coTriggers.length; k++) {
+      const pair = c.coTriggers[k].map(w => stemQueryToken(String(w || "").toLowerCase()));
+      if (pair.length >= 2) {
+        CONCEPT_COTRIGGERS.push({ concept: c, words: pair });
+      }
     }
-    list.push({ concept: c, words });
   }
 }
 
@@ -2007,7 +2630,7 @@ function normalizeLegalQuery(rawQuery) {
   // Normalize smart quotes, slashes, hyphens, and stray punctuation into clean spaces
   q = q
     .replace(/[\u2018\u2019']/g, "'")
-    .replace(/\bcheck[\s\-]?bounce\b/g, "cheque bounce")
+    .replace(/\bcheck[\s\-]?bounced?\b/g, "cheque bounce")
     .replace(/\bself[\s\-]defen[cs]e\b/g, "self defence")
     .replace(/\be[\s\-]fir\b/g, "efir")
     .replace(/\bpre[\s\-]arrest\b/g, "pre arrest")
@@ -2058,11 +2681,13 @@ function expandLegalQuery(rawQuery) {
   const normalized = normalizeLegalQuery(raw);
   const originalTokens = tokenizeCleanQuery(rawLower);
   const normalizedTokens = normalized ? normalized.split(" ").filter(Boolean) : [];
+  const stemmedTokens = normalizedTokens.map(stemQueryToken);
   const contentNormTokens = stripQueryStopwords(normalizedTokens);
+  const contentStemTokens = stripQueryStopwords(stemmedTokens);
   const contentOrigTokens = stripQueryStopwords(originalTokens);
 
   const branches = [];
-  const branchKinds = []; // "direct" | "fallback" | "concept"
+  const branchKinds = []; // "direct" | "fallback" | "concept" | "concept_qualified"
   const branchSeen = new Set();
   const addBranch = (toks, kind) => {
     const clean = [];
@@ -2105,7 +2730,7 @@ function expandLegalQuery(rawQuery) {
   const matchedTriggerWords = new Set();
 
   if (normalized) {
-    // 1) O(1) n-gram Map lookup across normalized + original tokens
+    // 1) O(1) n-gram Map lookup across normalized + stemmed + original tokens
     const bestByConcept = new Map();
     const scanTokenList = (tokArr) => {
       const tLen = tokArr.length;
@@ -2129,28 +2754,63 @@ function expandLegalQuery(rawQuery) {
     };
 
     scanTokenList(normalizedTokens);
+    if (stemmedTokens.length && stemmedTokens.join(" ") !== normalized) {
+      scanTokenList(stemmedTokens);
+    }
     if (originalTokens.length && originalTokens.join(" ") !== normalized) {
       scanTokenList(originalTokens);
     }
 
+    // 1b) Bag-of-words co-occurrence triggers (matches non-adjacent query words like "builder delayed my flat possession")
+    const tokBag = new Set();
+    for (let i = 0; i < normalizedTokens.length; i++) {
+      tokBag.add(normalizedTokens[i]);
+      tokBag.add(stemmedTokens[i]);
+    }
+    for (let i = 0; i < originalTokens.length; i++) {
+      tokBag.add(originalTokens[i]);
+      tokBag.add(stemQueryToken(originalTokens[i]));
+    }
+    for (let k = 0; k < CONCEPT_COTRIGGERS.length; k++) {
+      const ct = CONCEPT_COTRIGGERS[k];
+      let allPresent = true;
+      for (let w = 0; w < ct.words.length; w++) {
+        if (!tokBag.has(ct.words[w])) {
+          allPresent = false;
+          break;
+        }
+      }
+      if (allPresent) {
+        const prev = bestByConcept.get(ct.concept);
+        if (!prev || ct.words.length >= prev.words.length) {
+          bestByConcept.set(ct.concept, { concept: ct.concept, words: ct.words });
+        }
+      }
+    }
+
     const conceptsHit = Array.from(bestByConcept.values());
     if (conceptsHit.length > 1) {
-      // Longest (most specific) phrase trigger first (e.g. "anticipatory bail" before "bail")
+      // Longest (most specific) phrase/co-trigger first (e.g. "landlord"+"enter" before "landlord")
       conceptsHit.sort((a, b) => b.words.length - a.words.length);
     }
     for (let h = 0; h < conceptsHit.length; h++) {
       const wArr = conceptsHit[h].words;
-      for (let w = 0; w < wArr.length; w++) matchedTriggerWords.add(wArr[w]);
+      for (let w = 0; w < wArr.length; w++) {
+        matchedTriggerWords.add(wArr[w]);
+        matchedTriggerWords.add(stemQueryToken(wArr[w]));
+      }
     }
 
     // Determine leftover qualifier words user typed outside matched concept triggers
     const leftoverTokens = [];
     for (let i = 0; i < contentNormTokens.length; i++) {
       const tok = contentNormTokens[i];
-      if (!matchedTriggerWords.has(tok)) leftoverTokens.push(tok);
+      if (!matchedTriggerWords.has(tok) && !matchedTriggerWords.has(stemQueryToken(tok))) {
+        leftoverTokens.push(tok);
+      }
     }
 
-    // Emit concept branches first (highest precision), preserving extra user qualifiers if present
+    // Emit concept branches first: ALWAYS include bare concept.branches[b] so leftover conversational words NEVER poison AND matching (SW-BUG-1)
     for (let h = 0; h < conceptsHit.length && h < 4; h++) {
       const concept = conceptsHit[h].concept;
       matchedConcepts.push(concept.id);
@@ -2167,18 +2827,20 @@ function expandLegalQuery(rawQuery) {
       }
       for (let b = 0; b < concept.branches.length; b++) {
         if (leftoverTokens.length > 0 && leftoverTokens.length <= 2) {
-          addBranch(leftoverTokens.concat(concept.branches[b]), "concept");
-        } else {
-          addBranch(concept.branches[b], "concept");
+          addBranch(leftoverTokens.concat(concept.branches[b]), "concept_qualified");
         }
+        addBranch(concept.branches[b], "concept");
       }
     }
 
-    // 2) Add normalized query branch + original spelling fallback branch
+    // 2) Add normalized query branch + stemmed & original spelling fallback branches
     if (contentNormTokens.length) {
       addBranch(contentNormTokens, "direct");
     } else if (normalizedTokens.length) {
       addBranch(normalizedTokens, "direct");
+    }
+    if (contentStemTokens.length && contentStemTokens.join(" ") !== contentNormTokens.join(" ")) {
+      addBranch(contentStemTokens, "fallback");
     }
     if (contentOrigTokens.length && contentOrigTokens.join(" ") !== contentNormTokens.join(" ")) {
       addBranch(contentOrigTokens, "fallback");
@@ -2196,6 +2858,7 @@ function expandLegalQuery(rawQuery) {
   }
 
   for (let i = 0; i < contentNormTokens.length; i++) addGlobalKw(contentNormTokens[i]);
+  for (let i = 0; i < contentStemTokens.length; i++) addGlobalKw(contentStemTokens[i]);
   for (let i = 0; i < contentOrigTokens.length; i++) addGlobalKw(contentOrigTokens[i]);
 
   return {
@@ -2203,7 +2866,9 @@ function expandLegalQuery(rawQuery) {
     normalized,
     originalTokens,
     normalizedTokens,
+    stemmedTokens,
     contentTokens: contentNormTokens,
+    contentStemTokens,
     branches,
     branchKinds,
     phrases,
@@ -2336,6 +3001,9 @@ function cleanRawLegalText(text) {
   s = s.replace(/(^|[\s.;,(\-])\d{1,2}\s*\[(?=[A-Za-z0-9(])/g, "$1");
   s = s.replace(/\[\d+\]/g, "");
   s = s.replace(/\b\d{1,2}\*(?=\s|$|[.,;:])/g, "");
+  // Clean stray OCR asterisk and (l) markers
+  s = s.replace(/\s+\*\s+/g, " ");
+  s = s.replace(/\(\s*l\s*\)/g, "(1)");
 
   // Clean stray closing brackets left when an amendment block started before or truncated mid-quote
   if (s.indexOf("[") === -1 && s.indexOf("]") !== -1) {
@@ -2352,7 +3020,37 @@ function cleanRawLegalText(text) {
   s = s.replace(/^\d+[A-Za-z]?\.\s*/, "");
   s = s.replace(/^[*†‡\-–—•\s]+/, "");
 
-  return s.replace(/\s+/g, " ").trim();
+  s = s.replace(/\s+/g, " ").trim();
+
+  // Repair trailing mid-word chop from hard-sliced shard quotes (e.g. "Copyrig…", "of th…", "to be i")
+  if (s.length > 40) {
+    if (/[A-Za-z](?:…|\.{3})$/.test(s)) {
+      const noEll = s.replace(/(?:…|\.{3})$/, "");
+      const lastSp = noEll.lastIndexOf(" ");
+      if (lastSp > 25) {
+        const lastTok = noEll.slice(lastSp + 1);
+        // Trim back to last complete word if the final token before "…" looks chopped
+        if (lastTok.length <= 2 || !/[aeiouy]/i.test(lastTok) || /[^a-zA-Z]/.test(lastTok) || noEll.length >= 115) {
+          s = noEll.slice(0, lastSp).replace(/[,;:\-—\s]+$/, "") + "…";
+        }
+      }
+    } else if (!/[.!?;:…"\u201D)]$/.test(s)) {
+      // Strip dangling 1-letter lowercase chop (e.g. "to be i", "vote o") or hard-sliced trailing partial word
+      if (/\s+[b-hj-z]$/.test(s)) {
+        s = s.replace(/\s+[b-hj-z]$/, "").replace(/[,;:\-—\s]+$/, "") + "…";
+      } else if (s.length >= 145) {
+        const lastSp = s.lastIndexOf(" ");
+        if (lastSp > 90) {
+          const lastTok = s.slice(lastSp + 1);
+          if (lastTok.length <= 3 && !/^(?:act|law|tax|fee|day|age|pay|use|end|may|not|for|and|the|any|all|one|two|six|ten|who|his|her|its|our|out|off|non|new|old|own|due|per|sub|pro|pre)$/i.test(lastTok)) {
+            s = s.slice(0, lastSp).replace(/[,;:\-—\s]+$/, "") + "…";
+          }
+        }
+      }
+    }
+  }
+
+  return s;
 }
 
 function simplifyLegalese(text) {
@@ -2364,7 +3062,9 @@ function simplifyLegalese(text) {
   s = s
     .replace(/\s+/g, " ")
     .replace(/\s+([,.;:])/g, "$1")
+    .replace(/:\s*,/g, ":")
     .replace(/([,;:])([A-Za-z])/g, "$1 $2")
+    .replace(/([.!?]\s+)([a-z])/g, (_, p1, p2) => p1 + p2.toUpperCase())
     .trim();
   if (s.length > 0) {
     s = s.charAt(0).toUpperCase() + s.slice(1);
@@ -2376,10 +3076,12 @@ function simplifyLegalese(text) {
 }
 
 function truncateWords(str, maxLen) {
-  if (!str || str.length <= maxLen) return str;
+  if (!str) return "";
+  if (str.length <= maxLen) return str;
   const cut = str.slice(0, maxLen);
   const sp = cut.lastIndexOf(" ");
-  return (sp > maxLen * 0.55 ? cut.slice(0, sp) : cut).replace(/[,;:\-—\s]+$/, "") + "…";
+  const trimmed = (sp > maxLen * 0.5 ? cut.slice(0, sp) : cut).replace(/[,;:\-—\s]+$/, "");
+  return trimmed.endsWith("…") ? trimmed : trimmed + "…";
 }
 
 function formatLawCitation(actTitle, secNum, pathStr, slug) {
@@ -2481,16 +3183,7 @@ function buildPlainCardData(shard, rowIdx, meta, slugOverride) {
   const exactQuote = rawQuote || rawWhat || actTitle;
 
   const rawCheck = `${rawQuote} ${rawWhat}`;
-  const isNoCrimeException = LEGAL_EXCEPTION_CLAUSE_RE.test(rawCheck);
-  const isPrivateDefenceRight = PRIVATE_DEFENCE_RIGHT_RE.test(rawCheck) && !NO_PRIVATE_DEFENCE_RE.test(rawCheck);
-  let effectiveKind = kind;
-  if (isBinding) {
-    if (isPrivateDefenceRight && (kind === "prohibition" || kind === "other" || kind === "permission" || isNoCrimeException)) {
-      effectiveKind = "right";
-    } else if (isNoCrimeException) {
-      effectiveKind = "exemption";
-    }
-  }
+  const effectiveKind = inferEffectiveKind(kind, rawCheck, isBinding);
 
   const kp = KIND_PLAIN[effectiveKind] || KIND_PLAIN.other;
   const citation = formatLawCitation(actTitle, secNum, pathStr, slug);
@@ -2681,6 +3374,23 @@ function buildShardSearchIndex(data) {
   data._matchedMaskBuf = new Uint8Array(n);
 }
 
+const DEFAULT_BROWSE_KIND_RANK = {
+  right: 0,
+  prohibition: 15,
+  penalty: 30,
+  duty: 45,
+  exemption: 60,
+  permission: 80,
+  power: 120,
+  procedure: 160,
+  appropriation: 220,
+  definition: 320,
+  effect: 360,
+  establishment: 400,
+  purpose: 440,
+  other: 480
+};
+
 function precomputeShardOrder(data, slug) {
   const rows = (data && data.rows) || [];
   const acts = (data && data.acts) || [];
@@ -2696,6 +3406,8 @@ function precomputeShardOrder(data, slug) {
     data._actsLower = actsLower;
   }
 
+  const isStateShard = resolvedSlug.startsWith("state-");
+  const isRbiShard = resolvedSlug === "reg-rbi";
   const actIsFlagship = new Uint8Array(acts.length);
   const actIsNiche = new Uint8Array(acts.length);
   const actBoost = new Int32Array(acts.length);
@@ -2704,6 +3416,21 @@ function precomputeShardOrder(data, slug) {
     if (isFlagshipCitizenAct(title, resolvedSlug)) {
       actIsFlagship[a] = 1;
       if (resolvedSlug === "central") actBoost[a] = -1500;
+    }
+    if (isStateShard) {
+      if (STATE_ACT_EXCLUDE_RE.test(title)) {
+        actBoost[a] = 1200;
+      } else if (STATE_EVERYDAY_ACT_RE.test(title)) {
+        actIsFlagship[a] = 1;
+        actBoost[a] = -1800;
+      }
+    } else if (isRbiShard) {
+      if (RBI_ACT_EXCLUDE_RE.test(title)) {
+        actBoost[a] = 1200;
+      } else if (RBI_EVERYDAY_ACT_RE.test(title)) {
+        actIsFlagship[a] = 1;
+        actBoost[a] = -1800;
+      }
     }
     if (resolvedSlug !== "constitution" && NICHE_MILITARY_SCHEDULE_ACT_RE.test(title)) {
       actIsNiche[a] = 1;
@@ -2714,22 +3441,30 @@ function precomputeShardOrder(data, slug) {
 
   const n = rows.length;
   const scores = new Int32Array(n);
-  const rowMetaFlags = new Uint8Array(n); // 1=illustration, 2=boilerplate, 4=tiny, 8=topLevel, 16=constiFR
+  const rowMetaFlags = new Uint8Array(n); // 1=illustration, 2=boilerplate, 4=tiny, 8=topLevel, 16=constiFR, 32=ocrNoise, 64=secZero
   const rowHeadEnd = new Uint16Array(n);
+  const rowEffKind = new Array(n);
 
   for (let i = 0; i < n; i++) {
     const r = rows[i];
     const k = kinds[r[3]] || "other";
-    const kp = KIND_PLAIN[k] || KIND_PLAIN.other;
-    let score = kp.rank * 100 + (actBoost[r[0]] || 0);
+    const isBinding = ((r[8] || 0) & 1) !== 0;
     const rawQuote = r[6] ? String(r[6]) : "";
     const rawWhat = r[5] ? String(r[5]) : "";
     const text = rawQuote.length >= rawWhat.length ? rawQuote : rawWhat;
+    const effKind = inferEffectiveKind(k, rawQuote || rawWhat, isBinding);
+    rowEffKind[i] = effKind;
+
+    const kRank = Object.prototype.hasOwnProperty.call(DEFAULT_BROWSE_KIND_RANK, effKind)
+      ? DEFAULT_BROWSE_KIND_RANK[effKind]
+      : 480;
+    let score = kRank + (actBoost[r[0]] || 0);
 
     let mf = 0;
     let isConstiFR = false;
+    const secStr = String(r[1] || "").trim();
     if (resolvedSlug === "constitution") {
-      const m = String(r[1] || "").match(/^(\d+)/);
+      const m = secStr.match(/^(\d+)/);
       const art = m ? parseInt(m[1], 10) : 999;
       if (art >= 14 && art <= 32) {
         score -= 2000;
@@ -2739,6 +3474,17 @@ function precomputeShardOrder(data, slug) {
       } else if (art >= 12 && art <= 51) {
         score -= 1000;
       }
+    } else if (secStr === "0") {
+      mf |= 64;
+      score += 5000;
+    }
+
+    const ocrPenalty = computeOcrNoiseScore(text);
+    if (ocrPenalty >= 2000) {
+      mf |= 32;
+      score += 5000;
+    } else if (ocrPenalty > 0) {
+      score += ocrPenalty;
     }
 
     if (isIllustrationText(text)) {
@@ -2769,6 +3515,85 @@ function precomputeShardOrder(data, slug) {
   const order = new Int32Array(n);
   for (let i = 0; i < n; i++) order[i] = i;
   order.sort((a, b) => scores[a] - scores[b] || a - b);
+
+  // Per-Act Diversity Cap & Kind Interleaving on top default rows (top 40 drawn from top 2500 candidates)
+  if (n > 10) {
+    const poolLimit = Math.min(n, 2500);
+    const targetTop = Math.min(n, 40);
+    const chosen = [];
+    const usedPos = new Uint8Array(poolLimit);
+    const actCount = new Map();
+    const seenSnippets = new Set();
+
+    // Count how many distinct clean acts exist in poolLimit
+    const distinctActs = new Set();
+    for (let p = 0; p < poolLimit; p++) {
+      const ri = order[p];
+      if ((rowMetaFlags[ri] & (32 | 64)) !== 0) continue;
+      distinctActs.add(rows[ri][0]);
+      if (distinctActs.size >= 15) break;
+    }
+    const maxPerActTop10 = distinctActs.size >= 10 ? 1 : (distinctActs.size >= 5 ? 2 : 10);
+    const maxPerActTop40 = distinctActs.size >= 10 ? 2 : (distinctActs.size >= 5 ? 4 : 40);
+
+    const tryPick = (p, maxActCap, requireKind) => {
+      if (usedPos[p]) return false;
+      const ri = order[p];
+      if (requireKind && rowEffKind[ri] !== requireKind) return false;
+      const aIdx = rows[ri][0];
+      const curA = actCount.get(aIdx) || 0;
+      if (curA >= maxActCap) return false;
+      const rawQ = rows[ri][6] ? String(rows[ri][6]) : (rows[ri][5] ? String(rows[ri][5]) : "");
+      const snip = rawQ.toLowerCase().replace(/\s+/g, " ").trim().slice(0, 80);
+      if (snip.length >= 25 && seenSnippets.has(snip)) return false;
+      usedPos[p] = 1;
+      actCount.set(aIdx, curA + 1);
+      if (snip.length >= 25) seenSnippets.add(snip);
+      chosen.push(ri);
+      return true;
+    };
+
+    // Round-robin interleave right, prohibition, duty, penalty so default page 1 has mixed verdicts & diverse Acts
+    const kindCycle = ["right", "prohibition", "duty", "penalty", "exemption", "right", "duty", "prohibition", "penalty", "power"];
+    const kindCursor = { right: 0, prohibition: 0, duty: 0, penalty: 0, exemption: 0, power: 0 };
+
+    for (let slot = 0; slot < targetTop; slot++) {
+      const cap = slot < 10 ? maxPerActTop10 : maxPerActTop40;
+      const desiredKind = kindCycle[slot % kindCycle.length];
+      let picked = false;
+      let startP = kindCursor[desiredKind] || 0;
+      for (let p = startP; p < poolLimit; p++) {
+        if (tryPick(p, cap, desiredKind)) {
+          kindCursor[desiredKind] = p + 1;
+          picked = true;
+          break;
+        }
+      }
+      if (!picked) {
+        // Fallback to any clean non-duplicate row respecting Act cap
+        for (let p = 0; p < poolLimit; p++) {
+          if (tryPick(p, cap, null)) {
+            picked = true;
+            break;
+          }
+        }
+      }
+      if (!picked) break;
+    }
+
+    if (chosen.length > 0) {
+      const newOrder = new Int32Array(n);
+      let outIdx = 0;
+      for (let i = 0; i < chosen.length; i++) newOrder[outIdx++] = chosen[i];
+      for (let p = 0; p < poolLimit; p++) {
+        if (!usedPos[p]) newOrder[outIdx++] = order[p];
+      }
+      for (let p = poolLimit; p < n; p++) newOrder[outIdx++] = order[p];
+      data._order = newOrder;
+      buildShardSearchIndex(data);
+      return data;
+    }
+  }
 
   data._order = order;
   buildShardSearchIndex(data);
@@ -3078,6 +3903,9 @@ function scoreRowRelevance(ctx, rowIdx, branchMask) {
   }
 
   // Direct query token coverage & branch match bonus
+  if ((branchMask & 8) !== 0) {
+    score += 500;
+  }
   if ((branchMask & 2) !== 0) {
     score += 450;
   }
@@ -3087,13 +3915,21 @@ function scoreRowRelevance(ctx, rowIdx, branchMask) {
     let userHeadHits = 0;
     for (let t = 0; t < userToks.length; t++) {
       const ut = userToks[t];
-      if (tokenMatchesTextWordAware(textL, ut)) {
+      const stemUt = stemQueryToken(ut);
+      const hitText = tokenMatchesTextWordAware(textL, ut) || (stemUt !== ut && tokenMatchesTextWordAware(textL, stemUt)) || tokenMatchesTextWordAware(actL, ut);
+      if (hitText) {
         userTextHits++;
-        if (!isIllustration && tokenMatchesTextWordAware(headL, ut)) userHeadHits++;
+        if (!isIllustration && (tokenMatchesTextWordAware(headL, ut) || (stemUt !== ut && tokenMatchesTextWordAware(headL, stemUt)))) {
+          userHeadHits++;
+        }
       }
     }
     if (userTextHits > 0) {
-      score += Math.min(1200, userTextHits * 600);
+      if (ctx.relaxedOrFallback) {
+        score += userTextHits * 1500;
+      } else {
+        score += Math.min(1200, userTextHits * 600);
+      }
       if (userHeadHits > 0) score += Math.min(600, userHeadHits * 350);
     }
   }
@@ -3112,7 +3948,15 @@ function scoreRowRelevance(ctx, rowIdx, branchMask) {
     score -= 350;
   }
 
-  // 6) Penalties: Illustrations (-2800), boilerplate / tiny fragments / military-niche (-2500)
+  // 6) Penalties: Section 0 stubs (-5000), OCR noise (-3500), Illustrations (-2800), boilerplate / tiny fragments / military-niche (-2500)
+  const isOcrNoise = (mf & 32) !== 0;
+  const isSecZero = (mf & 64) !== 0 || (ctx.slug !== "constitution" && secStr === "0");
+  if (isSecZero) {
+    score -= 5000;
+  }
+  if (isOcrNoise) {
+    score -= 3500;
+  }
   if (isIllustration) {
     score -= 2800;
   }
@@ -3195,6 +4039,7 @@ function filterMillionWithFacets(shardData, query, kindName, provisoOnly, nonObs
   const matchedMasks = shardData._matchedMaskBuf || new Uint8Array(n);
   let mLen = 0;
   let anyFlagshipMatched = false;
+  let relaxedOrFallback = false;
   const actIsFlagship = shardData._actIsFlagship || null;
   const resolvedSlug = shardData._slug || shardData.slug || "";
 
@@ -3219,12 +4064,12 @@ function filterMillionWithFacets(shardData, query, kindName, provisoOnly, nonObs
       let unionDense = false;
       let anyUnionHit = false;
 
-      const maxBranches = Math.min(branches.length, 10);
+      const maxBranches = Math.min(branches.length, 24);
       for (let b = 0; b < maxBranches; b++) {
         const toks = branches[b];
         if (!toks.length) continue;
         const bKind = expansion.branchKinds[b];
-        const maskBit = bKind === "direct" ? 2 : (bKind === "fallback" ? 4 : 1);
+        const maskBit = bKind === "concept_qualified" ? 8 : (bKind === "direct" ? 2 : (bKind === "fallback" ? 4 : 1));
 
         let expectedCount = 0;
         let branchPossible = true;
@@ -3399,6 +4244,87 @@ function filterMillionWithFacets(shardData, query, kindName, provisoOnly, nonObs
       resRun = runBranches(true);
     }
 
+    // Relaxed Partial-Match OR Fallback: if strict multi-token AND still returned 0 hits on >=2 content tokens,
+    // collect rows matching >=1 of the rarest content tokens (ranked by multi-token overlap in scoreRowRelevance).
+    if (!resRun.anyUnionHit && expansion.contentTokens.length >= 2) {
+      const candToks = [];
+      const seenCand = new Set();
+      for (let i = 0; i < expansion.contentTokens.length; i++) {
+        const t = expansion.contentTokens[i];
+        if (t.length >= 2 && !seenCand.has(t)) {
+          seenCand.add(t);
+          candToks.push(t);
+        }
+        const st = stemQueryToken(t);
+        if (st.length >= 2 && !seenCand.has(st)) {
+          seenCand.add(st);
+          candToks.push(st);
+        }
+      }
+      const tokenStats = [];
+      for (let i = 0; i < candToks.length; i++) {
+        const part = candToks[i];
+        const rowLists = lookupDictPostingsForToken(rowDictKeys, rowDictVals, rowDictMap, part, false);
+        const actLists = lookupDictPostingsForToken(actDictKeys, actDictVals, actDictMap, part, false);
+        let est = 0;
+        for (let r = 0; r < rowLists.length; r++) est += rowLists[r].length;
+        for (let a = 0; a < actLists.length; a++) {
+          const al = actLists[a];
+          for (let j = 0; j < al.length; j++) {
+            const pl = actToPositions && actToPositions[al[j]];
+            if (pl) est += pl.length;
+          }
+        }
+        if (est > 0) tokenStats.push({ part, rowLists, actLists, est });
+      }
+      if (tokenStats.length > 0) {
+        tokenStats.sort((a, b) => a.est - b.est);
+        // Take the rarest content tokens (up to 3, stopping once union grows large)
+        const unionPositions = [];
+        let unionDense = false;
+        let anyUnionHit = false;
+        const maxOrToks = Math.min(tokenStats.length, 3);
+        for (let ti = 0; ti < maxOrToks; ti++) {
+          const ts = tokenStats[ti];
+          if (ti > 0 && (unionDense || unionPositions.length > 1500)) break;
+          for (let r = 0; r < ts.rowLists.length; r++) {
+            const list = ts.rowLists[r];
+            for (let j = 0; j < list.length; j++) {
+              const p = list[j];
+              if (unionMarkBuf[p] === 0 && !unionDense) {
+                unionPositions.push(p);
+                if (unionPositions.length > 4096) unionDense = true;
+              }
+              unionMarkBuf[p] |= 4;
+              anyUnionHit = true;
+            }
+          }
+          if (ts.actLists.length && actToPositions) {
+            for (let a = 0; a < ts.actLists.length; a++) {
+              const al = ts.actLists[a];
+              for (let j = 0; j < al.length; j++) {
+                const posList = actToPositions[al[j]];
+                if (!posList) continue;
+                for (let k = 0; k < posList.length; k++) {
+                  const p = posList[k];
+                  if (unionMarkBuf[p] === 0 && !unionDense) {
+                    unionPositions.push(p);
+                    if (unionPositions.length > 4096) unionDense = true;
+                  }
+                  unionMarkBuf[p] |= 4;
+                  anyUnionHit = true;
+                }
+              }
+            }
+          }
+        }
+        if (anyUnionHit) {
+          resRun = { anyUnionHit, unionDense, unionPositions };
+          relaxedOrFallback = true;
+        }
+      }
+    }
+
     if (resRun.anyUnionHit) {
       if (resRun.unionDense) {
         // Linear TypedArray scan is O(n) (~0.2ms) and already sorted by default shard priority pos
@@ -3562,7 +4488,8 @@ function filterMillionWithFacets(shardData, query, kindName, provisoOnly, nonObs
     actConceptBoost,
     actAnchors,
     anyFlagshipMatched,
-    isMilitaryQuery: expansion.isMilitaryQuery
+    isMilitaryQuery: expansion.isMilitaryQuery,
+    relaxedOrFallback
   };
 
   if (mLen <= MAX_RELEVANCE_SORT) {

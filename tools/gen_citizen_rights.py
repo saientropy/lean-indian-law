@@ -13,8 +13,8 @@ Writes:
   - docs/data/rules.json
   - build/citizen/repealed_lookup.json
 
-Every single statutory and constitutional citation across all 110 citizen
-authority checks (58 core + 42 Reddit-mined traps + 10 everyday citizen rights)
+Every single statutory and constitutional citation across all 120 citizen
+authority checks (58 core + 42 Reddit-mined traps + 20 everyday citizen rights)
 is resolved to a real compiled `Sec` declaration in `IndianLaw.Central.*` or
 `IndianLaw.Const.*` and verified `.inForce` by Lean 4's kernel
 (`by decide +kernel`, zero `sorry`, zero `native_decide`, zero custom axioms).
@@ -72,6 +72,13 @@ WAGES_2019 = "/in/central/IND_central_15793"      # Code on Wages, 2019
 EPF_1952 = "/in/central/IND_central_2152"         # Employees' Provident Funds and Miscellaneous Provisions Act, 1952
 CANTON_2006 = "/in/central/IND_central_2066"      # Cantonments Act, 2006
 PWDVA_2005 = "/in/central/IND_central_2021"       # Protection of Women from Domestic Violence Act, 2005
+NI_1881 = "/in/central/IND_central_2189"          # Negotiable Instruments Act, 1881
+PSS_2007 = "/in/central/IND_central_2082"         # Payment and Settlement Systems Act, 2007
+RTE_2009 = "/in/central/IND_central_2086"         # Right of Children to Free and Compulsory Education Act, 2009
+SMA_1954 = "/in/central/IND_central_1387"         # Special Marriage Act, 1954
+ARMS_1959 = "/in/central/IND_central_1398"        # Arms Act, 1959
+CONTRACT_1872 = "/in/central/IND_central_2187"    # Indian Contract Act, 1872
+PCA_1960 = "/in/central/IND_central_1547"         # Prevention of Cruelty to Animals Act, 1960
 
 DEPT_LABELS = {
     "rto": "RTO & Traffic Police",
@@ -3154,6 +3161,452 @@ CHECKS: list[dict[str, Any]] = [
         "escalation_portal_url": "https://ncwapps.nic.in/",
         "bribe_relevant": False,
     },
+    # =========================================================================
+    # 10 HIGH-FREQUENCY EVERYDAY CITIZEN TRAPS & RIGHTS (110 -> 120)
+    # =========================================================================
+    {
+        "id": "bank_10",
+        "dept": "banking",
+        "verdict": "citizen_right",
+        "claim": "Cheque Bounced? Your 30-Day Legal Notice & Recovery Right (NI Act s. 138)",
+        "plain_answer": "YES — If a cheque bounces for insufficient funds, send a written legal demand notice within 30 days of receiving the bank return memo; if unpaid after 15 days, you can file a criminal complaint under NI Act s. 138 (up to 2 years jail or double the cheque amount).",
+        "keywords": [
+            "cheque bounce", "cheque bounced", "bounced cheque", "check bounced",
+            "dishonour of cheque", "dishonoured cheque", "ni act 138", "section 138",
+            "138 ni act", "return memo", "30 day notice", "legal notice cheque",
+            "insufficient funds", "stop payment", "cheque recovery", "interim compensation",
+            "143a", "cheque dishonour", "cheque return",
+        ],
+        "search_tags": [
+            "cheque bounce", "cheque bounced", "bounced cheque", "check bounced",
+            "dishonour of cheque", "dishonoured cheque", "ni act 138", "section 138",
+            "138 ni act", "return memo", "30 day notice", "legal notice cheque",
+            "insufficient funds", "stop payment", "cheque recovery", "interim compensation",
+            "143a", "cheque dishonour", "cheque return",
+        ],
+        "primary_ref": C(NI_1881, "138"),
+        "secondary_refs": [
+            C(NI_1881, "139"),
+            C(NI_1881, "142"),
+            C(NI_1881, "143A"),
+        ],
+        "rti_ref": RTI_S6,
+        "law_citation": "Negotiable Instruments Act, 1881 ss. 138, 139, 142 & 143A",
+        "statutory_rule": "Under s. 138 of the Negotiable Instruments Act, 1881, dishonour of a cheque issued for a legally enforceable debt (due to insufficient funds, account closed, or stop-payment) is a criminal offence punishable with up to 2 years imprisonment, a fine up to TWICE the cheque amount, or both! Statutory timeline: (1) Present the cheque within 3 months of its date; (2) Send a written Legal Demand Notice to the drawer within 30 DAYS of receiving the bank's Cheque Return Memo; (3) Give the drawer 15 DAYS from receipt of notice to pay; (4) If unpaid, file a criminal complaint before the Magistrate within 1 MONTH under s. 142 (at the court where YOUR bank branch is located). Under s. 139 the law presumes the cheque was issued for a valid debt, and under s. 143A the Magistrate can order up to 20% interim compensation during trial.",
+        "sc_or_regulator_mandate": "Supreme Court in Dashrath Rupsingh Rathod / NI (Amendment) Act, 2015 (s. 142(2)) confirmed you can file the s. 138 complaint at the court having jurisdiction over YOUR payee bank branch; in Expeditious Trial of Cases under s. 138 NI Act (Suo Motu W.P. 2021) SC directed summary/fast-track disposal and interim compensation under s. 143A.",
+        "what_to_say": "Your cheque has been dishonoured as per the enclosed Bank Return Memo. Under Section 138 of the Negotiable Instruments Act, 1881, I am serving this formal written demand notice within 30 days. Please pay the full cheque amount within 15 days of receipt of this notice, failing which I will initiate criminal prosecution under ss. 138 and 142 seeking up to 20% interim compensation under s. 143A and up to double the cheque amount as fine.",
+        "do_not": "Do not miss the strict 30-day legal notice deadline from the date you receive the Bank Return Memo (verbal WhatsApp reminders do not replace a formal written demand notice sent by Registered Post AD / Speed Post), and do not lose the original bounced cheque, bank deposit slip, and stamped Cheque Return Memo.",
+        "officer_penalty": "Drawer faces up to 2 years jail and/or fine up to twice the cheque amount under NI Act s. 138, plus up to 20% interim compensation (s. 143A) and 20% appellate deposit (s. 148). Any bank refusing to issue a stamped Cheque Return Memo with exact reason code violates RBI CTS clearing norms.",
+        "rti_authority": "Central Public Information Officer (CPIO), Public Sector Bank Regional Office / RBI Department of Supervision",
+        "rti_questions": [
+            "Please provide a certified copy of the Cheque Return Memo and CTS inward/outward clearing log for the specified cheque number presented on the specified date.",
+            "Please provide a copy of the RBI / NPCI CTS circular specifying the mandatory timeline for a bank branch to return a dishonoured cheque along with the stamped Return Memo.",
+            "Please confirm from official records the exact reason code recorded in the clearing system for dishonour of the specified cheque.",
+            "Please provide the escalation officer details for complaints against branch delay in issuing a Cheque Return Memo.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "RBI CMS Ombudsman (for Bank Return Memo delay) / e-Courts & NALSA Legal Aid (15100)",
+        "escalation_portal_url": "https://cms.rbi.org.in/",
+        "bribe_relevant": False,
+    },
+    {
+        "id": "bank_11",
+        "dept": "banking",
+        "verdict": "citizen_right",
+        "claim": "Sent UPI Money to Wrong Account? Bank Must Assist Reversal Under RBI Rules",
+        "plain_answer": "YES — If you sent UPI, NEFT, or IMPS money to the wrong account, immediately raise a UPI dispute in your app and notify your bank in writing with the UTR/RRN; under RBI's Wrong Credit circular and NPCI rules, banks must assist in contacting the beneficiary bank to reverse the funds.",
+        "keywords": [
+            "upi wrong account", "wrong upi", "upi money sent to wrong account",
+            "sent money to wrong number", "wrong transfer", "wrong credit",
+            "upi reversal", "npci dispute", "upi chargeback", "utr", "rrn",
+            "gpay wrong account", "phonepe wrong account", "paytm wrong account",
+            "rbi ombudsman", "payment and settlement systems act", "mistaken transfer",
+            "upi refund", "wrong beneficiary",
+        ],
+        "search_tags": [
+            "upi wrong account", "wrong upi", "upi money sent to wrong account",
+            "sent money to wrong number", "wrong transfer", "wrong credit",
+            "upi reversal", "npci dispute", "upi chargeback", "utr", "rrn",
+            "gpay wrong account", "phonepe wrong account", "paytm wrong account",
+            "rbi ombudsman", "payment and settlement systems act", "mistaken transfer",
+            "upi refund", "wrong beneficiary",
+        ],
+        "primary_ref": C(PSS_2007, "18"),
+        "secondary_refs": [
+            C(PSS_2007, "24"),
+            C(BR_1949, "35"),
+            C(CPA_2019, "35"),
+        ],
+        "rti_ref": RTI_S6,
+        "law_citation": "Payment and Settlement Systems Act, 2007 ss. 18 & 24 + Banking Regulation Act, 1949 s. 35 + RBI Circular on Wrong Credit (DBOD.No.Leg.BC.86/09.07.005/2010-11) & NPCI UPI Dispute Redressal",
+        "statutory_rule": "Under ss. 18 & 24 of the Payment and Settlement Systems Act, 2007 and RBI's binding directions on electronic fund transfers, your bank CANNOT simply shrug off a mistaken UPI/IMPS/NEFT transfer! While banks cannot unilaterally debit another customer's account without the recipient's consent, your remitting bank MUST log your written dispute (with UTR/RRN), immediately contact the beneficiary bank to request a reversal / lien-hold with the recipient's consent, and facilitate refund within NPCI's UDIR (UPI Dispute Resolution) timeline. You can also log a direct dispute on NPCI's UPI Dispute Redressal portal (npci.org.in -> What we do -> UPI -> Dispute Redressal Mechanism) and escalate to the RBI Integrated Ombudsman (cms.rbi.org.in) if the bank refuses to assist.",
+        "sc_or_regulator_mandate": "RBI Circular DBOD.No.Leg.BC.86/09.07.005/2010-11 & NPCI UPI Operating Guidelines mandate remitting and beneficiary banks to act as facilitators in reversing mistaken credits; under s. 72 of the Indian Contract Act, 1872, a person to whom money is paid by mistake is legally bound to repay it (unjust enrichment).",
+        "what_to_say": "I accidentally transferred funds to the wrong UPI ID / bank account (UTR/RRN attached). Under RBI's Wrong Credit circular and NPCI UPI Dispute Redressal rules, please log a formal written dispute, give me a complaint docket number, and immediately send a reversal request to the beneficiary bank.",
+        "do_not": "Do not delay—report within 24–48 hours while the money is still in the recipient's account. Do not fall for fake 'UPI customer care' numbers on Google search (scammers ask you to install AnyDesk/screen-share or enter your UPI PIN to 'receive' a refund—you NEVER enter a UPI PIN to receive money!).",
+        "officer_penalty": "If a bank refuses to accept a written wrong-credit dispute or fails to forward the reversal request to the beneficiary bank within 30 days, RBI Integrated Ombudsman (cms.rbi.org.in) can award compensation; a recipient who knowingly refuses to return mistaken funds faces civil recovery under Contract Act s. 72 and criminal misappropriation under BNS s. 314.",
+        "rti_authority": "Central Public Information Officer (CPIO), Public Sector Bank Regional Office / RBI Consumer Education and Protection Department",
+        "rti_questions": [
+            "Please provide the docket number, date of transmission, and action-taken log of the wrong-credit reversal request sent to the beneficiary bank for my specified UTR/RRN.",
+            "Please provide a copy of the bank's Standard Operating Procedure (SOP) implementing RBI's circular on reversal of erroneous UPI/IMPS/NEFT credits.",
+            "Please confirm from official records the response received from the beneficiary bank regarding my reversal request.",
+            "Please provide the contact details of the Principal Nodal Officer designated to resolve unresolved UPI wrong-credit disputes.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "NPCI UPI Dispute Portal & RBI Integrated Ombudsman (cms.rbi.org.in)",
+        "escalation_portal_url": "https://www.npci.org.in/what-we-do/upi/dispute-redressal-mechanism",
+        "bribe_relevant": False,
+    },
+    {
+        "id": "bank_12",
+        "dept": "banking",
+        "verdict": "illegal",
+        "claim": "Bank Turns Your Savings Account Negative via Minimum Balance Penalties (or Denies Zero-Balance BSBD Account)",
+        "plain_answer": "NO — Under RBI's binding Master Circular on Customer Service, a bank CANNOT turn your savings account balance negative solely by levying Minimum Average Balance (MAB) penalties, and must give 1 month's prior notice before charging any non-maintenance fee.",
+        "keywords": [
+            "minimum balance", "minimum balance penalty", "mab", "amb", "negative balance",
+            "savings account negative", "zero balance", "bsbd", "bank charging minimum balance penalty",
+            "non maintenance charges", "non-maintenance", "rbi minimum balance",
+            "account balance negative", "dormant account", "inoperative account", "bank penalty",
+        ],
+        "search_tags": [
+            "minimum balance", "minimum balance penalty", "mab", "amb", "negative balance",
+            "savings account negative", "zero balance", "bsbd", "bank charging minimum balance penalty",
+            "non maintenance charges", "non-maintenance", "rbi minimum balance",
+            "account balance negative", "dormant account", "inoperative account", "bank penalty",
+        ],
+        "primary_ref": C(BR_1949, "21"),
+        "secondary_refs": [
+            C(BR_1949, "35"),
+            C(RBI_1934, "45JA"),
+            C(CPA_2019, "2"),
+        ],
+        "rti_ref": RTI_S6,
+        "law_citation": "Banking Regulation Act, 1949 ss. 21 & 35 + RBI Act, 1934 s. 45JA + RBI Master Circular on Customer Service in Banks (Negative Balance Ban) & RBI BSBD Guidelines",
+        "statutory_rule": "Under RBI's binding Master Circular on Customer Service in Banks (issued under Banking Regulation Act ss. 21 & 35), banks are STRICTLY PROHIBITED from turning a savings account balance NEGATIVE solely by levying penal charges for non-maintenance of Minimum Average Balance (MAB/AMB)! Furthermore: (1) Before charging ANY non-maintenance penalty, the bank MUST give you at least 1 month's prior notice (SMS/email/letter) to restore the balance; (2) Charges must be proportionate to the shortfall—not a flat punitive slab; (3) NO minimum balance penalty can be levied on an inoperative/dormant account (RBI Jan 2024 circular); and (4) Every bank MUST offer a zero-balance Basic Savings Bank Deposit (BSBD) account with free ATM/debit card and 4 free withdrawals/month without forcing minimum-balance variants.",
+        "sc_or_regulator_mandate": "RBI Circular DBR.Dir.BC.No.47/13.03.00/2014-15 (effective 1 April 2015) & RBI Master Circular on Inoperative Accounts (DOR.SOG.REC.64/2023-24, Jan 2024) categorically prohibit banks from letting minimum-balance penalties push a savings balance below zero or levying MAB penalties on inoperative accounts.",
+        "what_to_say": "Under RBI's binding circular on non-maintenance of minimum balance (DBR.Dir.BC.No.47/2014-15), you are strictly barred from turning my savings account balance negative via MAB penalties or charging fees without 1 month's prior notice. Please reverse all negative-balance / unauthorized MAB charges immediately and give me a written docket number, failing which I will escalate to the RBI Integrated Ombudsman.",
+        "do_not": "Do not deposit fresh cash into a negative-balance dormant account before getting a written reversal confirmation from the bank (otherwise automated core-banking sweeps may eat your deposit). Ask in writing for conversion to a zero-balance BSBD account or zero-fee closure once illegal negative penalties are waived.",
+        "officer_penalty": "Banks violating RBI's negative-balance ban or charging MAB penalties on inoperative accounts face mandatory full refund + compensation orders from the RBI Integrated Ombudsman (cms.rbi.org.in) and regulatory penalties under Banking Regulation Act s. 46/47A.",
+        "rti_authority": "Central Public Information Officer (CPIO), Public Sector Bank Regional Office / RBI Department of Regulation",
+        "rti_questions": [
+            "Please provide an itemized statement of all Minimum Average Balance (MAB) / non-maintenance charges debited to my specified savings account along with proof of 1-month prior intimation sent before each levy.",
+            "Please provide a copy of the bank's internal circular implementing RBI's prohibition on turning savings account balances negative due to minimum balance penalties.",
+            "Please confirm from official records the date on which my account was classified as inoperative/dormant and whether any MAB charges were debited thereafter.",
+            "Please provide the bank's official policy and procedure for opening or converting an existing savings account to a zero-balance BSBD account.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "RBI Integrated Ombudsman (cms.rbi.org.in)",
+        "escalation_portal_url": "https://cms.rbi.org.in/",
+        "bribe_relevant": False,
+    },
+    {
+        "id": "inst_22",
+        "dept": "institutions",
+        "verdict": "illegal",
+        "claim": "Private School Forces Parents to Buy Books, Uniforms or Shoes Only from Their Own Shop / Vendor",
+        "plain_answer": "NO — A private school CANNOT force parents to buy textbooks, notebooks, uniforms, or shoes from the school's own counter or a single tied vendor; it is an Unfair Trade Practice under CPA 2019 s. 2(47) and explicitly prohibited by CBSE and State Education Board circulars.",
+        "keywords": [
+            "school books", "school forcing to buy books", "school uniform", "school shop",
+            "tied vendor", "cbse circular", "ncert books", "private school",
+            "unfair trade practice", "school stationery", "booklist", "school shoes",
+            "rte act", "consumer protection", "overpriced books", "school vendor",
+            "force buy books", "books from their shop",
+        ],
+        "search_tags": [
+            "school books", "school forcing to buy books", "school uniform", "school shop",
+            "tied vendor", "cbse circular", "ncert books", "private school",
+            "unfair trade practice", "school stationery", "booklist", "school shoes",
+            "rte act", "consumer protection", "overpriced books", "school vendor",
+            "force buy books", "books from their shop",
+        ],
+        "primary_ref": C(CPA_2019, "2"),
+        "secondary_refs": [
+            C(CPA_2019, "35"),
+            C(RTE_2009, "13"),
+            C(RTE_2009, "35"),
+        ],
+        "rti_ref": RTI_S6,
+        "law_citation": "Consumer Protection Act, 2019 ss. 2(47) & 35 + Right to Education (RTE) Act, 2009 ss. 13 & 35 + CBSE Affiliation Bye-Laws & Circulars (2017/2023)",
+        "statutory_rule": "Under s. 2(47) of the Consumer Protection Act, 2019, coercing parents to buy overpriced textbooks, notebooks, uniforms, bags, or shoes exclusively from a school-run shop or single 'authorized' vendor is an illegal UNFAIR TRADE PRACTICE (tie-in sale), actionable before the Consumer Commission (s. 35) and CCPA! Further, under RTE Act, 2009 s. 13 (ban on capitation fees/illegal collections) and binding CBSE / State Education Board directives, schools are strictly barred from running commercial shops on campus or forcing parents to buy from specific vendors—schools must publish the NCERT/prescribed booklist in advance so parents can freely buy from any open-market shop.",
+        "sc_or_regulator_mandate": "CBSE Circulars (CBSE/AFF/Circular/2017 & 2023 Affiliation Bye-Laws) explicitly warn affiliated schools that forcing parents to buy books/uniforms/stationery from the school or selected vendors is commercial exploitation and grounds for disaffiliation; State Education Departments (Delhi DoE, Maharashtra, Karnataka, UP, TN) have issued parallel binding bans.",
+        "what_to_say": "Under CBSE / State Education Board circulars and Section 2(47) of the Consumer Protection Act, 2019, a school cannot compel parents to buy books, uniforms, or shoes from a specific vendor or school counter. Please provide the prescribed NCERT/syllabus booklist and uniform colour specification in writing so I can purchase them from the open market.",
+        "do_not": "Do not pay cash without an itemized GST receipt if coerced into buying from a tied vendor—save the school's WhatsApp circular, vendor slip, and price comparison against NCERT MRP as direct evidence for the District Education Officer (DEO), CBSE SARAS grievance portal, and National Consumer Helpline (1915).",
+        "officer_penalty": "Schools face CBSE show-cause / disaffiliation proceedings, District Education Officer (DEO) recognition penalties, RTE Act s. 13 fine (up to 10x illegal fee collected), and CCPA / Consumer Commission penalties up to ₹10 lakh for Unfair Trade Practices.",
+        "rti_authority": "Public Information Officer, District Education Officer (DEO) / State Directorate of Education / CPIO, CBSE Regional Office",
+        "rti_questions": [
+            "Please provide a copy of the latest CBSE / State Education Department circular prohibiting private schools from forcing parents to purchase books, uniforms, or stationery from school-nominated vendors.",
+            "Please confirm from official records the action taken on complaints received in the last 12 months against the named private school regarding tied book/uniform sales.",
+            "Please provide the name, designation, and official email of the District Education Officer / Nodal Officer authorized to inspect and penalize private schools violating book/uniform tie-in bans.",
+            "Please provide a copy of the mandatory NCERT textbook compliance guidelines applicable to schools affiliated in this district.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "CBSE Grievance / State Education Dept / National Consumer Helpline (1915)",
+        "escalation_portal_url": "https://consumerhelpline.gov.in/",
+        "bribe_relevant": False,
+    },
+    {
+        "id": "pol_22",
+        "dept": "police",
+        "verdict": "citizen_right",
+        "claim": "Consenting Adults (18+/21+) Have the Constitutional Right to Marry Without Parents' Permission",
+        "plain_answer": "YES — Every consenting adult (woman 18+, man 21+) has the Fundamental Right under Constitution Article 21 to choose and marry any consenting adult regardless of caste, religion, or parents' objection, and police are bound to protect the couple.",
+        "keywords": [
+            "marry without parents permission", "marriage without parents", "adult marriage",
+            "love marriage", "intercaste marriage", "interfaith marriage",
+            "special marriage act", "court marriage", "article 21", "lata singh",
+            "shafin jahan", "honour killing", "police protection couple",
+            "consenting adults", "parents objection", "can i marry without parents",
+        ],
+        "search_tags": [
+            "marry without parents permission", "marriage without parents", "adult marriage",
+            "love marriage", "intercaste marriage", "interfaith marriage",
+            "special marriage act", "court marriage", "article 21", "lata singh",
+            "shafin jahan", "honour killing", "police protection couple",
+            "consenting adults", "parents objection", "can i marry without parents",
+        ],
+        "primary_ref": K("21"),
+        "secondary_refs": [
+            C(SMA_1954, "4"),
+            C(SMA_1954, "5"),
+            C(SMA_1954, "13"),
+        ],
+        "rti_ref": RTI_S6,
+        "law_citation": "Constitution of India Art. 21 + Special Marriage Act, 1954 ss. 4, 5 & 13 + Lata Singh v. State of UP (2006) & Shafin Jahan v. Asokan K.M. (2018)",
+        "statutory_rule": "Under Article 21 of the Constitution of India and s. 4 of the Special Marriage Act, 1954, ANY two consenting adults (woman aged 18+ and man aged 21+ of sound mind and unmarried) have an ABSOLUTE Fundamental Right to marry a partner of their own choice WITHOUT needing consent from parents, family, khap panchayats, or community! Neither parents nor police can detain an adult woman/man, force them to return home against their will, or register a false 'kidnapping' case once the adult confirms voluntary consent before a Magistrate or police. Under Special Marriage Act ss. 5 & 13, civil court marriage works across any religion or caste without conversion.",
+        "sc_or_regulator_mandate": "In Lata Singh v. State of UP (2006) 5 SCC 475, Shakti Vahini v. UOI (2018) 7 SCC 192, and Shafin Jahan v. Asokan K.M. (2018) 16 SCC 368, the Supreme Court held that choosing one's life partner is core to Art. 21 dignity, directed every district SP/police station to provide immediate protection to threatened consenting couples, and ordered criminal prosecution against anyone threatening or harassing them.",
+        "what_to_say": "We are both consenting adults above the legal age of marriage (18+ / 21+). Under Constitution Article 21, the Special Marriage Act, 1954, and the Supreme Court's binding judgments in Lata Singh (2006) and Shafin Jahan (2018), parents' permission is NOT required. We are submitting our age proof and signed voluntary statement and request immediate police protection under the Shakti Vahini guidelines.",
+        "do_not": "Do not go alone to a hostile police station if a false missing-person or kidnapping FIR has been filed by relatives—keep copies of both partners' age proofs (Aadhaar/10th certificate/Passport) and marriage certificate, email the SP/DCP with your voluntary statement, or file a quick High Court protection petition (many High Courts grant same-day protection orders).",
+        "officer_penalty": "Police officers who illegally detain consenting adults, hand an adult over to parents against their will, or refuse protection under Lata Singh / Shakti Vahini face Contempt of Supreme Court, wrongful confinement charges (BNS s. 127), and departmental suspension.",
+        "rti_authority": "Public Information Officer, Office of the Superintendent of Police (SP) / DCP (Special Cell for Protection of Couples)",
+        "rti_questions": [
+            "Please provide a copy of the district police standing order implementing the Supreme Court's Shakti Vahini (2018) guidelines for Safe Houses and Special Cells protecting consenting adult couples.",
+            "Please provide the General Diary (GD) entry and action-taken report on our written police protection representation submitted on the specified date.",
+            "Please provide the contact details of the 24x7 District Helpline and Nodal Officer designated for couples facing family or community threats.",
+            "Please confirm from official records whether our voluntary age-proof and consent statement has been placed on file in response to any missing-person complaint.",
+        ],
+        "rti_life_liberty": True,
+        "escalation_portal_name": "Dial 112 / District SP Protection Cell / State High Court & NALSA (15100)",
+        "escalation_portal_url": "https://nalsa.gov.in/",
+        "bribe_relevant": False,
+    },
+    {
+        "id": "inst_23",
+        "dept": "institutions",
+        "verdict": "illegal",
+        "claim": "Landlord Enters Your Rented Flat Without Prior Notice or Permission (or Cuts Water/Electricity)",
+        "plain_answer": "NO — Once a flat is rented to you, you have the legal right to quiet enjoyment and privacy; a landlord entering without your consent or prior reasonable notice commits criminal trespass under BNS 2023 s. 329 and cannot cut water or electricity to force eviction.",
+        "keywords": [
+            "landlord enter flat", "landlord entering without permission", "landlord privacy",
+            "tenant privacy", "landlord spare key", "landlord enters house",
+            "criminal trespass", "house trespass", "bns 329", "bns 331",
+            "transfer of property 108", "quiet enjoyment", "landlord cut electricity",
+            "landlord cut water", "rented flat", "illegal entry", "can landlord enter my flat",
+        ],
+        "search_tags": [
+            "landlord enter flat", "landlord entering without permission", "landlord privacy",
+            "tenant privacy", "landlord spare key", "landlord enters house",
+            "criminal trespass", "house trespass", "bns 329", "bns 331",
+            "transfer of property 108", "quiet enjoyment", "landlord cut electricity",
+            "landlord cut water", "rented flat", "illegal entry", "can landlord enter my flat",
+        ],
+        "primary_ref": C(BNS_2023, "329", "1"),
+        "secondary_refs": [
+            C(TPA_1882, "108", "c"),
+            K("21"),
+            C(BNS_2023, "331", "1"),
+        ],
+        "rti_ref": RTI_S6,
+        "law_citation": "BNS, 2023 ss. 329 & 331 (Criminal / House Trespass) + Transfer of Property Act, 1882 s. 108(c) + Constitution Art. 21 (Right to Privacy)",
+        "statutory_rule": "Under s. 108(c) of the Transfer of Property Act, 1882 and Article 21 of the Constitution (Right to Privacy), once you are in lawful possession of a rented flat, you hold the legal right to 'quiet enjoyment'—even the property owner CANNOT barge in unannounced, unlock your door with a spare key in your absence, or snoop on your belongings! Unauthorized entry into a tenant's occupied home is Criminal Trespass / House Trespass under BNS 2023 s. 329 (up to 1 year jail for house trespass under s. 329(4)) and Lurking House-Trespass under s. 331. Likewise, cutting off essential utilities (water, electricity, lift) to harass or evict a tenant is strictly illegal under State Rent Control Acts and Art. 21.",
+        "sc_or_regulator_mandate": "Supreme Court in K.S. Puttaswamy v. UOI (2017) affirmed privacy of the home as a core Art. 21 Fundamental Right; State Rent Control Acts (Maharashtra, Delhi, Karnataka, Tamil Nadu) and the Model Tenancy Act require prior written notice (typically 24 hours) for any daytime landlord inspection and penalize landlords who cut essential supplies.",
+        "what_to_say": "Under Section 108(c) of the Transfer of Property Act and Article 21, I have the legal right to quiet enjoyment and privacy in this rented flat. Please give at least 24 hours' prior written notice and visit only at a mutually agreed daytime slot. Entering without my permission is criminal house-trespass under BNS 2023 Section 329, and cutting water or electricity is illegal.",
+        "do_not": "Do not let a landlord retain an unrestricted spare key without written consent (or add an internal latch/smart camera inside your own door while keeping the rent agreement intact). If the landlord enters forcibly or cuts power/water, immediately record video, dial 112 for a police GD entry, and file an urgent restoration application before the Rent Controller / Civil Court.",
+        "officer_penalty": "Landlord entering without permission faces up to 1 year jail + fine under BNS s. 329(4) (house trespass) and higher punishment under s. 331 if breaking in/lurking; cutting water/electricity attracts immediate Rent Controller restoration orders and criminal/civil penalties.",
+        "rti_authority": "Public Information Officer, Office of the Rent Controller / Local Police Station (SHO / DCP Office)",
+        "rti_questions": [
+            "Please provide a copy of the General Diary (GD) entry / NCR / FIR registered on my complaint dated the specified date regarding unauthorized entry or utility disconnection by my landlord.",
+            "Please provide the official procedure and designated authority (Rent Controller / SDM) in this district for urgent restoration of water or electricity disconnected by a landlord.",
+            "Please confirm from official records the action taken by the Beat Officer following my 112 call on the specified date.",
+            "Please provide a copy of any state Rent Control notification governing mandatory notice periods for landlord inspection of tenanted premises.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "Dial 112 / State Police Citizen Portal / District Rent Controller",
+        "escalation_portal_url": "https://pgportal.gov.in/",
+        "bribe_relevant": False,
+    },
+    {
+        "id": "pol_23",
+        "dept": "police",
+        "verdict": "citizen_right",
+        "claim": "False 498A / BNS s. 85 Allegation? Police Cannot Automatically Arrest You or Your Family",
+        "plain_answer": "YES — Under BNSS s. 35(3) and the Supreme Court's Arnesh Kumar judgment, police CANNOT automatically arrest you or your family in a 498A / BNS s. 85 case (punishable up to 3 years); they must first serve a written appearance notice, and you can seek Anticipatory Bail under BNSS s. 482.",
+        "keywords": [
+            "false 498a", "498a", "bns 85", "ipc 498a", "wife filed false 498a",
+            "dowry false case", "arnesh kumar", "automatic arrest 498a",
+            "anticipatory bail", "bnss 35", "bnss 482", "bnss 528", "quash fir",
+            "in laws arrest", "cruelty case", "41a notice", "false dowry case",
+        ],
+        "search_tags": [
+            "false 498a", "498a", "bns 85", "ipc 498a", "wife filed false 498a",
+            "dowry false case", "arnesh kumar", "automatic arrest 498a",
+            "anticipatory bail", "bnss 35", "bnss 482", "bnss 528", "quash fir",
+            "in laws arrest", "cruelty case", "41a notice", "false dowry case",
+        ],
+        "primary_ref": C(BNSS_2023, "35", "3"),
+        "secondary_refs": [
+            C(BNSS_2023, "35", "1"),
+            C(BNSS_2023, "482", "1"),
+            C(BNS_2023, "85"),
+        ],
+        "rti_ref": RTI_S7,
+        "law_citation": "BNSS, 2023 ss. 35(1), 35(3), 482 & 528 + BNS, 2023 s. 85 (formerly IPC s. 498A) + Arnesh Kumar v. State of Bihar (2014) 8 SCC 273",
+        "statutory_rule": "Under BNS 2023 s. 85 (formerly IPC s. 498A — cruelty by husband or relatives), the maximum punishment is 3 years imprisonment, which falls strictly under the <=7-year arrest safeguard of BNSS 2023 s. 35(1) & s. 35(3)! Police are LEGALLY BARRED from automatically arresting the husband, elderly parents, or distant relatives merely because a 498A/BNS s. 85 FIR is registered! The IO MUST first serve a written Notice of Appearance under BNSS s. 35(3) within 2 weeks, and if you comply and cooperate with investigation, you SHALL NOT be arrested without specific recorded statutory reasons vetted by a Magistrate. You also have the immediate right to apply for Anticipatory Bail under BNSS s. 482 (Sessions/High Court) and seek High Court quashing of a patently false FIR under BNSS s. 528.",
+        "sc_or_regulator_mandate": "In Arnesh Kumar v. State of Bihar (2014) 8 SCC 273, Md. Asfak Alam v. State of Jharkhand (2023 SC), and Kahkashan Kausar v. State of Bihar (2022) 6 SCC 599, the Supreme Court held that mechanical arrest in 498A cases and omnibus roping-in of distant/elderly relatives without specific allegations is illegal and renders the arresting officer liable for Contempt of Court and departmental action.",
+        "what_to_say": "Sir, BNS Section 85 (formerly IPC 498A) carries a maximum sentence of 3 years. Under BNSS Section 35(3) and the Supreme Court's Arnesh Kumar judgment, arrest is not automatic—I am ready to cooperate fully with the investigation and receive a written s. 35(3) Notice of Appearance. Please also note I am exercising my statutory right to seek Anticipatory Bail under BNSS s. 482.",
+        "do_not": "Do not ignore a genuine written BNSS s. 35(3) police notice or abscond (non-compliance is a statutory ground for arrest!), do not pay cash bribes to police/CAW cell to 'settle' an FIR, and do not delete chats, bank transfers, call logs, or travel proofs showing innocence or separate residence of parents/relatives.",
+        "officer_penalty": "Any police officer who arrests an accused in a BNS s. 85 / 498A case without complying with BNSS s. 35(1)/(3) checklist and Arnesh Kumar guidelines faces departmental disciplinary action AND Contempt of Court proceedings before the High Court.",
+        "rti_authority": "Public Information Officer, Office of the SP / DCP (Crime Against Women Cell / Concerned Police Station)",
+        "rti_questions": [
+            "Please provide a copy of the state police circular enforcing BNSS s. 35(3) and the Supreme Court's Arnesh Kumar (2014) arrest checklist in matrimonial / BNS s. 85 complaints.",
+            "Please confirm from official records the date and mode of service of any BNSS s. 35(3) Notice of Appearance issued in the specified FIR / CAW complaint.",
+            "Please provide the General Diary (GD) entry and counselling/mediation log recorded at the CAW Cell / Police Station in my specified complaint.",
+            "Please provide the name and designation of the Supervisory Officer overseeing the investigation of the specified FIR.",
+        ],
+        "rti_life_liberty": True,
+        "escalation_portal_name": "Sessions / High Court (BNSS s. 482 Anticipatory Bail) & NALSA Legal Aid (15100)",
+        "escalation_portal_url": "https://nalsa.gov.in/",
+        "bribe_relevant": True,
+    },
+    {
+        "id": "pol_24",
+        "dept": "police",
+        "verdict": "citizen_right",
+        "claim": "Is Pepper Spray Legal in India? Yes — Carrying & Using It Strictly for Self-Defence Is Lawful",
+        "plain_answer": "YES — Pepper spray is completely legal to buy and carry in India without any Arms Act licence, and using it proportionately to stop an imminent physical assault is protected under the Right of Private Defence (BNS 2023 ss. 34–38).",
+        "keywords": [
+            "pepper spray", "is pepper spray legal", "pepper spray legal in india",
+            "self defence spray", "self defense spray", "chilli spray", "oc spray",
+            "arms act", "bns 34", "bns 35", "bns 38", "women safety spray",
+            "personal safety", "private defence", "carrying pepper spray",
+        ],
+        "search_tags": [
+            "pepper spray", "is pepper spray legal", "pepper spray legal in india",
+            "self defence spray", "self defense spray", "chilli spray", "oc spray",
+            "arms act", "bns 34", "bns 35", "bns 38", "women safety spray",
+            "personal safety", "private defence", "carrying pepper spray",
+        ],
+        "primary_ref": C(BNS_2023, "34"),
+        "secondary_refs": [
+            C(BNS_2023, "35"),
+            C(BNS_2023, "38"),
+            C(ARMS_1959, "0"),
+        ],
+        "rti_ref": RTI_S6,
+        "law_citation": "BNS, 2023 ss. 34, 35 & 38 (Right of Private Defence) + Arms Act, 1959 ss. 2 & 3 (Non-prohibited self-defence aerosol)",
+        "statutory_rule": "YES — Over-the-counter oleoresin capsicum (OC) pepper spray is 100% LEGAL to buy, possess, and carry in India for personal safety without any licence! It is NOT classified as a firearm or prohibited arm under ss. 2 & 3 of the Arms Act, 1959. Under BNS 2023 s. 34 ('Nothing is an offence which is done in the exercise of the right of private defence'), s. 35 (right to defend your own body or another person's body), and s. 38 (defence against assault, rape, kidnapping, or acid attack), spraying an attacker to stop an imminent unlawful assault and escape to safety is completely lawful! Note two practical limits: (1) BCAS aviation rules ban pepper spray in aircraft cabin/check-in baggage (and some metro/high-security checkpoints may restrict aerosol canisters); (2) Using pepper spray offensively to bully or attack someone without imminent threat is an offence (voluntarily causing hurt under BNS s. 115).",
+        "sc_or_regulator_mandate": "Supreme Court in Darshan Singh v. State of Punjab (2010) 2 SCC 333 affirmed that a citizen facing imminent physical danger is not expected to weigh self-defence force in 'golden scales' and need not wait to be injured first; BCAS (Bureau of Civil Aviation Security) Prohibited Items List restricts pepper spray only inside airports/aircraft.",
+        "what_to_say": "Pepper spray is a legal personal-safety item in India and is not a prohibited weapon under the Arms Act, 1959. I used it strictly in proportionate self-defence under BNS 2023 Sections 34 and 35 to stop an imminent physical attack and escape to safety. Please record my FIR against the attacker.",
+        "do_not": "Do not carry pepper spray in airport hand luggage or checked baggage (BCAS strictly prohibits it at airports), and NEVER use it in a verbal argument or after the threat has already ended—call 112 immediately after escaping so your self-defence report is on record first.",
+        "officer_penalty": "A police officer cannot confiscate lawful pepper spray on the street or falsely book a citizen under the Arms Act for carrying it; malicious prosecution or refusal to record a self-defence victim's FIR violates BNSS s. 173 & BNS s. 198.",
+        "rti_authority": "Public Information Officer, Office of the Commissioner of Police / Superintendent of Police (Licensing & Arms Branch)",
+        "rti_questions": [
+            "Please confirm from official records whether any Arms Act licence or permit is required in this state to purchase or carry commercial oleoresin capsicum (pepper spray) for personal self-defence.",
+            "Please provide a copy of any local police circular or notification restricting or permitting personal self-defence pepper spray in public places.",
+            "Please provide the General Diary (GD) entry and FIR registration status on my self-defence complaint filed on the specified date.",
+            "Please provide the official procedure for reclaiming personal safety items wrongfully detained during a routine street check.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "Dial 112 / Women Helpline 181 / State Police Citizen Portal",
+        "escalation_portal_url": "https://pgportal.gov.in/",
+        "bribe_relevant": False,
+    },
+    {
+        "id": "inst_24",
+        "dept": "institutions",
+        "verdict": "illegal",
+        "claim": "Employer Forces Unenforceable Employment Bond or Withholds Earned Salary Over 3-Month Notice Period",
+        "plain_answer": "NO — An employer cannot force you to work against your will or withhold earned salary as a penalty over a 3-month notice period or sham bond; under Contract Act ss. 27 & 74, only actual proven loss or proportionate notice-pay adjustment is recoverable, and earned wages must be paid.",
+        "keywords": [
+            "3 months notice period", "notice period", "employment bond", "service bond",
+            "withholding salary", "employer force notice period", "can employer force 3 months notice period",
+            "resignation", "buyout notice period", "contract act 27", "contract act 74",
+            "code on wages", "unpaid salary", "full and final", "relieving letter", "bonded labour",
+        ],
+        "search_tags": [
+            "3 months notice period", "notice period", "employment bond", "service bond",
+            "withholding salary", "employer force notice period", "can employer force 3 months notice period",
+            "resignation", "buyout notice period", "contract act 27", "contract act 74",
+            "code on wages", "unpaid salary", "full and final", "relieving letter", "bonded labour",
+        ],
+        "primary_ref": C(CONTRACT_1872, "27"),
+        "secondary_refs": [
+            C(CONTRACT_1872, "74"),
+            C(WAGES_2019, "17", "2"),
+            C(WAGES_2019, "18", "1"),
+        ],
+        "rti_ref": RTI_S6,
+        "law_citation": "Indian Contract Act, 1872 ss. 27 & 74 + Code on Wages, 2019 ss. 17(2) & 18 + Specific Relief Act, 1963 s. 14",
+        "statutory_rule": "Under Indian law, NO employer can physically force you to keep working (a contract of personal service cannot be specifically enforced) or impose punitive penalties! Under Indian Contract Act, 1872 s. 27 (restraint of trade is void) & s. 74 (only reasonable compensation for ACTUAL proven loss—never an arbitrary penalty—is recoverable), one-sided ₹2–₹10 lakh 'service bonds' without documented, specialized external training expenditure are unenforceable. Similarly, while a mutually agreed notice period (e.g. 60–90 days) governs civil notice-pay adjustment if you exit early, the employer CANNOT withhold your already-earned salary for days worked or refuse to accept your resignation: Code on Wages, 2019 s. 17(2) mandates full wage settlement within 2 working days of removal/resignation (once notified, and State Shops & Establishments Acts enforce timely earned-wage payment), and s. 18 prohibits unauthorized punitive deductions.",
+        "sc_or_regulator_mandate": "Supreme Court in Superintendence Co. of India v. Krishan Murgai (1981) & Niranjan Shankar Golikari (1967) held post-employment restraint of trade void under s. 27; High Courts (Delhi, Madras, Karnataka) consistently hold that under Contract Act s. 74 an employer can claim ONLY actual proven training cost (never punitive bond sums) and cannot block an employee's resignation or earned wages.",
+        "what_to_say": "I have submitted my formal resignation in writing. Under Sections 27 and 74 of the Indian Contract Act, 1872, punitive bond penalties without actual proven training expenditure are unenforceable, and my already-earned salary cannot be withheld as a penalty. I am willing to serve a reasonable handover or settle proportionate notice-pay adjustment per my appointment letter—please confirm my last working day and full-and-final settlement in writing.",
+        "do_not": "Do not resign verbally without an email/written trail (BCC your personal email on your resignation and handover), do not retain company laptop/IP/data after your last working day, and do not sign an illegal blank cheque or coercive 'no-dues' waiver forfeiting your earned salary.",
+        "officer_penalty": "Employers withholding earned wages or making illegal deductions face Labour Commissioner recovery orders (up to 10x compensation on wrongful deductions under Shops & Establishments / Code on Wages s. 45), civil damages, and EPFO penalties if PF/Date of Exit is blocked.",
+        "rti_authority": "Public Information Officer, Office of the Assistant Labour Commissioner (State Labour Department) / Ministry of Labour & Employment",
+        "rti_questions": [
+            "Please provide the current inspection and conciliation status of my SAMADHAN / State Labour Commissioner complaint regarding withheld earned salary and bond coercion.",
+            "Please provide a copy of the applicable State Shops and Establishments Act provisions governing maximum notice period and timeline for payment of earned wages upon resignation.",
+            "Please confirm from official records the statutory timeline within which an employer must settle earned wages after an employee's resignation.",
+            "Please provide the name and office contact details of the Conciliation Officer / Labour Inspector assigned to my district.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "SAMADHAN Labour Portal (samadhan.labour.gov.in) / State Labour Commissioner",
+        "escalation_portal_url": "https://samadhan.labour.gov.in/",
+        "bribe_relevant": False,
+    },
+    {
+        "id": "inst_25",
+        "dept": "institutions",
+        "verdict": "conditional",
+        "claim": "Stray Dog Feeding & Housing Society Bans — What Is Legal Under ABC Rules 2023",
+        "plain_answer": "IT DEPENDS — Housing societies CANNOT ban feeding stray dogs, harass feeders, or illegally relocate sterilized dogs (protected under PCA Act 1960 & ABC Rules 2023 Rule 20), but feeding must happen at mutually designated spots away from lifts and play areas, and aggressive or rabid dogs must be reported to the municipality.",
+        "keywords": [
+            "stray dog", "stray dog feeding", "dog bite", "society ban dog",
+            "rwa stray dogs", "abc rules 2023", "animal birth control rules",
+            "community dogs", "dog feeding ban", "pca act", "prevention of cruelty to animals",
+            "article 51a", "relocating stray dogs", "dog feeder harassment",
+            "municipality dog", "stray dog feeding society ban",
+        ],
+        "search_tags": [
+            "stray dog", "stray dog feeding", "dog bite", "society ban dog",
+            "rwa stray dogs", "abc rules 2023", "animal birth control rules",
+            "community dogs", "dog feeding ban", "pca act", "prevention of cruelty to animals",
+            "article 51a", "relocating stray dogs", "dog feeder harassment",
+            "municipality dog", "stray dog feeding society ban",
+        ],
+        "primary_ref": C(PCA_1960, "38"),
+        "secondary_refs": [
+            C(PCA_1960, "3"),
+            K("51A", "g"),
+        ],
+        "rti_ref": RTI_S6,
+        "law_citation": "Prevention of Cruelty to Animals Act, 1960 ss. 3, 11 & 38 + Animal Birth Control (ABC) Rules, 2023 (Rule 20) + Constitution Art. 51A(g)",
+        "statutory_rule": "Under the Animal Birth Control (ABC) Rules, 2023 (notified under s. 38 of the Prevention of Cruelty to Animals Act, 1960) read with PCA Act ss. 3 & 11 and Constitution Art. 51A(g) (compassion for living creatures), housing societies/RWAs CANNOT impose a blanket ban on feeding community/stray dogs, fine or harass feeders, beat/poison dogs, or illegally dump/relocate dogs outside the area! HOWEVER, Rule 20 of the ABC Rules, 2023 balances both sides: (1) The RWA/Apartment Association and local feeders MUST jointly designate fixed feeding spots away from children's play areas, entry/exit gates, staircases, and lifts, at low-traffic timings; (2) Feeders must keep the feeding spot clean and cooperate with municipal sterilization/anti-rabies vaccination; (3) For genuine dog-bite incidents or aggressive/rabid dogs, ONLY the Municipal Corporation's ABC team (not private guards/residents) is authorized to capture, observe, vaccinate, or treat the animal.",
+        "sc_or_regulator_mandate": "Animal Birth Control Rules, 2023 (Rule 20) notified by the Central Government under PCA Act s. 38 and Animal Welfare Board of India (AWBI) advisories make RWA-feeder designated feeding spots mandatory and establish a District Animal Welfare / Monitoring Committee to resolve RWA disputes; harming or illegally relocating community dogs violates PCA Act s. 11 and BNS s. 325.",
+        "what_to_say": "Under Rule 20 of the Animal Birth Control Rules, 2023 (framed under PCA Act s. 38) and Article 51A(g), an RWA cannot impose a total ban on feeding community dogs, fine feeders, or illegally relocate dogs. Let us jointly designate clean, low-traffic feeding spots away from lifts and children's play areas and coordinate municipal ABC sterilization and anti-rabies vaccination.",
+        "do_not": "Do not feed stray dogs right outside someone's flat door, inside lifts, or in children's play areas (which triggers avoidable conflict and violates Rule 20 hygiene norms); conversely, RWAs must NEVER beat, starve, poison, or hire private vans to dump dogs elsewhere (a criminal offence under BNS s. 325 & PCA Act s. 11).",
+        "officer_penalty": "Killing, poisoning, or maiming a stray dog attracts up to 5 years jail under BNS 2023 s. 325 plus PCA Act s. 11 penalties; RWA office-bearers intimidating or assaulting feeders face criminal intimidation charges (BNS s. 351); municipal bodies failing to run ABC sterilization/rabies drives are accountable to the State ABC Monitoring Committee.",
+        "rti_authority": "Public Information Officer, Municipal Corporation Veterinary / ABC Cell & District Animal Welfare Monitoring Committee",
+        "rti_questions": [
+            "Please provide the number of community dogs sterilized and vaccinated against rabies in the specified ward/locality by the Municipal ABC Cell during the last 12 months.",
+            "Please provide a copy of the municipal SOP and helpline details for handling dog-bite complaints and suspected rabid dogs under the Animal Birth Control Rules, 2023.",
+            "Please provide the names and official contact details of the members of the District Animal Birth Control Monitoring Committee constituted under the ABC Rules, 2023.",
+            "Please confirm from official records the action taken on our complaint regarding an RWA/society dispute over designated community-dog feeding spots under Rule 20 of the ABC Rules, 2023.",
+        ],
+        "rti_life_liberty": False,
+        "escalation_portal_name": "Municipal ABC Helpline / AWBI / State Animal Welfare Board & Dial 112",
+        "escalation_portal_url": "https://awbi.gov.in/",
+        "bribe_relevant": False,
+    },
 ]
 
 
@@ -3281,12 +3734,87 @@ def fmt_loc(r: dict[str, Any]) -> str:
     return f'{{ sec := {r["lean_name"]}, path := "{lean_str(r["sub_path"])}", idx := {idx_s} }}'
 
 
+_LEGAL_ABBR_RE = re.compile(
+    r"(?:\bs|\bss|\bArt|\bSec|\bRs|\bNo|\bv|\bDr|\bMr|\bMs|\bSt|\bCl|\bEx|\bRule|\bReg|\bCh|\bPt|\bLtd|\bPvt|\bCo|\bInc|\bUOI|\bSC|\bHC|\bvs)\.$",
+    re.I,
+)
+
+
+def _first_complete_sentence(text: str) -> str:
+    t = re.sub(r"\s+", " ", text).strip()
+    for m in re.finditer(r"([.!])(\s+)(?=[A-Z0-9(\"'₹])", t):
+        prefix = t[: m.start() + 1]
+        if _LEGAL_ABBR_RE.search(prefix):
+            continue
+        if len(prefix) >= 35:
+            return prefix
+    return t
+
+
+def _strip_under_lead(sent: str) -> str:
+    s = sent
+    if s.lower().startswith(("under ", "as per ", "pursuant to ", "by virtue of ")):
+        idx = 0
+        while True:
+            pos = s.find(", ", idx)
+            if pos == -1 or pos > 260:
+                break
+            after = s[pos + 2 :]
+            if re.match(
+                r"^(18\d\d|19\d\d|20\d\d|read with|and |or |s\.|ss\.|Art\.|Rule |as amended|formerly |inserted )",
+                after,
+            ):
+                idx = pos + 2
+                continue
+            cand = after.strip()
+            if len(cand) >= 30:
+                return cand[0].upper() + cand[1:]
+            idx = pos + 2
+    return s
+
+
+def build_plain_answer(chk: dict[str, Any]) -> str:
+    """Return a crisp 1-sentence plain-English YES/NO/IT DEPENDS lede for any rule."""
+    explicit = chk.get("plain_answer")
+    if explicit:
+        return explicit.strip()
+
+    verdict = chk["verdict"]
+    prefix = (
+        "NO — "
+        if verdict == "illegal"
+        else ("YES — " if verdict == "citizen_right" else "IT DEPENDS — ")
+    )
+    body = _strip_under_lead(_first_complete_sentence(chk["statutory_rule"]))
+    # Avoid redundant leading "YES, " / "NO, " after prefix, and soften "NO — NO <noun>"
+    body = re.sub(r"^(?:YES|NO)\s*[,!—-]\s*", "", body, flags=re.I)
+    if verdict == "illegal" and body.startswith("NO "):
+        body = "No " + body[3:]
+    if body:
+        body = body[0].upper() + body[1:]
+
+    # If still long (> 230 chars), prefer a clean clause break rather than mid-word chop
+    if len(body) > 230:
+        for sep in ("; ", "—", " — ", ": "):
+            pos = body.find(sep, 70, 230)
+            if pos != -1:
+                cand = body[:pos].rstrip(" ,;:-—")
+                if cand.count("(") == cand.count(")"):
+                    body = cand
+                    break
+
+    body = body.rstrip(" ,;:-—")
+    if not body.endswith((".", "!")):
+        body += "."
+    return prefix + body
+
+
 def main() -> None:
     ci = json.loads(CENTRAL_INDEX_PATH.read_text(encoding="utf-8"))
     coi = json.loads(CONST_INDEX_PATH.read_text(encoding="utf-8"))
 
     total = len(CHECKS)
-    assert total == 110, f"Expected 110 checks, got {total}"
+    assert total == 120, f"Expected 120 checks, got {total}"
 
     imports: set[str] = {"IndianLaw.Kernel.Basic"}
     resolved_checks: list[dict[str, Any]] = []
@@ -3391,7 +3919,7 @@ def main() -> None:
 
     lines.append(
         f"/-- All {total} kernel-verified Indian Citizen Rights & Authority Checks"
-        " (58 core + 42 Reddit-mined everyday traps + 10 everyday citizen legal rights). -/"
+        " (58 core + 42 Reddit-mined everyday traps + 20 everyday citizen legal rights). -/"
     )
     lines.append("noncomputable def allChecks : List AuthorityCheck := [")
     for idx_c, item in enumerate(resolved_checks):
@@ -3462,6 +3990,7 @@ def main() -> None:
             "dept_label": DEPT_LABELS[chk["dept"]],
             "verdict": chk["verdict"],
             "claim": chk["claim"],
+            "plain_answer": build_plain_answer(chk),
             "keywords": chk["keywords"],
         }
         if "search_tags" in chk:
